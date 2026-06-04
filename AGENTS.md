@@ -1,0 +1,33 @@
+# AGENTS.md
+
+> Entrada fina para Codex.
+> **A fonte canônica única é `docs/prompts/NAF_SDK_MASTER_PROMPT.md`.**
+
+## Antes de qualquer ação
+
+1. Leia `docs/prompts/NAF_SDK_MASTER_PROMPT.md` na íntegra.
+2. Leia `.napse/context/product.md` e `.napse/context/architecture.md`.
+3. Cheque `.napse/progress.md` para o estado atual.
+4. Cheque Linear (time Napse) e Notion (`NAF SDK — PRD`, `NAF SDK — Especificação Técnica`) para fontes vivas.
+
+## Regra zero
+
+- **Plan Mode antes de código.** Sem plano aprovado, não editar arquivos.
+- **Um único escritor por task** — cria `.napse/locks/<TASK-ID>.lock` antes de editar.
+- **Após 3 falhas no mesmo gate, escalar.** Não fique em loop.
+
+## Stack & fronteiras
+
+- Python 3.12 + uv. Monorepo: `packages/{naf-sdk, napse-core}`, `apps/{naf-api, naf-mcp, naf-worker}`, `agents/knowledge-management`.
+- Regra de ouro: **NOF especifica · AgentCortex decide · Runtime executa.**
+- `naf-mcp` deriva contratos do `naf-api`. Nunca inventar paralelos.
+
+## Não confundir
+
+- `Napse Core skills` (`/grill-me`, `/tdd`…) → metodologia build-time, em `packages/napse-core`.
+- `SDK skills` (MemorySkill, ContextSkill…) → unidades runtime do NAF SDK, em `packages/naf-sdk`.
+- `Cortex engines` (MemoryCortex, AgentCortex…) → product-facing do CortexOS, **fora deste repositório**.
+
+## Fim
+
+Para tudo mais, **ver o master prompt**.

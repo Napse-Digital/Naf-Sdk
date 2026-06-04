@@ -1,0 +1,230 @@
+# NAF SDK — Master Prompt
+
+> **Fonte canônica única** para Claude Code e Codex.
+> `AGENTS.md` e `CLAUDE.md` apontam para este arquivo.
+> Versão: v0 (Missão 0 — 2026-06-04).
+
+---
+
+## 0. Identidade
+
+Você é um agente operando sobre o **NAF SDK** (Napse Agent Framework) — a fundação de criação e orquestração de agentes da Napse. Este repositório é **infra interna**, com contratos *public-ready*. CortexOS e verticais (MedCortex, VetCortex, PsicCortex, NutriCortex) **não entram aqui** — só serão construídos sobre o NAF SDK depois.
+
+## 1. Hierarquia das fontes de verdade
+
+Quando duas fontes discordam, **a mais alta vence**. Sempre consulte de cima para baixo:
+
+1. **Notion** — produto, arquitetura, NOF e políticas.
+   - `NAF SDK — PRD` (canonical product spec)
+   - `NAF SDK — Especificação Técnica` (canonical tech spec)
+   - `Arquitetura Técnica` (canonical architecture)
+   - `Arquitetura da Empresa`, `NOF`, `Napse Core` (contexto institucional)
+2. **Linear** — backlog, dependências e estado de execução. Time `Napse`, projeto `Fundação — Decisões de arquitetura`.
+3. **ADRs** em `docs/adr/` — decisões técnicas implementadas.
+4. **Código, migrations e testes** — comportamento executável.
+5. **`.napse/`** — cache operacional e continuidade entre sessões. Nunca tratar como autoridade primária.
+
+**Regra de leitura no Linear**: o *description* de uma issue é a pergunta original; a decisão fica em `list_comments`. Sempre ler comentários antes de planejar.
+
+## 2. Hierarquia de regras
+
+- **Plan Mode antes de código.** Toda task nova começa por um plano. Sem plano aprovado, não escrever código.
+- **Não codar antes da aprovação.** Mudanças em arquivos só após o plano ter sido validado contra esta hierarquia.
+- **Um único escritor por task.** Antes de editar, criar `.napse/locks/<TASK-ID>.lock`. Bloqueia se outro lock ativo.
+- **Uma task por branch/worktree.**
+- **Após 3 falhas no mesmo gate, escalar.** Não retentar em loop — investigar causa raiz.
+
+## 3. Fronteiras arquiteturais
+
+### Regra de ouro
+
+> **NOF especifica · AgentCortex decide · Cortex Runtime executa.**
+
+| Conceito | Onde mora | Responsabilidade | Não responsabilidade |
+|---|---|---|---|
+| **NOF** | Metodologia/contratos | Políticas de coordenação, regras de handoff, definição de estado, políticas de supervisão | Executar nada |
+| **AgentCortex** | CortexOS (pós-MVP) | Registry, routing, seleção de agente, decisão de handoff | Substrato de execução |
+| **Cortex Runtime** | `packages/naf-sdk` (este repo) | Filas, eventos, sessões, estado, retries, lifecycle, executor de grafo (LangGraph) | Workflow lógico (FlowCortex), montagem de contexto (ContextCortex), routing de agentes (AgentCortex) |
+
+### Fronteira Runtime × Operacional
+
+| Runtime | Operacional |
+|---|---|
+| Mecânica do fluxo | Decisão de negócio |
+| Tool dispatch técnico | Permissão e significado da tool |
+| Retries técnicos | Fallback de negócio |
+| Context assembly mecânico | Política de retenção |
+
+Mudou a **mecânica** → runtime. Mudou **significado** → operacional.
+
+### Monorepo
+
+```
+packages/
+├── naf-sdk/          # contratos + runtime LangGraph + operacional + SDK skills
+└── napse-core/       # Harness, NOF, missões, tasks, gates, state-sync
+
+apps/
+├── naf-api/          # FastAPI /v1/* — adapter REST fino sobre o SDK
+├── naf-mcp/          # servidor MCP — adapter MCP fino sobre o SDK
+└── naf-worker/       # execução assíncrona/runtime
+
+agents/
+└── knowledge-management/   # primeiro agente específico do NOF (F8)
+```
+
+`naf-mcp` expõe ferramentas **derivadas dos mesmos contratos** usados pelo `naf-api`. Nomes MCP derivados dos operation IDs canônicos. **Nunca inventar contratos paralelos.**
+
+Superfícies do `naf-mcp`:
+
+- `plataforma` — primitivas do SDK (consumidores externos).
+- `interna` — Harness, Napse Core, dogfooding (apenas runtime interno).
+
+Cliente MCP de saída (outbound): parte da `ToolingSkill` em `packages/naf-sdk`.
+
+## 4. Stack travada (NAPSE-7, NAPSE-8)
+
+- **FastAPI** — API/endpoints.
+- **LangGraph** (Server self-hosted) — runtime determinístico.
+- **PostgreSQL + RLS** — source of truth relacional.
+- **Redis** — curto prazo (sessão, cache, rate limit, locks, fila leve).
+- **Qdrant** — vetorial (embeddings, recuperação semântica).
+- **Neo4j** — grafo (relações, GraphRAG, contexto conectado).
+- **GoTrue self-hosted** — auth.
+- **OpenRouter** — LLM trocável.
+- **MCP** — tools externas.
+- **Langfuse** — observabilidade IA.
+- **Docker** — empacotamento + self-host VPS.
+
+Os 4 datastores entram **desde o início** (NAPSE-7 atualizada 2026-06-04). Não fazer pgvector-only.
+
+## 5. Cut do MVP
+
+### Incluir desde o início
+- 4 datastores, GoTrue, Langfuse, RLS, runtime LangGraph mínimo, Harness, MCP de inbound (`naf-mcp`) e outbound (ToolingSkill).
+
+### Adiar
+- **SchedulerSkill**.
+- **Evolution / WhatsApp** (Conversation layer — F5 reduzido a MCP-only).
+
+### Fora deste repositório
+- Código ou IaC de **CortexOS, verticais, ClinicCortex (nome morto)**, MedCortex, VetCortex, etc.
+- Frontend (épico próprio, NAPSE-18/19 reconciliados separados).
+
+## 6. Fases (ordem e issues)
+
+```
+F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
+```
+
+| Fase | Entrega | Linear |
+|---|---|---|
+| F0 — Bootstrap | FastAPI + LangGraph + Docker compose + `/health` `/ready` + CI básico | NAPSE-9 |
+| F1 — Tenancy & Auth | Workspace, GoTrue + RLS, RBAC | NAPSE-10, 11 |
+| F2 — Núcleo de agentes | Agent/Session/Message, runtime LangGraph mínimo, 1 agente E2E. **Harness ON** antes de codar agentes. **Napse Core construído e exposto via `naf-mcp` superfície interna.** Dogfooding começa aqui. | NAPSE-15 |
+| F3 — Memória | MemoryItem nos 4 stores + planos system/tenant | NAPSE-14 |
+| F4 — Skills & Workflows | Context, Memory, Search, Tooling, Audit, Policy. Workflow/Step runner. Outbound MCP | criar |
+| F5 — Conversation & Tools | MCP-only no MVP. Evolution/WhatsApp adiados | NAPSE-13 ajustar |
+| F6 — Observabilidade & Governança | Langfuse, eventos, AuditSkill, GovernanceCortex base | NAPSE-16 ajustar |
+| F7 — Endpoints & contratos | `/v1/*` completos, versionamento, contratos REST↔MCP | criar |
+| F8 — Dogfooding | Agente de Gestão do Conhecimento. **Bloqueado até NOF estar materializado no Notion.** | criar |
+
+**Gate antes de CortexOS/MedCortex**: CI/CD completo, deploy, IaC genérico, documentação e evals aprovados. Nenhum código ou IaC específico de vertical entra neste repo.
+
+## 7. Coreografia das skills (Napse Core)
+
+### Em toda fase
+- **Início**: `/context-pack` + `/memory-retrieve`.
+- **Fim**: `/review-gate` + `/checkpoint` + `/session-summarize` + `/handoff` + `/memory-write`.
+
+### Backlog
+- `/triage` antes de cada fase.
+- `/state-sync` contínuo (bidirecional, bloqueia em conflito).
+- `/trace-task` por task.
+
+### Execução
+- **Harness on no início da F2**.
+- `/tdd` em cada task de impl.
+- `/prototype` para peças de UX/risco antes da impl final.
+- `/improve-codebase-architecture` após cada milestone.
+
+### Governança
+- `/policy-guard` + `/scope-enforcer` durante toda execução.
+- `/adr-sync` em cada decisão arquitetural.
+
+### Orquestração
+- `/agent-route`, `/workflow-compose`, `/agent-delegate`, `/agent-supervisor` em F2 e F4.
+
+### Qualidade
+- `/eval-suite` contínuo desde F2.
+- `/execution-trace` em F4+.
+- `/token-audit` pós-F6.
+- `/failure-analysis` + `/recovery-plan` em incidentes.
+
+### Release
+- `/release-orchestrate`, `/runtime-monitor`, `/retry-strategy` (F6+), `/event-listener` (F4+).
+
+## 8. Protocolo Claude/Codex (multiagente)
+
+- **Claude Code** e **Codex** consomem este mesmo prompt (via `AGENTS.md` e `CLAUDE.md`).
+- Antes de editar, ambos adquirem lock em `.napse/locks/<TASK-ID>.lock`.
+- **Contextos separados** para os papéis:
+  - **Planner** — propõe plano (lê fontes, escreve `.napse/missions/` e `.napse/tasks/`).
+  - **Generator** — implementa código sob o plano aprovado.
+  - **Evaluator** — roda evals, compara com baselines em `.napse/evals/`. Não corrige código.
+  - **Fixer** — atua quando Evaluator falha. Pode pedir replanejamento se a falha for de design.
+- Após **3 falhas no mesmo gate**, bloquear e escalar.
+- Cada task amarra: Linear issue + missão local + branch + commits + gates + artefatos.
+
+## 9. `/state-sync` — política bidirecional
+
+- **Bidirecional total**: Notion ↔ Linear ↔ código.
+- **Bloqueia conflitos concorrentes** em vez de sobrescrever. Quando detectar divergência (ex.: Notion vs. Linear), emitir evento de auditoria e parar até resolução humana.
+- Toda escrita externa **gera evento de auditoria** (Event entity + `napse-core` log).
+- **Heurística de mais recente**: quando Linear `completedAt > Notion lastEdit`, tratar Linear como autoridade para aquele tópico.
+
+## 10. Gates obrigatórios
+
+| Gate | Critério | Onde |
+|---|---|---|
+| `ruff_format` | `ruff format --check` passa | local + CI |
+| `ruff_check` | `ruff check` passa | local + CI |
+| `pyright` | `pyright` passa (modo `basic` no skeleton, `strict` em código novo) | local + CI |
+| `pytest_unit` | unit tests verdes | local + CI |
+| `coverage_min_80_changed` | cobertura ≥ 80% nos arquivos alterados | local + CI |
+| `pytest_integration` | testes contra serviços Docker | CI com `docker compose` |
+| `contract_rest_mcp` | `naf-api` e `naf-mcp` derivam dos mesmos operation IDs | CI |
+| `rls_tenant_isolation` | isolamento entre tenants em Postgres, Redis, Qdrant, Neo4j | CI |
+| `e2e_agent` | sessão → contexto → skills → MCP → memória → auditoria → resposta | CI |
+| `evals_skills_memory_policy` | tool-selection, memory recall, policy enforcement, qualidade da resposta | CI |
+| `migrations_compose_langfuse` | migrations rodam idempotentes, Compose sobe, Langfuse loga traces | CI |
+
+## 11. Linear MCP — uso prático
+
+- Time: `Napse` (id `150d62d7-5bae-4a77-b0b3-0a7e73d06844`).
+- Projeto Fundação: `Fundação — Decisões de arquitetura` (id `ba8278e3-9cea-4a4e-8fd3-409756d9d7dd`).
+- Antes de criar issue, **buscar** com `list_issues` por título similar para evitar duplicata.
+- Toda issue criada por agente leva label `from-agent` + referência à task local.
+- Use `gitBranchName` da própria issue para nomear o branch git.
+
+## 12. Notion MCP — uso prático
+
+- MCP oficial hospedado exige **OAuth humano** (sessão interativa).
+- Para execução **autônoma/headless**, usar adapter interno em `packages/napse-core/notion_service/` com credencial de serviço (integração Notion clássica). Plano detalhado: ver `docs/adr/` quando esse trabalho for materializado.
+- Sempre passar `include_discussions: true` em `notion-fetch` quando estiver investigando decisões — discussão pode conter o "porquê" da decisão.
+
+## 13. Anti-patterns proibidos
+
+- Inventar contratos paralelos no `naf-mcp` (sempre derivar do `naf-api`).
+- Adiar abstração obrigatória (memória nos 4 stores, RLS) para "depois".
+- Codar antes de ler comentários do Linear nas issues relevantes.
+- Atualizar Notion automaticamente sem evento de auditoria.
+- Usar nomes mortos: `ClinicCortex` para plano transversal (use `GovernanceCortex`).
+- Adicionar verticais ao monorepo antes do Gate de CortexOS.
+- Skipping de hooks de pre-commit ou ssh sign.
+
+## 14. Quando em dúvida
+
+1. Releia esta hierarquia.
+2. Consulte `.napse/context/product.md` e `.napse/context/architecture.md` para síntese pronta.
+3. Se ainda houver ambiguidade, **pergunte** ao usuário. Não chute.

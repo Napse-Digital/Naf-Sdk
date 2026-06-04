@@ -1,0 +1,68 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lint-typecheck-test:
+    name: lint + typecheck + unit
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.11.19"
+          enable-cache: true
+
+      - name: install python 3.12
+        run: uv python install 3.12
+
+      - name: sync workspace
+        run: uv sync --all-extras
+
+      - name: ruff format check
+        run: uv run ruff format --check .
+
+      - name: ruff lint
+        run: uv run ruff check .
+
+      - name: pyright
+        run: uv run pyright
+
+      - name: pytest unit
+        run: uv run pytest -m "unit or not integration and not e2e and not contract and not evals" --cov --cov-report=xml --cov-report=term
+
+      - name: upload coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: coverage.xml
+          if-no-files-found: ignore
+
+  # Habilitados a partir da F0/F1/F2 quando os serviços/contratos existirem.
+  # integration:
+  #   needs: lint-typecheck-test
+  #   runs-on: ubuntu-latest
+  #   ...
+  # contract-rest-mcp:
+  #   needs: lint-typecheck-test
+  #   runs-on: ubuntu-latest
+  #   ...
+  # e2e-agent:
+  #   needs: [integration, contract-rest-mcp]
+  #   runs-on: ubuntu-latest
+  #   ...
+  # evals:
+  #   needs: e2e-agent
+  #   runs-on: ubuntu-latest
+  #   ...

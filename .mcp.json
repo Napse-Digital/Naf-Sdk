@@ -1,0 +1,19 @@
+{
+  "$schema": "https://json-schema.org/draft-07/schema#",
+  "_comment": "Registro de MCP servers para este projeto. Claude Code e Codex carregam daqui. Os IDs dos MCPs Notion/Linear hospedados são gerenciados pelo cliente após OAuth — este arquivo apenas documenta a expectativa.",
+  "mcpServers": {
+    "notion": {
+      "type": "http",
+      "url": "https://mcp.notion.com/mcp",
+      "_docs": "https://developers.notion.com/guides/mcp/get-started-with-mcp",
+      "_auth": "oauth-human-required",
+      "_headless_fallback": "packages/napse-core/notion_service (credencial de serviço)"
+    },
+    "linear": {
+      "type": "http",
+      "url": "https://mcp.linear.app/mcp",
+      "_docs": "https://linear.app/docs/mcp",
+      "_auth": "oauth"
+    }
+  }
+}

@@ -1,0 +1,21 @@
+[project]
+name = "napse-core"
+version = "0.0.0"
+description = "Napse Core — Harness, NOF, missões, tasks, gates e state-sync. Skills build-time (/grill-me, /tdd, /state-sync, etc)."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Proprietary" }
+authors = [{ name = "Napse Digital" }]
+dependencies = [
+  "naf-sdk",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/napse_core"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+naf-sdk = { workspace = true }

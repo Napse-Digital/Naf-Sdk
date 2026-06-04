@@ -1,0 +1,70 @@
+schema: napse-contract/v0
+project:
+  name: naf-sdk
+  language: pt-BR
+  primary_runtime: python-3.12
+  package_manager: uv
+  monorepo_layout: packages-apps-agents
+
+source_of_truth:
+  order:
+    - notion
+    - linear
+    - adrs
+    - code
+    - napse_local
+  notion:
+    workspace: "Napse Digital"
+    canonical_pages:
+      - "NAF SDK — PRD"
+      - "NAF SDK — Especificação Técnica"
+      - "Arquitetura Técnica"
+      - "Arquitetura da Empresa"
+      - "NOF (Napse Operation Framework)"
+      - "Napse Core"
+  linear:
+    team: "Napse"
+    team_id: "150d62d7-5bae-4a77-b0b3-0a7e73d06844"
+    foundation_project: "Fundação — Decisões de arquitetura"
+    foundation_project_id: "ba8278e3-9cea-4a4e-8fd3-409756d9d7dd"
+
+rules:
+  single_writer_per_task: true
+  lock_dir: .napse/locks
+  cache_dir: .napse/cache
+  max_failures_per_gate: 3
+  plan_mode_before_code: true
+  state_sync_mode: bidirectional_block_on_conflict
+
+agents:
+  roles:
+    - planner
+    - generator
+    - evaluator
+    - fixer
+  separate_contexts: true
+
+gates:
+  - ruff_format
+  - ruff_check
+  - pyright
+  - pytest_unit
+  - coverage_min_80_changed
+  - pytest_integration
+  - contract_rest_mcp
+  - rls_tenant_isolation
+  - e2e_agent
+  - evals_skills_memory_policy
+
+mvp_cut:
+  defer:
+    - scheduler_skill
+    - evolution_whatsapp
+  include_from_start:
+    - postgres
+    - redis
+    - qdrant
+    - neo4j
+  defer_until_after_f8:
+    - cortexos
+    - verticals_medvetpsicnutri

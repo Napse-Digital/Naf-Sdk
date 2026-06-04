@@ -1,0 +1,90 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg
+*.egg-info/
+.eggs/
+build/
+dist/
+sdist/
+develop-eggs/
+parts/
+var/
+wheels/
+share/python-wheels/
+*.manifest
+*.spec
+pip-log.txt
+pip-delete-this-directory.txt
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+cover/
+
+# --- uv / virtualenv ---
+.venv/
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.python-version
+# keep uv.lock tracked
+
+# --- type checkers ---
+.mypy_cache/
+.dmypy.json
+dmypy.json
+.pyre/
+.pytype/
+.ruff_cache/
+.pyright/
+
+# --- IDE / editors ---
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# --- env / secrets ---
+.env
+.env.*
+!.env.example
+.envrc
+*.pem
+*.key
+
+# --- docker / data ---
+.docker/
+docker-data/
+postgres-data/
+redis-data/
+qdrant-data/
+neo4j-data/
+
+# --- logs ---
+*.log
+logs/
+
+# --- node (apenas se algum app frontend entrar) ---
+node_modules/
+
+# --- Claude Code local overrides ---
+.claude/settings.local.json
+.claude/.history/
+
+# --- napse contrato: locks e caches efêmeros ---
+.napse/locks/
+.napse/cache/

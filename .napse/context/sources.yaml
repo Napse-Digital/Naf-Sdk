@@ -1,0 +1,91 @@
+schema: napse-sources/v0
+last_read_at: "2026-06-04"
+
+notion:
+  workspace_url: https://app.notion.com/
+  pages:
+    naf_sdk_hub:
+      id: "37368944-b1d1-801c-8a73-d0a8606add6a"
+      title: "NAF SDK"
+      url: https://app.notion.com/p/37368944b1d1801c8a73d0a8606add6a
+    naf_sdk_prd:
+      id: "37568944-b1d1-813d-9a9e-da43ce181a3a"
+      title: "NAF SDK — PRD"
+      url: https://app.notion.com/p/37568944b1d1813d9a9eda43ce181a3a
+      role: canonical_product_spec
+    naf_sdk_tech_spec:
+      id: "37568944-b1d1-8150-8b25-f774ccf7918a"
+      title: "NAF SDK — Especificação Técnica"
+      url: https://app.notion.com/p/37568944b1d181508b25f774ccf7918a
+      role: canonical_technical_spec
+    arquitetura_tecnica:
+      id: "37368944-b1d1-814b-a2b0-c939a8da4ec0"
+      title: "Arquitetura Técnica"
+      url: https://app.notion.com/p/37368944b1d1814ba2b0c939a8da4ec0
+      role: canonical_architecture
+    arquitetura_empresa:
+      id: "37168944-b1d1-80c8-93b5-fa4a2c505f29"
+      title: "Arquitetura da Empresa"
+      url: https://app.notion.com/p/37168944b1d180c893b5fa4a2c505f29
+      role: company_architecture
+      notes: "Usa nomenclatura antiga `ClinicCortex`; superada por NAPSE-5 → `GovernanceCortex`."
+    nof:
+      id: "37168944-b1d1-8050-9b4d-e241c5dff382"
+      title: "NOF (Napse Operation Framework)"
+      url: https://app.notion.com/p/37168944b1d180509b4de241c5dff382
+      role: operation_framework
+      notes: "Página vazia. Preencher antes de F8 (Agente de Gestão do Conhecimento)."
+    napse_core:
+      id: "37168944-b1d1-80d9-9d82-df6cfd8bfb5e"
+      title: "Napse Core"
+      url: https://app.notion.com/p/37168944b1d180d99d82df6cfd8bfb5e
+      role: skill_catalog
+
+linear:
+  workspace: gabrielchaves
+  team: Napse
+  team_id: "150d62d7-5bae-4a77-b0b3-0a7e73d06844"
+  foundation_project_id: "ba8278e3-9cea-4a4e-8fd3-409756d9d7dd"
+  decisions_done:
+    - id: NAPSE-5
+      title: "Decidir o destino do ClinicCortex (vs Governance Layer)"
+      resolution: "ClinicCortex morre; plano transversal vira GovernanceCortex."
+    - id: NAPSE-6
+      title: "Definir a fronteira NOF × AgentCortex"
+      resolution: "NOF especifica · AgentCortex decide · Runtime executa."
+    - id: NAPSE-7
+      title: "Decidir stack de dados do MVP"
+      resolution: "4 datastores desde o início (Postgres, Redis, Qdrant, Neo4j). Supera pgvector-only."
+    - id: NAPSE-8
+      title: "Auth + observabilidade IA"
+      resolution: "GoTrue self-hosted + RLS no Postgres; Langfuse."
+    - id: NAPSE-20
+      title: "Cortex Runtime como camada separada"
+      resolution: "Runtime OWNS execução/filas/eventos/sessões/estado/orchestration runtime. NÃO OWNS workflow/contexto/routing."
+  issues_to_create:
+    - "F4 — Skills & Workflows (Context/Memory/Search/Tooling/Audit/Policy + Workflow/Step runner)"
+    - "F7 — Endpoints REST e contratos MCP versionados"
+    - "F8 — Dogfooding (Agente de Gestão do Conhecimento)"
+    - "naf-mcp adapter (servidor MCP da Napse)"
+    - "napse-core (Harness, missões, gates, state-sync)"
+    - "Outbound MCP client (ToolingSkill)"
+    - "CI/CD GitHub Actions completo"
+    - "Frontend épico separado (NAPSE-18/19 reconciliação)"
+  issues_to_adjust:
+    - id: NAPSE-13
+      change: "Reduzir escopo para MCP-only no MVP; Evolution/WhatsApp adiado."
+    - id: NAPSE-16
+      change: "Separar componentes Cortex-específicos; deixar apenas GovernanceCortex base no MVP do SDK."
+    - id: NAPSE-18
+      change: "Realinhar para épico frontend separado, sem implementação no MVP do SDK."
+    - id: NAPSE-19
+      change: "Idem NAPSE-18."
+
+mcp_endpoints:
+  notion:
+    docs: https://developers.notion.com/guides/mcp/get-started-with-mcp
+    auth: oauth_human_required
+    headless_strategy: "adapter interno com credencial de serviço"
+  linear:
+    docs: https://linear.app/docs/mcp
+    auth: oauth

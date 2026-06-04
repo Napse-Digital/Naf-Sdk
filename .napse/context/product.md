@@ -1,0 +1,94 @@
+# Contexto de Produto — NAF SDK
+
+> Síntese destilada das fontes de verdade (Notion + Linear). Atualizar via `/state-sync`.
+
+## 1. O que é
+
+**NAF SDK** (Napse Agent Framework) é o framework fundacional de criação e orquestração de agentes da Napse. **Infra interna agora**, com contratos *public-ready* para virar produto (Cortex) depois.
+
+Tudo que tem IA na Napse roda sobre o NAF SDK:
+
+- Agentes internos da empresa (dogfooding).
+- Napse Agents (autônomos, produto + interno).
+- CortexOS e verticais (MedCortex, VetCortex, PsicCortex, NutriCortex) — pós-MVP.
+
+## 2. Escopo do MVP
+
+Construir o **núcleo do NAF SDK**. CortexOS + verticais ficam fora deste repositório.
+
+### Requisitos funcionais
+
+- CRUD de Agents.
+- Sessions + Messages.
+- Workflows + Steps.
+- Skills (registro).
+- Memória nos **quatro stores** (Postgres + Redis + Qdrant + Neo4j).
+- ToolCalls via MCP.
+- Events (auditoria/telemetria).
+- Endpoints `/v1/*` + `/health` + `/ready`.
+
+### Requisitos não-funcionais
+
+- Multi-tenant com RLS no Postgres.
+- Runtime determinístico (LangGraph).
+- LLM providers trocáveis (OpenRouter).
+- Observabilidade (Langfuse).
+- Self-host em Docker.
+- Contratos versionados.
+
+## 3. Fases de build
+
+| Fase | Entrega | Issues |
+|---|---|---|
+| **F0 — Bootstrap** | FastAPI + LangGraph + Docker compose (api+postgres+redis) + `/health` `/ready` | NAPSE-9 |
+| **F1 — Tenancy & Auth** | Workspace/tenant, GoTrue + RLS, RBAC | NAPSE-10, 11 |
+| **F2 — Núcleo de agentes** | Agent/Session/Message, runtime LangGraph mínimo, 1 agente ponta-a-ponta | NAPSE-15 |
+| **F3 — Memória** | MemoryItem nos 4 stores, MemorySkill, retrieval híbrido, planos system/tenant | NAPSE-14 |
+| **F4 — Skills & Workflows** | SDK skills (Context/Search/Tooling/Audit/Policy), Workflow/Step, runner | criar |
+| **F5 — Conversation & Tools** | Tooling via MCP (Evolution/WhatsApp adiado) | NAPSE-13 ajustar |
+| **F6 — Observabilidade & Governança** | AuditSkill, eventos, Langfuse, GovernanceCortex base | NAPSE-16 ajustar |
+| **F7 — Endpoints & contratos** | `/v1/*` completos, versionamento de skills/workflows, contratos MCP | criar |
+| **F8 — Dogfooding** | Operar a própria Napse (NOF/Napse Core) sobre o SDK; **Agente de Gestão do Conhecimento** | criar |
+
+Ordem: `F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8`.
+
+CortexOS/verticais só após F8.
+
+### MVP cuts explícitos
+
+- **Adiar**: SchedulerSkill, Evolution/WhatsApp.
+- **Incluir desde o início**: os 4 datastores, GoTrue, Langfuse.
+- **Não entra neste repo**: código/IaC de CortexOS, MedCortex, ClinicCortex (nome morto), verticais.
+
+## 4. Coreografia das skills (Napse Core)
+
+### Em toda fase
+- Início: `/context-pack` + `/memory-retrieve`.
+- Fim: `/review-gate` + `/checkpoint` + `/session-summarize` + `/handoff` + `/memory-write`.
+
+### Backlog & organização
+- `/triage` antes de cada fase; `/state-sync` contínuo; `/trace-task` por task.
+
+### Execução
+- Harness montado no **início da F2** (antes de codar agentes); `/tdd` + `/eval-suite` rodam sobre o harness.
+- `/prototype` em peças de UX/risco; `/improve-codebase-architecture` após cada milestone.
+
+### Governança
+- `/policy-guard` + `/scope-enforcer` durante toda a execução.
+- `/adr-sync` a cada decisão arquitetural.
+
+### Orquestração multiagente
+- `/agent-route`, `/workflow-compose`, `/agent-delegate`, `/agent-supervisor` em F2 e F4.
+
+### Observabilidade & qualidade
+- `/eval-suite` contínuo a partir de F2.
+- `/execution-trace` em F4+; `/token-audit` pós-F6; `/failure-analysis` + `/recovery-plan` em incidentes.
+
+### Release & runtime
+- `/release-orchestrate`, `/runtime-monitor`, `/retry-strategy` (F6+), `/event-listener` (F4+).
+
+## 5. Princípio do dogfooding
+
+A operação interna (NOF, operacionalizado pelo Napse Core) roda sobre o NAF SDK. **Validar o conceito antes de construir; organizar a casa antes de vender.**
+
+A partir da F2, o próprio desenvolvimento passa a dogfoodar o Napse MCP.
