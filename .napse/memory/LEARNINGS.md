@@ -27,3 +27,27 @@
 **Contexto**: Página ainda lista `ClinicCortex` como camada de observabilidade. NAPSE-5 (Done) substituiu por `GovernanceCortex`.
 **Lição**: divergência entre Notion (não atualizado) e Linear (decisão tomada). `/state-sync` precisa propagar Linear → Notion. Tratar Linear como mais recente quando Done > Notion edit timestamp.
 **Origem**: Missão 0 — leitura inicial das fontes.
+
+## [2026-06-04] Conectores concretos não pertencem ao núcleo do framework
+
+**Contexto**: PRD/Linear misturavam Conversation Layer e WhatsApp/Evolution com o escopo atual do NAF SDK.
+**Lição**: o NAF SDK implementa contratos e mecânica genérica de Tool/Connector via MCP. Canais concretos são adapters substituíveis, planejados agora e configurados posteriormente por CLI/frontend.
+**Origem**: M0.12 `/state-sync` — Notion + Linear NAPSE-13/29/31/34/35.
+
+## [2026-06-04] Toda sessão termina com cache checkpoint
+
+**Contexto**: escritas em Notion e Linear ficaram temporariamente à frente do cache local durante a reconciliação.
+**Lição**: antes de encerrar qualquer sessão, atualizar no mínimo `.napse/progress.md` e `.napse/context/sources.yaml`; registrar aprendizados/contextos quando houver mudança durável. CLI/frontend melhoram visibilidade, mas não substituem esse checkpoint.
+**Origem**: decisão explícita do usuário durante M0.12 `/state-sync`.
+
+## [2026-06-04] Upstream técnico não pode vazar nomenclatura
+
+**Contexto**: o Chavess fornece a engine/control plane upstream do Harness, enquanto o Napse Core define a experiência e os contratos Napse.
+**Lição**: encapsular o upstream atrás do adapter Napse Core. `.napse/` é a única nomenclatura exposta; agentes, CLI, frontend e MCP não podem depender dos nomes ou contratos internos do Chavess.
+**Origem**: decisão explícita do usuário durante M0.13.
+
+## [2026-06-04] Eval é contrato de ativação por agente
+
+**Contexto**: `/eval-suite` existia como gate genérico, sem contrato obrigatório para cada agente.
+**Lição**: todo agente interno ou runtime precisa de manifesto, casos, baseline e PASS próprios antes de ativação/release. Mudanças de prompt, tools, policies, modelo, memória ou workflow invalidam o resultado anterior.
+**Origem**: decisão explícita do usuário durante M0.13.

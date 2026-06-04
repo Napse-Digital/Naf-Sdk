@@ -44,11 +44,11 @@ Construir o **núcleo do NAF SDK**. CortexOS + verticais ficam fora deste reposi
 | **F1 — Tenancy & Auth** | Workspace/tenant, GoTrue + RLS, RBAC | NAPSE-10, 11 |
 | **F2 — Núcleo de agentes** | Agent/Session/Message, runtime LangGraph mínimo, 1 agente ponta-a-ponta | NAPSE-15 |
 | **F3 — Memória** | MemoryItem nos 4 stores, MemorySkill, retrieval híbrido, planos system/tenant | NAPSE-14 |
-| **F4 — Skills & Workflows** | SDK skills (Context/Search/Tooling/Audit/Policy), Workflow/Step, runner | criar |
+| **F4 — Skills & Workflows** | SDK skills (Context/Search/Tooling/Audit/Policy), Workflow/Step, runner | NAPSE-26 |
 | **F5 — Conversation & Tools** | Tooling via MCP (Evolution/WhatsApp adiado) | NAPSE-13 ajustar |
 | **F6 — Observabilidade & Governança** | AuditSkill, eventos, Langfuse, GovernanceCortex base | NAPSE-16 ajustar |
-| **F7 — Endpoints & contratos** | `/v1/*` completos, versionamento de skills/workflows, contratos MCP | criar |
-| **F8 — Dogfooding** | Operar a própria Napse (NOF/Napse Core) sobre o SDK; **Agente de Gestão do Conhecimento** | criar |
+| **F7 — Endpoints & contratos** | `/v1/*` completos, versionamento de skills/workflows, contratos MCP | NAPSE-27 |
+| **F8 — Dogfooding** | Operar a própria Napse (NOF/Napse Core) sobre o SDK; **Agente de Gestão do Conhecimento** | NAPSE-28 |
 
 Ordem: `F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8`.
 
@@ -56,7 +56,7 @@ CortexOS/verticais só após F8.
 
 ### MVP cuts explícitos
 
-- **Adiar**: SchedulerSkill, Evolution/WhatsApp.
+- **Adiar**: SchedulerSkill e implementação de adapters concretos como Evolution/WhatsApp.
 - **Incluir desde o início**: os 4 datastores, GoTrue, Langfuse.
 - **Não entra neste repo**: código/IaC de CortexOS, MedCortex, ClinicCortex (nome morto), verticais.
 
@@ -82,6 +82,7 @@ CortexOS/verticais só após F8.
 
 ### Observabilidade & qualidade
 - `/eval-suite` contínuo a partir de F2.
+- Evals são obrigatórios por agente: sem manifesto, casos, baseline e PASS, o agente não pode ser ativado ou liberado.
 - `/execution-trace` em F4+; `/token-audit` pós-F6; `/failure-analysis` + `/recovery-plan` em incidentes.
 
 ### Release & runtime
@@ -92,3 +93,25 @@ CortexOS/verticais só após F8.
 A operação interna (NOF, operacionalizado pelo Napse Core) roda sobre o NAF SDK. **Validar o conceito antes de construir; organizar a casa antes de vender.**
 
 A partir da F2, o próprio desenvolvimento passa a dogfoodar o Napse MCP.
+
+## 6. Tools, CLI, frontend e visibilidade do usuário
+
+- O núcleo implementa contratos e mecânica genérica de Tool/Connector via MCP.
+- WhatsApp/Evolution e outros canais são adapters substituíveis planejados, mas configurados posteriormente.
+- **NAF CLI** (NAPSE-35) será o control plane via terminal. Deve exibir a identidade `NAPSE` desenhada com caracteres `@`.
+- **Frontend** (NAPSE-34) será um control plane visual. O design final aguarda imagens de referência.
+- CLI e frontend consomem os mesmos contratos canônicos de `naf-api`/`naf-mcp`; não implementam orquestração paralela.
+- Ambas as superfícies deverão tornar progresso, estado, pendências e auditoria mais fáceis de acompanhar pelo usuário.
+
+## 7. Continuidade entre sessões
+
+Toda sessão termina com cache checkpoint obrigatório em `.napse/`. O mínimo é
+atualizar `progress.md` e `context/sources.yaml`; decisões e aprendizados duráveis
+também atualizam `memory/LEARNINGS.md` e os contextos relevantes.
+
+## 8. Harness Napse Core
+
+O Napse Core entrega o Harness próprio da Napse usando o Chavess como engine
+upstream por trás de um adapter. O usuário acompanha a operação por MCP, CLI e
+frontend, e `.napse/` permanece como única nomenclatura e contrato portátil
+canônico. A existência e os contratos internos do upstream não são expostos.

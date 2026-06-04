@@ -24,7 +24,7 @@ Este repositório constrói **o núcleo do NAF SDK**. CortexOS, Vertical Packs e
 | Runtime | Graph executor, router, planner, tool dispatch — determinístico | **LangGraph** (Server self-hosted) |
 | Harness/Napse Core | Missões, tasks, gates, state-sync, evals | `packages/napse-core` |
 | Memory & Context | Curto prazo, relacional, semântico, grafo | Redis · Postgres · Qdrant · Neo4j |
-| Integration | Modelos e ferramentas externas | OpenRouter (LLM) · MCP (tools) |
+| Integration | Modelos e ferramentas externas; adapters substituíveis | OpenRouter (LLM) · MCP (tools) |
 
 ## 3. Regra de ouro (NAPSE-6 / NAPSE-20)
 
@@ -127,4 +127,38 @@ Nomes MCP derivados dos operation IDs canônicos do `naf-api`. Sem contratos par
 ## 11. Pendências de nomenclatura
 
 - **Camada de Fabrication** (builder low-code): nome a definir. Candidatos: `Napse Fabric`, `CortexForge`. `Cortex Studio` colide com `Napse Studio`. Não entra no MVP do SDK.
-- **`ClinicCortex`** está morto como nome de plano transversal (NAPSE-5). Substituído por `GovernanceCortex`. Página Notion "Arquitetura da Empresa" ainda precisa ser atualizada via `/state-sync`.
+- **`ClinicCortex`** está morto como nome de plano transversal (NAPSE-5). Substituído por `GovernanceCortex`. A decisão atual foi adicionada ao Notion; ocorrências históricas ainda precisam ser revisadas.
+
+## 12. Tools e control planes
+
+- O SDK possui contratos e mecanismos genéricos de Tool/Connector: registry, discovery, configuração tenant-aware, capabilities, health, dispatch, policies, lifecycle e auditoria.
+- `naf-mcp` expõe as primitivas canônicas; `ToolingSkill` executa outbound MCP.
+- WhatsApp/Evolution e outros canais são adapters concretos substituíveis, fora do núcleo atual.
+- CLI (NAPSE-35) e frontend (NAPSE-34) são control planes sobre `naf-api`/`naf-mcp`, sem lógica paralela de orquestração.
+- O frontend aguarda imagens de referência; a CLI terá identidade `NAPSE` desenhada com `@`.
+
+## 13. Cache checkpoint
+
+O Napse Core deve executar um cache checkpoint ao final de toda sessão. Esse
+checkpoint registra progresso e fontes em `.napse/`, preservando continuidade
+portátil mesmo antes de CLI/frontend oferecerem acompanhamento visual.
+
+## 14. Harness Napse Core sobre upstream Chavess
+
+- O **Chavess** fornece a engine/control plane upstream do Harness.
+- O **Napse Core** possui o adapter que traduz essa engine para contratos,
+  políticas, skills build-time e operação da Napse.
+- `.napse/` é a única nomenclatura e o contrato portátil canônico exposto.
+- Nomes, arquivos e contratos internos do upstream não vazam para o repositório,
+  agentes, CLI, frontend ou consumidores MCP.
+- A superfície pública do adapter é `naf-mcp:interna`; Chavess não é fonte de
+  verdade de produto.
+- Auditoria de 2026-06-04 confirmou que a engine upstream está saudável, mas o
+  adapter Napse Core ainda precisa ser materializado em NAPSE-30.
+
+## 15. Evals por agente
+
+Todo agente interno ou runtime possui contrato de eval próprio antes de ser
+ativado. O contrato inclui manifesto, casos, baseline, thresholds e evidência do
+último resultado. Alterações de prompt, tools, policies, modelo, memória ou
+workflow invalidam o resultado anterior e exigem nova avaliação.

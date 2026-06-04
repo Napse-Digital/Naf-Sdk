@@ -1,5 +1,6 @@
 schema: napse-sources/v0
 last_read_at: "2026-06-04"
+last_write_at: "2026-06-04"
 
 notion:
   workspace_url: https://app.notion.com/
@@ -13,11 +14,15 @@ notion:
       title: "NAF SDK — PRD"
       url: https://app.notion.com/p/37568944b1d1813d9a9eda43ce181a3a
       role: canonical_product_spec
+      last_write_at: "2026-06-04"
+      write_summary: "Decisão de escopo sobre tools, adapters posteriores, CLI e frontend adicionada; verificada sem duplicatas."
     naf_sdk_tech_spec:
       id: "37568944-b1d1-8150-8b25-f774ccf7918a"
       title: "NAF SDK — Especificação Técnica"
       url: https://app.notion.com/p/37568944b1d181508b25f774ccf7918a
       role: canonical_technical_spec
+      last_write_at: "2026-06-04"
+      write_summary: "Fronteira técnica Tool/Connector, MCP e control planes adicionada; verificada sem duplicatas."
     arquitetura_tecnica:
       id: "37368944-b1d1-814b-a2b0-c939a8da4ec0"
       title: "Arquitetura Técnica"
@@ -28,7 +33,9 @@ notion:
       title: "Arquitetura da Empresa"
       url: https://app.notion.com/p/37168944b1d180c893b5fa4a2c505f29
       role: company_architecture
-      notes: "Usa nomenclatura antiga `ClinicCortex`; superada por NAPSE-5 → `GovernanceCortex`."
+      last_write_at: "2026-06-04"
+      write_summary: "Decisão arquitetural sobre NAF SDK, adapters, CLI e frontend adicionada; verificada sem duplicatas."
+      notes: "Revisar ocorrências históricas de `ClinicCortex`; NAPSE-5 define `GovernanceCortex`."
     nof:
       id: "37168944-b1d1-8050-9b4d-e241c5dff382"
       title: "NOF (Napse Operation Framework)"
@@ -46,6 +53,8 @@ linear:
   team: Napse
   team_id: "150d62d7-5bae-4a77-b0b3-0a7e73d06844"
   foundation_project_id: "ba8278e3-9cea-4a4e-8fd3-409756d9d7dd"
+  naf_sdk_mvp_project_id: "e09cbd82-6a6f-488c-8232-77edc7c68467"
+  naf_sdk_mvp_project_url: "https://linear.app/gabrielchaves/project/naf-sdk-mvp-364cd59c3282"
   decisions_done:
     - id: NAPSE-5
       title: "Decidir o destino do ClinicCortex (vs Governance Layer)"
@@ -62,24 +71,71 @@ linear:
     - id: NAPSE-20
       title: "Cortex Runtime como camada separada"
       resolution: "Runtime OWNS execução/filas/eventos/sessões/estado/orchestration runtime. NÃO OWNS workflow/contexto/routing."
-  issues_to_create:
-    - "F4 — Skills & Workflows (Context/Memory/Search/Tooling/Audit/Policy + Workflow/Step runner)"
-    - "F7 — Endpoints REST e contratos MCP versionados"
-    - "F8 — Dogfooding (Agente de Gestão do Conhecimento)"
-    - "naf-mcp adapter (servidor MCP da Napse)"
-    - "napse-core (Harness, missões, gates, state-sync)"
-    - "Outbound MCP client (ToolingSkill)"
-    - "CI/CD GitHub Actions completo"
-    - "Frontend épico separado (NAPSE-18/19 reconciliação)"
-  issues_to_adjust:
+  issues_created_m0:
+    - id: NAPSE-26
+      title: "F4 — Skills & Workflows"
+      project: "NAF SDK — MVP"
+    - id: NAPSE-27
+      title: "F7 — Endpoints REST e contratos MCP versionados"
+      project: "NAF SDK — MVP"
+    - id: NAPSE-28
+      title: "F8 — Dogfooding interno (Agente de Gestão do Conhecimento)"
+      project: "NAF SDK — MVP"
+    - id: NAPSE-29
+      title: "naf-mcp — servidor MCP da Napse"
+      project: "NAF SDK — MVP"
+    - id: NAPSE-30
+      title: "napse-core — Harness, missões, tasks, gates, state-sync"
+      project: "NAF SDK — MVP"
+    - id: NAPSE-31
+      title: "ToolingSkill — outbound MCP client"
+      project: "NAF SDK — MVP"
+    - id: NAPSE-32
+      title: "CI/CD GitHub Actions completo"
+      project: "NAF SDK — MVP"
+    - id: NAPSE-33
+      title: "Adapter Notion headless (credencial de serviço)"
+      project: "NAF SDK — MVP"
+    - id: NAPSE-34
+      title: "Frontend NAF SDK — épico separado"
+      project: "NAF SDK — MVP"
+  issues_commented_m0:
+    - id: NAPSE-9
+      note: "Cross-link com Missão 0 — F0 parcialmente materializada."
     - id: NAPSE-13
-      change: "Reduzir escopo para MCP-only no MVP; Evolution/WhatsApp adiado."
+      note: "Reduzido a MCP-only no MVP; Evolution/WhatsApp adiados."
     - id: NAPSE-16
-      change: "Separar componentes Cortex-específicos; deixar apenas GovernanceCortex base no MVP do SDK."
+      note: "Reduzido a GovernanceCortex base no MVP; Cortex-específicos em outras issues."
     - id: NAPSE-18
-      change: "Realinhar para épico frontend separado, sem implementação no MVP do SDK."
+      note: "Realinhada para épico frontend separado (NAPSE-34)."
     - id: NAPSE-19
-      change: "Idem NAPSE-18."
+      note: "Demo de vertical, materializada após Gate de CortexOS."
+  issues_created_state_sync:
+    - id: NAPSE-35
+      title: "NAF CLI — control plane via terminal + identidade NAPSE em @"
+      project: "NAF SDK — MVP"
+      url: "https://linear.app/gabrielchaves/issue/NAPSE-35/naf-cli-control-plane-via-terminal-identidade-napse-em"
+  issues_commented_state_sync:
+    - id: NAPSE-13
+      note: "Conectores concretos são adapters posteriores configuráveis via CLI/frontend."
+    - id: NAPSE-29
+      note: "naf-mcp deve expor primitivas genéricas de Tool/Connector."
+    - id: NAPSE-31
+      note: "ToolingSkill é mecanismo outbound MCP genérico."
+    - id: NAPSE-34
+      note: "Frontend é control plane futuro e aguarda imagens de referência."
+    - id: NAPSE-35
+      note: "Dependências e vínculos registrados com NAPSE-13, 27, 29, 31 e 34."
+  pending_destructive_moves:
+    notes: "Próxima sessão / via /state-sync. Não executado em M0 por ser destrutivo."
+    move_to_naf_sdk_mvp:
+      - NAPSE-9
+      - NAPSE-10
+      - NAPSE-11
+      - NAPSE-13
+      - NAPSE-14
+      - NAPSE-15
+      - NAPSE-16
 
 mcp_endpoints:
   notion:
@@ -89,3 +145,74 @@ mcp_endpoints:
   linear:
     docs: https://linear.app/docs/mcp
     auth: oauth
+
+operational_rules:
+  end_of_session_cache_checkpoint:
+    required: true
+    minimum_targets:
+      - .napse/progress.md
+      - .napse/context/sources.yaml
+    conditional_targets:
+      - .napse/memory/LEARNINGS.md
+      - .napse/context/product.md
+      - .napse/context/architecture.md
+    rationale: "CLI/frontend melhorarão visibilidade do usuário, mas não substituem a continuidade portátil em `.napse/`."
+  agent_evals:
+    required_for_every_agent: true
+    activation_requires_passing_evals: true
+    release_requires_passing_evals: true
+    required_artifacts:
+      - .napse/evals/agents/<agent-id>.yaml
+      - tests/evals/agents/<agent-id>/
+      - .napse/evals/baselines/<agent-id>/
+    invalidated_by:
+      - prompt
+      - tools
+      - policies
+      - model
+      - memory
+      - workflow
+
+local_sources:
+  chavess:
+    repository: "C:/Users/Usuário/Desktop/herness/chavess"
+    role: harness_engine_control_plane_upstream
+    audited_at: "2026-06-04"
+    upstream_health:
+      typecheck: pass
+      tests: "pass — 7 files, 16 tests"
+    integration:
+      mode: embedded_adapter
+      adapter_owner: napse-core
+      status: planned
+      public_contract: .napse
+      upstream_naming_exposed: false
+    decision: "Chavess é upstream técnico do Harness; Napse Core adapta e expõe exclusivamente contratos `.napse/`."
+
+local_reports:
+  handoff:
+    latest:
+      created_at: "2026-06-04T19:48:48-03:00"
+      target: "Claude Code"
+      path: "C:/Users/Usuário/AppData/Local/Temp/naf-sdk-claude-code-handoff.md"
+      status: prepared
+      focus:
+        - "Publicar o relatório consolidado no Notion."
+        - "Sincronizar NAPSE-30, NAPSE-34 e NAPSE-35 no Linear."
+        - "Registrar URLs/evidências na cache `.napse/`."
+        - "Destravar testes unitários e cobertura antes do commit."
+  control_planes:
+    consolidated: docs/architecture/control-planes-report.md
+    harness: docs/architecture/harness-chavess-audit.md
+    cli: docs/architecture/naf-cli-control-plane.md
+    frontend: docs/architecture/naf-frontend-control-plane.md
+    notion_publish_status: published
+    notion_publish_note: "Publicado via Claude Code com MCP Notion em 2026-06-04."
+    notion_page_id: "37568944-b1d1-8174-b66e-d8f31c92f4a1"
+    notion_page_url: "https://app.notion.com/p/37568944b1d18174b66ed8f31c92f4a1"
+    linear_sync_status: done
+    linear_sync_note: "NAPSE-30, 34, 35 atualizadas via Claude Code com MCP Linear em 2026-06-04."
+    linear_comment_ids:
+      NAPSE-30: "ca1300ef-432f-4bbe-9a57-b6b0e0473f82"
+      NAPSE-34: "e4659541-a982-437e-8189-4523c82e1de4"
+      NAPSE-35: "2270c738-fd76-49d9-97ea-2bea5c373c12"

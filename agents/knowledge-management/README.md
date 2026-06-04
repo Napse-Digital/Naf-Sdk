@@ -20,3 +20,10 @@ Antes desses dois pré-requisitos, não há especificação válida para este ag
 ## Status
 
 🚧 Não iniciado. Bloqueado por NOF vazio no Notion.
+
+## Eval obrigatório
+
+Contrato inicial: `.napse/evals/agents/knowledge-management.yaml`.
+
+O agente não pode ser ativado enquanto o manifesto estiver `blocked`, sem casos,
+baseline e resultado PASS.

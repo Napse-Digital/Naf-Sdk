@@ -35,6 +35,23 @@ rules:
   max_failures_per_gate: 3
   plan_mode_before_code: true
   state_sync_mode: bidirectional_block_on_conflict
+  end_of_session_cache_checkpoint: true
+  cache_checkpoint_required:
+    - .napse/progress.md
+    - .napse/context/sources.yaml
+  cache_checkpoint_when_applicable:
+    - .napse/memory/LEARNINGS.md
+    - .napse/context/product.md
+    - .napse/context/architecture.md
+
+harness:
+  contract_dir: .napse
+  engine_upstream: chavess
+  integration_mode: embedded_adapter
+  adapter_owner: napse-core
+  upstream_naming_exposed: false
+  external_contract_names_forbidden: true
+  mcp_surface: naf-mcp:interna
 
 agents:
   roles:
@@ -43,6 +60,15 @@ agents:
     - evaluator
     - fixer
   separate_contexts: true
+
+agent_evals:
+  required_for_every_agent: true
+  activation_requires_passing_evals: true
+  release_requires_passing_evals: true
+  manifest_glob: .napse/evals/agents/*.yaml
+  cases_glob: tests/evals/agents/**
+  baseline_glob: .napse/evals/baselines/**
+  max_failures_before_escalation: 3
 
 gates:
   - ruff_format
@@ -54,6 +80,7 @@ gates:
   - contract_rest_mcp
   - rls_tenant_isolation
   - e2e_agent
+  - eval_contract_per_agent
   - evals_skills_memory_policy
 
 mvp_cut:

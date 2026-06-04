@@ -1,8 +1,8 @@
 # Missão 0 — Contexto, Prompt e Harness
 
-**Status**: in_progress (2026-06-04)
-**Owner**: bootstrap session
-**Linear**: a criar (não existe issue M0 dedicada)
+**Status**: ✅ completa (2026-06-04). Push pendente apenas.
+**Owner**: bootstrap session (Claude Code, sessão única)
+**Linear**: rastreada via `NAF SDK — MVP` (projeto criado em M0.11); commits cross-linkam para issues quando aplicável.
 
 ## Objetivo
 
@@ -16,14 +16,15 @@ Preparar o repositório `naf-sdk` para receber as missões F0–F8 com:
 
 ## Critério de pronto
 
-- [ ] `.napse/` populado com config, sources, contexto destilado e LEARNINGS inicial.
-- [ ] `AGENTS.md` e `CLAUDE.md` redirecionam para `docs/prompts/NAF_SDK_MASTER_PROMPT.md`.
-- [ ] Prompt mestre cobre hierarquia, fronteiras, coreografia, protocolo, regra de não codar antes da aprovação, cut do MVP, gates.
-- [ ] Skeleton do monorepo com pyproject por pacote e workspace uv com lockfile.
-- [ ] CI roda Ruff + Pyright + pytest em PRs.
-- [ ] MCPs Notion e Linear funcionais em Claude Code e Codex.
-- [ ] Linear reconciliado (issues novas para F4/F7/F8 + naf-mcp + napse-core + outbound MCP + KM Agent + CI/CD; ajustes em NAPSE-13/16/18/19).
-- [ ] Commit "feat(m0): bootstrap NAF SDK monorepo".
+- [x] `.napse/` populado com config, sources, contexto destilado e LEARNINGS inicial.
+- [x] `AGENTS.md` e `CLAUDE.md` redirecionam para `docs/prompts/NAF_SDK_MASTER_PROMPT.md`.
+- [x] Prompt mestre cobre hierarquia, fronteiras, coreografia, protocolo, regra de não codar antes da aprovação, cut do MVP, gates.
+- [x] Skeleton do monorepo com pyproject por pacote e workspace uv com lockfile.
+- [x] CI configurado para rodar Ruff + Pyright + pytest em PRs.
+- [x] MCPs Notion e Linear configurados em Claude Code (.mcp.json) e Codex (~/.codex/config.toml).
+- [x] Linear reconciliado (NAPSE-26 a NAPSE-34 criadas; comentários em NAPSE-9, 13, 16, 18, 19).
+- [x] Commit "feat(m0): bootstrap NAF SDK monorepo" (`83dd1b3`).
+- [ ] Push (aguarda autorização explícita do humano + criação do repo remoto).
 
 ## Gates
 

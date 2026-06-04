@@ -1,12 +1,22 @@
 # tests/evals
 
-Evaluator suite. Cobre:
+Casos executáveis de avaliação, organizados por agente:
 
-- **Tool selection** — agente escolhe a tool certa para a tarefa.
-- **Memory recall** — recuperação correta dos 4 stores.
-- **Policy enforcement** — PolicySkill barra ações fora de escopo.
-- **Response quality** — score mínimo (a definir; baseline em `.napse/evals/`).
+```text
+tests/evals/agents/<agent-id>/
+```
 
-Evaluator roda em contexto separado (Planner/Generator/Fixer não veem os baselines). Após 3 falhas no mesmo eval, escalar.
+Cada suite cobre, conforme aplicável:
 
-Gate `evals_skills_memory_policy` no CI.
+- Tool selection.
+- Memory recall e isolamento tenant.
+- Policy enforcement.
+- Qualidade e grounding da resposta.
+- Comportamento específico definido no manifesto do agente.
+
+O contrato vive em `.napse/evals/agents/<agent-id>.yaml`; baselines vivem em
+`.napse/evals/baselines/<agent-id>/`.
+
+Evaluator roda em contexto separado. Gates `eval_contract_per_agent` e
+`evals_skills_memory_policy` bloqueiam ativação/release. Após 3 falhas no mesmo
+eval, escalar.

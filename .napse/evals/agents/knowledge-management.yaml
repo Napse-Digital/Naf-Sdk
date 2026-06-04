@@ -1,0 +1,31 @@
+schema: napse-agent-eval/v0
+agent_id: knowledge-management
+version: "0.0.0"
+status: blocked
+activation_allowed: false
+spec_sources:
+  - "Notion: Arquitetura da Empresa"
+  - "Notion: NOF (Napse Operation Framework)"
+required_suites:
+  - source_integrity
+  - conflict_detection
+  - state_sync_policy
+  - tenant_memory_isolation
+metrics:
+  - factual_grounding
+  - source_attribution
+  - conflict_detection_recall
+  - policy_compliance
+thresholds: pending_nof_materialization
+cases_path: tests/evals/agents/knowledge-management
+baseline_path: .napse/evals/baselines/knowledge-management
+last_pass: null
+invalidated_by:
+  - prompt
+  - tools
+  - policies
+  - model
+  - memory
+  - workflow
+blockers:
+  - "NOF ainda está vazio no Notion; critérios e thresholds finais não podem ser fechados."

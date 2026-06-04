@@ -2,7 +2,7 @@
 
 > **Fonte canônica única** para Claude Code e Codex.
 > `AGENTS.md` e `CLAUDE.md` apontam para este arquivo.
-> Versão: v0 (Missão 0 — 2026-06-04).
+> Versão: v0.2 (Missão 0.13 — 2026-06-04).
 
 ---
 
@@ -33,6 +33,8 @@ Quando duas fontes discordam, **a mais alta vence**. Sempre consulte de cima par
 - **Um único escritor por task.** Antes de editar, criar `.napse/locks/<TASK-ID>.lock`. Bloqueia se outro lock ativo.
 - **Uma task por branch/worktree.**
 - **Após 3 falhas no mesmo gate, escalar.** Não retentar em loop — investigar causa raiz.
+- **Cache checkpoint obrigatório ao final de toda sessão.** Atualizar no mínimo `.napse/progress.md` e `.napse/context/sources.yaml`; memória e contextos quando houver mudança durável.
+- **Eval obrigatório por agente.** Nenhum agente interno ou runtime pode ser ativado ou liberado sem manifesto, casos, baseline e gate de eval aprovados.
 
 ## 3. Fronteiras arquiteturais
 
@@ -75,12 +77,24 @@ agents/
 
 `naf-mcp` expõe ferramentas **derivadas dos mesmos contratos** usados pelo `naf-api`. Nomes MCP derivados dos operation IDs canônicos. **Nunca inventar contratos paralelos.**
 
+O Harness/Napse Core usa o **Chavess como engine/control plane upstream**, atrás
+de um adapter pertencente ao `napse-core`. `.napse/` é a única nomenclatura e o
+único contrato portátil exposto pelo framework. Detalhes, nomes e contratos
+internos do upstream nunca vazam para agentes, CLI, frontend ou consumidores
+MCP. O Chavess é upstream técnico, não fonte de verdade de produto.
+
 Superfícies do `naf-mcp`:
 
 - `plataforma` — primitivas do SDK (consumidores externos).
 - `interna` — Harness, Napse Core, dogfooding (apenas runtime interno).
 
 Cliente MCP de saída (outbound): parte da `ToolingSkill` em `packages/naf-sdk`.
+
+Tools e conectores:
+
+- O NAF SDK implementa contratos e mecânica genérica de Tool/Connector via MCP.
+- WhatsApp/Evolution e outros canais são adapters concretos substituíveis, planejados agora e configurados posteriormente.
+- CLI e frontend são control planes sobre os mesmos contratos canônicos de `naf-api`/`naf-mcp`; nunca carregam orquestração paralela.
 
 ## 4. Stack travada (NAPSE-7, NAPSE-8)
 
@@ -105,11 +119,12 @@ Os 4 datastores entram **desde o início** (NAPSE-7 atualizada 2026-06-04). Não
 
 ### Adiar
 - **SchedulerSkill**.
-- **Evolution / WhatsApp** (Conversation layer — F5 reduzido a MCP-only).
+- **Adapters concretos**, incluindo Evolution / WhatsApp (F5 reduzido à mecânica MCP genérica).
 
 ### Fora deste repositório
 - Código ou IaC de **CortexOS, verticais, ClinicCortex (nome morto)**, MedCortex, VetCortex, etc.
 - Frontend (épico próprio, NAPSE-18/19 reconciliados separados).
+- Implementação da NAF CLI (NAPSE-35), até os contratos `naf-api` ↔ `naf-mcp` estabilizarem.
 
 ## 6. Fases (ordem e issues)
 
@@ -123,11 +138,11 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 | F1 — Tenancy & Auth | Workspace, GoTrue + RLS, RBAC | NAPSE-10, 11 |
 | F2 — Núcleo de agentes | Agent/Session/Message, runtime LangGraph mínimo, 1 agente E2E. **Harness ON** antes de codar agentes. **Napse Core construído e exposto via `naf-mcp` superfície interna.** Dogfooding começa aqui. | NAPSE-15 |
 | F3 — Memória | MemoryItem nos 4 stores + planos system/tenant | NAPSE-14 |
-| F4 — Skills & Workflows | Context, Memory, Search, Tooling, Audit, Policy. Workflow/Step runner. Outbound MCP | criar |
+| F4 — Skills & Workflows | Context, Memory, Search, Tooling, Audit, Policy. Workflow/Step runner. Outbound MCP | NAPSE-26 |
 | F5 — Conversation & Tools | MCP-only no MVP. Evolution/WhatsApp adiados | NAPSE-13 ajustar |
 | F6 — Observabilidade & Governança | Langfuse, eventos, AuditSkill, GovernanceCortex base | NAPSE-16 ajustar |
-| F7 — Endpoints & contratos | `/v1/*` completos, versionamento, contratos REST↔MCP | criar |
-| F8 — Dogfooding | Agente de Gestão do Conhecimento. **Bloqueado até NOF estar materializado no Notion.** | criar |
+| F7 — Endpoints & contratos | `/v1/*` completos, versionamento, contratos REST↔MCP | NAPSE-27 |
+| F8 — Dogfooding | Agente de Gestão do Conhecimento. **Bloqueado até NOF estar materializado no Notion.** | NAPSE-28 |
 
 **Gate antes de CortexOS/MedCortex**: CI/CD completo, deploy, IaC genérico, documentação e evals aprovados. Nenhum código ou IaC específico de vertical entra neste repo.
 
@@ -136,6 +151,7 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 ### Em toda fase
 - **Início**: `/context-pack` + `/memory-retrieve`.
 - **Fim**: `/review-gate` + `/checkpoint` + `/session-summarize` + `/handoff` + `/memory-write`.
+- **Fim de toda sessão, sem exceção**: cache checkpoint em `.napse/progress.md` + `.napse/context/sources.yaml`; memória/contextos quando aplicável.
 
 ### Backlog
 - `/triage` antes de cada fase.
@@ -157,6 +173,8 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 
 ### Qualidade
 - `/eval-suite` contínuo desde F2.
+- Todo agente recebe um contrato em `.napse/evals/agents/<agent-id>.yaml`, casos em `tests/evals/agents/<agent-id>/` e baseline versionado antes da ativação.
+- Mudança de prompt, tools, policies, modelo, memória ou workflow exige reexecução dos evals afetados.
 - `/execution-trace` em F4+.
 - `/token-audit` pós-F6.
 - `/failure-analysis` + `/recovery-plan` em incidentes.
@@ -182,6 +200,8 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 - **Bloqueia conflitos concorrentes** em vez de sobrescrever. Quando detectar divergência (ex.: Notion vs. Linear), emitir evento de auditoria e parar até resolução humana.
 - Toda escrita externa **gera evento de auditoria** (Event entity + `napse-core` log).
 - **Heurística de mais recente**: quando Linear `completedAt > Notion lastEdit`, tratar Linear como autoridade para aquele tópico.
+- **Cache checkpoint local obrigatório**: após qualquer escrita externa e antes de encerrar a sessão, refletir progresso/fontes em `.napse/`.
+- CLI e frontend futuramente exibem esse estado ao usuário; não substituem o cache portátil.
 
 ## 10. Gates obrigatórios
 
@@ -196,6 +216,7 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 | `contract_rest_mcp` | `naf-api` e `naf-mcp` derivam dos mesmos operation IDs | CI |
 | `rls_tenant_isolation` | isolamento entre tenants em Postgres, Redis, Qdrant, Neo4j | CI |
 | `e2e_agent` | sessão → contexto → skills → MCP → memória → auditoria → resposta | CI |
+| `eval_contract_per_agent` | cada agente possui manifesto, casos e baseline; ativação/release bloqueados sem PASS | local + CI |
 | `evals_skills_memory_policy` | tool-selection, memory recall, policy enforcement, qualidade da resposta | CI |
 | `migrations_compose_langfuse` | migrations rodam idempotentes, Compose sobe, Langfuse loga traces | CI |
 
@@ -222,6 +243,9 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 - Usar nomes mortos: `ClinicCortex` para plano transversal (use `GovernanceCortex`).
 - Adicionar verticais ao monorepo antes do Gate de CortexOS.
 - Skipping de hooks de pre-commit ou ssh sign.
+- Encerrar sessão sem cache checkpoint em `.napse/`.
+- Ativar ou liberar agente sem evals próprios aprovados.
+- Expor nomenclaturas ou contratos internos do upstream Chavess em paralelo a `.napse/`.
 
 ## 14. Quando em dúvida
 

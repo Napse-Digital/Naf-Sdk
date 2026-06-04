@@ -73,3 +73,7 @@ Ver detalhes em `docs/prompts/NAF_SDK_MASTER_PROMPT.md` §6.
 ## Status
 
 🚧 **Missão 0 — Bootstrap em andamento.** Ver `.napse/progress.md`.
+
+O Harness/Napse Core encapsula o Chavess como engine/control plane upstream e
+expõe exclusivamente contratos Napse em `.napse/`. Evals são obrigatórios por
+agente; checkpoint é obrigatório ao final de toda sessão.

@@ -15,6 +15,8 @@
 - **Plan Mode antes de código.** Sem plano aprovado, não editar arquivos.
 - **Um único escritor por task** — cria `.napse/locks/<TASK-ID>.lock` antes de editar.
 - **Após 3 falhas no mesmo gate, escalar.** Não fique em loop.
+- **Eval obrigatório por agente.** Sem manifesto, casos, baseline e PASS, não ativar/liberar agente.
+- **Fim de sessão exige checkpoint** em `.napse/progress.md` e `.napse/context/sources.yaml`.
 
 ## Stack & fronteiras
 
