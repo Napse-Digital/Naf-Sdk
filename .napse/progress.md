@@ -267,6 +267,43 @@ ingeridos sem o worker.
 - [ ] Sincronizar nota em NAPSE-9 (observabilidade real exige worker +
   ClickHouse + S3) — próxima janela de /state-sync.
 
+## 2026-06-05 — M0.14: Dynamic Workflows e contratos de control plane
+
+### Código implementado
+
+- [x] `naf_sdk.contracts` criado com contratos mínimos para `AgentSpec`,
+  `WorkflowDefinition`, `WorkflowRun`, `WorkflowStep`, `ToolConnector`,
+  `MemoryItem`, `Event`, `EvalManifest` e `ModelSettings`.
+- [x] `naf_sdk.runtime.patterns` criado com 6 builders LangGraph:
+  `classify_and_act`, `fanout_and_synthesize`, `adversarial_verification`,
+  `generate_and_filter`, `tournament` e `loop_until_done`.
+- [x] `napse_core.roles` criado com papéis internos de auto-construção:
+  Planner, Generator, Evaluator e Fixer.
+- [x] `pydantic` adicionado como dependência explícita de `naf-sdk`.
+
+### Documentação Notion
+
+- [x] Pacote Markdown pronto para publicação no Notion:
+  `C:\Users\Usuário\AppData\Local\Temp\naf-sdk-notion-pages-dynamic-workflows.md`.
+- [ ] Publicação no Notion pendente nesta sessão Codex: ferramentas
+  `Notion:search/fetch/create/update` não estão expostas pelo tool registry.
+
+### Gates
+
+- [x] `uv sync --all-packages`: PASS.
+- [x] `uv run ruff format .`: PASS.
+- [x] `uv run ruff check .`: PASS.
+- [x] `uv run pyright`: PASS.
+- [x] `uv run pytest -q`: PASS — 23 testes.
+- [x] `uv run pytest -m "unit or not integration and not e2e and not contract and not evals" --cov --cov-report=term`: PASS — 21 testes, 97.04% coverage.
+
+### Próximos passos
+
+- Publicar o pacote Markdown no hub NAF SDK do Notion.
+- Registrar URLs das páginas publicadas em `.napse/context/sources.yaml`.
+- Implementar o próximo slice: persistence/checkpointer, eventos por etapa e
+  binding LLM/OpenRouter sobre os patterns.
+
 ## Decisões aplicadas (origem: Notion + Linear)
 
 - **Stack de dados (NAPSE-7 atualizada 2026-06-04)**: Postgres + Redis + Qdrant + Neo4j entram desde o início, cada um com função distinta. Supera a versão "pgvector-only".
@@ -280,6 +317,8 @@ ingeridos sem o worker.
 - **Continuidade**: toda sessão termina com cache checkpoint obrigatório em `.napse/`.
 - **Harness upstream**: Chavess fornece engine/control plane; Napse Core adapta e expõe exclusivamente `.napse/` via `naf-mcp:interna`.
 - **Evals por agente**: ativação e release exigem manifesto, casos, baseline e resultado PASS próprios.
+- **Dynamic workflows**: os seis padrões base inspirados em Claude Dynamic
+  Workflows foram implementados em LangGraph puro, sem dependência Deep Agents.
 
 ## Pendências para `/state-sync`
 

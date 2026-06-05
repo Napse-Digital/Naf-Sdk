@@ -9,6 +9,7 @@ authors = [{ name = "Napse Digital" }]
 dependencies = [
   "langgraph>=0.4.0",
   "langchain-core>=0.3.0",
+  "pydantic>=2.10.0",
 ]
 
 [tool.hatch.build.targets.wheel]

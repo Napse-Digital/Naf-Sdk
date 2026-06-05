@@ -198,6 +198,29 @@ local_sources:
     decision: "Chavess é upstream técnico do Harness; Napse Core adapta e expõe exclusivamente contratos `.napse/`."
 
 local_reports:
+  dynamic_workflows:
+    generated_at: "2026-06-05"
+    status: notion_publish_pending_tool_unavailable
+    temp_markdown_path: "C:/Users/Usuário/AppData/Local/Temp/naf-sdk-notion-pages-dynamic-workflows.md"
+    intended_notion_pages:
+      - "NAF SDK — Alignment Audit: Telas, Harness e Dynamic Workflows"
+      - "NAF SDK — Mapa do Repositório"
+      - "NAF SDK — Framework Documentation"
+    implementation_refs:
+      - packages/naf-sdk/src/naf_sdk/contracts/models.py
+      - packages/naf-sdk/src/naf_sdk/runtime/patterns.py
+      - packages/napse-core/src/napse_core/roles.py
+      - tests/unit/test_runtime_patterns.py
+      - tests/contract/test_public_contracts.py
+    external_refs:
+      - https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph
+      - https://docs.langchain.com/oss/python/langgraph/persistence
+      - https://docs.langchain.com/oss/python/langgraph/interrupts
+    gates:
+      ruff_check: pass
+      pyright: pass
+      pytest: "pass — 23 tests"
+      coverage: "pass — 97.04%"
   handoff:
     latest:
       created_at: "2026-06-04T19:48:48-03:00"

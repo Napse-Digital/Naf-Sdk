@@ -51,3 +51,13 @@
 **Contexto**: `/eval-suite` existia como gate genérico, sem contrato obrigatório para cada agente.
 **Lição**: todo agente interno ou runtime precisa de manifesto, casos, baseline e PASS próprios antes de ativação/release. Mudanças de prompt, tools, policies, modelo, memória ou workflow invalidam o resultado anterior.
 **Origem**: decisão explícita do usuário durante M0.13.
+
+## [2026-06-05] Dynamic workflow primeiro prova topologia, depois LLM
+
+**Contexto**: as telas de referência e o padrão Claude Dynamic Workflows exigem
+orquestração complexa, mas o repo ainda estava no bootstrap LangGraph echo.
+**Lição**: implementar primeiro os 6 padrões como graphs determinísticos com
+funções injetáveis; só depois adicionar OpenRouter/LLM, persistence,
+interrupts/HITL e eventos. Isso preserva testes estáveis e evita acoplar
+produto visual a comportamento ainda não validado.
+**Origem**: M0.14 — Dynamic Workflows e contratos de control plane.

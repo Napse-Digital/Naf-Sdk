@@ -162,3 +162,23 @@ Todo agente interno ou runtime possui contrato de eval próprio antes de ser
 ativado. O contrato inclui manifesto, casos, baseline, thresholds e evidência do
 último resultado. Alterações de prompt, tools, policies, modelo, memória ou
 workflow invalidam o resultado anterior e exigem nova avaliação.
+
+## 16. Dynamic workflows em LangGraph
+
+O primeiro corte dos padrões de dynamic workflow foi implementado em
+`packages/naf-sdk/src/naf_sdk/runtime/patterns.py` com LangGraph puro:
+
+- `classify_and_act`
+- `fanout_and_synthesize`
+- `adversarial_verification`
+- `generate_and_filter`
+- `tournament`
+- `loop_until_done`
+
+Esses builders são determinísticos e recebem funções injetáveis; LLM/OpenRouter
+entra em slice posterior como provider plugável sobre os mesmos contratos.
+Deep Agents não é dependência do runtime. O comportamento é inspirado nos
+padrões de workflows dinâmicos, mas a implementação pertence ao NAF SDK.
+
+Os contratos públicos iniciais ficam em `naf_sdk.contracts` e devem ser
+consumidos por `naf-api`, `naf-mcp`, CLI e frontend sem shapes paralelos.

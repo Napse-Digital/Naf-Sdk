@@ -4,8 +4,8 @@ Motor agnóstico de transporte. Contratos, runtime LangGraph, camada operacional
 
 ## Conteúdo (à medida que materializar)
 
-- `contracts/` — Pydantic models para Agent, Session, Message, Workflow, Step, Skill, MemoryItem, ToolCall, Event.
-- `runtime/` — graph executor sobre LangGraph, tool dispatch, retries técnicos.
+- `contracts/` — Pydantic models para Agent, Workflow, Step, ToolConnector, MemoryItem, Event e EvalManifest.
+- `runtime/` — graph executor sobre LangGraph, incluindo os 6 dynamic workflow patterns determinísticos.
 - `operational/` — políticas, retenção, fallback de negócio.
 - `skills/` — MemorySkill, ContextSkill, SearchSkill, ToolingSkill (inclui outbound MCP), AuditSkill, PolicySkill. SchedulerSkill **adiado**.
 
@@ -17,4 +17,6 @@ Motor agnóstico de transporte. Contratos, runtime LangGraph, camada operacional
 
 ## Status
 
-🚧 Esqueleto criado na Missão 0. Implementação a partir da F0.
+🚧 F0 em andamento. Já existem health/ready, echo graph mínimo, contratos
+públicos iniciais e 6 builders LangGraph determinísticos. LLM/OpenRouter,
+persistência, tool dispatch real e SDK skills entram nos próximos slices.

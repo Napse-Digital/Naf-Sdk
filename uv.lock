@@ -447,12 +447,14 @@ source = { editable = "packages/naf-sdk" }
 dependencies = [
     { name = "langchain-core" },
     { name = "langgraph" },
+    { name = "pydantic" },
 ]
 
 [package.metadata]
 requires-dist = [
     { name = "langchain-core", specifier = ">=0.3.0" },
     { name = "langgraph", specifier = ">=0.4.0" },
+    { name = "pydantic", specifier = ">=2.10.0" },
 ]
 
 [[package]]

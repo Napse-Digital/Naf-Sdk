@@ -115,3 +115,15 @@ O Napse Core entrega o Harness próprio da Napse usando o Chavess como engine
 upstream por trás de um adapter. O usuário acompanha a operação por MCP, CLI e
 frontend, e `.napse/` permanece como única nomenclatura e contrato portátil
 canônico. A existência e os contratos internos do upstream não são expostos.
+
+## 9. Dynamic workflows e telas de referência
+
+As telas de integrações, orquestração, fluxos e chat do agente são compatíveis
+com a direção do produto, mas dependem de contratos e runtime que ainda estão
+em construção. O primeiro corte foi entregue com contratos públicos mínimos e
+seis padrões LangGraph determinísticos, sem frontend no monorepo e sem
+dependência de LLM para esta fase.
+
+O frontend continua contract-first; CLI e frontend devem visualizar os mesmos
+contratos de agentes, workflows, tools, memória, eventos e evals. Adapters
+concretos como WhatsApp/Evolution continuam posteriores.
