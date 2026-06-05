@@ -217,6 +217,56 @@ cada sessão, sem exceção.
 
 - GoTrue/Supabase descartados — auth será própria.
 
+## 2026-06-05 — F0 obs: endurecer stack Langfuse v3 no Compose (NAPSE-9)
+
+### Problema
+
+O serviço `langfuse` original era inválido para o Langfuse v3: apontava
+`DATABASE_URL` para o banco `naf`, sem ClickHouse, Redis, S3 nem
+`ENCRYPTION_KEY`. A UI nem subiria; e mesmo subindo, traces não seriam
+ingeridos sem o worker.
+
+### Mudanças aplicadas
+
+- [x] Anchor `x-langfuse-env` com config completa do Langfuse v3 (Postgres
+  dedicado, ClickHouse, Redis, S3/MinIO, `ENCRYPTION_KEY`).
+- [x] Serviço `clickhouse` (banco `langfuse`) com healthcheck `wget --spider`.
+- [x] Serviço `minio` + `minio-init` (cria bucket `langfuse`); healthcheck
+  `mc ready local` (imagens recentes do MinIO não trazem `curl`).
+- [x] **`langfuse-worker`** adicionado (`langfuse/langfuse-worker:3`) — peça
+  que faltava: sem ele os eventos param no S3 e nunca chegam ao ClickHouse.
+- [x] `langfuse-web` renomeado e religado às novas dependências saudáveis.
+- [x] `init-db/01-create-langfuse-db.sql` cria banco `langfuse` separado do
+  `naf` (montado em `/docker-entrypoint-initdb.d` do Postgres).
+- [x] `.env.example`: portas de ClickHouse/MinIO + `LANGFUSE_ENCRYPTION_KEY`.
+- [x] Healthchecks e image tags alinhados ao `docker-compose.yml` oficial do
+  Langfuse (verificado na fonte upstream).
+
+### Estado dos gates
+
+- [x] `docker compose --env-file .env.example config`: **PASS** (parse válido).
+- [x] **Bring-up em runtime: VERIFICADO** (2026-06-05, Docker Desktop ativo).
+  `docker compose --env-file .env.example up -d --remove-orphans`:
+  - postgres / redis / clickhouse / minio: **healthy**.
+  - `langfuse-web` up; `langfuse-worker` up com `RestartCount=0`.
+  - Worker conectou ao ClickHouse e rodou as background migrations
+    (`Finished migration of traces from Postgres to Clickhouse in 762ms`;
+    seguiu para observations). Sem crash.
+  - Órfão `compose-langfuse-1` (serviço antigo) removido via `--remove-orphans`.
+  - `naf-api` `/health` → `{"status":"ok"}`, `/ready` → `{"status":"ready"}`.
+
+### Riscos confirmados / pendentes
+
+- `LANGFUSE_ENCRYPTION_KEY` está como placeholder de zeros; OK só para local —
+  trocar por `openssl rand -hex 32` antes de qualquer uso não-local.
+- `init-db` só roda em volume `pgdata` novo. Nesta máquina o banco `langfuse`
+  já existia no volume; em ambiente limpo o script o cria no primeiro init.
+
+### Pendente
+
+- [ ] Sincronizar nota em NAPSE-9 (observabilidade real exige worker +
+  ClickHouse + S3) — próxima janela de /state-sync.
+
 ## Decisões aplicadas (origem: Notion + Linear)
 
 - **Stack de dados (NAPSE-7 atualizada 2026-06-04)**: Postgres + Redis + Qdrant + Neo4j entram desde o início, cada um com função distinta. Supera a versão "pgvector-only".

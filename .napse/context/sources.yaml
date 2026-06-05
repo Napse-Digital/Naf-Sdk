@@ -1,6 +1,6 @@
 schema: napse-sources/v0
-last_read_at: "2026-06-04"
-last_write_at: "2026-06-04"
+last_read_at: "2026-06-05"
+last_write_at: "2026-06-05"
 
 notion:
   workspace_url: https://app.notion.com/
@@ -172,6 +172,14 @@ operational_rules:
       - model
       - memory
       - workflow
+
+upstream_refs:
+  langfuse_compose:
+    url: https://raw.githubusercontent.com/langfuse/langfuse/main/docker-compose.yml
+    role: reference_for_v3_self_host
+    audited_at: "2026-06-05"
+    applied_to: infra/compose/docker-compose.yml
+    notes: "Healthchecks (mc ready local / wget --spider) e tags langfuse:3 / langfuse-worker:3 espelhados da fonte oficial."
 
 local_sources:
   chavess:
