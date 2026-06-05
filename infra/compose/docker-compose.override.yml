@@ -1,0 +1,11 @@
+# Local dev overrides — not committed to CI.
+# Hot reload via bind mount of the source code.
+services:
+  naf-api:
+    build:
+      target: runtime
+    volumes:
+      - ../../apps/naf-api/src:/app/apps/naf-api/src:ro
+      - ../../packages/naf-sdk/src:/app/packages/naf-sdk/src:ro
+      - ../../packages/napse-core/src:/app/packages/napse-core/src:ro
+    command: ["uvicorn", "naf_api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--reload"]

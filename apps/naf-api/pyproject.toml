@@ -9,7 +9,10 @@ authors = [{ name = "Napse Digital" }]
 dependencies = [
   "naf-sdk",
   "napse-core",
-  # fastapi, uvicorn, etc. entram em F0
+  "fastapi>=0.115.0",
+  "uvicorn[standard]>=0.34.0",
+  "pydantic>=2.10.0",
+  "pydantic-settings>=2.7.0",
 ]
 
 [tool.hatch.build.targets.wheel]

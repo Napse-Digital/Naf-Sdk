@@ -61,7 +61,7 @@ Regra: muda a **mecânica do fluxo** → runtime; é **significado/decisão de n
 | MCP | Tools externas (inbound: `apps/naf-mcp`; outbound: ToolingSkill) |
 | Docker | Empacotamento, self-host na VPS |
 | Langfuse | Observabilidade de IA |
-| GoTrue | Auth self-hosted |
+| Auth própria | Autenticação (GoTrue/Supabase descartados) |
 
 ## 6. Entidades núcleo
 

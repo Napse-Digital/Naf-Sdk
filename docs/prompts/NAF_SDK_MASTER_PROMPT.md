@@ -104,7 +104,7 @@ Tools e conectores:
 - **Redis** — curto prazo (sessão, cache, rate limit, locks, fila leve).
 - **Qdrant** — vetorial (embeddings, recuperação semântica).
 - **Neo4j** — grafo (relações, GraphRAG, contexto conectado).
-- **GoTrue self-hosted** — auth.
+- **Auth própria** — autenticação (GoTrue/Supabase descartados).
 - **OpenRouter** — LLM trocável.
 - **MCP** — tools externas.
 - **Langfuse** — observabilidade IA.
@@ -115,7 +115,7 @@ Os 4 datastores entram **desde o início** (NAPSE-7 atualizada 2026-06-04). Não
 ## 5. Cut do MVP
 
 ### Incluir desde o início
-- 4 datastores, GoTrue, Langfuse, RLS, runtime LangGraph mínimo, Harness, MCP de inbound (`naf-mcp`) e outbound (ToolingSkill).
+- 4 datastores, auth própria, Langfuse, RLS, runtime LangGraph mínimo, Harness, MCP de inbound (`naf-mcp`) e outbound (ToolingSkill).
 
 ### Adiar
 - **SchedulerSkill**.

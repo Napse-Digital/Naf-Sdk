@@ -178,10 +178,49 @@ cada sessão, sem exceção.
 - [x] `sources.yaml` atualizado.
 - [x] Handoff temporário removido.
 
+## 2026-06-04 — F0: Bootstrap FastAPI + LangGraph + Docker Compose (NAPSE-9)
+
+### Código implementado
+
+- [x] FastAPI app com `/health` e `/ready` em `apps/naf-api/`.
+- [x] Settings via `pydantic-settings` com `NAF_` env prefix.
+- [x] LangGraph echo graph mínimo em `packages/naf-sdk/runtime/graph.py`.
+- [x] Docker Compose com 6 serviços: naf-api, postgres, redis, qdrant, neo4j, langfuse.
+- [x] Dockerfiles multi-stage para naf-api e naf-worker.
+- [x] Alembic configurado com migration inicial `_health_check`.
+- [x] `.env.example` template.
+
+### Dependências adicionadas
+
+- `naf-api`: fastapi, uvicorn, pydantic, pydantic-settings.
+- `naf-sdk`: langgraph, langchain-core.
+- Dev: httpx, alembic, sqlalchemy, psycopg.
+
+### Testes
+
+- [x] `tests/unit/test_health.py`: /health e /ready via TestClient.
+- [x] `tests/unit/test_graph.py`: echo graph invoke.
+- [x] 9 testes, 100% coverage.
+
+### Gates
+
+- [x] Ruff format: PASS.
+- [x] Ruff check: PASS.
+- [x] Pyright: PASS (0 errors).
+- [x] Pytest: 9 passed, 100% coverage.
+
+### CI
+
+- [x] CI workflow atualizado: `uv sync --all-packages`, integration job habilitado.
+
+### Decisão aplicada
+
+- GoTrue/Supabase descartados — auth será própria.
+
 ## Decisões aplicadas (origem: Notion + Linear)
 
 - **Stack de dados (NAPSE-7 atualizada 2026-06-04)**: Postgres + Redis + Qdrant + Neo4j entram desde o início, cada um com função distinta. Supera a versão "pgvector-only".
-- **Auth (NAPSE-8)**: GoTrue self-hosted + RLS no Postgres.
+- **Auth (NAPSE-8)**: Auth própria + RLS no Postgres (GoTrue/Supabase descartados).
 - **Observabilidade IA (NAPSE-8)**: Langfuse, descartando LangSmith.
 - **Runtime (NAPSE-20)**: camada separada. MVP = embedded simples; formalização pós-MVP.
 - **Coordenação multiagente (NAPSE-6/20)**: regra de ouro — **NOF especifica · AgentCortex decide · Runtime executa.**

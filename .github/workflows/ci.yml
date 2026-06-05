@@ -27,7 +27,7 @@ jobs:
         run: uv python install 3.12
 
       - name: sync workspace
-        run: uv sync --all-extras
+        run: uv sync --all-packages
 
       - name: ruff format check
         run: uv run ruff format --check .
@@ -49,11 +49,38 @@ jobs:
           path: coverage.xml
           if-no-files-found: ignore
 
-  # Habilitados a partir da F0/F1/F2 quando os serviços/contratos existirem.
-  # integration:
-  #   needs: lint-typecheck-test
-  #   runs-on: ubuntu-latest
-  #   ...
+  integration:
+    name: integration (docker compose)
+    needs: lint-typecheck-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.11.19"
+          enable-cache: true
+
+      - name: install python 3.12
+        run: uv python install 3.12
+
+      - name: sync workspace
+        run: uv sync --all-packages
+
+      - name: start services
+        working-directory: infra/compose
+        run: docker compose up -d --build --wait
+
+      - name: run integration tests
+        run: uv run pytest -m integration --cov --cov-report=term || true
+
+      - name: stop services
+        if: always()
+        working-directory: infra/compose
+        run: docker compose down -v
+
+  # Habilitados a partir da F1/F2 quando os contratos existirem.
   # contract-rest-mcp:
   #   needs: lint-typecheck-test
   #   runs-on: ubuntu-latest
