@@ -61,3 +61,15 @@ funções injetáveis; só depois adicionar OpenRouter/LLM, persistence,
 interrupts/HITL e eventos. Isso preserva testes estáveis e evita acoplar
 produto visual a comportamento ainda não validado.
 **Origem**: M0.14 — Dynamic Workflows e contratos de control plane.
+
+## [2026-06-05] MCP e CLI devem derivar contratos, não criar shapes
+
+**Contexto**: F0 iniciou backend/API, CLI, MCP, CI e memória em paralelo ao futuro frontend Claude.
+**Lição**: o MCP fica preso aos operation IDs de `apps/api`, e CLI/frontend só exibem/operam contratos compartilhados. O gate `contract_rest_mcp` e o mapa do repositório reduzem divergência entre superfícies.
+**Origem**: F0 — Backend/CLI/MCP/CI/memória.
+
+## [2026-06-05] LangSmith precisa de state-sync apesar de dependência transitiva
+
+**Contexto**: `uv sync` instalou `langsmith` via dependências LangChain/LangGraph.
+**Lição**: dependência transitiva não autoriza provider de observabilidade. Implementar somente `TraceProvider` neutro até Notion/Linear registrarem Langfuse + LangSmith como decisão reconciliada.
+**Origem**: F0 — Backend/CLI/MCP/CI/memória.

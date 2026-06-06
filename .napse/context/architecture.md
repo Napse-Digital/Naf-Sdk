@@ -18,9 +18,9 @@ Este repositório constrói **o núcleo do NAF SDK**. CortexOS, Vertical Packs e
 
 | Camada | Conteúdo | Tecnologia |
 |---|---|---|
-| Application | Endpoints `/v1/*`, auth, contratos | **FastAPI** (`apps/naf-api`) |
-| Adapter MCP | Superfícies plataforma + interna | **MCP server** (`apps/naf-mcp`) |
-| Operational | Skills de negócio, policies, workflows, validação, auditoria | Python — `packages/naf-sdk` (sobre runtime) |
+| Application | Endpoints `/v1/*`, auth, contratos | **FastAPI** (`apps/api`) |
+| Adapter MCP | Superfícies plataforma + interna | **MCP server** (`apps/mcp`) |
+| Operational | Skills de negócio, policies, workflows, validação, auditoria | Python — `packages/core` (package `naf-sdk`, sobre runtime) |
 | Runtime | Graph executor, router, planner, tool dispatch — determinístico | **LangGraph** (Server self-hosted) |
 | Harness/Napse Core | Missões, tasks, gates, state-sync, evals | `packages/napse-core` |
 | Memory & Context | Curto prazo, relacional, semântico, grafo | Redis · Postgres · Qdrant · Neo4j |
@@ -58,7 +58,7 @@ Regra: muda a **mecânica do fluxo** → runtime; é **significado/decisão de n
 | Qdrant | Vetorial: embeddings, recuperação semântica |
 | Neo4j | Grafo: relações, GraphRAG, contexto conectado |
 | OpenRouter | LLM provider trocável |
-| MCP | Tools externas (inbound: `apps/naf-mcp`; outbound: ToolingSkill) |
+| MCP | Tools externas (inbound: `apps/mcp`; outbound: ToolingSkill) |
 | Docker | Empacotamento, self-host na VPS |
 | Langfuse | Observabilidade de IA |
 | Auth própria | Autenticação (GoTrue/Supabase descartados) |
@@ -99,13 +99,17 @@ Cruzamento entre tenants só ocorre via System Memory, com dado anonimizado.
 
 ```
 packages/
-├── naf-sdk/          # contratos, runtime LangGraph, operacional e SDK skills
+├── core/             # contratos, runtime LangGraph, memória, operacional e SDK skills
+├── cli/              # CLI dev/local/CI (`naf`)
+├── connectors/       # registry/adapters genéricos de Tool/Connector
+├── shared/           # utilitários leves sem regra central
 └── napse-core/       # Harness, NOF, missões, tasks, gates e state-sync
 
 apps/
-├── naf-api/          # FastAPI /v1/*
-├── naf-mcp/          # servidor MCP da Napse (superfícies plataforma + interna)
-└── naf-worker/       # execução assíncrona/runtime
+├── api/              # FastAPI /v1/*
+├── mcp/              # servidor MCP da Napse (superfícies plataforma + interna)
+├── worker/           # execução assíncrona/runtime
+└── web/              # frontend/control plane visual (Claude; stack pendente)
 
 agents/
 └── knowledge-management/    # primeiro agente específico do NOF (F8)
@@ -115,9 +119,9 @@ infra/{compose, docker, migrations, ci}
 docs/{adr, architecture, prompts, runbooks}
 ```
 
-Nomes MCP derivados dos operation IDs canônicos do `naf-api`. Sem contratos paralelos.
+Nomes MCP derivados dos operation IDs canônicos de `apps/api`. Sem contratos paralelos.
 
-## 10. Superfícies MCP do `naf-mcp`
+## 10. Superfícies MCP de `apps/mcp`
 
 | Superfície | Escopo | Consumidores |
 |---|---|---|
@@ -132,9 +136,9 @@ Nomes MCP derivados dos operation IDs canônicos do `naf-api`. Sem contratos par
 ## 12. Tools e control planes
 
 - O SDK possui contratos e mecanismos genéricos de Tool/Connector: registry, discovery, configuração tenant-aware, capabilities, health, dispatch, policies, lifecycle e auditoria.
-- `naf-mcp` expõe as primitivas canônicas; `ToolingSkill` executa outbound MCP.
+- `apps/mcp` expõe as primitivas canônicas; `ToolingSkill` executa outbound MCP.
 - WhatsApp/Evolution e outros canais são adapters concretos substituíveis, fora do núcleo atual.
-- CLI (NAPSE-35) e frontend (NAPSE-34) são control planes sobre `naf-api`/`naf-mcp`, sem lógica paralela de orquestração.
+- CLI (NAPSE-35) e frontend (NAPSE-34) são control planes sobre `apps/api`/`apps/mcp`, sem lógica paralela de orquestração.
 - O frontend aguarda imagens de referência; a CLI terá identidade `NAPSE` desenhada com `@`.
 
 ## 13. Cache checkpoint
@@ -151,7 +155,7 @@ portátil mesmo antes de CLI/frontend oferecerem acompanhamento visual.
 - `.napse/` é a única nomenclatura e o contrato portátil canônico exposto.
 - Nomes, arquivos e contratos internos do upstream não vazam para o repositório,
   agentes, CLI, frontend ou consumidores MCP.
-- A superfície pública do adapter é `naf-mcp:interna`; Chavess não é fonte de
+- A superfície pública do adapter é `apps/mcp:interna`; Chavess não é fonte de
   verdade de produto.
 - Auditoria de 2026-06-04 confirmou que a engine upstream está saudável, mas o
   adapter Napse Core ainda precisa ser materializado em NAPSE-30.
@@ -166,7 +170,7 @@ workflow invalidam o resultado anterior e exigem nova avaliação.
 ## 16. Dynamic workflows em LangGraph
 
 O primeiro corte dos padrões de dynamic workflow foi implementado em
-`packages/naf-sdk/src/naf_sdk/runtime/patterns.py` com LangGraph puro:
+`packages/core/src/naf_sdk/runtime/patterns.py` com LangGraph puro:
 
 - `classify_and_act`
 - `fanout_and_synthesize`
@@ -181,4 +185,27 @@ Deep Agents não é dependência do runtime. O comportamento é inspirado nos
 padrões de workflows dinâmicos, mas a implementação pertence ao NAF SDK.
 
 Os contratos públicos iniciais ficam em `naf_sdk.contracts` e devem ser
-consumidos por `naf-api`, `naf-mcp`, CLI e frontend sem shapes paralelos.
+consumidos por `apps/api`, `apps/mcp`, CLI e frontend sem shapes paralelos.
+
+## 17. F0 multiagente e memória
+
+Em 2026-06-05, a execução foi separada em duas missões:
+
+- **Codex**: backend/API, CLI, MCP, CI/CD, contratos, serviços core e divisão de memória.
+- **Claude Code**: somente frontend/control plane visual, consumindo contratos/API/MCP.
+
+O layout físico foi migrado para `packages/{core,cli,connectors,shared,napse-core}` e
+`apps/{api,mcp,worker,web}`. Os nomes de distribuição Python internos permanecem
+compatíveis no primeiro corte (`naf-sdk`, `naf-api`, `naf-mcp`, `naf-worker`).
+
+A divisão de memória agora possui interfaces no core antes de adapters reais:
+
+- Postgres: source of truth de `MemoryItem`, agents, sessions, workflows e events.
+- Redis: sessão curta, cache, locks, rate limit e fila leve.
+- Qdrant: busca semântica e embeddings.
+- Neo4j: relações, GraphRAG e contexto conectado.
+
+Langfuse permanece como observabilidade oficial. LangSmith foi planejado como
+provider adicional para LangGraph, mas sua ativação concreta depende de
+state-sync formal em Notion/Linear; o código atual inclui apenas `TraceProvider`
+vendor-neutral.

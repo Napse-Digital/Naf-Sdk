@@ -1,6 +1,6 @@
 # `napse-core`
 
-Capacidades internas de Harness/NOF construídas sobre o NAF SDK. Exposto pelo `naf-mcp` apenas na superfície **interna**.
+Capacidades internas de Harness/NOF construídas sobre o NAF SDK. Exposto por `apps/mcp` apenas na superfície **interna**.
 
 ## Conteúdo (à medida que materializar)
 
@@ -24,7 +24,7 @@ portátil em `.napse/`.
 
 O Chavess fornece a engine/control plane upstream do Harness. O Napse Core
 encapsula essa engine por um adapter e expõe exclusivamente contratos Napse,
-usando `.napse/` como única nomenclatura portátil e `naf-mcp:interna` como
+usando `.napse/` como única nomenclatura portátil e `apps/mcp:interna` como
 superfície MCP. Nenhum nome ou contrato interno do upstream deve vazar.
 
 O adapter ainda precisa ser materializado em NAPSE-30.

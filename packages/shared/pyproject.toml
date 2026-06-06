@@ -1,0 +1,16 @@
+[project]
+name = "naf-shared"
+version = "0.0.0"
+description = "Shared constants and lightweight utilities for NAF SDK workspace packages."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Proprietary" }
+authors = [{ name = "Napse Digital" }]
+dependencies = []
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/naf_shared"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

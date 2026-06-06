@@ -13,11 +13,14 @@ package = false
 
 [tool.uv.workspace]
 members = [
-  "packages/naf-sdk",
+  "packages/core",
+  "packages/cli",
+  "packages/connectors",
+  "packages/shared",
   "packages/napse-core",
-  "apps/naf-api",
-  "apps/naf-mcp",
-  "apps/naf-worker",
+  "apps/api",
+  "apps/mcp",
+  "apps/worker",
 ]
 
 [dependency-groups]

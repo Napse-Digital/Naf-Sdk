@@ -1,0 +1,21 @@
+[project]
+name = "naf-connectors"
+version = "0.0.0"
+description = "Connector registry and adapter contracts for NAF SDK tool surfaces."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Proprietary" }
+authors = [{ name = "Napse Digital" }]
+dependencies = [
+  "naf-sdk",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/naf_connectors"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+naf-sdk = { workspace = true }

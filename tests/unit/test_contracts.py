@@ -1,3 +1,9 @@
+"""Unit tests for canonical public contract models.
+
+Responsibility: verify API, MCP, CLI and frontend-facing schemas are strict and
+stable enough to be shared across surfaces.
+"""
+
 import pytest
 from naf_sdk.contracts import (
     AgentSpec,

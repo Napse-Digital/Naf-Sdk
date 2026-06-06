@@ -16,6 +16,33 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: branch gate
+        if: github.event_name == 'pull_request'
+        run: |
+          if [ "${{ github.head_ref }}" = "main" ]; then
+            echo "Feature branches must not be named main."
+            exit 1
+          fi
+
+      - name: repository map gate
+        if: github.event_name == 'pull_request'
+        run: |
+          changed_files="$(git diff --name-only origin/${{ github.base_ref }}...HEAD)"
+          needs_map=0
+          map_changed=0
+          if echo "$changed_files" | grep -E -q '^(apps|packages|agents|tests|infra|docs|\.napse/)'; then
+            needs_map=1
+          fi
+          if echo "$changed_files" | grep -q '^\.napse/context/repository-map.md$'; then
+            map_changed=1
+          fi
+          if [ "$needs_map" -eq 1 ] && [ "$map_changed" -eq 0 ]; then
+            echo "Repository map must change when repository files change."
+            exit 1
+          fi
 
       - name: install uv
         uses: astral-sh/setup-uv@v3
@@ -49,9 +76,31 @@ jobs:
           path: coverage.xml
           if-no-files-found: ignore
 
+  contract-rest-mcp:
+    name: contract REST ↔ MCP
+    needs: lint-typecheck-test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: install uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.11.19"
+          enable-cache: true
+
+      - name: install python 3.12
+        run: uv python install 3.12
+
+      - name: sync workspace
+        run: uv sync --all-packages
+
+      - name: pytest contract
+        run: uv run pytest -m contract
+
   integration:
     name: integration (docker compose)
-    needs: lint-typecheck-test
+    needs: contract-rest-mcp
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -72,19 +121,15 @@ jobs:
         working-directory: infra/compose
         run: docker compose up -d --build --wait
 
-      - name: run integration tests
-        run: uv run pytest -m integration --cov --cov-report=term || true
+      - name: API health smoke
+        run: curl --fail --show-error --silent http://localhost:8000/health
 
       - name: stop services
         if: always()
         working-directory: infra/compose
         run: docker compose down -v
 
-  # Habilitados a partir da F1/F2 quando os contratos existirem.
-  # contract-rest-mcp:
-  #   needs: lint-typecheck-test
-  #   runs-on: ubuntu-latest
-  #   ...
+  # Habilitados a partir da F1/F2 quando as suítes existirem.
   # e2e-agent:
   #   needs: [integration, contract-rest-mcp]
   #   runs-on: ubuntu-latest

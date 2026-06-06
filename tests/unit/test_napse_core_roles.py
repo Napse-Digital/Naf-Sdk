@@ -1,3 +1,9 @@
+"""Unit tests for Napse Core build-agent role contracts.
+
+Responsibility: keep internal self-construction roles gated by eval manifests
+before any build-time agent can be activated.
+"""
+
 import pytest
 from napse_core import BuildAgentRole, default_build_agent_contracts
 

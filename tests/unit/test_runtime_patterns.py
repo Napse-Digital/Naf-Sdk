@@ -1,3 +1,9 @@
+"""Unit tests for deterministic LangGraph dynamic workflow patterns.
+
+Responsibility: prove the six runtime builders work without LLM calls before
+OpenRouter/LangSmith/Langfuse integrations are wired into later slices.
+"""
+
 import pytest
 from naf_sdk.runtime.patterns import (
     create_adversarial_verification_graph,

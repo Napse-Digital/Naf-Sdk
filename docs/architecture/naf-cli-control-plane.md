@@ -1,11 +1,11 @@
 # NAF CLI — telas e comandos planejados
 
 Data: 2026-06-04
-Status: planejamento; implementação em NAPSE-35 após estabilização dos contratos.
+Status: F0 bootstrap iniciado em `packages/cli` com stdlib `argparse`.
 
 ## Princípios
 
-- CLI é control plane sobre contratos canônicos de `naf-api`/`naf-mcp`.
+- CLI é control plane sobre contratos canônicos de `apps/api`/`apps/mcp`.
 - Não contém orquestração paralela.
 - Configura tools/connectors posteriormente, sem embutir adapters concretos no SDK.
 - Exibe progresso, gates, evals, auditoria e checkpoint.
@@ -27,18 +27,18 @@ NAPSE control plane
 
 | Comando | Tela/resultado | Contrato canônico |
 |---|---|---|
-| `napse status` | resumo de missão, tasks, gates, evals e bloqueios | `naf-mcp:interna` |
-| `napse audit` | auditoria do projeto e do Harness Napse Core | `naf-mcp:interna` |
-| `napse mission list` | missões, status e progresso | `naf-mcp:interna` |
-| `napse task list` | board de tasks e locks | `naf-mcp:interna` |
-| `napse gates run <task>` | execução e evidência dos gates | `naf-mcp:interna` |
-| `napse eval run <agent>` | suites, baseline, regressões e PASS/FAIL | `naf-mcp:interna` |
-| `napse checkpoint` | checkpoint obrigatório da sessão | `naf-mcp:interna` |
-| `napse tools list` | capabilities e saúde dos conectores | `naf-api`/`naf-mcp` |
-| `napse tools configure <id>` | configuração posterior tenant-aware | `naf-api`/`naf-mcp` |
-| `napse mcp serve` | sobe a superfície MCP configurada | `naf-mcp` |
+| `naf status` | resumo de missão, fase e regra de ouro | `apps/mcp:interna` |
+| `naf audit` | auditoria do projeto e do Harness Napse Core | `apps/mcp:interna` |
+| `naf mission list` | missões, status e progresso | `apps/mcp:interna` |
+| `naf task list` | board de tasks e locks | `apps/mcp:interna` |
+| `naf gates` | lista gates obrigatórios locais/CI | `apps/mcp:interna` |
+| `naf eval run <agent>` | suites, baseline, regressões e PASS/FAIL | `apps/mcp:interna` |
+| `naf checkpoint` | checkpoint obrigatório da sessão | `apps/mcp:interna` |
+| `naf tools list` | capabilities e saúde dos conectores | `apps/api`/`apps/mcp` |
+| `naf tools test <id>` | teste de adapter; F0 reprova adapters planejados | `apps/api`/`apps/mcp` |
+| `naf mcp serve` | sobe a superfície MCP configurada | `apps/mcp` |
 
-## Tela `napse status`
+## Tela `naf status`
 
 ```text
 Projeto: NAF SDK — MVP                 Branch: main
@@ -53,7 +53,7 @@ Harness     Napse Core adapter: PLANNED (NAPSE-30)
 Upstream    Chavess engine: HEALTHY
 ```
 
-## Tela `napse eval run <agent>`
+## Tela `naf eval run <agent>`
 
 ```text
 Agent: knowledge-management
@@ -64,7 +64,7 @@ Reason: NOF ainda não materializado
 Activation: DENIED
 ```
 
-## Tela `napse checkpoint`
+## Tela `naf checkpoint`
 
 ```text
 Checkpoint de sessão
