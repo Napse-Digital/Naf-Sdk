@@ -1040,3 +1040,80 @@ next_agent:
     - "Persistência real de eventos não existe em F0; usar read model in-memory."
     - "Notion/Linear sync externo pendente nesta sessão Codex."
 ```
+
+## 2026-06-06 — Claude Code: F0-frontend-integrations concluída (via dynamic workflow)
+
+### Incidente de árvore compartilhada (registrado)
+
+- [!] Codex e Claude operaram a MESMA working tree em paralelo. Durante o
+  fechamento do Codex (events-audit), o HEAD foi trocado para `main`, esvaziando
+  os arquivos não commitados da integração no working tree.
+- [x] **Sem perda real**: o trabalho ficou commitado em
+  `claude/frontend-integrations` (`480fa58`), local e em `origin`. Recuperado via
+  merge em `main`.
+- [→] **Recomendação**: cada agente deve usar um git worktree isolado (ou clone)
+  para evitar colisões de índice/working-tree e checkpoints `.napse` contendidos.
+
+### Verificação do Codex (antes de planejar)
+
+- [x] Li o plano `F0-control-plane-events-audit` (Event/audit para `/logs`); sem
+  conflito de caminho com integrações.
+- [x] Descoberto endpoint real `GET /connectors` (`list_tool_connectors`) — o mock
+  do frontend espelha esse shape exato.
+
+### Entregue (`/integrations`)
+
+- [x] Página `src/app/(app)/integrations/page.tsx` + `components/integrations/`
+  (`integrations-view`, `ecosystem-graph`, `connector-detail`) + mock
+  `lib/mocks/integrations.ts`. `/integrations` ativo no `lib/nav.tsx`.
+- [x] KPIs + **grafo radial do ecossistema** (node-graph, `LogoMark` central) +
+  **biblioteca filtrável** (busca + categorias) + **detalhe** (coluna fixa xl /
+  `Sheet` mobile).
+- [x] Mock espelha o read model real `list_tool_connectors`
+  (id/name/status/category/implementation_status/capabilities/surfaces) como
+  superset de demo dos 4 conectores do registry.
+
+### Git
+
+- [x] `480fa58` (feature) recuperado e mergeado em `main`:
+  `c9c9d60 merge: claude frontend integrations (/integrations)`.
+
+### Cruzamento Codex ↔ Claude (peer handoff)
+
+```yaml
+handoff_to_peer:
+  peer: "Codex"
+  delivered: "Frontend /integrations espelha list_tool_connectors; /dashboard, /agents, /agenda, /chat já em main. Codex já publicou events-audit (1ec5cb5/dc9d660/d5746ff) para a futura /logs."
+  contract_notes:
+    - "Frontend usa o shape de /connectors; superset de demo até o registry crescer além dos 4 conectores."
+    - "Próxima página /logs consumirá GET /v1/events (list_events) do Codex."
+  blockers:
+    - "Config real de conectores depende dos adapters (planned_adapter) do Codex."
+
+codex_next_mission:
+  owner: Codex
+  branch: codex/control-plane-chat-contracts
+  mission: F0-control-plane-chat-contracts
+  scope: "Message/ChatThread/ChatTurn + /v1/chat/* para a página /chat trocar o mock por client real."
+```
+
+### Próximo agente obrigatório (par Claude)
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "main"
+  mission: "F0-frontend-workflows"
+  scope: "Construir a página Fluxos (/workflows, ref fluxos.png): canvas editável com @xyflow/react (paleta de blocos, nós conectados, painel de config do nó), reutilizando o app shell e mocks tipados (WorkflowDefinition/WorkflowStep). Uma página por vez, seguindo DESIGN.md."
+  files_or_areas:
+    - "apps/web/src/app/(app)/workflows"
+    - "apps/web/src/components"
+    - "apps/web/src/lib/mocks"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+  blockers:
+    - "Execução real de workflows depende do runtime do Codex; usar mock por enquanto."
+    - "Usar git worktree isolado para evitar colisão com o Codex na mesma árvore."
+```

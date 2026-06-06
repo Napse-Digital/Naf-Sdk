@@ -78,6 +78,7 @@
 | `apps/web/src/app/(app)/agents/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/(app)/chat/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/(app)/dashboard/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/app/(app)/integrations/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/(app)/layout.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/favicon.ico` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | configuração/asset | frontend/control-plane |
 | `apps/web/src/app/globals.css` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
@@ -97,6 +98,9 @@
 | `apps/web/src/components/chat/context-panel.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/chat/message-bubble.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/dashboard/orchestration-canvas.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/components/integrations/connector-detail.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/components/integrations/ecosystem-graph.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/components/integrations/integrations-view.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/marketing/reveal.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/marketing/site-footer.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/marketing/site-header.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
@@ -124,6 +128,7 @@
 | `apps/web/src/lib/mocks/chat.ts` | app:web | Mock tipado do Chat (projeção de frontend; pendente de contrato Message/ChatThread do Codex). | implementado | frontend/control-plane |
 | `apps/web/src/lib/mocks/contracts.ts` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/lib/mocks/dashboard.ts` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/lib/mocks/integrations.ts` | app:web | Mock tipado de Integrações (espelha o read model list_tool_connectors). | implementado | frontend/control-plane |
 | `apps/web/src/lib/nav.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/lib/utils.ts` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/tsconfig.json` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
