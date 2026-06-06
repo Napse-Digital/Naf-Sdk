@@ -1,6 +1,6 @@
 schema: napse-sources/v0
-last_read_at: "2026-06-05"
-last_write_at: "2026-06-05"
+last_read_at: "2026-06-06"
+last_write_at: "2026-06-06"
 
 notion:
   workspace_url: https://app.notion.com/
@@ -283,7 +283,7 @@ local_reports:
       git_diff_check: pass
   f0_agent_completion_rules:
     generated_at: "2026-06-06"
-    status: in_progress_local_push_blocked_missing_remote
+    status: local_main_merged_push_blocked_missing_remote
     owner: Codex
     branch: codex/agent-completion-rules
     baseline_frontend:
@@ -298,29 +298,72 @@ local_reports:
       branch: codex/backend-cli-mcp-ci-memory
       commit: ba6fd7c
       push_status: blocked_missing_origin
+    rule_branch:
+      branch: codex/agent-completion-rules
+      commit: 5c130bc
+      push_status: blocked_missing_origin
+    main_merges:
+      backend_cli_mcp_ci_memory:
+        branch: codex/backend-cli-mcp-ci-memory
+        merge_commit: 14f4813
+        status: merged_local
+      frontend_control_plane:
+        branch: claude/frontend-control-plane
+        merge_commit: 7c571f4
+        status: merged_local
+      agent_completion_rules:
+        branch: codex/agent-completion-rules
+        merge_commit: 18c21af
+        status: merged_local
+    main_push:
+      status: blocked_missing_origin
+      command: git push origin main
+    repository_map:
+      path: .napse/context/repository-map.md
+      generated_from: git ls-files
+      tracked_entries: 172
     rule_refs:
       - docs/prompts/NAF_SDK_MASTER_PROMPT.md
       - AGENTS.md
       - CLAUDE.md
       - .napse/context/product.md
       - .napse/context/architecture.md
+    final_gates:
+      uv_sync_all_packages: pass
+      pnpm_install_web_frozen_lockfile: pass
+      ruff_format_check: pass
+      ruff_check: "pass — warning não bloqueante de escrita em .ruff_cache"
+      pyright: pass
+      pytest: "pass — 42 tests"
+      contract: "pass — 3 tests"
+      frontend_lint: pass
+      frontend_build: pass
+      frontend_internal_name_visible_check: "pass — sem matches"
+      yaml_parse: pass
+      git_diff_check: pass
+    external_sync:
+      notion: blocked_tool_unavailable
+      linear: blocked_tool_unavailable
     next_agent:
-      owner: Claude Code
-      branch: "branch derivada de main após merge local"
-      mission: F0-frontend-control-plane
-      scope: "Continuar o control plane visual com dashboards internos, canvas e integração aos contratos apps/api/apps/mcp."
+      owner: "Humano/Codex"
+      branch: main
+      mission: F0-git-publication-unblock
+      scope: "Configurar remote git origin, publicar main e branches de trabalho, e liberar Claude Code para continuar o frontend a partir de main."
       files_or_areas:
+        - .git/config
+        - .napse/context/sources.yaml
+        - .napse/progress.md
         - apps/web
-        - apps/api/src/naf_api/routes/contracts.py
-        - apps/mcp/src/naf_mcp/tools.py
-        - .napse/context/repository-map.md
       required_gates:
-        - "pnpm -C apps/web lint"
-        - "pnpm -C apps/web build"
-        - "rg para impedir nomenclatura interna visível"
+        - "git remote -v"
+        - "git push origin main"
+        - "git push -u origin claude/frontend-control-plane"
+        - "git push -u origin codex/backend-cli-mcp-ci-memory"
+        - "git push -u origin codex/agent-completion-rules"
       blockers:
-        - "Configurar remote git origin para permitir push de branches e main."
-        - "Sincronizar Notion/Linear quando MCPs estiverem disponíveis."
+        - "Remote origin ausente nesta máquina."
+        - "Notion/Linear sem ferramentas de escrita nesta sessão."
+        - "Arquivo não rastreado infra/deploy/hostinger.env.example permanece intocado por estar fora do escopo."
   handoff:
     latest:
       created_at: "2026-06-05"

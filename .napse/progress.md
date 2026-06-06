@@ -441,3 +441,76 @@ next_agent:
   trocada porque isso exigiria autorização.
 - `langsmith` aparece no ambiente como dependência transitiva do stack
   LangChain/LangGraph, não como provider direto implementado pelo NAF SDK.
+
+## 2026-06-06 — Fechamento local: branches integradas em main
+
+### Merges locais concluídos
+
+- [x] `codex/backend-cli-mcp-ci-memory` mergeada em `main`:
+  `14f4813 merge: codex backend cli mcp memory`.
+- [x] `claude/frontend-control-plane` mergeada em `main`:
+  `7c571f4 merge: claude frontend control plane`.
+- [x] `codex/agent-completion-rules` mergeada em `main`:
+  `18c21af merge: codex agent completion rules`.
+- [x] Mapa canônico atualizado em `.napse/context/repository-map.md` com
+  172 arquivos rastreados, incluindo `apps/web`.
+- [x] Lock de fechamento será removida antes do commit final.
+
+### Gates finais em main
+
+- [x] `uv sync --all-packages`: PASS.
+- [x] `pnpm -C apps/web install --frozen-lockfile`: PASS.
+- [x] `uv run ruff format --check .`: PASS.
+- [x] `uv run ruff check .`: PASS (warning não bloqueante de escrita em
+  `.ruff_cache`).
+- [x] `uv run pyright`: PASS.
+- [x] `uv run pytest -q`: PASS — 42 testes.
+- [x] `uv run pytest -m contract -q`: PASS — 3 testes de contrato.
+- [x] `pnpm -C apps/web lint`: PASS.
+- [x] `pnpm -C apps/web build`: PASS.
+- [x] `rg "NAF SDK" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md`:
+  PASS — sem matches no frontend visível.
+- [x] YAML parse (`sources.yaml`, `config.yaml`, eval manifest): PASS.
+- [x] `git diff --check`: PASS.
+
+### Publicação git
+
+- [ ] `git push -u origin claude/frontend-control-plane`: BLOCKED — remote
+  `origin` ausente.
+- [ ] `git push -u origin codex/backend-cli-mcp-ci-memory`: BLOCKED — remote
+  `origin` ausente.
+- [ ] `git push -u origin codex/agent-completion-rules`: BLOCKED — remote
+  `origin` ausente.
+- [ ] `git push origin main`: BLOCKED — remote `origin` ausente.
+
+### Sync externo
+
+- [ ] Notion: BLOCKED — ferramentas de escrita Notion não foram expostas nesta
+  sessão Codex.
+- [ ] Linear: BLOCKED — ferramentas Linear não foram expostas nesta sessão
+  Codex.
+
+### Próximo agente obrigatório
+
+```yaml
+next_agent:
+  owner: "Humano/Codex"
+  branch: "main"
+  mission: "F0-git-publication-unblock"
+  scope: "Configurar o remote git origin, publicar main e as branches de trabalho, e então liberar Claude Code para continuar o frontend a partir de main."
+  files_or_areas:
+    - ".git/config"
+    - ".napse/context/sources.yaml"
+    - ".napse/progress.md"
+    - "apps/web"
+  required_gates:
+    - "git remote -v"
+    - "git push origin main"
+    - "git push -u origin claude/frontend-control-plane"
+    - "git push -u origin codex/backend-cli-mcp-ci-memory"
+    - "git push -u origin codex/agent-completion-rules"
+  blockers:
+    - "Remote origin ausente nesta máquina."
+    - "Notion/Linear sem ferramentas de escrita nesta sessão."
+    - "Arquivo não rastreado infra/deploy/hostinger.env.example permanece intocado por estar fora do escopo."
+```
