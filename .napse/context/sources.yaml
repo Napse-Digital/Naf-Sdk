@@ -47,6 +47,13 @@ notion:
       title: "Napse Core"
       url: https://app.notion.com/p/37168944b1d180d99d82df6cfd8bfb5e
       role: skill_catalog
+    napse_design_system:
+      id: "37768944-b1d1-81fa-adf3-d83046964f31"
+      title: "Napse — Design System (Frontend Control Plane)"
+      url: https://app.notion.com/p/37768944b1d181faadf3d83046964f31
+      role: frontend_design_system
+      last_write_at: "2026-06-06"
+      write_summary: "Design system do control plane publicado por Claude Code (espelha apps/web/DESIGN.md): marca, cores, técnicas premium, stack, estado das telas e gates."
 
 linear:
   workspace: gabrielchaves
@@ -401,6 +408,36 @@ local_reports:
       blockers:
         - "Remote origin ausente nesta máquina; push de main permanece bloqueado até configurar origin."
         - "Auth real do /login depende do endpoint de auth do Codex; usar mock/demo no frontend por enquanto."
+  f0_frontend_dashboard_delivery:
+    completed_at: "2026-06-06"
+    owner: "Claude Code"
+    status: done_local_push_blocked
+    summary: "/dashboard + app shell (sidebar/topbar) entregues; mocks tipados sobre os contratos; canvas node-graph presentacional."
+    files_added:
+      - apps/web/src/app/(app)/layout.tsx
+      - apps/web/src/app/(app)/dashboard/page.tsx
+      - apps/web/src/components/app-shell/sidebar.tsx
+      - apps/web/src/components/app-shell/topbar.tsx
+      - apps/web/src/components/app-shell/soon-button.tsx
+      - apps/web/src/components/dashboard/orchestration-canvas.tsx
+      - apps/web/src/lib/nav.tsx
+      - apps/web/src/lib/mocks/contracts.ts
+      - apps/web/src/lib/mocks/dashboard.ts
+    gates:
+      frontend_lint: pass
+      frontend_build: "pass — 4 rotas, /dashboard estática"
+      frontend_internal_name_visible_check: "pass — 0 matches"
+      smoke_http: "pass — / e /dashboard HTTP 200"
+    out_of_scope_untracked:
+      - "infra/deploy/hostinger.env.example (lane de deploy/CI; entregar na finalização)"
+    push:
+      status: blocked_missing_origin
+      command: git push origin main
+    next_agent:
+      owner: "Claude Code"
+      branch: main
+      mission: F0-frontend-agents
+      scope: "Página Agentes (/agents): lista + estados de eval (BLOCKED/ativação) + detalhe, reutilizando shell e mocks."
   handoff:
     latest:
       created_at: "2026-06-06"

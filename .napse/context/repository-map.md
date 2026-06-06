@@ -74,13 +74,19 @@
 | `apps/web/public/next.svg` | app:web | Assets públicos do frontend. | configuração/asset | frontend/control-plane |
 | `apps/web/public/vercel.svg` | app:web | Assets públicos do frontend. | configuração/asset | frontend/control-plane |
 | `apps/web/public/window.svg` | app:web | Assets públicos do frontend. | configuração/asset | frontend/control-plane |
+| `apps/web/src/app/(app)/dashboard/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/app/(app)/layout.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/favicon.ico` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | configuração/asset | frontend/control-plane |
 | `apps/web/src/app/globals.css` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/layout.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/login/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/components/app-shell/sidebar.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/components/app-shell/soon-button.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/components/app-shell/topbar.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/auth/login-form.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/brand/logo.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/components/dashboard/orchestration-canvas.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/marketing/reveal.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/marketing/site-footer.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/marketing/site-header.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
@@ -103,6 +109,9 @@
 | `apps/web/src/components/ui/tabs.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/ui/textarea.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/ui/tooltip.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/lib/mocks/contracts.ts` | app:web | Espelho TS dos contratos canônicos (naf_sdk.contracts.models); ponte de dados do frontend. | implementado | frontend/control-plane |
+| `apps/web/src/lib/mocks/dashboard.ts` | app:web | Dados mockados da Visão geral, tipados sobre os contratos. | implementado | frontend/control-plane |
+| `apps/web/src/lib/nav.tsx` | app:web | Configuração de navegação do control plane (sidebar/topbar). | implementado | frontend/control-plane |
 | `apps/web/src/lib/utils.ts` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/tsconfig.json` | app:web | Configuração e documentação do app web. | configuração/asset | frontend/control-plane |
 | `apps/worker/README.md` | app:worker | Entrada de worker/runtime assíncrono. | documentação | base |

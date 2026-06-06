@@ -593,3 +593,65 @@ next_agent:
     - "Remote origin ausente nesta máquina; push de main permanece bloqueado."
     - "Auth real do /login depende do endpoint de auth do Codex; usar mock/demo no frontend por enquanto."
 ```
+
+## 2026-06-06 — Claude Code: F0-frontend-dashboard concluída
+
+### Entregue (`/dashboard` + app shell)
+
+- [x] Lock `F0-frontend-dashboard` criado (`.napse/locks`, gitignored) e removido
+  ao final.
+- [x] **App shell**: `src/app/(app)/layout.tsx` (sidebar fixa + conteúdo rolável),
+  `components/app-shell/sidebar.tsx` (nav com item ativo, itens "em breve" via
+  toast, perfil no rodapé), `components/app-shell/topbar.tsx` (menu mobile via
+  Sheet, busca, chip de ambiente, notificações, slot de ações),
+  `components/app-shell/soon-button.tsx`.
+- [x] **Navegação**: `src/lib/nav.tsx` (10 itens; só `/dashboard` ativo, demais
+  marcados `soon`).
+- [x] **Mocks tipados**: `src/lib/mocks/contracts.ts` (espelho TS de
+  `naf_sdk.contracts.models`) + `src/lib/mocks/dashboard.ts` (agentes, execuções,
+  conectores, KPIs, passos do canvas, banda de impacto).
+- [x] **Página** `src/app/(app)/dashboard/page.tsx`: hero (mesh+grão+glow+agente),
+  4 KPIs, canvas de orquestração (motivo node-graph), agentes ativos, execuções
+  em tempo real (com estados running/succeeded/blocked/failed), integrações
+  conectadas e banda de impacto.
+- [x] **Canvas**: `components/dashboard/orchestration-canvas.tsx` (node-graph
+  presentacional em SVG; o canvas editável usará @xyflow/react em /workflows).
+
+### Gates (PASS)
+
+- [x] `pnpm -C apps/web lint`: PASS (limpo).
+- [x] `pnpm -C apps/web build`: PASS — 4 rotas, `/dashboard` prerenderizada
+  estática (Next 16.2.7, Turbopack, output standalone).
+- [x] `rg -n "NAF SDK" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md`:
+  PASS — 0 matches (linguagem Napse-facing preservada).
+- [x] Smoke test: `/` e `/dashboard` → HTTP 200; seções confirmadas no HTML.
+
+### Git / publicação
+
+- [x] Commit em `main` (somente caminhos frontend + checkpoint `.napse`).
+- [ ] `git push origin main`: BLOCKED — remote `origin` ausente. Sem stack nova;
+  sem alterações em backend/CLI/MCP/core.
+- [~] `infra/deploy/hostinger.env.example` permanece **fora do escopo** desta
+  missão (lane de deploy/CI) — segue não rastreado; entregar via task de
+  finalização (#21) coordenando com a lane do Codex.
+
+### Próximo agente obrigatório
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "main"
+  mission: "F0-frontend-agents"
+  scope: "Construir a página Agentes (/agents): lista + estados de eval (BLOCKED/ativação) + detalhe, reutilizando o app shell e os mocks tipados. Uma página por vez, seguindo DESIGN.md."
+  files_or_areas:
+    - "apps/web/src/app/(app)/agents"
+    - "apps/web/src/components"
+    - "apps/web/src/lib/mocks"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+  blockers:
+    - "Push de main bloqueado: remote origin ausente (ver F0-git-publication-unblock)."
+    - "Auth real e dados reais dependem dos endpoints /v1/* do Codex; frontend usa mocks tipados."
+```
