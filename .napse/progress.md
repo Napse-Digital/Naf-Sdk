@@ -798,3 +798,75 @@ next_agent:
   blockers:
     - "SchedulerSkill e persistência real de agenda não entram em F0."
 ```
+
+## 2026-06-06 — Claude Code: F0-frontend-agenda concluída (via dynamic workflow)
+
+### Coreografia (Napse Core roles)
+
+- [x] **Coordenador** (Claude Code): criou branch `claude/frontend-agenda` + lock,
+  preparou spec a partir do contrato canônico `AgendaEvent` (Codex), revisou e fechou.
+- [x] **Builder** (subagente dynamic-workflow): implementou a página `/agenda`.
+- [x] **Evaluator** (Claude Code): re-rodou gates + smoke de forma independente.
+
+### Entregue (`/agenda`)
+
+- [x] **Calendário** `components/agenda/agenda-calendar.tsx` (FullCalendar 6:
+  dayGridMonth/timeGridWeek/timeGridDay, `locale=pt-br`, legenda de status,
+  detalhe do evento em `Sheet`). Tema esmeralda via overrides escopados em
+  `.agenda-calendar` no `globals.css`.
+- [x] **Página** `src/app/(app)/agenda/page.tsx` (Topbar + CTA "Novo evento").
+- [x] **Contrato espelhado**: `AgendaEvent` + `AgendaEventStatus` em
+  `lib/mocks/contracts.ts` (shape-compatível com `GET /v1/agenda/events` do Codex).
+- [x] **Mock tipado** `lib/mocks/agenda.ts` (10 eventos, 5 status, semana 08–13/06).
+- [x] `/agenda` virou item ativo no `lib/nav.tsx`.
+
+### Gates (PASS — verificados pelo coordenador)
+
+- [x] `pnpm -C apps/web lint`: PASS.
+- [x] `pnpm -C apps/web build`: PASS — 6 rotas, `/agenda` estática.
+- [x] `rg "NAF SDK" apps/web/src`: PASS — 0 matches.
+- [x] Smoke: `/agenda` → HTTP 200; legenda + status renderizam.
+
+### Git / publicação
+
+- [x] Merge `claude/frontend-agenda` → `main`.
+- [x] `origin` configurado (Codex): https://github.com/Napse-Digital/Naf-Sdk.git.
+
+### Cruzamento Codex ↔ Claude (regra de peer handoff)
+
+```yaml
+handoff_to_peer:
+  peer: "Codex"
+  delivered: "Claude consumiu o contrato canônico AgendaEvent no frontend (/agenda com FullCalendar), além de /dashboard e /agents já em main. Mocks tipados shape-compatíveis com /v1/agenda/events, /v1/agents e /v1/evals/manifests."
+  contract_notes:
+    - "Frontend usa AgendaEvent/AgentSpec/EvalManifest como shapes canônicos; nenhum shape paralelo criado."
+    - "Quando /v1/* estiver estável, trocar lib/mocks por client sem mudar os tipos."
+  blockers:
+    - "Auth real e dados reais dependem dos endpoints do Codex."
+
+codex_next_mission:
+  owner: Codex
+  branch: codex/control-plane-events-audit
+  mission: F0-control-plane-events-audit
+  scope: "Adicionar endpoints/read models de Event/Audit para logs e histórico de execução (a página /logs do frontend consumirá), sem persistência real ou stack nova."
+```
+
+### Próximo agente obrigatório (par Claude)
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "main"
+  mission: "F0-frontend-chat"
+  scope: "Construir a página Chat (/chat, ref chat.png): thread central + painel de memória/contexto/integrações, reutilizando o app shell e mocks tipados. Uma página por vez, seguindo DESIGN.md."
+  files_or_areas:
+    - "apps/web/src/app/(app)/chat"
+    - "apps/web/src/components"
+    - "apps/web/src/lib/mocks"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+  blockers:
+    - "Chat real depende de endpoint de mensagens/streaming do Codex; usar mock por enquanto."
+```

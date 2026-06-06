@@ -547,6 +547,42 @@ local_reports:
       branch: main
       mission: F0-frontend-agenda
       scope: "Construir /agenda consumindo o shape de AgendaEvent; usar FullCalendar já autorizado no lockfile, sem backend real obrigatório."
+  f0_frontend_agenda_delivery:
+    completed_at: "2026-06-06"
+    owner: "Claude Code"
+    branch: claude/frontend-agenda
+    status: merged_to_main
+    method: "dynamic-workflow (coordenador Claude + builder subagente + evaluator Claude)"
+    summary: "/agenda com FullCalendar (mês/semana/dia), legenda de status, detalhe em Sheet; consome o contrato canônico AgendaEvent."
+    files_added:
+      - apps/web/src/app/(app)/agenda/page.tsx
+      - apps/web/src/components/agenda/agenda-calendar.tsx
+      - apps/web/src/lib/mocks/agenda.ts
+    files_changed:
+      - apps/web/src/lib/mocks/contracts.ts
+      - apps/web/src/lib/nav.tsx
+      - apps/web/src/app/globals.css
+    contract_alignment: "AgendaEvent/AgendaEventStatus espelhados em TS; shape-compatível com GET /v1/agenda/events."
+    gates:
+      frontend_lint: pass
+      frontend_build: "pass — 6 rotas, /agenda estática"
+      frontend_internal_name_visible_check: "pass — 0 matches"
+      smoke_http: "pass — /agenda HTTP 200"
+    handoff_to_peer:
+      peer: "Codex"
+      delivered: "Frontend consumindo AgendaEvent (/agenda) + /dashboard e /agents já em main; mocks shape-compatíveis com /v1/agenda/events, /v1/agents, /v1/evals/manifests."
+      blockers:
+        - "Auth/dados reais dependem dos endpoints do Codex."
+    codex_next_mission:
+      owner: Codex
+      branch: codex/control-plane-events-audit
+      mission: F0-control-plane-events-audit
+      scope: "Endpoints/read models de Event/Audit para a página /logs do frontend, sem persistência real ou stack nova."
+    next_agent:
+      owner: "Claude Code"
+      branch: main
+      mission: F0-frontend-chat
+      scope: "Página Chat (/chat): thread central + painel de memória/contexto/integrações."
   handoff:
     latest:
       created_at: "2026-06-06"
