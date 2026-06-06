@@ -36,6 +36,9 @@ def test_mcp_tools_include_connector_operation():
     assert tools["list_agenda_events"].name == "napse_list_agenda_events"
     assert tools["list_events"].name == "napse_list_events"
     assert tools["list_events"].surface == "interna"
+    assert tools["list_chat_threads"].name == "napse_list_chat_threads"
+    assert tools["get_chat_thread"].name == "napse_get_chat_thread"
+    assert tools["list_chat_turns"].name == "napse_list_chat_turns"
 
 
 def test_mcp_connector_test_reports_unknown_connector():

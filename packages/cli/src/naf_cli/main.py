@@ -10,10 +10,12 @@ import argparse
 from collections.abc import Sequence
 
 from naf_connectors import default_connector_registry
-from naf_sdk.contracts import EventType, WorkflowPattern
+from naf_sdk.contracts import ChatThreadStatus, EventType, WorkflowPattern
 from naf_sdk.control_plane import (
+    get_control_plane_chat_thread,
     list_control_plane_agenda_events,
     list_control_plane_agents,
+    list_control_plane_chat_threads,
     list_control_plane_eval_manifests,
     list_control_plane_events,
 )
@@ -106,6 +108,36 @@ def _list_events(args: argparse.Namespace) -> int:
     return 0
 
 
+# Exibe threads de chat canônicas sem executar LLM, streaming ou runtime real.
+def _list_chat_threads(args: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    status = ChatThreadStatus(args.status) if args.status else None
+    for thread in list_control_plane_chat_threads(
+        agent_id=args.agent_id,
+        status=status,
+        limit=args.limit,
+    ):
+        print(f"{thread.id}: {thread.title} [{thread.status.value}] agent={thread.agent_id}")
+    return 0
+
+
+# Exibe detalhe de uma thread com mensagens e turns para inspeção local.
+def _show_chat_thread(args: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    detail = get_control_plane_chat_thread(args.thread_id)
+    if detail is None:
+        print(f"chat thread not found: {args.thread_id}")
+        return 2
+
+    thread, messages, turns = detail
+    print(f"{thread.id}: {thread.title} [{thread.status.value}]")
+    for message in messages:
+        print(f"{message.id} [{message.role.value}] {message.content}")
+    for turn in turns:
+        print(f"{turn.id}: {turn.status.value}")
+    return 0
+
+
 def _list_tools(_: argparse.Namespace) -> int:
     print(NAPSE_BANNER)
     registry = default_connector_registry()
@@ -129,6 +161,21 @@ def _not_implemented(args: argparse.Namespace) -> int:
     print(NAPSE_BANNER)
     print(f"`naf {args.command}` is contract-reserved and not executable in F0.")
     return 2
+
+
+def _add_chat_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentParser]) -> None:
+    """Register chat inspection commands on the root parser."""
+
+    chat = subparsers.add_parser("chat", help="Inspect chat contracts")
+    chat_subparsers = chat.add_subparsers(dest="chat_command", required=True)
+    chat_threads = chat_subparsers.add_parser("threads", help="List chat threads")
+    chat_threads.add_argument("--agent-id")
+    chat_threads.add_argument("--status", choices=[status.value for status in ChatThreadStatus])
+    chat_threads.add_argument("--limit", type=int, default=50)
+    chat_threads.set_defaults(handler=_list_chat_threads)
+    chat_show = chat_subparsers.add_parser("show", help="Show a chat thread")
+    chat_show.add_argument("thread_id")
+    chat_show.set_defaults(handler=_show_chat_thread)
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -176,6 +223,8 @@ def build_parser() -> argparse.ArgumentParser:
     events_list.add_argument("--subject-id")
     events_list.add_argument("--limit", type=int, default=50)
     events_list.set_defaults(handler=_list_events)
+
+    _add_chat_parser(subparsers)
 
     tools = subparsers.add_parser("tools", help="Inspect connector/tool contracts")
     tools_subparsers = tools.add_subparsers(dest="tools_command", required=True)

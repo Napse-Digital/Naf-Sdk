@@ -13,10 +13,16 @@ from naf_sdk.contracts import (
     AgendaEventStatus,
     AgentSpec,
     AgentStatus,
+    ChatThread,
+    ChatThreadStatus,
+    ChatTurn,
+    ChatTurnStatus,
     EvalManifest,
     EvalStatus,
     Event,
     EventType,
+    Message,
+    MessageRole,
     ModelSettings,
     WorkflowDefinition,
     WorkflowPattern,
@@ -262,3 +268,208 @@ def list_control_plane_events(
             event for event in filtered_events if event.subject_id == subject_id
         )
     return filtered_events[: max(limit, 0)]
+
+
+def _chat_messages() -> tuple[Message, ...]:
+    """Return deterministic messages that mirror the F0 chat control-plane mock."""
+
+    thread_id = "thread_atendimento_ontem"
+    return (
+        Message(
+            id="msg_chat_1",
+            thread_id=thread_id,
+            role=MessageRole.AGENT,
+            content=(
+                "Olá! Sou o Agente Generalista. Posso analisar dados, executar fluxos "
+                "e acionar integrações pela operação. Como posso ajudar hoje?"
+            ),
+            agent_id="agent_atendimento",
+            created_at=_BASE_TIME - timedelta(days=1, hours=2, minutes=22),
+        ),
+        Message(
+            id="msg_chat_2",
+            thread_id=thread_id,
+            role=MessageRole.USER,
+            content=(
+                "Preciso de um resumo dos atendimentos de ontem com os principais "
+                "motivos de contato."
+            ),
+            created_at=_BASE_TIME - timedelta(days=1, hours=2, minutes=21, seconds=18),
+        ),
+        Message(
+            id="msg_chat_3",
+            thread_id=thread_id,
+            role=MessageRole.AGENT,
+            content=(
+                "Perfeito. Posso montar esse resumo para você. Aqui está o plano que vou seguir:"
+            ),
+            agent_id="agent_atendimento",
+            metadata={
+                "plan": [
+                    {
+                        "id": "step_1",
+                        "label": "Pesquisa",
+                        "detail": "Coletar atendimentos de ontem no CRM e no WhatsApp.",
+                        "status": "done",
+                    },
+                    {
+                        "id": "step_2",
+                        "label": "Processamento",
+                        "detail": "Agrupar por motivo de contato e calcular volumes.",
+                        "status": "running",
+                    },
+                    {
+                        "id": "step_3",
+                        "label": "Revisão",
+                        "detail": "Validar os números e formatar o resumo final.",
+                        "status": "pending",
+                    },
+                ]
+            },
+            created_at=_BASE_TIME - timedelta(days=1, hours=2, minutes=21, seconds=5),
+        ),
+        Message(
+            id="msg_chat_4",
+            thread_id=thread_id,
+            role=MessageRole.USER,
+            content="Ótimo. Pode incluir também a taxa de resolução no primeiro contato?",
+            created_at=_BASE_TIME - timedelta(days=1, hours=2, minutes=20, seconds=40),
+        ),
+        Message(
+            id="msg_chat_5",
+            thread_id=thread_id,
+            role=MessageRole.AGENT,
+            content=(
+                "Sim, vou incluir a taxa de resolução no primeiro contato no resumo. "
+                "Já estou consolidando os dados."
+            ),
+            agent_id="agent_atendimento",
+            created_at=_BASE_TIME - timedelta(days=1, hours=2, minutes=20, seconds=29),
+        ),
+        Message(
+            id="msg_chat_6",
+            thread_id=thread_id,
+            role=MessageRole.USER,
+            content="Perfeito, fico no aguardo.",
+            created_at=_BASE_TIME - timedelta(days=1, hours=2, minutes=20, seconds=12),
+        ),
+        Message(
+            id="msg_chat_7",
+            thread_id=thread_id,
+            role=MessageRole.AGENT,
+            content=(
+                "Resumo pronto: 248 atendimentos ontem, sendo os principais motivos "
+                "segunda via (32%), suporte técnico (27%) e dúvidas de cobrança (19%). "
+                "A resolução no primeiro contato ficou em 92%."
+            ),
+            agent_id="agent_atendimento",
+            created_at=_BASE_TIME - timedelta(days=1, hours=2, minutes=19, seconds=55),
+        ),
+    )
+
+
+def _chat_turns() -> tuple[ChatTurn, ...]:
+    """Return deterministic user-agent turns for the chat control plane."""
+
+    thread_id = "thread_atendimento_ontem"
+    return (
+        ChatTurn(
+            id="turn_atendimento_1",
+            thread_id=thread_id,
+            user_message_id="msg_chat_2",
+            agent_message_id="msg_chat_3",
+            status=ChatTurnStatus.RUNNING,
+            metadata={"workflow_id": "wf_atendimento", "plan_visible": True},
+            created_at=_BASE_TIME - timedelta(days=1, hours=2, minutes=21, seconds=18),
+        ),
+        ChatTurn(
+            id="turn_atendimento_2",
+            thread_id=thread_id,
+            user_message_id="msg_chat_4",
+            agent_message_id="msg_chat_5",
+            status=ChatTurnStatus.RUNNING,
+            metadata={"workflow_id": "wf_atendimento"},
+            created_at=_BASE_TIME - timedelta(days=1, hours=2, minutes=20, seconds=40),
+        ),
+        ChatTurn(
+            id="turn_atendimento_3",
+            thread_id=thread_id,
+            user_message_id="msg_chat_6",
+            agent_message_id="msg_chat_7",
+            status=ChatTurnStatus.SUCCEEDED,
+            metadata={"workflow_id": "wf_atendimento", "resolution_rate": 0.92},
+            created_at=_BASE_TIME - timedelta(days=1, hours=2, minutes=20, seconds=12),
+        ),
+    )
+
+
+def list_control_plane_chat_threads(
+    agent_id: str | None = None,
+    status: ChatThreadStatus | None = None,
+    limit: int = 50,
+) -> tuple[ChatThread, ...]:
+    """Return chat threads for control-plane list views without persistence."""
+
+    messages = _chat_messages()
+    turns = _chat_turns()
+    threads = (
+        ChatThread(
+            id="thread_atendimento_ontem",
+            title="Resumo dos atendimentos de ontem",
+            status=ChatThreadStatus.RESOLVED,
+            agent_id="agent_atendimento",
+            message_ids=tuple(message.id for message in messages),
+            current_turn_id=turns[-1].id,
+            metadata={"channel": "chat", "tenant": "Napse Digital Solutions"},
+            created_at=messages[0].created_at,
+            updated_at=messages[-1].created_at,
+        ),
+        ChatThread(
+            id="thread_eval_agents",
+            title="Listar agentes bloqueados por eval",
+            status=ChatThreadStatus.WAITING,
+            agent_id="agent_rascunho",
+            message_ids=(),
+            current_turn_id=None,
+            metadata={"channel": "chat", "reason": "eval_manifest_missing"},
+            created_at=_BASE_TIME - timedelta(hours=3),
+            updated_at=_BASE_TIME - timedelta(hours=3),
+        ),
+    )
+    filtered_threads = threads
+    if agent_id is not None:
+        filtered_threads = tuple(
+            thread for thread in filtered_threads if thread.agent_id == agent_id
+        )
+    if status is not None:
+        filtered_threads = tuple(thread for thread in filtered_threads if thread.status == status)
+    return filtered_threads[: max(limit, 0)]
+
+
+def list_control_plane_chat_turns(thread_id: str, limit: int = 50) -> tuple[ChatTurn, ...]:
+    """Return chat turns for a single thread."""
+
+    turns = tuple(turn for turn in _chat_turns() if turn.thread_id == thread_id)
+    return turns[: max(limit, 0)]
+
+
+def get_control_plane_chat_thread(
+    thread_id: str,
+) -> tuple[ChatThread, tuple[Message, ...], tuple[ChatTurn, ...]] | None:
+    """Return a chat thread with messages and turns, or None when missing."""
+
+    thread = next(
+        (candidate for candidate in list_control_plane_chat_threads() if candidate.id == thread_id),
+        None,
+    )
+    if thread is None:
+        return None
+
+    messages_by_id = {message.id: message for message in _chat_messages()}
+    messages = tuple(
+        messages_by_id[message_id]
+        for message_id in thread.message_ids
+        if message_id in messages_by_id
+    )
+    turns = list_control_plane_chat_turns(thread_id)
+    return thread, messages, turns

@@ -83,6 +83,45 @@ def list_mcp_tools() -> tuple[McpToolDescriptor, ...]:
                 },
             },
         ),
+        McpToolDescriptor(
+            name="napse_list_chat_threads",
+            operation_id="list_chat_threads",
+            surface="plataforma",
+            description="List chat threads for control-plane conversation views.",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "agent_id": {"type": "string"},
+                    "status": {"type": "string"},
+                    "limit": {"type": "integer", "minimum": 1, "maximum": 200},
+                },
+            },
+        ),
+        McpToolDescriptor(
+            name="napse_get_chat_thread",
+            operation_id="get_chat_thread",
+            surface="plataforma",
+            description="Read a chat thread with canonical messages and turns.",
+            input_schema={
+                "type": "object",
+                "required": ["thread_id"],
+                "properties": {"thread_id": {"type": "string"}},
+            },
+        ),
+        McpToolDescriptor(
+            name="napse_list_chat_turns",
+            operation_id="list_chat_turns",
+            surface="plataforma",
+            description="List observable user-agent turns for a chat thread.",
+            input_schema={
+                "type": "object",
+                "required": ["thread_id"],
+                "properties": {
+                    "thread_id": {"type": "string"},
+                    "limit": {"type": "integer", "minimum": 1, "maximum": 200},
+                },
+            },
+        ),
     )
 
 

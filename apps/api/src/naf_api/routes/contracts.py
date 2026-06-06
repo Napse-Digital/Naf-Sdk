@@ -6,12 +6,15 @@ agent orchestration or connector-specific business logic in the API layer.
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Query
+from fastapi import APIRouter, HTTPException, Query
 from naf_connectors import default_connector_registry
-from naf_sdk.contracts import EventType, WorkflowPattern
+from naf_sdk.contracts import ChatThreadStatus, EventType, WorkflowPattern
 from naf_sdk.control_plane import (
+    get_control_plane_chat_thread,
     list_control_plane_agenda_events,
     list_control_plane_agents,
+    list_control_plane_chat_threads,
+    list_control_plane_chat_turns,
     list_control_plane_eval_manifests,
     list_control_plane_events,
 )
@@ -129,6 +132,58 @@ async def list_events(
     }
 
 
+# Endpoints read-only para o chat do control plane, sem streaming ou LLM real.
+@router.get("/chat/threads", operation_id="list_chat_threads")
+async def list_chat_threads(
+    agent_id: str | None = None,
+    status: ChatThreadStatus | None = None,
+    limit: int = Query(default=50, ge=1, le=200),
+) -> dict[str, object]:
+    """List chat threads from the deterministic F0 read model."""
+
+    return {
+        "threads": [
+            thread.model_dump(mode="json")
+            for thread in list_control_plane_chat_threads(
+                agent_id=agent_id,
+                status=status,
+                limit=limit,
+            )
+        ]
+    }
+
+
+@router.get("/chat/threads/{thread_id}", operation_id="get_chat_thread")
+async def get_chat_thread(thread_id: str) -> dict[str, object]:
+    """Return a chat thread with its messages and turns."""
+
+    detail = get_control_plane_chat_thread(thread_id)
+    if detail is None:
+        raise HTTPException(status_code=404, detail="chat_thread_not_found")
+
+    thread, messages, turns = detail
+    return {
+        "thread": thread.model_dump(mode="json"),
+        "messages": [message.model_dump(mode="json") for message in messages],
+        "turns": [turn.model_dump(mode="json") for turn in turns],
+    }
+
+
+@router.get("/chat/threads/{thread_id}/turns", operation_id="list_chat_turns")
+async def list_chat_turns(
+    thread_id: str,
+    limit: int = Query(default=50, ge=1, le=200),
+) -> dict[str, object]:
+    """List observable chat turns for a single thread."""
+
+    return {
+        "turns": [
+            turn.model_dump(mode="json")
+            for turn in list_control_plane_chat_turns(thread_id=thread_id, limit=limit)
+        ]
+    }
+
+
 API_OPERATION_IDS = (
     "get_framework_status",
     "list_memory_backends",
@@ -138,4 +193,7 @@ API_OPERATION_IDS = (
     "list_eval_manifests",
     "list_agenda_events",
     "list_events",
+    "list_chat_threads",
+    "get_chat_thread",
+    "list_chat_turns",
 )

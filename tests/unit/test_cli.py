@@ -81,6 +81,25 @@ def test_events_list_prints_and_filters_canonical_events(capsys):
     assert "evt_checkpoint_progress" not in output
 
 
+def test_chat_threads_list_prints_canonical_threads(capsys):
+    exit_code = main(["chat", "threads", "--agent-id", "agent_atendimento", "--limit", "1"])
+
+    output = capsys.readouterr().out
+    assert exit_code == 0
+    assert "@@@  NAPSE  @@@" in output
+    assert "thread_atendimento_ontem" in output
+    assert "resolved" in output
+
+
+def test_chat_show_prints_messages_and_turns(capsys):
+    exit_code = main(["chat", "show", "thread_atendimento_ontem"])
+
+    output = capsys.readouterr().out
+    assert exit_code == 0
+    assert "msg_chat_1 [agent]" in output
+    assert "turn_atendimento_3: succeeded" in output
+
+
 def test_gates_lists_ci_contract_gate(capsys):
     exit_code = main(["gates"])
 

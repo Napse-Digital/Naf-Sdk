@@ -61,6 +61,27 @@ class AgendaEventStatus(StrEnum):
     FAILED = "failed"
 
 
+class MessageRole(StrEnum):
+    USER = "user"
+    AGENT = "agent"
+    SYSTEM = "system"
+    TOOL = "tool"
+
+
+class ChatThreadStatus(StrEnum):
+    ACTIVE = "active"
+    WAITING = "waiting"
+    RESOLVED = "resolved"
+    BLOCKED = "blocked"
+
+
+class ChatTurnStatus(StrEnum):
+    PENDING = "pending"
+    RUNNING = "running"
+    SUCCEEDED = "succeeded"
+    FAILED = "failed"
+
+
 class ToolConnectorStatus(StrEnum):
     AVAILABLE = "available"
     CONNECTED = "connected"
@@ -148,6 +169,44 @@ class AgendaEvent(ContractModel):
     agent_id: str | None = None
     workflow_id: str | None = None
     metadata: dict[str, object] = Field(default_factory=dict)
+
+
+class Message(ContractModel):
+    """Canonical chat message for control-plane threads, without streaming."""
+
+    id: str
+    thread_id: str
+    role: MessageRole
+    content: str
+    agent_id: str | None = None
+    metadata: dict[str, object] = Field(default_factory=dict)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class ChatThread(ContractModel):
+    """Conversation thread projection for chat control planes."""
+
+    id: str
+    title: str
+    status: ChatThreadStatus = ChatThreadStatus.ACTIVE
+    agent_id: str | None = None
+    message_ids: tuple[str, ...] = ()
+    current_turn_id: str | None = None
+    metadata: dict[str, object] = Field(default_factory=dict)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class ChatTurn(ContractModel):
+    """Pairs user and agent messages into a single observable chat turn."""
+
+    id: str
+    thread_id: str
+    user_message_id: str
+    agent_message_id: str | None = None
+    status: ChatTurnStatus = ChatTurnStatus.PENDING
+    metadata: dict[str, object] = Field(default_factory=dict)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
 class ToolConnector(ContractModel):

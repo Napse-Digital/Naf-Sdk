@@ -12,12 +12,18 @@ from naf_sdk.contracts import (
     AgendaEventStatus,
     AgentSpec,
     AgentStatus,
+    ChatThread,
+    ChatThreadStatus,
+    ChatTurn,
+    ChatTurnStatus,
     EvalManifest,
     EvalStatus,
     Event,
     EventType,
     MemoryItem,
     MemoryScope,
+    Message,
+    MessageRole,
     ModelSettings,
     ToolConnector,
     ToolConnectorStatus,
@@ -114,6 +120,45 @@ def test_agenda_event_contract_supports_calendar_projection():
 
     assert event.status == AgendaEventStatus.SCHEDULED
     assert event.metadata["visibility"] == "tenant"
+
+
+def test_chat_contracts_support_thread_messages_and_turns():
+    user_message = Message(
+        id="msg_user_1",
+        thread_id="thread_1",
+        role=MessageRole.USER,
+        content="Resumo dos atendimentos de ontem.",
+        created_at=datetime(2026, 6, 6, 18, 38, tzinfo=UTC),
+    )
+    agent_message = Message(
+        id="msg_agent_1",
+        thread_id="thread_1",
+        role=MessageRole.AGENT,
+        content="Vou montar o resumo e validar os números.",
+        created_at=datetime(2026, 6, 6, 18, 39, tzinfo=UTC),
+        metadata={"plan": [{"id": "step_1", "status": "running"}]},
+    )
+    turn = ChatTurn(
+        id="turn_1",
+        thread_id="thread_1",
+        user_message_id=user_message.id,
+        agent_message_id=agent_message.id,
+        status=ChatTurnStatus.RUNNING,
+    )
+    thread = ChatThread(
+        id="thread_1",
+        title="Resumo de atendimentos",
+        agent_id="agent_atendimento",
+        status=ChatThreadStatus.ACTIVE,
+        message_ids=(user_message.id, agent_message.id),
+        current_turn_id=turn.id,
+        created_at=user_message.created_at,
+        updated_at=agent_message.created_at,
+    )
+
+    assert thread.status == ChatThreadStatus.ACTIVE
+    assert agent_message.role == MessageRole.AGENT
+    assert turn.user_message_id == user_message.id
 
 
 def test_contracts_forbid_unknown_fields():

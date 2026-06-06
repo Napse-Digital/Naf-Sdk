@@ -24,6 +24,7 @@
 | `.napse/memory/LEARNINGS.md` | harness/cache | Documento ou arquivo de suporte do repositório. | documentação | checkpoint/harness |
 | `.napse/missions/F0-agent-completion-rules.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
 | `.napse/missions/F0-backend-cli-mcp-ci-memory.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
+| `.napse/missions/F0-control-plane-chat-contracts.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
 | `.napse/missions/F0-control-plane-contracts-agenda.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
 | `.napse/missions/F0-control-plane-events-audit.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
 | `.napse/missions/F0-frontend-control-plane.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
@@ -170,10 +171,10 @@
 | `packages/core/pyproject.toml` | package:core | Configura workspace, pacote ou dependências Python. | configuração/asset | core/runtime |
 | `packages/core/README.md` | package:core | Core do framework: contratos, runtime e serviços. | documentação | core/runtime |
 | `packages/core/src/naf_sdk/__init__.py` | package:core | Core do framework: contratos, runtime e serviços. | implementado | core/runtime |
-| `packages/core/src/naf_sdk/contracts/__init__.py` | package:core | Contratos canônicos compartilhados por API, MCP, CLI e frontend. | implementado | core/runtime |
-| `packages/core/src/naf_sdk/contracts/models.py` | package:core | Contratos canônicos compartilhados por API, MCP, CLI e frontend. | implementado | core/runtime |
-| `packages/core/src/naf_sdk/control_plane/__init__.py` | package:core | Read models F0 para control planes de agentes, evals, agenda e eventos/auditoria. | implementado | core/runtime |
-| `packages/core/src/naf_sdk/control_plane/catalog.py` | package:core | Read models F0 para control planes de agentes, evals, agenda e eventos/auditoria. | implementado | core/runtime |
+| `packages/core/src/naf_sdk/contracts/__init__.py` | package:core | Contratos canônicos compartilhados por API, MCP, CLI e frontend, incluindo chat. | implementado | core/runtime |
+| `packages/core/src/naf_sdk/contracts/models.py` | package:core | Contratos canônicos compartilhados por API, MCP, CLI e frontend, incluindo chat. | implementado | core/runtime |
+| `packages/core/src/naf_sdk/control_plane/__init__.py` | package:core | Read models F0 para control planes de agentes, evals, agenda, eventos/auditoria e chat. | implementado | core/runtime |
+| `packages/core/src/naf_sdk/control_plane/catalog.py` | package:core | Read models F0 para control planes de agentes, evals, agenda, eventos/auditoria e chat. | implementado | core/runtime |
 | `packages/core/src/naf_sdk/memory/__init__.py` | package:core | Interfaces e serviços de memória para Postgres, Redis, Qdrant e Neo4j. | implementado | core/runtime |
 | `packages/core/src/naf_sdk/memory/services.py` | package:core | Interfaces e serviços de memória para Postgres, Redis, Qdrant e Neo4j. | implementado | core/runtime |
 | `packages/core/src/naf_sdk/observability/__init__.py` | package:core | Core do framework: contratos, runtime e serviços. | implementado | core/runtime |

@@ -92,3 +92,39 @@ def test_events_route_filters_canonical_audit_events():
     events = response.json()["events"]
     assert [event["id"] for event in events] == ["evt_tool_call_notion_fetch"]
     assert events[0]["event_type"] == "tool_call"
+
+
+def test_chat_threads_route_lists_canonical_threads():
+    client = TestClient(create_app())
+
+    response = client.get("/v1/chat/threads", params={"agent_id": "agent_atendimento", "limit": 1})
+
+    assert response.status_code == HTTP_OK
+    threads = response.json()["threads"]
+    assert [thread["id"] for thread in threads] == ["thread_atendimento_ontem"]
+    assert threads[0]["status"] == "resolved"
+
+
+def test_chat_thread_route_returns_messages_and_turns():
+    client = TestClient(create_app())
+
+    response = client.get("/v1/chat/threads/thread_atendimento_ontem")
+
+    assert response.status_code == HTTP_OK
+    body = response.json()
+    assert body["thread"]["id"] == "thread_atendimento_ontem"
+    assert body["messages"][0]["role"] == "agent"
+    assert body["turns"][-1]["status"] == "succeeded"
+
+
+def test_chat_turns_route_lists_thread_turns():
+    client = TestClient(create_app())
+
+    response = client.get("/v1/chat/threads/thread_atendimento_ontem/turns")
+
+    assert response.status_code == HTTP_OK
+    assert [turn["id"] for turn in response.json()["turns"]] == [
+        "turn_atendimento_1",
+        "turn_atendimento_2",
+        "turn_atendimento_3",
+    ]

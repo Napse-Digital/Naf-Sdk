@@ -12,9 +12,12 @@ from naf_sdk import contracts
 from naf_sdk.contracts import (
     AgendaEvent,
     AgentSpec,
+    ChatThread,
+    ChatTurn,
     EvalManifest,
     Event,
     MemoryItem,
+    Message,
     ToolConnector,
     WorkflowDefinition,
     WorkflowRun,
@@ -29,10 +32,13 @@ def test_public_contracts_have_stable_schema_titles_for_surfaces():
         for model in (
             AgentSpec,
             AgendaEvent,
+            ChatThread,
+            ChatTurn,
             WorkflowDefinition,
             WorkflowRun,
             ToolConnector,
             MemoryItem,
+            Message,
             Event,
             EvalManifest,
         )
@@ -41,10 +47,13 @@ def test_public_contracts_have_stable_schema_titles_for_surfaces():
     assert schemas == {
         "AgentSpec": "AgentSpec",
         "AgendaEvent": "AgendaEvent",
+        "ChatThread": "ChatThread",
+        "ChatTurn": "ChatTurn",
         "WorkflowDefinition": "WorkflowDefinition",
         "WorkflowRun": "WorkflowRun",
         "ToolConnector": "ToolConnector",
         "MemoryItem": "MemoryItem",
+        "Message": "Message",
         "Event": "Event",
         "EvalManifest": "EvalManifest",
     }

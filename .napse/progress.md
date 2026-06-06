@@ -1041,6 +1041,104 @@ next_agent:
     - "Notion/Linear sync externo pendente nesta sessão Codex."
 ```
 
+## 2026-06-06 — Codex: F0-control-plane-chat-contracts em fechamento
+
+### Escopo Codex
+
+- [x] Branch criada: `codex/control-plane-chat-contracts`.
+- [x] Lock criada: `.napse/locks/F0-control-plane-chat-contracts.lock`.
+- [x] Lock da missão Codex removida ao final dos gates.
+- [x] Missão local criada: `.napse/missions/F0-control-plane-chat-contracts.md`.
+- [x] Fontes locais obrigatórias relidas: master prompt, produto, arquitetura e progresso.
+- [x] Notion/Linear checados via tool registry; ferramentas callable não disponíveis nesta sessão.
+
+### Implementado
+
+- [x] Contratos canônicos `Message`, `ChatThread` e `ChatTurn` adicionados em `naf_sdk.contracts`.
+- [x] Enums canônicos `MessageRole`, `ChatThreadStatus` e `ChatTurnStatus`.
+- [x] Catálogo F0 in-memory para threads, mensagens e turns em `naf_sdk.control_plane`.
+- [x] REST:
+  - `GET /v1/chat/threads`, `operation_id="list_chat_threads"`;
+  - `GET /v1/chat/threads/{thread_id}`, `operation_id="get_chat_thread"`;
+  - `GET /v1/chat/threads/{thread_id}/turns`, `operation_id="list_chat_turns"`.
+- [x] MCP descriptors:
+  - `napse_list_chat_threads`;
+  - `napse_get_chat_thread`;
+  - `napse_list_chat_turns`.
+- [x] CLI:
+  - `naf chat threads`;
+  - `naf chat show <thread_id>`.
+- [x] Testes unitários/contract atualizados para contratos, catálogo, API, MCP e CLI.
+
+### Gates
+
+- [x] `uv sync --all-packages`: PASS.
+- [x] `uv run ruff format --check .`: PASS.
+- [x] `uv run ruff check .`: PASS.
+- [x] `uv run pyright`: PASS (0 errors, 0 warnings).
+- [x] `uv run pytest -q`: PASS — 63 tests.
+- [x] `uv run pytest -m contract -q`: PASS — 3 tests.
+- [x] `tools/ci/check_skill_choreography.py`: PASS.
+- [ ] Merge/push: pendente nesta etapa de fechamento.
+
+### Observações de escopo
+
+- [x] Nenhuma alteração frontend feita por Codex nesta missão.
+- [~] `apps/web`, `docs/skills/` e `infra/deploy/` aparecem fora do escopo desta missão e não serão commitados por Codex.
+- [~] Streaming, persistência real, auth real, LLM real e adapters concretos seguem fora de F0.
+
+### Handoff para Claude
+
+```yaml
+handoff_to_peer:
+  peer: "Claude Code"
+  delivered: "Codex expôs contratos/read models canônicos de chat: Message, ChatThread, ChatTurn; REST /v1/chat/*; MCP napse_*chat*; CLI naf chat."
+  peer_next_mission: "F0-frontend-chat-client"
+  contract_notes:
+    - "Frontend /chat deve trocar lib/mocks/chat.ts por client usando GET /v1/chat/threads e GET /v1/chat/threads/{thread_id}."
+    - "Message.role usa valores canônicos user/agent/system/tool; o mock atual user/agent já é compatível."
+    - "Planos visuais ficam em Message.metadata.plan; não criar contrato paralelo PlanStep no core."
+    - "Sem streaming em F0; endpoint get_chat_thread retorna thread, messages e turns em uma resposta."
+  blockers:
+    - "Persistência real, envio de mensagem, streaming e LLM real continuam fora de F0."
+    - "Notion/Linear não estavam callable nesta sessão Codex; sync externo precisa ser assumido por Claude ou sessão com MCP disponível."
+```
+
+### Próxima missão Codex pendente
+
+```yaml
+codex_next_mission:
+  owner: "Codex"
+  branch: "codex/control-plane-workflow-contracts"
+  mission: "F0-control-plane-workflow-contracts"
+  scope: "Aprofundar read models de WorkflowDefinition/WorkflowStep para a futura página /workflows, sem runner real ou persistência."
+  blockers:
+    - "Aguardar se Claude devolver outra prioridade explícita no peer handoff."
+```
+
+### Próximo agente obrigatório
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "main"
+  mission: "F0-frontend-chat-client"
+  scope: "Conectar /chat ao shape canônico de Message/ChatThread/ChatTurn ou atualizar mocks tipados para espelhar os novos contratos sem shapes paralelos."
+  files_or_areas:
+    - "apps/web/src/app/(app)/chat"
+    - "apps/web/src/components/chat"
+    - "apps/web/src/lib/mocks/chat.ts"
+    - "apps/api/src/naf_api/routes/contracts.py"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+    - "Contrato frontend deve espelhar Message/ChatThread/ChatTurn sem shape paralelo."
+  blockers:
+    - "Sem endpoint de envio/streaming em F0; usar read-only thread detail."
+    - "Notion/Linear sync externo pendente nesta sessão Codex."
+```
+
 ## 2026-06-06 — Claude Code: F0-frontend-integrations concluída (via dynamic workflow)
 
 ### Incidente de árvore compartilhada (registrado)
