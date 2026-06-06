@@ -1079,12 +1079,14 @@ next_agent:
 - [x] `uv run pytest -q`: PASS — 63 tests.
 - [x] `uv run pytest -m contract -q`: PASS — 3 tests.
 - [x] `tools/ci/check_skill_choreography.py`: PASS.
-- [ ] Merge/push: pendente nesta etapa de fechamento.
+- [x] Branch `codex/control-plane-chat-contracts` apontada para o commit da missão: PASS (`0099344`).
+- [x] Push `codex/control-plane-chat-contracts`: PASS.
+- [x] Push `main`: PASS (`9c859e3..0099344`).
 
 ### Observações de escopo
 
 - [x] Nenhuma alteração frontend feita por Codex nesta missão.
-- [~] `apps/web`, `docs/skills/` e `infra/deploy/` aparecem fora do escopo desta missão e não serão commitados por Codex.
+- [~] `docs/skills/` e `infra/deploy/` foram stageados por autorização explícita do usuário e permanecem fora do commit de chat.
 - [~] Streaming, persistência real, auth real, LLM real e adapters concretos seguem fora de F0.
 
 ### Handoff para Claude
@@ -1093,15 +1095,19 @@ next_agent:
 handoff_to_peer:
   peer: "Claude Code"
   delivered: "Codex expôs contratos/read models canônicos de chat: Message, ChatThread, ChatTurn; REST /v1/chat/*; MCP napse_*chat*; CLI naf chat."
-  peer_next_mission: "F0-frontend-chat-client"
+  peer_next_mission: "F0-frontend-workflows"
   contract_notes:
     - "Frontend /chat deve trocar lib/mocks/chat.ts por client usando GET /v1/chat/threads e GET /v1/chat/threads/{thread_id}."
     - "Message.role usa valores canônicos user/agent/system/tool; o mock atual user/agent já é compatível."
     - "Planos visuais ficam em Message.metadata.plan; não criar contrato paralelo PlanStep no core."
     - "Sem streaming em F0; endpoint get_chat_thread retorna thread, messages e turns em uma resposta."
+    - "Antes de qualquer trabalho frontend, Claude deve operar em worktree/clone isolado do Codex."
+    - "Antes de implementar /workflows, debater como usar as skills vendorizadas em docs/skills e o método de higiene de cache validada."
   blockers:
     - "Persistência real, envio de mensagem, streaming e LLM real continuam fora de F0."
     - "Notion/Linear não estavam callable nesta sessão Codex; sync externo precisa ser assumido por Claude ou sessão com MCP disponível."
+    - "É proibido continuar em working tree compartilhada com Codex ativo."
+    - "Não limpar caches sem validar inutilidade e dependências de continuidade."
 ```
 
 ### Próxima missão Codex pendente
@@ -1122,21 +1128,93 @@ codex_next_mission:
 next_agent:
   owner: "Claude Code"
   branch: "main"
-  mission: "F0-frontend-chat-client"
-  scope: "Conectar /chat ao shape canônico de Message/ChatThread/ChatTurn ou atualizar mocks tipados para espelhar os novos contratos sem shapes paralelos."
+  mission: "F0-frontend-workflows"
+  scope: "Antes de construir /workflows, alinhar worktree isolado, uso das skills em docs/skills e higiene de cache validada; depois implementar canvas @xyflow/react sobre WorkflowDefinition/WorkflowStep."
   files_or_areas:
-    - "apps/web/src/app/(app)/chat"
-    - "apps/web/src/components/chat"
-    - "apps/web/src/lib/mocks/chat.ts"
+    - "apps/web/src/app/(app)/workflows"
+    - "apps/web/src/components/workflows"
+    - "apps/web/src/lib/mocks"
     - "apps/api/src/naf_api/routes/contracts.py"
   required_gates:
+    - "Verificar worktree/clone isolado de Codex antes de git switch/add/commit/merge/push."
+    - "Debater e registrar método de higiene de cache: listar candidatos, validar inutilidade/derivabilidade, checar stage/dependência de outro agente, preservar em caso de dúvida."
+    - "Debater quais skills vendorizadas em docs/skills entram no fluxo e quais ficam apenas como referência."
     - "pnpm -C apps/web lint"
     - "pnpm -C apps/web build"
     - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
-    - "Contrato frontend deve espelhar Message/ChatThread/ChatTurn sem shape paralelo."
+    - "Contrato frontend deve espelhar WorkflowDefinition/WorkflowStep sem shape paralelo."
   blockers:
-    - "Sem endpoint de envio/streaming em F0; usar read-only thread detail."
+    - "Não compartilhar HEAD/índice com Codex; usar git worktree ou clone separado."
+    - "Cache só pode ser limpo após validação; `.napse/`, lockfiles, `.venv`, `node_modules`, baselines, checkpoints e arquivos stageados não são cache descartável."
+    - "Runner real de workflow e persistência continuam fora de F0; usar read models/mocks tipados."
     - "Notion/Linear sync externo pendente nesta sessão Codex."
+```
+
+## 2026-06-06 — Regra operacional: worktree isolado por agente
+
+### Incidente registrado
+
+- [x] Codex e Claude Code trabalharam na mesma working tree e colidiram no HEAD/índice.
+- [x] Efeitos observados: índice preparado resetado, arquivos frontend sumiram do disco ao trocar HEAD, checkpoint caiu na branch errada.
+- [x] Sem perda durável: trabalho frontend recuperado de `claude/frontend-integrations` (`480fa58`) e `main` corrigido.
+
+### Regra aplicada
+
+- [x] `docs/prompts/NAF_SDK_MASTER_PROMPT.md` atualizado: Codex e Claude não podem operar em paralelo no mesmo checkout/HEAD/índice.
+- [x] `AGENTS.md` e `CLAUDE.md` atualizados com regra curta de worktree isolado por agente.
+- [x] `.napse/context/sources.yaml` atualizado com `isolated_worktree_required_per_agent: true`.
+
+### Procedimento obrigatório daqui em diante
+
+```yaml
+worktree_isolation:
+  required: true
+  applies_to:
+    - "Codex"
+    - "Claude Code"
+  rule: "Cada agente ativo usa git worktree ou clone separado; se isso não existir, um agente pausa antes do outro executar operações git."
+  forbidden_when_shared:
+    - "git switch"
+    - "git checkout"
+    - "git reset"
+    - "git add"
+    - "git commit"
+    - "git merge"
+    - "git push"
+  recommended_setup:
+    - "git worktree add ../naf-codex <branch-codex>"
+    - "git worktree add ../naf-claude <branch-claude>"
+```
+
+### Higiene de cache validada
+
+```yaml
+cache_hygiene:
+  owner: "agente principal/coordenador"
+  automatic_cleanup: false
+  validation_method:
+    - "listar candidatos de cache"
+    - "classificar cada item: derivável/descartável, build/teste, ou continuidade operacional"
+    - "checar git status e índice antes de remover"
+    - "checar se outro agente/worktree depende do item"
+    - "preservar quando houver dúvida"
+    - "registrar decisão no checkpoint quando afetar continuidade"
+  common_candidates:
+    - "__pycache__/"
+    - ".pytest_cache/"
+    - ".ruff_cache/"
+    - ".mypy_cache/"
+    - ".pyright/"
+    - ".next/"
+    - ".turbo/"
+  never_delete:
+    - ".napse/"
+    - "lockfiles"
+    - ".venv/"
+    - "node_modules/"
+    - "checkpoints"
+    - "baselines"
+    - "arquivos stageados"
 ```
 
 ## 2026-06-06 — Claude Code: F0-frontend-integrations concluída (via dynamic workflow)

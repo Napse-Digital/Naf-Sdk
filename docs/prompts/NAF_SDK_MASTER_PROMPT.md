@@ -32,6 +32,8 @@ Quando duas fontes discordam, **a mais alta vence**. Sempre consulte de cima par
 - **Não codar antes da aprovação.** Mudanças em arquivos só após o plano ter sido validado contra esta hierarquia.
 - **Um único escritor por task.** Antes de editar, criar `.napse/locks/<TASK-ID>.lock`. Bloqueia se outro lock ativo.
 - **Uma task por branch/worktree.**
+- **Worktree isolado por agente.** Codex e Claude Code não podem operar em paralelo no mesmo checkout/HEAD/índice. Cada agente ativo deve usar `git worktree` ou clone separado; se isso não existir, um agente precisa pausar antes do outro executar `git switch`, `git checkout`, `git reset`, `git add`, `git commit`, merge ou push.
+- **Higiene de cache validada.** O agente coordenador/principal é responsável por manter caches sob controle, mas só pode limpar informação após validar que ela é inútil para continuidade e derivável de fonte confiável. O método obrigatório é: listar candidatos; classificar cada item como cache derivável, artefato de build/teste ou informação operacional; verificar `git status`/stage; verificar se outro agente/worktree depende dele; registrar a decisão quando afetar continuidade; e só então remover. Exemplos normalmente candidatos: `__pycache__/`, `.pytest_cache/`, `.ruff_cache/`, `.mypy_cache/`, `.pyright/`, `.next/`, `.turbo/`, caches temporários gerados por gates. Nunca limpar `.napse/`, lockfiles, `.venv`, `node_modules`, checkpoints, baselines, arquivos stageados ou materiais de handoff sem auditoria explícita.
 - **Após 3 falhas no mesmo gate, escalar.** Não retentar em loop — investigar causa raiz.
 - **Cache checkpoint obrigatório ao final de toda sessão.** Atualizar no mínimo `.napse/progress.md` e `.napse/context/sources.yaml`; memória e contextos quando houver mudança durável.
 - **Encerramento sempre descreve o próximo agente.** Todo agente que termina uma sessão precisa registrar quem continua, em qual branch, com qual missão, escopo, arquivos/áreas, gates e bloqueios.
@@ -194,6 +196,8 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 
 - **Claude Code** e **Codex** consomem este mesmo prompt (via `AGENTS.md` e `CLAUDE.md`).
 - Antes de editar, ambos adquirem lock em `.napse/locks/<TASK-ID>.lock`.
+- Antes de qualquer operação git que altere HEAD ou índice, ambos verificam se estão em worktree/clone isolado. É proibido compartilhar a mesma working tree entre agentes ativos: troca de branch, reset, stage, commit, merge ou push em uma working tree compartilhada pode apagar arquivos do outro agente ou mover o checkpoint para a branch errada.
+- O agente principal/coordenador executa auditoria de cache de forma recorrente, especialmente antes de passar missão para o par. A limpeza não é automática: ela depende do método de validação de inutilidade acima. Quando houver dúvida se o dado é cache ou continuidade, preservar e registrar para debate.
 - **Contextos separados** para os papéis:
   - **Planner** — propõe plano (lê fontes, escreve `.napse/missions/` e `.napse/tasks/`).
   - **Generator** — implementa código sob o plano aprovado.
@@ -296,6 +300,8 @@ Critério de conclusão:
 - Usar nomes mortos: `ClinicCortex` para plano transversal (use `GovernanceCortex`).
 - Adicionar verticais ao monorepo antes do Gate de CortexOS.
 - Skipping de hooks de pre-commit ou ssh sign.
+- Codex e Claude Code trabalhando ao mesmo tempo no mesmo checkout/HEAD/índice. Use worktree/clone isolado por agente ou pause um agente antes de operações git.
+- Apagar caches operacionais ou dependências como se fossem lixo. `.napse/`, lockfiles, `.venv`, `node_modules`, checkpoints, baselines e arquivos stageados não são cache descartável.
 - Encerrar sessão sem cache checkpoint em `.napse/`.
 - Encerrar sessão sem descrever o próximo agente.
 - Declarar task como concluída sem merge em `main` e push de `main`, salvo bloqueio registrado.

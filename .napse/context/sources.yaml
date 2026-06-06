@@ -191,6 +191,20 @@ operational_rules:
     done_requires_main_push: true
     peer_handoff_output_required: true
     peer_handoff_rule: "Codex gera a próxima missão Claude; Claude gera no próprio output a próxima missão Codex."
+    isolated_worktree_required_per_agent: true
+    isolated_worktree_rule: "Codex e Claude Code não podem trabalhar em paralelo no mesmo checkout/HEAD/índice; usar git worktree ou clone separado por agente, ou pausar um agente antes de operações git."
+    shared_worktree_incident_recorded_at: "2026-06-06"
+    shared_worktree_incident_summary: "Colisão Codex/Claude resetou índice, moveu HEAD e deslocou checkpoint para branch errada; trabalho recuperado, regra de isolamento tornou-se obrigatória."
+    cache_hygiene_requires_validation: true
+    cache_hygiene_rule: "O agente principal só limpa cache após listar candidatos, classificar inutilidade/derivabilidade, checar stage e dependência de outro agente/worktree; em dúvida, preservar e debater."
+    cache_never_delete:
+      - .napse/
+      - lockfiles
+      - .venv/
+      - node_modules/
+      - checkpoints
+      - baselines
+      - staged_files
     next_agent_required_fields:
       - owner
       - branch
@@ -204,6 +218,7 @@ operational_rules:
       - missing_remote
       - push_auth_failed
       - branch_protection
+      - shared_worktree_between_active_agents
     recorded_at: "2026-06-06"
   skill_choreography_ci_gate:
     required: true
@@ -629,7 +644,14 @@ local_reports:
     generated_at: "2026-06-06"
     owner: Codex
     branch: codex/control-plane-chat-contracts
-    status: implementation_gates_passed_pending_merge_push
+    status: merged_to_main_and_pushed
+    merge:
+      target: main
+      status: already_on_main_and_pushed
+      commit: "0099344"
+    push:
+      branch: pass
+      main: pass
     external_sync:
       notion: blocked_tool_unavailable
       linear: blocked_tool_unavailable
@@ -679,14 +701,18 @@ local_reports:
     handoff_to_peer:
       peer: "Claude Code"
       delivered: "Codex adicionou contratos/read models de chat: Message, ChatThread, ChatTurn; REST /v1/chat/*; MCP chat; CLI naf chat."
-      peer_next_mission: F0-frontend-chat-client
+      peer_next_mission: F0-frontend-workflows
       contract_notes:
         - "GET /v1/chat/threads lista threads; GET /v1/chat/threads/{thread_id} retorna thread, messages e turns."
         - "Message.role usa user/agent/system/tool; mock atual já usa user/agent."
         - "Message.metadata.plan carrega o plano exibido pela UI."
+        - "Antes de qualquer trabalho frontend, Claude deve operar em worktree/clone isolado do Codex."
+        - "Antes de implementar /workflows, debater como usar as skills vendorizadas em docs/skills e o método de higiene de cache validada."
       blockers:
         - "Sem envio de mensagem, streaming, LLM real ou persistência real em F0."
         - "Notion/Linear sync externo pendente por ausência de ferramenta callable nesta sessão Codex."
+        - "É proibido continuar em working tree compartilhada com Codex ativo."
+        - "Não limpar caches sem validar inutilidade e dependências de continuidade."
     codex_next_mission:
       owner: Codex
       branch: codex/control-plane-workflow-contracts
@@ -697,8 +723,8 @@ local_reports:
     next_agent:
       owner: "Claude Code"
       branch: main
-      mission: F0-frontend-chat-client
-      scope: "Conectar /chat ou seus mocks tipados ao shape canônico Message/ChatThread/ChatTurn sem shapes paralelos."
+      mission: F0-frontend-workflows
+      scope: "Antes de construir /workflows, alinhar worktree isolado, uso das skills em docs/skills e higiene de cache validada; depois implementar canvas @xyflow/react sobre WorkflowDefinition/WorkflowStep."
   f0_frontend_agenda_delivery:
     completed_at: "2026-06-06"
     owner: "Claude Code"
