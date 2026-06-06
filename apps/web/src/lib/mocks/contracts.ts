@@ -96,3 +96,29 @@ export interface NafEvent {
   correlationId: string | null;
   createdAt: string;
 }
+
+export type WorkflowPattern =
+  | "classify_and_act"
+  | "fanout_and_synthesize"
+  | "adversarial_verification"
+  | "generate_and_filter"
+  | "tournament"
+  | "loop_until_done";
+
+export interface WorkflowDefinition {
+  id: string;
+  name: string;
+  pattern: WorkflowPattern;
+  version: string;
+  steps: WorkflowStep[];
+}
+
+export interface EvalManifest {
+  id: string;
+  agentId: string;
+  status: EvalStatus;
+  casesPath: string;
+  baselinePath: string;
+  thresholds: Record<string, number>;
+  lastRunId: string | null;
+}
