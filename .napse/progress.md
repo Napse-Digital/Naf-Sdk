@@ -945,3 +945,96 @@ next_agent:
   blockers:
     - "Config real de conectores depende de endpoints do Codex; usar mock por enquanto."
 ```
+
+## 2026-06-06 — Codex: F0-control-plane-events-audit em fechamento
+
+### Escopo Codex
+
+- [x] Branch criada: `codex/control-plane-events-audit`.
+- [x] Lock criada: `.napse/locks/F0-control-plane-events-audit.lock`.
+- [x] Lock da missão Codex removida ao final dos gates.
+- [x] Missão local criada: `.napse/missions/F0-control-plane-events-audit.md`.
+- [x] Fontes locais obrigatórias relidas: master prompt, produto, arquitetura e progresso.
+- [x] Notion/Linear checados via tool registry; ferramentas callable não disponíveis nesta sessão.
+
+### Implementado
+
+- [x] Reuso do contrato canônico `Event`/`EventType` em `naf_sdk.contracts`, sem `AuditEvent` paralelo.
+- [x] Catálogo F0 in-memory em `naf_sdk.control_plane.list_control_plane_events(event_type=None, subject_id=None, limit=50)`.
+- [x] Eventos demo determinísticos cobrindo `audit`, `checkpoint`, `eval`, `tool_call` e `workflow`.
+- [x] REST `GET /v1/events`, `operation_id="list_events"`, resposta `{ "events": [Event] }`.
+- [x] Filtros REST: `event_type`, `subject_id`, `limit`.
+- [x] MCP descriptor `napse_list_events`, `operation_id="list_events"`, superfície `interna`.
+- [x] CLI `naf events list` com `--type`, `--subject-id`, `--limit` e banner `NAPSE`.
+- [x] Testes unitários/contract atualizados para catálogo, API, MCP e CLI.
+
+### Gates
+
+- [x] `uv sync --all-packages`: PASS.
+- [x] `uv run ruff format --check .`: PASS.
+- [x] `uv run ruff check .`: PASS após auto-fix de ordenação de import.
+- [x] `uv run pyright`: PASS (0 errors, 0 warnings).
+- [x] `uv run pytest -q`: PASS — 54 tests.
+- [x] `uv run pytest -m contract -q`: PASS — 3 tests.
+- [x] `tools/ci/check_skill_choreography.py`: PASS.
+- [ ] Merge/push: pendente nesta etapa de fechamento.
+
+### Observações de escopo
+
+- [x] Nenhuma alteração frontend feita por Codex nesta missão.
+- [~] Há mudanças não relacionadas em `apps/web` e `infra/deploy/` no worktree; permanecem fora do escopo e não serão commitadas por Codex.
+- [~] Lock `F0-frontend-integrations.lock` pertence a outro writer/frontend e não foi removida por Codex.
+- [~] Persistência real, streaming, SchedulerSkill, auth real e adapters concretos seguem fora de F0.
+
+### Handoff para Claude
+
+```yaml
+handoff_to_peer:
+  peer: "Claude Code"
+  delivered: "Codex expôs o read model canônico de Event/Audit para logs: core list_control_plane_events, REST GET /v1/events, MCP napse_list_events e CLI naf events list."
+  peer_next_mission: "F0-frontend-logs"
+  contract_notes:
+    - "Use Event como shape canônico da futura página /logs; não criar AuditEvent paralelo."
+    - "Endpoint disponível: GET /v1/events?event_type=&subject_id=&limit=."
+    - "MCP interno: napse_list_events, operation_id list_events, superfície interna."
+    - "CLI de inspeção: naf events list --type audit --limit 5."
+  blockers:
+    - "Persistência real de auditoria/log operacional segue fora de F0."
+    - "Notion/Linear não estavam callable nesta sessão Codex; sync externo precisa ser assumido por Claude ou sessão com MCP disponível."
+```
+
+### Próxima missão Codex pendente
+
+```yaml
+codex_next_mission:
+  owner: "Codex"
+  branch: "codex/control-plane-chat-contracts"
+  mission: "F0-control-plane-chat-contracts"
+  scope: "Contratos/read models Message/ChatThread/ChatTurn + endpoints /v1/chat/* com catálogo F0 in-memory para substituir mocks de /chat."
+  blockers:
+    - "Aguardar se Claude devolver outra prioridade explícita no peer handoff."
+```
+
+### Próximo agente obrigatório
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "main"
+  mission: "F0-frontend-logs"
+  scope: "Construir a futura página Logs (/logs) consumindo o shape canônico Event e o endpoint GET /v1/events quando a prioridade frontend chegar nessa tela."
+  files_or_areas:
+    - "apps/web/src/app/(app)/logs"
+    - "apps/web/src/components"
+    - "apps/web/src/lib/mocks"
+    - "apps/api/src/naf_api/routes/contracts.py"
+    - "apps/mcp/src/naf_mcp/tools.py"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+    - "Contrato frontend deve espelhar Event sem criar AuditEvent paralelo."
+  blockers:
+    - "Persistência real de eventos não existe em F0; usar read model in-memory."
+    - "Notion/Linear sync externo pendente nesta sessão Codex."
+```

@@ -547,6 +547,77 @@ local_reports:
       branch: main
       mission: F0-frontend-agenda
       scope: "Construir /agenda consumindo o shape de AgendaEvent; usar FullCalendar já autorizado no lockfile, sem backend real obrigatório."
+  f0_control_plane_events_audit:
+    generated_at: "2026-06-06"
+    owner: Codex
+    branch: codex/control-plane-events-audit
+    status: implementation_gates_passed_pending_merge_push
+    external_sync:
+      notion: blocked_tool_unavailable
+      linear: blocked_tool_unavailable
+      note: "tool_search não expôs ferramentas callable de Notion/Linear nesta sessão; cache local usado como fonte operacional."
+    mission_files:
+      - .napse/missions/F0-control-plane-events-audit.md
+    summary: "Read model canônico de Event/Audit exposto por core, REST, MCP e CLI para futura página /logs, sem persistência real."
+    implementation_refs:
+      - packages/core/src/naf_sdk/control_plane/catalog.py
+      - packages/core/src/naf_sdk/control_plane/__init__.py
+      - apps/api/src/naf_api/routes/contracts.py
+      - apps/mcp/src/naf_mcp/tools.py
+      - packages/cli/src/naf_cli/main.py
+      - tests/unit/test_control_plane_catalog.py
+      - tests/unit/test_api_contract_routes.py
+      - tests/unit/test_mcp_descriptors.py
+      - tests/unit/test_cli.py
+    api_operation_ids_added:
+      - list_events
+    mcp_descriptors_added:
+      - napse_list_events
+    cli_commands_added:
+      - "naf events list"
+    event_categories_seeded:
+      - audit
+      - checkpoint
+      - eval
+      - tool_call
+      - workflow
+    decisions:
+      stack_added: false
+      persistence_added: false
+      frontend_changed_by_codex: false
+      audit_contract: "Reusar Event/EventType; não criar AuditEvent paralelo."
+      mcp_surface: interna
+    gates:
+      uv_sync_all_packages: pass
+      ruff_format_check: pass
+      ruff_check: "pass — após auto-fix de ordenação de import"
+      pyright: "pass — 0 errors"
+      pytest: "pass — 54 tests"
+      contract: "pass — 3 tests"
+      skill_choreography_gate: pass
+    handoff_to_peer:
+      peer: "Claude Code"
+      delivered: "Codex adicionou Event/Audit read model para /logs: core list_control_plane_events, REST GET /v1/events, MCP napse_list_events e CLI naf events list."
+      peer_next_mission: F0-frontend-logs
+      contract_notes:
+        - "Frontend deve consumir Event como shape canônico; sem AuditEvent paralelo."
+        - "GET /v1/events aceita event_type, subject_id e limit."
+        - "napse_list_events é interno por conter auditoria/log operacional."
+      blockers:
+        - "Persistência real de eventos/auditoria fora de F0."
+        - "Notion/Linear sync externo pendente por ausência de ferramenta callable nesta sessão Codex."
+    codex_next_mission:
+      owner: Codex
+      branch: codex/control-plane-chat-contracts
+      mission: F0-control-plane-chat-contracts
+      scope: "Contratos/read models Message/ChatThread/ChatTurn + endpoints /v1/chat/* com catálogo F0 in-memory."
+      blockers:
+        - "Aguardar se Claude devolver outra prioridade explícita no peer handoff."
+    next_agent:
+      owner: "Claude Code"
+      branch: main
+      mission: F0-frontend-logs
+      scope: "Construir futura /logs consumindo Event e GET /v1/events quando a prioridade frontend chegar nessa tela."
   f0_frontend_agenda_delivery:
     completed_at: "2026-06-06"
     owner: "Claude Code"

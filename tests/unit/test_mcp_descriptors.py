@@ -34,6 +34,8 @@ def test_mcp_tools_include_connector_operation():
     assert tools["list_agents"].name == "napse_list_agents"
     assert tools["list_eval_manifests"].surface == "interna"
     assert tools["list_agenda_events"].name == "napse_list_agenda_events"
+    assert tools["list_events"].name == "napse_list_events"
+    assert tools["list_events"].surface == "interna"
 
 
 def test_mcp_connector_test_reports_unknown_connector():

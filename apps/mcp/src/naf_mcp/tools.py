@@ -69,6 +69,20 @@ def list_mcp_tools() -> tuple[McpToolDescriptor, ...]:
             surface="plataforma",
             description="List scheduled agenda events for calendar views.",
         ),
+        McpToolDescriptor(
+            name="napse_list_events",
+            operation_id="list_events",
+            surface="interna",
+            description="List audit and operational events for logs and history views.",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "event_type": {"type": "string"},
+                    "subject_id": {"type": "string"},
+                    "limit": {"type": "integer", "minimum": 1, "maximum": 200},
+                },
+            },
+        ),
     )
 
 

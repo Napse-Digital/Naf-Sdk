@@ -6,13 +6,14 @@ agent orchestration or connector-specific business logic in the API layer.
 
 from __future__ import annotations
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Query
 from naf_connectors import default_connector_registry
-from naf_sdk.contracts import WorkflowPattern
+from naf_sdk.contracts import EventType, WorkflowPattern
 from naf_sdk.control_plane import (
     list_control_plane_agenda_events,
     list_control_plane_agents,
     list_control_plane_eval_manifests,
+    list_control_plane_events,
 )
 from naf_sdk.memory import planned_memory_backends
 
@@ -107,6 +108,27 @@ async def list_agenda_events() -> dict[str, object]:
     }
 
 
+# Endpoint read-only de auditoria/log operacional para CLI, MCP e futura /logs.
+@router.get("/events", operation_id="list_events")
+async def list_events(
+    event_type: EventType | None = None,
+    subject_id: str | None = None,
+    limit: int = Query(default=50, ge=1, le=200),
+) -> dict[str, object]:
+    """List canonical Event records from the F0 control-plane catalog."""
+
+    return {
+        "events": [
+            event.model_dump(mode="json")
+            for event in list_control_plane_events(
+                event_type=event_type,
+                subject_id=subject_id,
+                limit=limit,
+            )
+        ]
+    }
+
+
 API_OPERATION_IDS = (
     "get_framework_status",
     "list_memory_backends",
@@ -115,4 +137,5 @@ API_OPERATION_IDS = (
     "list_agents",
     "list_eval_manifests",
     "list_agenda_events",
+    "list_events",
 )
