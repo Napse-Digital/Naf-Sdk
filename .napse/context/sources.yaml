@@ -551,7 +551,12 @@ local_reports:
     completed_at: "2026-06-06"
     owner: "Claude Code"
     branch: claude/frontend-agenda
-    status: merged_to_main
+    status: merged_to_main_and_pushed
+    git_publication:
+      authorized_by: "humano (confirmou destino Napse-Digital/Naf-Sdk)"
+      main_push: "pass — e5b8fbf..380a6e6"
+      branch_push: "pass — origin/claude/frontend-agenda"
+      note: "Push de main inclui também /dashboard e /agents (antes bloqueados por origin ausente)."
     method: "dynamic-workflow (coordenador Claude + builder subagente + evaluator Claude)"
     summary: "/agenda com FullCalendar (mês/semana/dia), legenda de status, detalhe em Sheet; consome o contrato canônico AgendaEvent."
     files_added:
