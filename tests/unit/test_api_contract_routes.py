@@ -78,3 +78,17 @@ def test_agenda_events_route_lists_calendar_projection():
     events = {event["id"]: event for event in response.json()["events"]}
     assert events["agenda_evt_weekly_finance"]["agent_id"] == "agent_financeiro"
     assert events["agenda_evt_blocked_eval"]["status"] == "blocked"
+
+
+def test_events_route_filters_canonical_audit_events():
+    client = TestClient(create_app())
+
+    response = client.get(
+        "/v1/events",
+        params={"event_type": "tool_call", "subject_id": "tool_notion", "limit": 1},
+    )
+
+    assert response.status_code == HTTP_OK
+    events = response.json()["events"]
+    assert [event["id"] for event in events] == ["evt_tool_call_notion_fetch"]
+    assert events[0]["event_type"] == "tool_call"

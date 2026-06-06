@@ -10,11 +10,12 @@ import argparse
 from collections.abc import Sequence
 
 from naf_connectors import default_connector_registry
-from naf_sdk.contracts import WorkflowPattern
+from naf_sdk.contracts import EventType, WorkflowPattern
 from naf_sdk.control_plane import (
     list_control_plane_agenda_events,
     list_control_plane_agents,
     list_control_plane_eval_manifests,
+    list_control_plane_events,
 )
 from naf_sdk.memory import planned_memory_backends
 
@@ -89,6 +90,22 @@ def _list_agenda(_: argparse.Namespace) -> int:
     return 0
 
 
+# Exibe eventos canônicos de auditoria/log com os mesmos filtros de REST/MCP.
+def _list_events(args: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    event_type = EventType(args.event_type) if args.event_type else None
+    for event in list_control_plane_events(
+        event_type=event_type,
+        subject_id=args.subject_id,
+        limit=args.limit,
+    ):
+        print(
+            f"{event.id}: {event.event_type.value} subject={event.subject_id} "
+            f"{event.created_at.isoformat()} - {event.message}"
+        )
+    return 0
+
+
 def _list_tools(_: argparse.Namespace) -> int:
     print(NAPSE_BANNER)
     registry = default_connector_registry()
@@ -149,6 +166,16 @@ def build_parser() -> argparse.ArgumentParser:
     agenda_subparsers = agenda.add_subparsers(dest="agenda_command", required=True)
     agenda_list = agenda_subparsers.add_parser("list", help="List scheduled agenda events")
     agenda_list.set_defaults(handler=_list_agenda)
+
+    events = subparsers.add_parser("events", help="Inspect audit/event contracts")
+    events_subparsers = events.add_subparsers(dest="events_command", required=True)
+    events_list = events_subparsers.add_parser("list", help="List audit and operational events")
+    events_list.add_argument(
+        "--type", dest="event_type", choices=[kind.value for kind in EventType]
+    )
+    events_list.add_argument("--subject-id")
+    events_list.add_argument("--limit", type=int, default=50)
+    events_list.set_defaults(handler=_list_events)
 
     tools = subparsers.add_parser("tools", help="Inspect connector/tool contracts")
     tools_subparsers = tools.add_subparsers(dest="tools_command", required=True)

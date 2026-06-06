@@ -68,6 +68,19 @@ def test_agenda_list_prints_scheduled_events(capsys):
     assert "Relatório financeiro semanal" in output
 
 
+def test_events_list_prints_and_filters_canonical_events(capsys):
+    exit_code = main(
+        ["events", "list", "--type", "tool_call", "--subject-id", "tool_notion", "--limit", "1"]
+    )
+
+    output = capsys.readouterr().out
+    assert exit_code == 0
+    assert "@@@  NAPSE  @@@" in output
+    assert "evt_tool_call_notion_fetch" in output
+    assert "tool_call" in output
+    assert "evt_checkpoint_progress" not in output
+
+
 def test_gates_lists_ci_contract_gate(capsys):
     exit_code = main(["gates"])
 

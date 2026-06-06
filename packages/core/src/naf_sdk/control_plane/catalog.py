@@ -15,6 +15,8 @@ from naf_sdk.contracts import (
     AgentStatus,
     EvalManifest,
     EvalStatus,
+    Event,
+    EventType,
     ModelSettings,
     WorkflowDefinition,
     WorkflowPattern,
@@ -189,3 +191,74 @@ def list_control_plane_agenda_events() -> tuple[AgendaEvent, ...]:
             metadata={"blocker": "eval_manifest_not_passing", "visibility": "tenant"},
         ),
     )
+
+
+# Eventos F0 de auditoria/log operacional expostos sem persistência real.
+def list_control_plane_events(
+    event_type: EventType | None = None,
+    subject_id: str | None = None,
+    limit: int = 50,
+) -> tuple[Event, ...]:
+    """Return deterministic Event fixtures for logs, CLI and MCP inspection."""
+
+    events = (
+        Event(
+            id="evt_audit_lock_created",
+            event_type=EventType.AUDIT,
+            subject_id="F0-control-plane-events-audit",
+            message="Lock da missão de eventos/auditoria criado.",
+            payload={
+                "actor": "Codex",
+                "surface": "interna",
+                "branch": "codex/control-plane-events-audit",
+            },
+            correlation_id="mission_F0_control_plane_events_audit",
+            created_at=_BASE_TIME - timedelta(days=3, hours=2),
+        ),
+        Event(
+            id="evt_checkpoint_progress",
+            event_type=EventType.CHECKPOINT,
+            subject_id=".napse/progress.md",
+            message="Checkpoint operacional atualizado para continuidade multiagente.",
+            payload={"required": True, "surface": "interna"},
+            correlation_id="mission_F0_control_plane_contracts_agenda",
+            created_at=_BASE_TIME - timedelta(days=2, hours=4),
+        ),
+        Event(
+            id="evt_eval_financeiro_blocked",
+            event_type=EventType.EVAL,
+            subject_id="eval_financeiro",
+            message="Manifesto de eval financeiro permanece bloqueado sem baseline aprovado.",
+            payload={"agent_id": "agent_financeiro", "status": "blocked"},
+            correlation_id="evalrun_financeiro_pending",
+            created_at=_BASE_TIME - timedelta(days=1, hours=6),
+        ),
+        Event(
+            id="evt_tool_call_notion_fetch",
+            event_type=EventType.TOOL_CALL,
+            subject_id="tool_notion",
+            message="Consulta Notion planejada para state-sync sem ferramenta callable.",
+            payload={"surface": "interna", "result": "blocked_unavailable"},
+            correlation_id="state_sync_F0_events_audit",
+            created_at=_BASE_TIME - timedelta(hours=8),
+        ),
+        Event(
+            id="evt_workflow_agenda_handoff",
+            event_type=EventType.WORKFLOW,
+            subject_id="wf_atendimento",
+            message="Workflow de handoff validado entre contratos Codex e frontend Claude.",
+            payload={"status": "succeeded", "consumer": "control_plane"},
+            correlation_id="handoff_frontend_agenda",
+            created_at=_BASE_TIME - timedelta(hours=2),
+        ),
+    )
+    filtered_events = events
+    if event_type is not None:
+        filtered_events = tuple(
+            event for event in filtered_events if event.event_type == event_type
+        )
+    if subject_id is not None:
+        filtered_events = tuple(
+            event for event in filtered_events if event.subject_id == subject_id
+        )
+    return filtered_events[: max(limit, 0)]
