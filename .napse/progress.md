@@ -764,6 +764,21 @@ handoff_to_peer:
     - "Persistência real e SchedulerSkill seguem fora de F0."
 ```
 
+### Git / publicação
+
+- [x] Branch `codex/control-plane-contracts-agenda` mergeada em `main`:
+  `merge: codex control-plane contracts agenda`.
+- [x] `origin` configurado para
+  `https://github.com/Napse-Digital/Naf-Sdk.git`.
+- [x] Push de `main`: PASS.
+- [x] Push de branches por agente/checkpoint:
+  - `codex/control-plane-contracts-agenda`
+  - `codex/backend-cli-mcp-ci-memory`
+  - `codex/agent-completion-rules`
+  - `codex/m0.14-dynamic-workflows-checkpoint`
+  - `claude/frontend-control-plane`
+  - `claude/frontend-agents`
+
 ### Próximo agente obrigatório
 
 ```yaml

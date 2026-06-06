@@ -490,9 +490,21 @@ local_reports:
     generated_at: "2026-06-06"
     owner: Codex
     branch: codex/control-plane-contracts-agenda
-    status: local_gates_passed_ready_for_merge
+    status: merged_to_main_and_pushed
     git_remote:
       origin: "https://github.com/Napse-Digital/Naf-Sdk.git"
+    merge:
+      target: main
+      status: merged_local
+    push:
+      main: pass
+      branches:
+        codex/control-plane-contracts-agenda: pass
+        codex/backend-cli-mcp-ci-memory: pass
+        codex/agent-completion-rules: pass
+        codex/m0.14-dynamic-workflows-checkpoint: pass
+        claude/frontend-control-plane: pass
+        claude/frontend-agents: pass
     summary: "Contratos/read models canônicos para agentes, evals e agenda expostos por core, REST, MCP e CLI; CI agora valida coreografia de skills/checkpoint/handoff."
     implementation_refs:
       - packages/core/src/naf_sdk/control_plane/catalog.py
