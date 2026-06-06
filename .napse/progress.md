@@ -454,7 +454,9 @@ next_agent:
   `18c21af merge: codex agent completion rules`.
 - [x] Mapa canônico atualizado em `.napse/context/repository-map.md` com
   172 arquivos rastreados, incluindo `apps/web`.
-- [x] Lock de fechamento será removida antes do commit final.
+- [x] Locks de fechamento removidas; `.napse/locks` está vazio.
+- [x] Commit de checkpoint local criado:
+  `624e570 chore(framework): checkpoint merged agent branches`.
 
 ### Gates finais em main
 
@@ -482,6 +484,8 @@ next_agent:
 - [ ] `git push -u origin codex/agent-completion-rules`: BLOCKED — remote
   `origin` ausente.
 - [ ] `git push origin main`: BLOCKED — remote `origin` ausente.
+- [x] Tentativas de push repetidas após o checkpoint local confirmaram o mesmo
+  bloqueio: `origin` não existe neste repositório local.
 
 ### Sync externo
 

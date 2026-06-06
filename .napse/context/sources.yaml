@@ -318,6 +318,10 @@ local_reports:
     main_push:
       status: blocked_missing_origin
       command: git push origin main
+      attempted_after_checkpoint: true
+    checkpoint:
+      local_commit: 624e570
+      locks_empty: true
     repository_map:
       path: .napse/context/repository-map.md
       generated_from: git ls-files
