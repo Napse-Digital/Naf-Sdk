@@ -26,7 +26,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Visão geral", href: "/dashboard", icon: LayoutDashboard },
   { label: "Agentes", href: "/agents", icon: Bot },
   { label: "Orquestração", href: "/orchestration", icon: Network, soon: true },
-  { label: "Agenda", href: "/agenda", icon: Calendar, soon: true },
+  { label: "Agenda", href: "/agenda", icon: Calendar },
   { label: "Chat", href: "/chat", icon: MessageSquare, soon: true },
   { label: "Fluxos", href: "/workflows", icon: Workflow, soon: true },
   { label: "Memória", href: "/memory", icon: Sparkles, soon: true },

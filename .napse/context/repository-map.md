@@ -73,6 +73,7 @@
 | `apps/web/public/vercel.svg` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
 | `apps/web/public/window.svg` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
 | `apps/web/README.md` | app:web | Documento ou arquivo de suporte do repositório. | documentação | frontend/control-plane |
+| `apps/web/src/app/(app)/agenda/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/(app)/agents/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/(app)/dashboard/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/(app)/layout.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
@@ -81,6 +82,7 @@
 | `apps/web/src/app/layout.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/login/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/components/agenda/agenda-calendar.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/agents/agent-detail.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/agents/agents-view.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/agents/eval-badge.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
@@ -112,6 +114,7 @@
 | `apps/web/src/components/ui/tabs.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/ui/textarea.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/ui/tooltip.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/lib/mocks/agenda.ts` | app:web | Mock tipado de eventos da Agenda (AgendaEvent canônico). | implementado | frontend/control-plane |
 | `apps/web/src/lib/mocks/agents.ts` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/lib/mocks/contracts.ts` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/lib/mocks/dashboard.ts` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
