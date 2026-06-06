@@ -11,6 +11,11 @@ from collections.abc import Sequence
 
 from naf_connectors import default_connector_registry
 from naf_sdk.contracts import WorkflowPattern
+from naf_sdk.control_plane import (
+    list_control_plane_agenda_events,
+    list_control_plane_agents,
+    list_control_plane_eval_manifests,
+)
 from naf_sdk.memory import planned_memory_backends
 
 NAPSE_BANNER = """@@@@@@@@@@@@@@@@
@@ -54,6 +59,33 @@ def _print_gates(_: argparse.Namespace) -> int:
     )
     for gate in gates:
         print(gate)
+    return 0
+
+
+# Exibe agentes do catálogo core com o estado de eval que bloqueia ativação.
+def _list_agents(_: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    manifests = {manifest.id: manifest for manifest in list_control_plane_eval_manifests()}
+    for agent in list_control_plane_agents():
+        manifest = manifests.get(agent.eval_manifest_id or "")
+        eval_status = manifest.status.value if manifest else "missing_manifest"
+        print(f"{agent.id}: {agent.name} [{agent.status.value}] eval={eval_status}")
+    return 0
+
+
+# Exibe manifestos de eval canônicos para auditoria local via terminal.
+def _list_eval_manifests(_: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    for manifest in list_control_plane_eval_manifests():
+        print(f"{manifest.id}: agent={manifest.agent_id} status={manifest.status.value}")
+    return 0
+
+
+# Exibe eventos de agenda planejados sem implementar scheduler na CLI.
+def _list_agenda(_: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    for event in list_control_plane_agenda_events():
+        print(f"{event.id}: {event.title} [{event.status.value}] {event.starts_at.isoformat()}")
     return 0
 
 
@@ -101,6 +133,23 @@ def build_parser() -> argparse.ArgumentParser:
     visualize = flow_subparsers.add_parser("visualize", help="List supported workflow patterns")
     visualize.set_defaults(handler=_print_flows)
 
+    agents = subparsers.add_parser("agents", help="Inspect agent contracts")
+    agents_subparsers = agents.add_subparsers(dest="agents_command", required=True)
+    agents_list = agents_subparsers.add_parser("list", help="List control-plane agents")
+    agents_list.set_defaults(handler=_list_agents)
+
+    evals = subparsers.add_parser("eval", help="Inspect eval contracts")
+    eval_subparsers = evals.add_subparsers(dest="eval_command", required=True)
+    eval_list = eval_subparsers.add_parser("list", help="List eval manifests")
+    eval_list.set_defaults(handler=_list_eval_manifests)
+    eval_run = eval_subparsers.add_parser("run", help="Reserved eval run command")
+    eval_run.set_defaults(handler=_not_implemented)
+
+    agenda = subparsers.add_parser("agenda", help="Inspect agenda contracts")
+    agenda_subparsers = agenda.add_subparsers(dest="agenda_command", required=True)
+    agenda_list = agenda_subparsers.add_parser("list", help="List scheduled agenda events")
+    agenda_list.set_defaults(handler=_list_agenda)
+
     tools = subparsers.add_parser("tools", help="Inspect connector/tool contracts")
     tools_subparsers = tools.add_subparsers(dest="tools_command", required=True)
     tools_list = tools_subparsers.add_parser("list", help="List connector catalog")
@@ -112,7 +161,7 @@ def build_parser() -> argparse.ArgumentParser:
     gates = subparsers.add_parser("gates", help="List required local/CI gates")
     gates.set_defaults(handler=_print_gates)
 
-    for reserved in ("init", "run", "eval"):
+    for reserved in ("init", "run"):
         command = subparsers.add_parser(reserved, help=f"Reserved {reserved} command")
         command.set_defaults(handler=_not_implemented)
 

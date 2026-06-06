@@ -35,6 +35,7 @@ Quando duas fontes discordam, **a mais alta vence**. Sempre consulte de cima par
 - **Após 3 falhas no mesmo gate, escalar.** Não retentar em loop — investigar causa raiz.
 - **Cache checkpoint obrigatório ao final de toda sessão.** Atualizar no mínimo `.napse/progress.md` e `.napse/context/sources.yaml`; memória e contextos quando houver mudança durável.
 - **Encerramento sempre descreve o próximo agente.** Todo agente que termina uma sessão precisa registrar quem continua, em qual branch, com qual missão, escopo, arquivos/áreas, gates e bloqueios.
+- **Encerramento cruza missões Codex/Claude.** Codex descreve para Claude o que entregou e gera a próxima missão Claude; Claude descreve para Codex o que entregou e gera, no próprio output, a próxima missão Codex.
 - **Done exige merge em `main`.** Uma task só é considerada concluída quando sua branch foi mergeada em `main`, `main` foi pushada, e qualquer falha de merge/push foi registrada com próximo agente responsável.
 - **Eval obrigatório por agente.** Nenhum agente interno ou runtime pode ser ativado ou liberado sem manifesto, casos, baseline e gate de eval aprovados.
 
@@ -202,6 +203,9 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 - Cada task amarra: Linear issue + missão local + branch + commits + gates + artefatos.
 - Antes de declarar `DONE`, o agente mergeia sua branch em `main` e faz push de `main`.
 - Se o merge ou push falhar por conflito, autenticação, remote ausente ou proteção de branch, a sessão termina como **bloqueada**, com causa registrada e próximo agente definido.
+- No output final, cada agente também escreve um bloco para o outro agente:
+  - **Codex → Claude**: resumo das mudanças backend/core/API/CLI/MCP, contratos novos ou alterados, como o frontend deve consumir, blockers e próxima missão Claude.
+  - **Claude → Codex**: resumo das mudanças frontend, mocks/contratos usados, lacunas de backend/API/MCP, blockers e próxima missão Codex.
 
 ## 9. `/state-sync` — política bidirecional
 
@@ -243,6 +247,19 @@ next_agent:
     - "<área ou caminho>"
   required_gates:
     - "<gate obrigatório>"
+  blockers:
+    - "<bloqueio conhecido ou none>"
+```
+
+Além disso, o output final deve conter:
+
+```yaml
+handoff_to_peer:
+  peer: "<Codex|Claude Code>"
+  delivered: "<o que este agente entregou>"
+  peer_next_mission: "<missão que este agente está gerando para o par>"
+  contract_notes:
+    - "<contrato, endpoint, mock ou limitação relevante>"
   blockers:
     - "<bloqueio conhecido ou none>"
 ```

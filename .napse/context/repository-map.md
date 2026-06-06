@@ -1,6 +1,6 @@
 ﻿# NAF SDK — Repository Map
 
-> Mapa canônico local gerado a partir de `git ls-files`. Deve ser atualizado sempre que arquivos forem adicionados, removidos ou tiverem função alterada.
+> Mapa canônico local gerado a partir de arquivos rastreados e novos arquivos planejados para commit. Deve ser atualizado sempre que arquivos forem adicionados, removidos ou tiverem função alterada.
 
 Última atualização: 2026-06-06
 
@@ -14,66 +14,65 @@
 | `.napse/context/architecture.md` | harness/cache | Cache operacional de contexto, fontes e mapa. | documentação | checkpoint/harness |
 | `.napse/context/product.md` | harness/cache | Cache operacional de contexto, fontes e mapa. | documentação | checkpoint/harness |
 | `.napse/context/repository-map.md` | harness/cache | Cache operacional de contexto, fontes e mapa. | documentação | checkpoint/harness |
-| `.napse/context/sources.yaml` | harness/cache | Cache operacional de contexto, fontes e mapa. | documentação | checkpoint/harness |
+| `.napse/context/sources.yaml` | harness/cache | Cache operacional de contexto, fontes e mapa. | configuração/asset | checkpoint/harness |
 | `.napse/decisions/README.md` | harness/cache | Documento ou arquivo de suporte do repositório. | documentação | checkpoint/harness |
-| `.napse/evals/README.md` | harness/cache | Contratos e baselines de eval por agente. | documentação | checkpoint/harness |
-| `.napse/evals/agents/README.md` | harness/cache | Contratos e baselines de eval por agente. | documentação | checkpoint/harness |
 | `.napse/evals/agents/knowledge-management.yaml` | harness/cache | Contratos e baselines de eval por agente. | pendente/bloqueado | checkpoint/harness |
+| `.napse/evals/agents/README.md` | harness/cache | Contratos e baselines de eval por agente. | documentação | checkpoint/harness |
+| `.napse/evals/README.md` | harness/cache | Contratos e baselines de eval por agente. | documentação | checkpoint/harness |
 | `.napse/init.ps1` | harness/cache | Documento ou arquivo de suporte do repositório. | documentação | checkpoint/harness |
 | `.napse/init.sh` | harness/cache | Documento ou arquivo de suporte do repositório. | documentação | checkpoint/harness |
 | `.napse/memory/LEARNINGS.md` | harness/cache | Documento ou arquivo de suporte do repositório. | documentação | checkpoint/harness |
 | `.napse/missions/F0-agent-completion-rules.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
 | `.napse/missions/F0-backend-cli-mcp-ci-memory.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
+| `.napse/missions/F0-control-plane-contracts-agenda.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
 | `.napse/missions/F0-frontend-control-plane.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
-| `.napse/missions/M0-bootstrap.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
 | `.napse/missions/M0.11-linear-reconcile.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
 | `.napse/missions/M0.12-state-sync.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
 | `.napse/missions/M0.13-harness-chavess-evals.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
 | `.napse/missions/M0.14-dynamic-workflows.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
+| `.napse/missions/M0-bootstrap.md` | harness/cache | Missões locais assinadas por agente. | documentação | checkpoint/harness |
 | `.napse/progress.md` | harness/cache | Documento ou arquivo de suporte do repositório. | documentação | checkpoint/harness |
 | `.napse/tasks/NAPSE-30.md` | harness/cache | Documento ou arquivo de suporte do repositório. | documentação | checkpoint/harness |
 | `.napse/tasks/NAPSE-35.md` | harness/cache | Documento ou arquivo de suporte do repositório. | documentação | checkpoint/harness |
 | `.napse/tasks/README.md` | harness/cache | Documento ou arquivo de suporte do repositório. | documentação | checkpoint/harness |
 | `AGENTS.md` | agent-contract | Documento ou arquivo de suporte do repositório. | documentação | base |
-| `CLAUDE.md` | agent-contract | Documento ou arquivo de suporte do repositório. | documentação | base |
-| `README.md` | docs | Documento ou arquivo de suporte do repositório. | documentação | base |
 | `agents/knowledge-management/README.md` | agents | Documento ou arquivo de suporte do repositório. | documentação | base |
-| `apps/api/README.md` | app:api | Servidor backend/API e configuração FastAPI. | documentação | contrato REST |
 | `apps/api/pyproject.toml` | app:api | Configura workspace, pacote ou dependências Python. | configuração/asset | contrato REST |
+| `apps/api/README.md` | app:api | Servidor backend/API e configuração FastAPI. | documentação | contrato REST |
 | `apps/api/src/naf_api/__init__.py` | app:api | Servidor backend/API e configuração FastAPI. | implementado | contrato REST |
 | `apps/api/src/naf_api/app.py` | app:api | Servidor backend/API e configuração FastAPI. | implementado | contrato REST |
 | `apps/api/src/naf_api/config.py` | app:api | Servidor backend/API e configuração FastAPI. | implementado | contrato REST |
 | `apps/api/src/naf_api/routes/__init__.py` | app:api | Adapter REST fino sobre contratos e serviços do core. | implementado | contrato REST |
 | `apps/api/src/naf_api/routes/contracts.py` | app:api | Adapter REST fino sobre contratos e serviços do core. | implementado | contrato REST |
 | `apps/api/src/naf_api/routes/health.py` | app:api | Adapter REST fino sobre contratos e serviços do core. | implementado | contrato REST |
-| `apps/mcp/README.md` | app:mcp | Servidor/descritores MCP derivados dos contratos REST/core. | documentação | contrato MCP |
 | `apps/mcp/pyproject.toml` | app:mcp | Configura workspace, pacote ou dependências Python. | configuração/asset | contrato MCP |
+| `apps/mcp/README.md` | app:mcp | Servidor/descritores MCP derivados dos contratos REST/core. | documentação | contrato MCP |
 | `apps/mcp/src/naf_mcp/__init__.py` | app:mcp | Servidor/descritores MCP derivados dos contratos REST/core. | implementado | contrato MCP |
 | `apps/mcp/src/naf_mcp/server.py` | app:mcp | Servidor/descritores MCP derivados dos contratos REST/core. | implementado | contrato MCP |
 | `apps/mcp/src/naf_mcp/tools.py` | app:mcp | Servidor/descritores MCP derivados dos contratos REST/core. | implementado | contrato MCP |
-| `apps/web/.env.example` | app:web | Configuração e documentação do app web. | configuração/asset | frontend/control-plane |
-| `apps/web/.gitignore` | app:web | Configuração e documentação do app web. | documentação | frontend/control-plane |
-| `apps/web/AGENTS.md` | app:web | Configuração e documentação do app web. | documentação | frontend/control-plane |
-| `apps/web/CLAUDE.md` | app:web | Configuração e documentação do app web. | documentação | frontend/control-plane |
-| `apps/web/DESIGN.md` | app:web | Configuração e documentação do app web. | documentação | frontend/control-plane |
-| `apps/web/README.md` | app:web | Configuração e documentação do app web. | documentação | frontend/control-plane |
-| `apps/web/components.json` | app:web | Configuração e documentação do app web. | configuração/asset | frontend/control-plane |
-| `apps/web/eslint.config.mjs` | app:web | Configuração e documentação do app web. | implementado | frontend/control-plane |
-| `apps/web/next.config.ts` | app:web | Configuração e documentação do app web. | implementado | frontend/control-plane |
+| `apps/web/.env.example` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
+| `apps/web/.gitignore` | app:web | Documento ou arquivo de suporte do repositório. | documentação | frontend/control-plane |
+| `apps/web/AGENTS.md` | app:web | Documento ou arquivo de suporte do repositório. | documentação | frontend/control-plane |
+| `apps/web/CLAUDE.md` | app:web | Documento ou arquivo de suporte do repositório. | documentação | frontend/control-plane |
+| `apps/web/components.json` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
+| `apps/web/DESIGN.md` | app:web | Documento ou arquivo de suporte do repositório. | documentação | frontend/control-plane |
+| `apps/web/eslint.config.mjs` | app:web | Documento ou arquivo de suporte do repositório. | implementado | frontend/control-plane |
+| `apps/web/next.config.ts` | app:web | Documento ou arquivo de suporte do repositório. | implementado | frontend/control-plane |
 | `apps/web/package.json` | app:web | Configura pacote ou dependências do app web. | configuração/asset | frontend/control-plane |
 | `apps/web/pnpm-lock.yaml` | app:web | Configura pacote ou dependências do app web. | configuração/asset | frontend/control-plane |
 | `apps/web/pnpm-workspace.yaml` | app:web | Configura pacote ou dependências do app web. | configuração/asset | frontend/control-plane |
-| `apps/web/postcss.config.mjs` | app:web | Configuração e documentação do app web. | implementado | frontend/control-plane |
-| `apps/web/public/brand/agent-2.png` | app:web | Assets públicos do frontend. | configuração/asset | frontend/control-plane |
-| `apps/web/public/brand/agent-3.png` | app:web | Assets públicos do frontend. | configuração/asset | frontend/control-plane |
-| `apps/web/public/brand/agent.png` | app:web | Assets públicos do frontend. | configuração/asset | frontend/control-plane |
-| `apps/web/public/brand/bg.png` | app:web | Assets públicos do frontend. | configuração/asset | frontend/control-plane |
-| `apps/web/public/brand/logo-lockup.png` | app:web | Assets públicos do frontend. | configuração/asset | frontend/control-plane |
-| `apps/web/public/file.svg` | app:web | Assets públicos do frontend. | configuração/asset | frontend/control-plane |
-| `apps/web/public/globe.svg` | app:web | Assets públicos do frontend. | configuração/asset | frontend/control-plane |
-| `apps/web/public/next.svg` | app:web | Assets públicos do frontend. | configuração/asset | frontend/control-plane |
-| `apps/web/public/vercel.svg` | app:web | Assets públicos do frontend. | configuração/asset | frontend/control-plane |
-| `apps/web/public/window.svg` | app:web | Assets públicos do frontend. | configuração/asset | frontend/control-plane |
+| `apps/web/postcss.config.mjs` | app:web | Documento ou arquivo de suporte do repositório. | implementado | frontend/control-plane |
+| `apps/web/public/brand/agent.png` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
+| `apps/web/public/brand/agent-2.png` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
+| `apps/web/public/brand/agent-3.png` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
+| `apps/web/public/brand/bg.png` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
+| `apps/web/public/brand/logo-lockup.png` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
+| `apps/web/public/file.svg` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
+| `apps/web/public/globe.svg` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
+| `apps/web/public/next.svg` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
+| `apps/web/public/vercel.svg` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
+| `apps/web/public/window.svg` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
+| `apps/web/README.md` | app:web | Documento ou arquivo de suporte do repositório. | documentação | frontend/control-plane |
 | `apps/web/src/app/(app)/agents/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/(app)/dashboard/page.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/app/(app)/layout.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
@@ -113,66 +112,70 @@
 | `apps/web/src/components/ui/tabs.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/ui/textarea.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/components/ui/tooltip.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
-| `apps/web/src/lib/mocks/agents.ts` | app:web | Mock tipado de Agentes (estado de eval derivado dos contratos). | implementado | frontend/control-plane |
-| `apps/web/src/lib/mocks/contracts.ts` | app:web | Espelho TS dos contratos canônicos (naf_sdk.contracts.models); ponte de dados do frontend. | implementado | frontend/control-plane |
-| `apps/web/src/lib/mocks/dashboard.ts` | app:web | Dados mockados da Visão geral, tipados sobre os contratos. | implementado | frontend/control-plane |
-| `apps/web/src/lib/nav.tsx` | app:web | Configuração de navegação do control plane (sidebar/topbar). | implementado | frontend/control-plane |
+| `apps/web/src/lib/mocks/agents.ts` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/lib/mocks/contracts.ts` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/lib/mocks/dashboard.ts` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
+| `apps/web/src/lib/nav.tsx` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
 | `apps/web/src/lib/utils.ts` | app:web | Interface visual Napse/control plane, sem lógica central do framework. | implementado | frontend/control-plane |
-| `apps/web/tsconfig.json` | app:web | Configuração e documentação do app web. | configuração/asset | frontend/control-plane |
-| `apps/worker/README.md` | app:worker | Entrada de worker/runtime assíncrono. | documentação | base |
+| `apps/web/tsconfig.json` | app:web | Documento ou arquivo de suporte do repositório. | configuração/asset | frontend/control-plane |
 | `apps/worker/pyproject.toml` | app:worker | Configura workspace, pacote ou dependências Python. | configuração/asset | base |
-| `apps/worker/src/naf_worker/__init__.py` | app:worker | Entrada de worker/runtime assíncrono. | implementado | base |
-| `docs/adr/README.md` | docs | Decisões arquiteturais versionadas. | documentação | base |
-| `docs/architecture/README.md` | docs | Documentação técnica e relatórios de arquitetura. | documentação | base |
-| `docs/architecture/control-planes-report.md` | docs | Documentação técnica e relatórios de arquitetura. | documentação | base |
-| `docs/architecture/harness-chavess-audit.md` | docs | Documentação técnica e relatórios de arquitetura. | documentação | base |
-| `docs/architecture/naf-cli-control-plane.md` | docs | Documentação técnica e relatórios de arquitetura. | documentação | base |
-| `docs/architecture/naf-frontend-control-plane.md` | docs | Documentação técnica e relatórios de arquitetura. | documentação | base |
+| `apps/worker/README.md` | app:worker | Documento ou arquivo de suporte do repositório. | documentação | base |
+| `apps/worker/src/naf_worker/__init__.py` | app:worker | Documento ou arquivo de suporte do repositório. | implementado | base |
+| `CLAUDE.md` | agent-contract | Documento ou arquivo de suporte do repositório. | documentação | base |
+| `docs/adr/README.md` | docs | Documento ou arquivo de suporte do repositório. | documentação | base |
+| `docs/architecture/control-planes-report.md` | docs | Documento ou arquivo de suporte do repositório. | documentação | base |
+| `docs/architecture/harness-chavess-audit.md` | docs | Documento ou arquivo de suporte do repositório. | documentação | base |
+| `docs/architecture/naf-cli-control-plane.md` | docs | Documento ou arquivo de suporte do repositório. | documentação | base |
+| `docs/architecture/naf-frontend-control-plane.md` | docs | Documento ou arquivo de suporte do repositório. | documentação | base |
+| `docs/architecture/README.md` | docs | Documento ou arquivo de suporte do repositório. | documentação | base |
 | `docs/prompts/NAF_SDK_MASTER_PROMPT.md` | docs | Prompt canônico e regras operacionais dos agentes. | documentação | base |
 | `docs/runbooks/README.md` | docs | Documento ou arquivo de suporte do repositório. | documentação | base |
 | `infra/ci/README.md` | infra | Documento ou arquivo de suporte do repositório. | documentação | base |
 | `infra/compose/.env.example` | infra | Infraestrutura, imagem, compose ou migração. | configuração/asset | base |
-| `infra/compose/README.md` | infra | Infraestrutura, imagem, compose ou migração. | documentação | base |
 | `infra/compose/docker-compose.override.yml` | infra | Infraestrutura, imagem, compose ou migração. | configuração/asset | base |
 | `infra/compose/docker-compose.yml` | infra | Infraestrutura, imagem, compose ou migração. | configuração/asset | base |
 | `infra/compose/init-db/01-create-langfuse-db.sql` | infra | Infraestrutura, imagem, compose ou migração. | configuração/asset | base |
+| `infra/compose/README.md` | infra | Infraestrutura, imagem, compose ou migração. | documentação | base |
 | `infra/docker/Dockerfile.naf-api` | infra | Infraestrutura, imagem, compose ou migração. | documentação | base |
 | `infra/docker/Dockerfile.naf-worker` | infra | Infraestrutura, imagem, compose ou migração. | documentação | base |
 | `infra/docker/README.md` | infra | Documento ou arquivo de suporte do repositório. | documentação | base |
-| `infra/migrations/README.md` | infra | Infraestrutura, imagem, compose ou migração. | documentação | base |
 | `infra/migrations/alembic.ini` | infra | Infraestrutura, imagem, compose ou migração. | configuração/asset | base |
 | `infra/migrations/env.py` | infra | Infraestrutura, imagem, compose ou migração. | implementado | base |
+| `infra/migrations/README.md` | infra | Infraestrutura, imagem, compose ou migração. | documentação | base |
 | `infra/migrations/script.py.mako` | infra | Infraestrutura, imagem, compose ou migração. | documentação | base |
 | `infra/migrations/versions/0001_initial.py` | infra | Infraestrutura, imagem, compose ou migração. | implementado | base |
-| `packages/cli/README.md` | package:cli | CLI dev/local/CI sobre o mesmo core. | documentação | CLI NAF/NAPSE |
 | `packages/cli/pyproject.toml` | package:cli | Configura workspace, pacote ou dependências Python. | configuração/asset | CLI NAF/NAPSE |
+| `packages/cli/README.md` | package:cli | CLI dev/local/CI sobre o mesmo core. | documentação | CLI NAF/NAPSE |
 | `packages/cli/src/naf_cli/__init__.py` | package:cli | CLI dev/local/CI sobre o mesmo core. | implementado | CLI NAF/NAPSE |
 | `packages/cli/src/naf_cli/__main__.py` | package:cli | CLI dev/local/CI sobre o mesmo core. | implementado | CLI NAF/NAPSE |
 | `packages/cli/src/naf_cli/main.py` | package:cli | CLI dev/local/CI sobre o mesmo core. | implementado | CLI NAF/NAPSE |
-| `packages/connectors/README.md` | package:connectors | Registry e adapters genéricos de conectores/tools. | documentação | tools/connectors |
-| `packages/connectors/pyproject.toml` | package:connectors | Configura workspace, pacote ou dependências Python. | configuração/asset | tools/connectors |
-| `packages/connectors/src/naf_connectors/__init__.py` | package:connectors | Registry e adapters genéricos de conectores/tools. | implementado | tools/connectors |
-| `packages/connectors/src/naf_connectors/registry.py` | package:connectors | Registry e adapters genéricos de conectores/tools. | implementado | tools/connectors |
-| `packages/core/README.md` | package:core | Core do framework: contratos, runtime e serviços. | documentação | core/runtime |
+| `packages/connectors/pyproject.toml` | package:connectors | Configura workspace, pacote ou dependências Python. | configuração/asset | base |
+| `packages/connectors/README.md` | package:connectors | Documento ou arquivo de suporte do repositório. | documentação | base |
+| `packages/connectors/src/naf_connectors/__init__.py` | package:connectors | Documento ou arquivo de suporte do repositório. | implementado | base |
+| `packages/connectors/src/naf_connectors/registry.py` | package:connectors | Documento ou arquivo de suporte do repositório. | implementado | base |
 | `packages/core/pyproject.toml` | package:core | Configura workspace, pacote ou dependências Python. | configuração/asset | core/runtime |
+| `packages/core/README.md` | package:core | Core do framework: contratos, runtime e serviços. | documentação | core/runtime |
 | `packages/core/src/naf_sdk/__init__.py` | package:core | Core do framework: contratos, runtime e serviços. | implementado | core/runtime |
 | `packages/core/src/naf_sdk/contracts/__init__.py` | package:core | Contratos canônicos compartilhados por API, MCP, CLI e frontend. | implementado | core/runtime |
 | `packages/core/src/naf_sdk/contracts/models.py` | package:core | Contratos canônicos compartilhados por API, MCP, CLI e frontend. | implementado | core/runtime |
+| `packages/core/src/naf_sdk/control_plane/__init__.py` | package:core | Read models F0 para control planes de agentes, evals e agenda. | implementado | core/runtime |
+| `packages/core/src/naf_sdk/control_plane/catalog.py` | package:core | Read models F0 para control planes de agentes, evals e agenda. | implementado | core/runtime |
 | `packages/core/src/naf_sdk/memory/__init__.py` | package:core | Interfaces e serviços de memória para Postgres, Redis, Qdrant e Neo4j. | implementado | core/runtime |
 | `packages/core/src/naf_sdk/memory/services.py` | package:core | Interfaces e serviços de memória para Postgres, Redis, Qdrant e Neo4j. | implementado | core/runtime |
-| `packages/core/src/naf_sdk/observability/__init__.py` | package:core | Abstrações de tracing/observabilidade vendor-neutral. | implementado | core/runtime |
-| `packages/core/src/naf_sdk/observability/trace.py` | package:core | Abstrações de tracing/observabilidade vendor-neutral. | implementado | core/runtime |
+| `packages/core/src/naf_sdk/observability/__init__.py` | package:core | Core do framework: contratos, runtime e serviços. | implementado | core/runtime |
+| `packages/core/src/naf_sdk/observability/trace.py` | package:core | Core do framework: contratos, runtime e serviços. | implementado | core/runtime |
 | `packages/core/src/naf_sdk/runtime/__init__.py` | package:core | Runtime LangGraph e padrões de workflow. | implementado | core/runtime |
 | `packages/core/src/naf_sdk/runtime/graph.py` | package:core | Runtime LangGraph e padrões de workflow. | implementado | core/runtime |
 | `packages/core/src/naf_sdk/runtime/patterns.py` | package:core | Runtime LangGraph e padrões de workflow. | implementado | core/runtime |
-| `packages/napse-core/README.md` | package:napse-core | Harness, papéis, missões e regras build-time. | documentação | base |
 | `packages/napse-core/pyproject.toml` | package:napse-core | Configura workspace, pacote ou dependências Python. | configuração/asset | base |
-| `packages/napse-core/src/napse_core/__init__.py` | package:napse-core | Harness, papéis, missões e regras build-time. | implementado | base |
-| `packages/napse-core/src/napse_core/roles.py` | package:napse-core | Harness, papéis, missões e regras build-time. | implementado | base |
-| `packages/shared/README.md` | package:shared | Utilitários compartilhados sem regra central. | documentação | base |
+| `packages/napse-core/README.md` | package:napse-core | Documento ou arquivo de suporte do repositório. | documentação | base |
+| `packages/napse-core/src/napse_core/__init__.py` | package:napse-core | Documento ou arquivo de suporte do repositório. | implementado | base |
+| `packages/napse-core/src/napse_core/roles.py` | package:napse-core | Documento ou arquivo de suporte do repositório. | implementado | base |
 | `packages/shared/pyproject.toml` | package:shared | Configura workspace, pacote ou dependências Python. | configuração/asset | base |
-| `packages/shared/src/naf_shared/__init__.py` | package:shared | Utilitários compartilhados sem regra central. | implementado | base |
+| `packages/shared/README.md` | package:shared | Documento ou arquivo de suporte do repositório. | documentação | base |
+| `packages/shared/src/naf_shared/__init__.py` | package:shared | Documento ou arquivo de suporte do repositório. | implementado | base |
 | `pyproject.toml` | repo-config | Configura workspace, pacote ou dependências Python. | configuração/asset | base |
+| `README.md` | docs | Documento ou arquivo de suporte do repositório. | documentação | base |
 | `tests/contract/README.md` | tests | Garante contratos compartilhados entre REST, MCP, CLI e core. | documentação | gates |
 | `tests/contract/test_public_contracts.py` | tests | Garante contratos compartilhados entre REST, MCP, CLI e core. | implementado | gates |
 | `tests/e2e/README.md` | tests | Documento ou arquivo de suporte do repositório. | documentação | gates |
@@ -191,4 +194,5 @@
 | `tests/unit/test_naf_sdk.py` | tests | Testes unitários do bootstrap e runtime. | implementado | gates |
 | `tests/unit/test_napse_core_roles.py` | tests | Testes unitários do bootstrap e runtime. | implementado | gates |
 | `tests/unit/test_runtime_patterns.py` | tests | Testes unitários do bootstrap e runtime. | implementado | gates |
+| `tools/ci/check_skill_choreography.py` | ci | Gate CI que aplica coreografia de skills, checkpoint e handoff no fluxo git. | implementado | CI/CD |
 | `uv.lock` | repo-config | Documento ou arquivo de suporte do repositório. | configuração/asset | base |

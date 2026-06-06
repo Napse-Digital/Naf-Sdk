@@ -2,6 +2,12 @@ schema: napse-sources/v0
 last_read_at: "2026-06-06"
 last_write_at: "2026-06-06"
 
+git:
+  origin:
+    url: "https://github.com/Napse-Digital/Naf-Sdk.git"
+    configured_at: "2026-06-06"
+    configured_by: Codex
+
 notion:
   workspace_url: https://app.notion.com/
   pages:
@@ -183,6 +189,8 @@ operational_rules:
     next_agent_required: true
     done_requires_main_merge: true
     done_requires_main_push: true
+    peer_handoff_output_required: true
+    peer_handoff_rule: "Codex gera a próxima missão Claude; Claude gera no próprio output a próxima missão Codex."
     next_agent_required_fields:
       - owner
       - branch
@@ -197,6 +205,15 @@ operational_rules:
       - push_auth_failed
       - branch_protection
     recorded_at: "2026-06-06"
+  skill_choreography_ci_gate:
+    required: true
+    script: tools/ci/check_skill_choreography.py
+    workflow: .github/workflows/ci.yml
+    checks:
+      - master_prompt_skill_markers
+      - next_agent_checkpoint
+      - peer_handoff_output_contract
+      - progress_and_sources_updated_when_repo_changes
 
 upstream_refs:
   langfuse_compose:
@@ -469,16 +486,65 @@ local_reports:
       branch: main
       mission: F0-frontend-agenda
       scope: "Página Agenda (/agenda) com FullCalendar (month/week/day) e eventos mock tipados."
+  f0_control_plane_contracts_agenda:
+    generated_at: "2026-06-06"
+    owner: Codex
+    branch: codex/control-plane-contracts-agenda
+    status: local_gates_passed_ready_for_merge
+    git_remote:
+      origin: "https://github.com/Napse-Digital/Naf-Sdk.git"
+    summary: "Contratos/read models canônicos para agentes, evals e agenda expostos por core, REST, MCP e CLI; CI agora valida coreografia de skills/checkpoint/handoff."
+    implementation_refs:
+      - packages/core/src/naf_sdk/control_plane/catalog.py
+      - apps/api/src/naf_api/routes/contracts.py
+      - apps/mcp/src/naf_mcp/tools.py
+      - packages/cli/src/naf_cli/main.py
+      - tools/ci/check_skill_choreography.py
+    api_operation_ids_added:
+      - list_agents
+      - list_eval_manifests
+      - list_agenda_events
+    cli_commands_added:
+      - "naf agents list"
+      - "naf eval list"
+      - "naf agenda list"
+    gates:
+      ruff_format_check: pass
+      ruff_check: pass
+      pyright: pass
+      pytest: "pass — 50 tests"
+      contract: "pass — 3 tests"
+      yaml_parse: pass
+      git_diff_check: pass
+      skill_choreography_gate: pass
+    repository_map:
+      path: .napse/context/repository-map.md
+      tracked_entries: 190
+    handoff_to_peer:
+      peer: "Claude Code"
+      delivered: "Codex adicionou endpoints/read models para /agents e /agenda, com AgendaEvent canônico e catálogo F0 in-memory."
+      peer_next_mission: F0-frontend-agenda
+      contract_notes:
+        - "Frontend pode continuar usando mocks, mas o shape canônico já existe em /v1/agenda/events."
+        - "MCP expõe napse_list_agenda_events alinhado ao operation_id list_agenda_events."
+        - "CLI expõe naf agenda list para inspeção local."
+      blockers:
+        - "Persistência real de agenda/scheduler continua fora de F0; não implementar SchedulerSkill ainda."
+    next_agent:
+      owner: "Claude Code"
+      branch: main
+      mission: F0-frontend-agenda
+      scope: "Construir /agenda consumindo o shape de AgendaEvent; usar FullCalendar já autorizado no lockfile, sem backend real obrigatório."
   handoff:
     latest:
       created_at: "2026-06-06"
       target: "Claude Code"
-      path: "C:/Users/USURIO~2/AppData/Local/Temp/naf-sdk-next-agent-f0-frontend-dashboard.md"
+      path: "C:/Users/USURIO~2/AppData/Local/Temp/naf-sdk-next-agent-f0-frontend-agenda.md"
       status: prepared
       focus:
-        - "Construir `/dashboard` com app shell seguindo apps/web/DESIGN.md."
+        - "Construir `/agenda` com FullCalendar usando o shape canônico AgendaEvent."
         - "Manter frontend como linguagem de produto Napse, sem copy visível `NAF SDK`."
-        - "Não tocar backend/API/CLI/MCP/core sem replanejamento explícito."
+        - "Não implementar SchedulerSkill, persistência ou auth real nesta página."
         - "Rodar lint/build/frontend name gate e atualizar cache/checkpoint ao final."
   control_planes:
     consolidated: docs/architecture/control-planes-report.md

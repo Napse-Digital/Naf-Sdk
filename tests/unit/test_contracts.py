@@ -4,8 +4,12 @@ Responsibility: verify API, MCP, CLI and frontend-facing schemas are strict and
 stable enough to be shared across surfaces.
 """
 
+from datetime import UTC, datetime
+
 import pytest
 from naf_sdk.contracts import (
+    AgendaEvent,
+    AgendaEventStatus,
     AgentSpec,
     AgentStatus,
     EvalManifest,
@@ -94,6 +98,22 @@ def test_connector_memory_event_and_eval_contracts_are_explicit():
     assert memory.scope == MemoryScope.TENANT
     assert event.event_type == EventType.CHECKPOINT
     assert eval_manifest.thresholds["accuracy"] == MIN_ACCURACY
+
+
+def test_agenda_event_contract_supports_calendar_projection():
+    event = AgendaEvent(
+        id="agenda_1",
+        title="Relatório semanal",
+        status=AgendaEventStatus.SCHEDULED,
+        starts_at=datetime(2026, 6, 8, 9, 0, tzinfo=UTC),
+        ends_at=datetime(2026, 6, 8, 10, 0, tzinfo=UTC),
+        agent_id="agent_financeiro",
+        workflow_id="wf_financeiro",
+        metadata={"visibility": "tenant"},
+    )
+
+    assert event.status == AgendaEventStatus.SCHEDULED
+    assert event.metadata["visibility"] == "tenant"
 
 
 def test_contracts_forbid_unknown_fields():

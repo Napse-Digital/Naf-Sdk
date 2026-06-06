@@ -18,6 +18,7 @@
 - **Eval obrigatório por agente.** Sem manifesto, casos, baseline e PASS, não ativar/liberar agente.
 - **Fim de sessão exige checkpoint** em `.napse/progress.md` e `.napse/context/sources.yaml`.
 - **Fim de sessão descreve o próximo agente** com owner, branch, missão, escopo, áreas, gates e bloqueios.
+- **Fim de sessão cruza Codex/Claude**: escreva o que entregou para o par e gere a próxima missão dele; espere o output do par trazer a sua próxima missão.
 - **Done exige merge em `main` e push de `main`**; se falhar, registrar bloqueio e próximo agente.
 
 ## Stack & fronteiras

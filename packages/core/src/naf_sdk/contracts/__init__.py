@@ -1,6 +1,8 @@
 """Public contract models shared by REST, MCP, CLI and frontend surfaces."""
 
 from naf_sdk.contracts.models import (
+    AgendaEvent,
+    AgendaEventStatus,
     AgentSpec,
     AgentStatus,
     EvalManifest,
@@ -21,6 +23,8 @@ from naf_sdk.contracts.models import (
 )
 
 __all__ = [
+    "AgendaEvent",
+    "AgendaEventStatus",
     "AgentSpec",
     "AgentStatus",
     "EvalManifest",

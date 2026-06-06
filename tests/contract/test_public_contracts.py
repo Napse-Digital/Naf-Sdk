@@ -10,6 +10,7 @@ import pytest
 from naf_api.routes.contracts import API_OPERATION_IDS
 from naf_sdk import contracts
 from naf_sdk.contracts import (
+    AgendaEvent,
     AgentSpec,
     EvalManifest,
     Event,
@@ -27,6 +28,7 @@ def test_public_contracts_have_stable_schema_titles_for_surfaces():
         model.__name__: model.model_json_schema()["title"]
         for model in (
             AgentSpec,
+            AgendaEvent,
             WorkflowDefinition,
             WorkflowRun,
             ToolConnector,
@@ -38,6 +40,7 @@ def test_public_contracts_have_stable_schema_titles_for_surfaces():
 
     assert schemas == {
         "AgentSpec": "AgentSpec",
+        "AgendaEvent": "AgendaEvent",
         "WorkflowDefinition": "WorkflowDefinition",
         "WorkflowRun": "WorkflowRun",
         "ToolConnector": "ToolConnector",
