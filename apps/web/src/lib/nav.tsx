@@ -30,7 +30,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Chat", href: "/chat", icon: MessageSquare },
   { label: "Fluxos", href: "/workflows", icon: Workflow, soon: true },
   { label: "Memória", href: "/memory", icon: Sparkles, soon: true },
-  { label: "Integrações", href: "/integrations", icon: Plug, soon: true },
+  { label: "Integrações", href: "/integrations", icon: Plug },
   { label: "Logs", href: "/logs", icon: ScrollText, soon: true },
   { label: "Configurações", href: "/settings", icon: Settings, soon: true },
 ];
