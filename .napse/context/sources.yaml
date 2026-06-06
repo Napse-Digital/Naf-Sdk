@@ -551,7 +551,14 @@ local_reports:
     generated_at: "2026-06-06"
     owner: Codex
     branch: codex/control-plane-events-audit
-    status: implementation_gates_passed_pending_merge_push
+    status: merged_to_main_and_pushed
+    merge:
+      target: main
+      status: merged_and_pushed
+      merge_commit: dc9d660
+    push:
+      branch: pass
+      main: pass
     external_sync:
       notion: blocked_tool_unavailable
       linear: blocked_tool_unavailable

@@ -946,7 +946,7 @@ next_agent:
     - "Config real de conectores depende de endpoints do Codex; usar mock por enquanto."
 ```
 
-## 2026-06-06 — Codex: F0-control-plane-events-audit em fechamento
+## 2026-06-06 — Codex: F0-control-plane-events-audit concluída
 
 ### Escopo Codex
 
@@ -977,7 +977,9 @@ next_agent:
 - [x] `uv run pytest -q`: PASS — 54 tests.
 - [x] `uv run pytest -m contract -q`: PASS — 3 tests.
 - [x] `tools/ci/check_skill_choreography.py`: PASS.
-- [ ] Merge/push: pendente nesta etapa de fechamento.
+- [x] Merge `codex/control-plane-events-audit` → `main`: PASS (`dc9d660`).
+- [x] Push `codex/control-plane-events-audit`: PASS.
+- [x] Push `main`: PASS (`c8c6b74..dc9d660`).
 
 ### Observações de escopo
 
