@@ -328,6 +328,51 @@ ingeridos sem o worker.
 - Página NOF está vazia — precisa ser preenchida antes da Missão F8 (Agente de Gestão do Conhecimento).
 - Implementar o adapter Chavess → Napse Core em NAPSE-30.
 
+## 2026-06-06 — F0 regra: próximo agente + merge obrigatório em main
+
+### Regra documentada
+
+- [x] Todo agente que encerra trabalho precisa registrar `next_agent` com:
+  owner, branch, missão, escopo, arquivos/áreas, gates e bloqueios.
+- [x] `DONE` passa a exigir branch mergeada em `main` e push de `main`.
+- [x] Falha de merge/push por conflito, autenticação, remote ausente ou proteção
+  de branch encerra a sessão como **bloqueada**, com próximo agente definido.
+
+### Aplicação ao fluxo atual
+
+- [x] Baseline frontend Claude commitado em `claude/frontend-control-plane`:
+  `1c5c146 feat(frontend): add Napse landing baseline`.
+- [x] Frontend gates antes do commit:
+  - `pnpm -C apps/web lint`: PASS.
+  - `pnpm -C apps/web build`: PASS.
+  - `rg "NAF SDK" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md`: PASS (sem matches).
+- [x] Branch de regra criada: `codex/agent-completion-rules`.
+- [x] Lock criada: `.napse/locks/F0-agent-completion-rules.lock`.
+- [ ] Push de `claude/frontend-control-plane`: BLOCKED — remote `origin` ausente.
+- [ ] Push de `codex/backend-cli-mcp-ci-memory`: BLOCKED — remote `origin` ausente.
+
+### Próximo agente
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "branch derivada de main após merge local"
+  mission: "F0-frontend-control-plane"
+  scope: "Continuar o control plane visual com dashboards internos, canvas e integração aos contratos apps/api/apps/mcp."
+  files_or_areas:
+    - "apps/web"
+    - "apps/api/src/naf_api/routes/contracts.py"
+    - "apps/mcp/src/naf_mcp/tools.py"
+    - ".napse/context/repository-map.md"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg para impedir nomenclatura interna visível"
+  blockers:
+    - "Configurar remote git origin para permitir push de branches e main."
+    - "Sincronizar Notion/Linear quando MCPs estiverem disponíveis."
+```
+
 ## 2026-06-05 — F0: Backend/CLI/MCP/CI/memória + coordenação Claude
 
 ### Coordenação multiagente

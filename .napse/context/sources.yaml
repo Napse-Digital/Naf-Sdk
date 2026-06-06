@@ -172,6 +172,24 @@ operational_rules:
       - model
       - memory
       - workflow
+  agent_completion:
+    next_agent_required: true
+    done_requires_main_merge: true
+    done_requires_main_push: true
+    next_agent_required_fields:
+      - owner
+      - branch
+      - mission
+      - scope
+      - files_or_areas
+      - required_gates
+      - blockers
+    blocked_if:
+      - merge_conflict
+      - missing_remote
+      - push_auth_failed
+      - branch_protection
+    recorded_at: "2026-06-06"
 
 upstream_refs:
   langfuse_compose:
@@ -263,6 +281,46 @@ local_reports:
       coverage: "pass — 96.05%"
       yaml_parse: pass
       git_diff_check: pass
+  f0_agent_completion_rules:
+    generated_at: "2026-06-06"
+    status: in_progress_local_push_blocked_missing_remote
+    owner: Codex
+    branch: codex/agent-completion-rules
+    baseline_frontend:
+      branch: claude/frontend-control-plane
+      commit: 1c5c146
+      gates:
+        lint: pass
+        build: pass
+        internal_name_visible_check: pass
+      push_status: blocked_missing_origin
+    backend_branch:
+      branch: codex/backend-cli-mcp-ci-memory
+      commit: ba6fd7c
+      push_status: blocked_missing_origin
+    rule_refs:
+      - docs/prompts/NAF_SDK_MASTER_PROMPT.md
+      - AGENTS.md
+      - CLAUDE.md
+      - .napse/context/product.md
+      - .napse/context/architecture.md
+    next_agent:
+      owner: Claude Code
+      branch: "branch derivada de main após merge local"
+      mission: F0-frontend-control-plane
+      scope: "Continuar o control plane visual com dashboards internos, canvas e integração aos contratos apps/api/apps/mcp."
+      files_or_areas:
+        - apps/web
+        - apps/api/src/naf_api/routes/contracts.py
+        - apps/mcp/src/naf_mcp/tools.py
+        - .napse/context/repository-map.md
+      required_gates:
+        - "pnpm -C apps/web lint"
+        - "pnpm -C apps/web build"
+        - "rg para impedir nomenclatura interna visível"
+      blockers:
+        - "Configurar remote git origin para permitir push de branches e main."
+        - "Sincronizar Notion/Linear quando MCPs estiverem disponíveis."
   handoff:
     latest:
       created_at: "2026-06-05"
