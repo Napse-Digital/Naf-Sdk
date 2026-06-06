@@ -80,6 +80,7 @@ logs/
 
 # --- node (apenas se algum app frontend entrar) ---
 node_modules/
+.next/
 
 # --- Claude Code local overrides ---
 .claude/settings.local.json
@@ -88,3 +89,5 @@ node_modules/
 # --- napse contrato: locks e caches efêmeros ---
 .napse/locks/
 .napse/cache/
+
+.temp/
