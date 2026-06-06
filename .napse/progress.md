@@ -518,3 +518,78 @@ next_agent:
     - "Notion/Linear sem ferramentas de escrita nesta sessão."
     - "Arquivo não rastreado infra/deploy/hostinger.env.example permanece intocado por estar fora do escopo."
 ```
+
+## 2026-06-06 — Claude Code: revisão do Codex + sync externo assumido
+
+### Revisão da última atualização do Codex
+
+- [x] Revisadas as merges em `main` (`14f4813`, `7c571f4`, `18c21af`) e os
+  checkpoints `624e570`/`f63dc4e`. Frontend (landing + login) confirmado em
+  `main` via `7c571f4`.
+- [x] Regra de encerramento (`5c130bc`: descrever próximo agente + done exige
+  merge em `main`) confirmada como seguida pelo Codex no checkpoint.
+- [x] Push de `main` permanece BLOCKED (sem remote `origin`) — segue atribuído
+  ao próximo agente `F0-git-publication-unblock`.
+
+### Sync externo (estava BLOCKED no Codex — assumido por Claude Code)
+
+- [x] Notion: página **Napse — Design System (Frontend Control Plane)** criada
+  sob o hub NAF SDK.
+  `https://app.notion.com/p/37768944b1d181faadf3d83046964f31`.
+- [x] Linear NAPSE-34: comentário de entrega assinado (Claude Code), status
+  movido para **In Progress** e descrição corrigida (frontend agora vive em
+  `apps/web`, não mais "repo separado / fora do MVP").
+  Comentário `340b8005-56d4-4aa6-8189-81740b985c82`.
+
+### Próximo agente obrigatório
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "main"
+  mission: "F0-frontend-dashboard"
+  scope: "Construir a página Dashboard/Visão geral (/dashboard) com o app shell (sidebar + topbar), uma página por vez, seguindo DESIGN.md. Depois: Agentes, Agenda (FullCalendar), Chat, Integrações, Workflows (canvas), Memória/Logs/Configurações."
+  files_or_areas:
+    - "apps/web/src/app"
+    - "apps/web/src/components"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg \"NAF SDK\" apps/web/src (sem matches)"
+  blockers:
+    - "Push de main bloqueado: remote origin ausente (F0-git-publication-unblock)."
+    - "Auth real do /login depende do endpoint de auth do Codex (mock por enquanto)."
+```
+
+## 2026-06-06 — Codex: handoff pronto para chamar next_agent
+
+- [x] Handoff temporário criado para o próximo agente:
+  `C:\Users\USURIO~2\AppData\Local\Temp\naf-sdk-next-agent-f0-frontend-dashboard.md`.
+- [x] `.napse/context/sources.yaml` alinhado com `handoff.latest` apontando
+  para `F0-frontend-dashboard`.
+- [x] Próximo agente ativo: **Claude Code**, branch `main`, missão
+  `F0-frontend-dashboard`.
+- [ ] Push continua bloqueado por ausência de `origin`; não tentar publicar até
+  configurar o remoto.
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "main"
+  mission: "F0-frontend-dashboard"
+  scope: "Construir a página Dashboard/Visão geral (/dashboard) com app shell e dados demo, seguindo apps/web/DESIGN.md."
+  files_or_areas:
+    - "apps/web/src/app"
+    - "apps/web/src/components"
+    - "apps/web/DESIGN.md"
+    - ".napse/progress.md"
+    - ".napse/context/sources.yaml"
+    - ".napse/context/repository-map.md"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+  blockers:
+    - "Remote origin ausente nesta máquina; push de main permanece bloqueado."
+    - "Auth real do /login depende do endpoint de auth do Codex; usar mock/demo no frontend por enquanto."
+```

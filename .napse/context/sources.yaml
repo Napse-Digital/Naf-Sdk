@@ -348,6 +348,14 @@ local_reports:
     external_sync:
       notion: blocked_tool_unavailable
       linear: blocked_tool_unavailable
+      resolved_by:
+        agent: "Claude Code"
+        at: "2026-06-06"
+        note: "Sync externo bloqueado no Codex foi assumido por Claude Code com MCP Notion/Linear disponíveis."
+        notion_design_system_page_id: "37768944-b1d1-81fa-adf3-d83046964f31"
+        notion_design_system_url: "https://app.notion.com/p/37768944b1d181faadf3d83046964f31"
+        linear_napse34_status: "In Progress (descrição corrigida: frontend agora em apps/web)"
+        linear_napse34_comment_id: "340b8005-56d4-4aa6-8189-81740b985c82"
     next_agent:
       owner: "Humano/Codex"
       branch: main
@@ -368,17 +376,42 @@ local_reports:
         - "Remote origin ausente nesta máquina."
         - "Notion/Linear sem ferramentas de escrita nesta sessão."
         - "Arquivo não rastreado infra/deploy/hostinger.env.example permanece intocado por estar fora do escopo."
+  f0_frontend_dashboard_handoff:
+    generated_at: "2026-06-06"
+    status: ready_for_next_agent
+    owner: Codex
+    source_session: "continue para que eu possa chamar o next_agent"
+    handoff_path: "C:/Users/USURIO~2/AppData/Local/Temp/naf-sdk-next-agent-f0-frontend-dashboard.md"
+    next_agent:
+      owner: "Claude Code"
+      branch: main
+      mission: F0-frontend-dashboard
+      scope: "Construir a página Dashboard/Visão geral (/dashboard) com app shell e dados demo, seguindo apps/web/DESIGN.md e sem expor nomenclatura interna NAF SDK no frontend."
+      files_or_areas:
+        - apps/web/src/app
+        - apps/web/src/components
+        - apps/web/DESIGN.md
+        - .napse/progress.md
+        - .napse/context/sources.yaml
+        - .napse/context/repository-map.md
+      required_gates:
+        - "pnpm -C apps/web lint"
+        - "pnpm -C apps/web build"
+        - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+      blockers:
+        - "Remote origin ausente nesta máquina; push de main permanece bloqueado até configurar origin."
+        - "Auth real do /login depende do endpoint de auth do Codex; usar mock/demo no frontend por enquanto."
   handoff:
     latest:
-      created_at: "2026-06-05"
+      created_at: "2026-06-06"
       target: "Claude Code"
-      path: "C:/Users/Usuário/AppData/Local/Temp/naf-sdk-claude-frontend-handoff.md"
+      path: "C:/Users/USURIO~2/AppData/Local/Temp/naf-sdk-next-agent-f0-frontend-dashboard.md"
       status: prepared
       focus:
-        - "Implementar somente frontend/control plane visual."
-        - "Consumir contratos de apps/api e apps/mcp sem shapes paralelos."
-        - "Publicar/sincronizar Notion e Linear se MCPs estiverem disponíveis."
-        - "Atualizar repository-map, progress e sources ao final."
+        - "Construir `/dashboard` com app shell seguindo apps/web/DESIGN.md."
+        - "Manter frontend como linguagem de produto Napse, sem copy visível `NAF SDK`."
+        - "Não tocar backend/API/CLI/MCP/core sem replanejamento explícito."
+        - "Rodar lint/build/frontend name gate e atualizar cache/checkpoint ao final."
   control_planes:
     consolidated: docs/architecture/control-planes-report.md
     harness: docs/architecture/harness-chavess-audit.md
