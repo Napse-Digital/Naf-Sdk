@@ -109,6 +109,11 @@ Toda sessão termina com cache checkpoint obrigatório em `.napse/`. O mínimo �
 atualizar `progress.md` e `context/sources.yaml`; decisões e aprendizados duráveis
 também atualizam `memory/LEARNINGS.md` e os contextos relevantes.
 
+Todo agente que encerra uma sessão descreve o próximo agente responsável no
+checkpoint: owner, branch, missão, escopo, arquivos/áreas, gates e bloqueios.
+Uma task só é `DONE` quando sua branch foi mergeada em `main` e `main` foi
+pushada; falha de merge/push vira bloqueio explícito para o próximo agente.
+
 ## 8. Harness Napse Core
 
 O Napse Core entrega o Harness próprio da Napse usando o Chavess como engine

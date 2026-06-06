@@ -147,6 +147,11 @@ O Napse Core deve executar um cache checkpoint ao final de toda sessão. Esse
 checkpoint registra progresso e fontes em `.napse/`, preservando continuidade
 portátil mesmo antes de CLI/frontend oferecerem acompanhamento visual.
 
+O checkpoint final também registra `next_agent` com owner, branch, missão,
+escopo, arquivos/áreas, gates e bloqueios. O estado `DONE` de uma task exige
+branch mergeada em `main` e `main` pushada; conflito, remote ausente, autenticação
+ou proteção de branch encerram a sessão como bloqueada, não concluída.
+
 ## 14. Harness Napse Core sobre upstream Chavess
 
 - O **Chavess** fornece a engine/control plane upstream do Harness.

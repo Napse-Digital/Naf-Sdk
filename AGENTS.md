@@ -17,6 +17,8 @@
 - **Após 3 falhas no mesmo gate, escalar.** Não fique em loop.
 - **Eval obrigatório por agente.** Sem manifesto, casos, baseline e PASS, não ativar/liberar agente.
 - **Fim de sessão exige checkpoint** em `.napse/progress.md` e `.napse/context/sources.yaml`.
+- **Fim de sessão descreve o próximo agente** com owner, branch, missão, escopo, áreas, gates e bloqueios.
+- **Done exige merge em `main` e push de `main`**; se falhar, registrar bloqueio e próximo agente.
 
 ## Stack & fronteiras
 

@@ -2,7 +2,7 @@
 
 > **Fonte canônica única** para Claude Code e Codex.
 > `AGENTS.md` e `CLAUDE.md` apontam para este arquivo.
-> Versão: v0.3 (F0 — backend/CLI/MCP/memória — 2026-06-05).
+> Versão: v0.4 (F0 — regra de encerramento multiagente — 2026-06-06).
 
 ---
 
@@ -34,6 +34,8 @@ Quando duas fontes discordam, **a mais alta vence**. Sempre consulte de cima par
 - **Uma task por branch/worktree.**
 - **Após 3 falhas no mesmo gate, escalar.** Não retentar em loop — investigar causa raiz.
 - **Cache checkpoint obrigatório ao final de toda sessão.** Atualizar no mínimo `.napse/progress.md` e `.napse/context/sources.yaml`; memória e contextos quando houver mudança durável.
+- **Encerramento sempre descreve o próximo agente.** Todo agente que termina uma sessão precisa registrar quem continua, em qual branch, com qual missão, escopo, arquivos/áreas, gates e bloqueios.
+- **Done exige merge em `main`.** Uma task só é considerada concluída quando sua branch foi mergeada em `main`, `main` foi pushada, e qualquer falha de merge/push foi registrada com próximo agente responsável.
 - **Eval obrigatório por agente.** Nenhum agente interno ou runtime pode ser ativado ou liberado sem manifesto, casos, baseline e gate de eval aprovados.
 
 ## 3. Fronteiras arquiteturais
@@ -156,6 +158,7 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 - **Início**: `/context-pack` + `/memory-retrieve`.
 - **Fim**: `/review-gate` + `/checkpoint` + `/session-summarize` + `/handoff` + `/memory-write`.
 - **Fim de toda sessão, sem exceção**: cache checkpoint em `.napse/progress.md` + `.napse/context/sources.yaml`; memória/contextos quando aplicável.
+- **Fim de todo agente, sem exceção**: registrar `next_agent` no checkpoint com `owner`, `branch`, `mission`, `scope`, `files_or_areas`, `required_gates` e `blockers`.
 
 ### Backlog
 - `/triage` antes de cada fase.
@@ -197,6 +200,8 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
   - **Fixer** — atua quando Evaluator falha. Pode pedir replanejamento se a falha for de design.
 - Após **3 falhas no mesmo gate**, bloquear e escalar.
 - Cada task amarra: Linear issue + missão local + branch + commits + gates + artefatos.
+- Antes de declarar `DONE`, o agente mergeia sua branch em `main` e faz push de `main`.
+- Se o merge ou push falhar por conflito, autenticação, remote ausente ou proteção de branch, a sessão termina como **bloqueada**, com causa registrada e próximo agente definido.
 
 ## 9. `/state-sync` — política bidirecional
 
@@ -224,7 +229,34 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 | `evals_skills_memory_policy` | tool-selection, memory recall, policy enforcement, qualidade da resposta | CI |
 | `migrations_compose_langfuse` | migrations rodam idempotentes, Compose sobe, Langfuse loga traces | CI |
 
-## 11. Linear MCP — uso prático
+## 11. Encerramento obrigatório de agente
+
+Todo checkpoint final precisa conter:
+
+```yaml
+next_agent:
+  owner: "<Codex|Claude Code|humano>"
+  branch: "<branch esperada>"
+  mission: "<missão local ou Linear issue>"
+  scope: "<responsabilidade objetiva>"
+  files_or_areas:
+    - "<área ou caminho>"
+  required_gates:
+    - "<gate obrigatório>"
+  blockers:
+    - "<bloqueio conhecido ou none>"
+```
+
+Critério de conclusão:
+
+- gates relevantes executados;
+- `.napse/progress.md` e `.napse/context/sources.yaml` atualizados;
+- `.napse/context/repository-map.md` atualizado quando arquivos mudarem;
+- lock removido;
+- branch da task mergeada em `main`;
+- `main` pushada para o remoto configurado.
+
+## 12. Linear MCP — uso prático
 
 - Time: `Napse` (id `150d62d7-5bae-4a77-b0b3-0a7e73d06844`).
 - Projeto Fundação: `Fundação — Decisões de arquitetura` (id `ba8278e3-9cea-4a4e-8fd3-409756d9d7dd`).
@@ -232,13 +264,13 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 - Toda issue criada por agente leva label `from-agent` + referência à task local.
 - Use `gitBranchName` da própria issue para nomear o branch git.
 
-## 12. Notion MCP — uso prático
+## 13. Notion MCP — uso prático
 
 - MCP oficial hospedado exige **OAuth humano** (sessão interativa).
 - Para execução **autônoma/headless**, usar adapter interno em `packages/napse-core/notion_service/` com credencial de serviço (integração Notion clássica). Plano detalhado: ver `docs/adr/` quando esse trabalho for materializado.
 - Sempre passar `include_discussions: true` em `notion-fetch` quando estiver investigando decisões — discussão pode conter o "porquê" da decisão.
 
-## 13. Anti-patterns proibidos
+## 14. Anti-patterns proibidos
 
 - Inventar contratos paralelos em `apps/mcp` (sempre derivar de `apps/api`).
 - Adiar abstração obrigatória (memória nos 4 stores, RLS) para "depois".
@@ -248,10 +280,12 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 - Adicionar verticais ao monorepo antes do Gate de CortexOS.
 - Skipping de hooks de pre-commit ou ssh sign.
 - Encerrar sessão sem cache checkpoint em `.napse/`.
+- Encerrar sessão sem descrever o próximo agente.
+- Declarar task como concluída sem merge em `main` e push de `main`, salvo bloqueio registrado.
 - Ativar ou liberar agente sem evals próprios aprovados.
 - Expor nomenclaturas ou contratos internos do upstream Chavess em paralelo a `.napse/`.
 
-## 14. Quando em dúvida
+## 15. Quando em dúvida
 
 1. Releia esta hierarquia.
 2. Consulte `.napse/context/product.md` e `.napse/context/architecture.md` para síntese pronta.

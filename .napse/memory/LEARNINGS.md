@@ -73,3 +73,9 @@ produto visual a comportamento ainda não validado.
 **Contexto**: `uv sync` instalou `langsmith` via dependências LangChain/LangGraph.
 **Lição**: dependência transitiva não autoriza provider de observabilidade. Implementar somente `TraceProvider` neutro até Notion/Linear registrarem Langfuse + LangSmith como decisão reconciliada.
 **Origem**: F0 — Backend/CLI/MCP/CI/memória.
+
+## [2026-06-06] Encerramento de agente precisa apontar o próximo executor
+
+**Contexto**: Codex e Claude passaram a trabalhar em branches paralelas e o usuário precisa acompanhar continuidade e responsabilidade.
+**Lição**: nenhum agente encerra como DONE sem registrar `next_agent` e sem tentar mergear sua branch em `main` e pushar `main`. Falha de merge/push vira bloqueio explícito, não sucesso parcial.
+**Origem**: F0 — Regra de encerramento multiagente.
