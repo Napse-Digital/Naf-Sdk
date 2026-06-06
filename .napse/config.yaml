@@ -36,6 +36,7 @@ rules:
   plan_mode_before_code: true
   state_sync_mode: bidirectional_block_on_conflict
   end_of_session_cache_checkpoint: true
+  peer_handoff_output_required: true
   cache_checkpoint_required:
     - .napse/progress.md
     - .napse/context/sources.yaml

@@ -45,3 +45,36 @@ def test_connectors_route_marks_adapters_as_planned():
     assert response.status_code == HTTP_OK
     connectors = {connector["id"]: connector for connector in response.json()["connectors"]}
     assert connectors["whatsapp-business"]["implementation_status"] == "planned_adapter"
+
+
+def test_agents_route_lists_eval_gated_agent_contracts():
+    client = TestClient(create_app())
+
+    response = client.get("/v1/agents")
+
+    assert response.status_code == HTTP_OK
+    agents = {agent["id"]: agent for agent in response.json()["agents"]}
+    assert agents["agent_atendimento"]["eval_manifest_id"] == "eval_atendimento"
+    assert agents["agent_financeiro"]["status"] == "blocked"
+
+
+def test_eval_manifest_route_lists_activation_gates():
+    client = TestClient(create_app())
+
+    response = client.get("/v1/evals/manifests")
+
+    assert response.status_code == HTTP_OK
+    manifests = {manifest["id"]: manifest for manifest in response.json()["eval_manifests"]}
+    assert manifests["eval_financeiro"]["status"] == "blocked"
+    assert manifests["eval_atendimento"]["last_run_id"] == "evalrun_atendimento_001"
+
+
+def test_agenda_events_route_lists_calendar_projection():
+    client = TestClient(create_app())
+
+    response = client.get("/v1/agenda/events")
+
+    assert response.status_code == HTTP_OK
+    events = {event["id"]: event for event in response.json()["events"]}
+    assert events["agenda_evt_weekly_finance"]["agent_id"] == "agent_financeiro"
+    assert events["agenda_evt_blocked_eval"]["status"] == "blocked"

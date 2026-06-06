@@ -52,6 +52,15 @@ class WorkflowRunStatus(StrEnum):
     CANCELLED = "cancelled"
 
 
+# AgendaEventStatus classifica eventos de calendário exibidos pelo control plane.
+class AgendaEventStatus(StrEnum):
+    SCHEDULED = "scheduled"
+    RUNNING = "running"
+    BLOCKED = "blocked"
+    SUCCEEDED = "succeeded"
+    FAILED = "failed"
+
+
 class ToolConnectorStatus(StrEnum):
     AVAILABLE = "available"
     CONNECTED = "connected"
@@ -125,6 +134,20 @@ class WorkflowRun(ContractModel):
     started_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     finished_at: datetime | None = None
     output: dict[str, object] = Field(default_factory=dict)
+
+
+# AgendaEvent é a projeção canônica para calendários, sem implementar scheduler.
+class AgendaEvent(ContractModel):
+    """Calendar projection for scheduled agent/workflow activity."""
+
+    id: str
+    title: str
+    status: AgendaEventStatus = AgendaEventStatus.SCHEDULED
+    starts_at: datetime
+    ends_at: datetime
+    agent_id: str | None = None
+    workflow_id: str | None = None
+    metadata: dict[str, object] = Field(default_factory=dict)
 
 
 class ToolConnector(ContractModel):

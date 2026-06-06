@@ -9,6 +9,11 @@ from __future__ import annotations
 from fastapi import APIRouter
 from naf_connectors import default_connector_registry
 from naf_sdk.contracts import WorkflowPattern
+from naf_sdk.control_plane import (
+    list_control_plane_agenda_events,
+    list_control_plane_agents,
+    list_control_plane_eval_manifests,
+)
 from naf_sdk.memory import planned_memory_backends
 
 router = APIRouter(prefix="/v1", tags=["contracts"])
@@ -72,9 +77,42 @@ async def list_tool_connectors() -> dict[str, object]:
     }
 
 
+# Endpoint read-only para a página Agentes consumir AgentSpec sem acionar runtime.
+@router.get("/agents", operation_id="list_agents")
+async def list_agents() -> dict[str, object]:
+    """List control-plane agent contracts without activation side effects."""
+
+    return {"agents": [agent.model_dump(mode="json") for agent in list_control_plane_agents()]}
+
+
+# Endpoint read-only para gates de eval usados por CLI/frontend/MCP.
+@router.get("/evals/manifests", operation_id="list_eval_manifests")
+async def list_eval_manifests() -> dict[str, object]:
+    """List eval manifests used by agent activation gates."""
+
+    return {
+        "eval_manifests": [
+            manifest.model_dump(mode="json") for manifest in list_control_plane_eval_manifests()
+        ]
+    }
+
+
+# Endpoint read-only para a página Agenda consumir eventos sem scheduler real.
+@router.get("/agenda/events", operation_id="list_agenda_events")
+async def list_agenda_events() -> dict[str, object]:
+    """List scheduled control-plane events for calendar views."""
+
+    return {
+        "events": [event.model_dump(mode="json") for event in list_control_plane_agenda_events()]
+    }
+
+
 API_OPERATION_IDS = (
     "get_framework_status",
     "list_memory_backends",
     "list_workflow_patterns",
     "list_tool_connectors",
+    "list_agents",
+    "list_eval_manifests",
+    "list_agenda_events",
 )

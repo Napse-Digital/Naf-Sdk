@@ -39,6 +39,35 @@ def test_flow_visualize_lists_dynamic_patterns(capsys):
     assert "loop_until_done" in output
 
 
+def test_agents_list_prints_eval_gate_state(capsys):
+    exit_code = main(["agents", "list"])
+
+    output = capsys.readouterr().out
+    assert exit_code == 0
+    assert "agent_atendimento" in output
+    assert "eval=passing" in output
+    assert "agent_rascunho" in output
+    assert "eval=missing_manifest" in output
+
+
+def test_eval_list_prints_manifests(capsys):
+    exit_code = main(["eval", "list"])
+
+    output = capsys.readouterr().out
+    assert exit_code == 0
+    assert "eval_financeiro" in output
+    assert "status=blocked" in output
+
+
+def test_agenda_list_prints_scheduled_events(capsys):
+    exit_code = main(["agenda", "list"])
+
+    output = capsys.readouterr().out
+    assert exit_code == 0
+    assert "agenda_evt_weekly_finance" in output
+    assert "Relatório financeiro semanal" in output
+
+
 def test_gates_lists_ci_contract_gate(capsys):
     exit_code = main(["gates"])
 
@@ -67,6 +96,14 @@ def test_tools_test_fails_for_planned_adapter(capsys):
 
 def test_reserved_commands_are_not_executable(capsys):
     exit_code = main(["run"])
+
+    output = capsys.readouterr().out
+    assert exit_code == PLANNED_ADAPTER_EXIT_CODE
+    assert "contract-reserved" in output
+
+
+def test_eval_run_remains_reserved(capsys):
+    exit_code = main(["eval", "run"])
 
     output = capsys.readouterr().out
     assert exit_code == PLANNED_ADAPTER_EXIT_CODE

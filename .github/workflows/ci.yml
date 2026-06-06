@@ -56,6 +56,15 @@ jobs:
       - name: sync workspace
         run: uv sync --all-packages
 
+      - name: skill choreography gate
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            changed_files="$(git diff --name-only origin/${{ github.base_ref }}...HEAD)"
+          else
+            changed_files="$(git diff-tree --no-commit-id --name-only -r HEAD)"
+          fi
+          CI_CHANGED_FILES="$changed_files" uv run python tools/ci/check_skill_choreography.py
+
       - name: ruff format check
         run: uv run ruff format --check .
 

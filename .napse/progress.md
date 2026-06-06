@@ -709,3 +709,77 @@ next_agent:
     - "Push de main bloqueado: remote origin ausente (ver F0-git-publication-unblock)."
     - "FullCalendar já está no lockfile; checar import de CSS no App Router (Next 16)."
 ```
+
+## 2026-06-06 — Codex: F0-control-plane-contracts-agenda em andamento
+
+### Escopo Codex
+
+- [x] Branch criada: `codex/control-plane-contracts-agenda`.
+- [x] Lock criada: `.napse/locks/F0-control-plane-contracts-agenda.lock`.
+- [x] `origin` configurado: `https://github.com/Napse-Digital/Naf-Sdk.git`.
+- [x] Regra nova documentada: no fechamento, Codex escreve para Claude o que
+  entregou e gera a próxima missão Claude; Claude devolve no próprio output a
+  próxima missão Codex.
+
+### Implementado
+
+- [x] Contrato canônico `AgendaEvent` + `AgendaEventStatus` criado no core para
+  a página Agenda sem implementar `SchedulerSkill`.
+- [x] Catálogo F0 in-memory em `naf_sdk.control_plane` com agentes, manifestos
+  de eval e eventos de agenda.
+- [x] REST `/v1/agents`, `/v1/evals/manifests`, `/v1/agenda/events` adicionado
+  com operation IDs canônicos.
+- [x] MCP descriptors adicionados: `napse_list_agents`,
+  `napse_list_eval_manifests`, `napse_list_agenda_events`.
+- [x] CLI adicionada: `naf agents list`, `naf eval list`, `naf agenda list`.
+- [x] CI/CD via git recebeu `tools/ci/check_skill_choreography.py` para validar
+  coreografia de skills, checkpoint, `next_agent` e handoff entre Codex/Claude.
+- [x] Todo código novo contém comentário/docstring de responsabilidade e função.
+
+### Gates finais
+
+- [x] Testes focados: PASS — 27 testes.
+- [x] Ruff format/check: PASS após formatação.
+- [x] Pytest completo: PASS — 50 testes.
+- [x] Pytest contract: PASS — 3 testes.
+- [x] Pyright: PASS — 0 errors.
+- [x] YAML parse (`sources.yaml`, `config.yaml`, eval manifest): PASS.
+- [x] `git diff --check`: PASS.
+- [x] Skill choreography gate: PASS após checkpoint.
+- [x] Repository map atualizado: 190 entradas.
+
+### Handoff para Claude
+
+```yaml
+handoff_to_peer:
+  peer: "Claude Code"
+  delivered: "Codex adicionou contratos/read models para agentes, evals e agenda no core, API, MCP e CLI."
+  peer_next_mission: "F0-frontend-agenda"
+  contract_notes:
+    - "Use AgendaEvent como shape canônico da agenda."
+    - "Endpoint disponível: GET /v1/agenda/events."
+    - "MCP futuro: napse_list_agenda_events."
+    - "CLI de inspeção: naf agenda list."
+  blockers:
+    - "Persistência real e SchedulerSkill seguem fora de F0."
+```
+
+### Próximo agente obrigatório
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "main"
+  mission: "F0-frontend-agenda"
+  scope: "Construir /agenda com FullCalendar usando o shape canônico AgendaEvent, mantendo mocks tipados enquanto dados reais ainda não são obrigatórios."
+  files_or_areas:
+    - "apps/web/src/app/(app)/agenda"
+    - "apps/web/src/components"
+    - "apps/web/src/lib/mocks"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+  blockers:
+    - "SchedulerSkill e persistência real de agenda não entram em F0."
+```

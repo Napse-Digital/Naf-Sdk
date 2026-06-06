@@ -51,6 +51,24 @@ def list_mcp_tools() -> tuple[McpToolDescriptor, ...]:
             surface="plataforma",
             description="List generic connector catalog and capabilities.",
         ),
+        McpToolDescriptor(
+            name="napse_list_agents",
+            operation_id="list_agents",
+            surface="plataforma",
+            description="List agent contracts for control-plane views.",
+        ),
+        McpToolDescriptor(
+            name="napse_list_eval_manifests",
+            operation_id="list_eval_manifests",
+            surface="interna",
+            description="List eval manifests that gate agent activation.",
+        ),
+        McpToolDescriptor(
+            name="napse_list_agenda_events",
+            operation_id="list_agenda_events",
+            surface="plataforma",
+            description="List scheduled agenda events for calendar views.",
+        ),
     )
 
 
