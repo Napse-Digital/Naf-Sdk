@@ -870,3 +870,78 @@ next_agent:
   blockers:
     - "Chat real depende de endpoint de mensagens/streaming do Codex; usar mock por enquanto."
 ```
+
+## 2026-06-06 — Claude Code: F0-frontend-chat concluída (via dynamic workflow)
+
+### Coreografia (Napse Core roles)
+
+- [x] **Coordenador** (Claude): branch `claude/frontend-chat` + lock, spec a partir
+  de `chat.png` e da verificação do estado do Codex.
+- [x] **Builder** (subagente dynamic-workflow): implementou a página `/chat`.
+- [x] **Evaluator/Fixer** (Claude): re-rodou gates + smoke; corrigiu risco de
+  hydration (timeZone fixo em `message-bubble.tsx`).
+
+### Verificação do Codex
+
+- [x] `origin/main` == local; sem commits novos do Codex desde o push anterior.
+- [x] Não há contrato de chat no core → frontend usa projeção tipada
+  (`lib/mocks/chat.ts`), marcada como pendente do contrato canônico.
+
+### Entregue (`/chat`)
+
+- [x] Layout 3 colunas: shell + thread central (balões agente/usuário, bloco
+  "Plano de execução sugerido", chips de sugestão, input fixo) + painel de contexto
+  à direita (agente, Memória/Contexto, Integrações via CONNECTORS, Ações em execução).
+- [x] Painel de contexto: coluna fixa em xl+, `Sheet` em telas menores ("Ver contexto").
+- [x] `components/chat/{chat-view,message-bubble,context-panel}.tsx` + `lib/mocks/chat.ts`.
+- [x] `/chat` virou item ativo no `lib/nav.tsx`.
+
+### Gates (PASS — verificados pelo coordenador)
+
+- [x] `pnpm -C apps/web lint`: PASS.
+- [x] `pnpm -C apps/web build`: PASS — 7 rotas, `/chat` estática.
+- [x] `rg "NAF SDK" apps/web/src`: PASS — 0 matches.
+- [x] Smoke: `/chat` → HTTP 200; thread, plano, sugestões e painel renderizam.
+
+### Git / publicação
+
+- [x] Merge `claude/frontend-chat` → `main` + push (origin autorizado pelo humano).
+
+### Cruzamento Codex ↔ Claude (peer handoff)
+
+```yaml
+handoff_to_peer:
+  peer: "Codex"
+  delivered: "Frontend /chat consome projeção tipada de mensagens; /dashboard, /agents, /agenda já em main consomem AgentSpec/EvalManifest/AgendaEvent canônicos."
+  contract_notes:
+    - "Não existe contrato de chat no core; frontend criou projeção em lib/mocks/chat.ts (sem shape paralelo, pois nenhum existe ainda)."
+    - "Trocar mock por client quando os contratos de chat existirem."
+  blockers:
+    - "Chat real (mensagens/streaming) depende de endpoint do Codex."
+
+codex_next_mission:
+  owner: Codex
+  branch: codex/control-plane-chat-contracts
+  mission: F0-control-plane-chat-contracts
+  scope: "Contratos/read models Message/ChatThread/ChatTurn + endpoints /v1/chat/* (catálogo F0 in-memory), para o frontend trocar lib/mocks/chat.ts por client real. Segue pendente também F0-control-plane-events-audit para /logs."
+```
+
+### Próximo agente obrigatório (par Claude)
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "main"
+  mission: "F0-frontend-integrations"
+  scope: "Construir a página Integrações (/integrations, ref integracao.png): ecossistema (grafo radial), biblioteca filtrável e painel de detalhe/config, reutilizando o app shell e mocks tipados (ToolConnector). Uma página por vez, seguindo DESIGN.md."
+  files_or_areas:
+    - "apps/web/src/app/(app)/integrations"
+    - "apps/web/src/components"
+    - "apps/web/src/lib/mocks"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+  blockers:
+    - "Config real de conectores depende de endpoints do Codex; usar mock por enquanto."
+```

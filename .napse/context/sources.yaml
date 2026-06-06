@@ -588,6 +588,41 @@ local_reports:
       branch: main
       mission: F0-frontend-chat
       scope: "Página Chat (/chat): thread central + painel de memória/contexto/integrações."
+  f0_frontend_chat_delivery:
+    completed_at: "2026-06-06"
+    owner: "Claude Code"
+    branch: claude/frontend-chat
+    status: merged_to_main_and_pushed
+    method: "dynamic-workflow (coordenador Claude + builder subagente + evaluator/fixer Claude)"
+    summary: "/chat com thread (balões + plano estruturado + sugestões + input fixo) e painel de contexto (agente, memória, integrações, ações); coluna fixa em xl+, Sheet no mobile."
+    codex_verification: "origin/main == local; sem commits novos do Codex; sem contrato de chat no core."
+    files_added:
+      - apps/web/src/app/(app)/chat/page.tsx
+      - apps/web/src/components/chat/chat-view.tsx
+      - apps/web/src/components/chat/message-bubble.tsx
+      - apps/web/src/components/chat/context-panel.tsx
+      - apps/web/src/lib/mocks/chat.ts
+    files_changed:
+      - apps/web/src/lib/nav.tsx
+    fixer_note: "timeZone fixo em message-bubble.tsx para evitar mismatch de hydration SSR/CSR."
+    gates:
+      frontend_lint: pass
+      frontend_build: "pass — 7 rotas, /chat estática"
+      frontend_internal_name_visible_check: "pass — 0 matches"
+      smoke_http: "pass — /chat HTTP 200"
+    handoff_to_peer:
+      peer: "Codex"
+      delivered: "Frontend /chat usa projeção tipada de mensagens (sem contrato de chat no core ainda); demais páginas consomem contratos canônicos."
+    codex_next_mission:
+      owner: Codex
+      branch: codex/control-plane-chat-contracts
+      mission: F0-control-plane-chat-contracts
+      scope: "Message/ChatThread/ChatTurn + /v1/chat/* (catálogo F0); segue pendente F0-control-plane-events-audit para /logs."
+    next_agent:
+      owner: "Claude Code"
+      branch: main
+      mission: F0-frontend-integrations
+      scope: "Página Integrações (/integrations): ecossistema (grafo radial), biblioteca filtrável e detalhe/config (ToolConnector)."
   handoff:
     latest:
       created_at: "2026-06-06"
