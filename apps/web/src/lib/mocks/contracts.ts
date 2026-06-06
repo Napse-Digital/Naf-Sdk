@@ -122,3 +122,23 @@ export interface EvalManifest {
   thresholds: Record<string, number>;
   lastRunId: string | null;
 }
+
+// Eventos da Agenda (calendário operacional).
+// DEVE permanecer compatível em shape com o endpoint backend GET /v1/agenda/events.
+export type AgendaEventStatus =
+  | "scheduled"
+  | "running"
+  | "blocked"
+  | "succeeded"
+  | "failed";
+
+export interface AgendaEvent {
+  id: string;
+  title: string;
+  status: AgendaEventStatus;
+  startsAt: string; // ISO datetime (Python starts_at)
+  endsAt: string; // ISO datetime (Python ends_at)
+  agentId: string | null;
+  workflowId: string | null;
+  metadata: Record<string, unknown>;
+}

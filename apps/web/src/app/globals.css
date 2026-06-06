@@ -296,3 +296,53 @@
     animation: none;
   }
 }
+
+/* FullCalendar — tema Napse */
+.agenda-calendar {
+  --fc-border-color: #e6edea;
+  --fc-today-bg-color: rgba(16, 185, 129, 0.06);
+  --fc-now-indicator-color: #10b981;
+  --fc-page-bg-color: transparent;
+}
+.agenda-calendar .fc {
+  font-size: 0.875rem;
+}
+.agenda-calendar .fc .fc-toolbar-title {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--foreground);
+}
+.agenda-calendar .fc .fc-col-header-cell-cushion,
+.agenda-calendar .fc .fc-daygrid-day-number {
+  color: var(--muted-foreground);
+  text-decoration: none;
+}
+.agenda-calendar .fc .fc-button-primary {
+  background-color: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+  text-transform: capitalize;
+  font-weight: 500;
+}
+.agenda-calendar .fc .fc-button-primary:hover {
+  background-color: #059669;
+  border-color: #059669;
+}
+.agenda-calendar .fc .fc-button-primary:disabled {
+  background-color: #6ee7b7;
+  border-color: #6ee7b7;
+  opacity: 0.7;
+}
+.agenda-calendar .fc .fc-button-primary:not(:disabled).fc-button-active,
+.agenda-calendar .fc .fc-button-primary:not(:disabled):active {
+  background-color: #047857;
+  border-color: #047857;
+}
+.agenda-calendar .fc .fc-button:focus,
+.agenda-calendar .fc .fc-button-primary:focus {
+  box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+}
+.agenda-calendar .fc .fc-event {
+  cursor: pointer;
+  border-radius: 0.375rem;
+}
