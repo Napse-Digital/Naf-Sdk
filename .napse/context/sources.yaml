@@ -438,6 +438,37 @@ local_reports:
       branch: main
       mission: F0-frontend-agents
       scope: "Página Agentes (/agents): lista + estados de eval (BLOCKED/ativação) + detalhe, reutilizando shell e mocks."
+  f0_frontend_agents_delivery:
+    completed_at: "2026-06-06"
+    owner: "Claude Code"
+    branch: claude/frontend-agents
+    status: done_local_push_blocked
+    summary: "Página /agents: KPIs, filtro por estado de eval, tabela e detalhe em Sheet (abas contrato/workflows/tools/memória/eval). Estados de eval são projeção derivada dos contratos."
+    files_added:
+      - apps/web/src/app/(app)/agents/page.tsx
+      - apps/web/src/components/agents/agents-view.tsx
+      - apps/web/src/components/agents/agent-detail.tsx
+      - apps/web/src/components/agents/eval-badge.tsx
+      - apps/web/src/lib/mocks/agents.ts
+    files_changed:
+      - apps/web/src/lib/mocks/contracts.ts
+      - apps/web/src/lib/nav.tsx
+    eval_states_ui:
+      note: "PASS/BLOCKED/MISSING_BASELINE/MISSING_MANIFEST derivados de AgentSpec.evalManifestId + EvalManifest.status/baselinePath/lastRunId; não é contrato novo."
+    gates:
+      frontend_lint: pass
+      frontend_build: "pass — 5 rotas, /agents estática"
+      frontend_internal_name_visible_check: "pass — 0 matches"
+      smoke_http: "pass — /agents HTTP 200"
+    merged_to_main: true
+    push:
+      status: blocked_missing_origin
+      command: git push origin main
+    next_agent:
+      owner: "Claude Code"
+      branch: main
+      mission: F0-frontend-agenda
+      scope: "Página Agenda (/agenda) com FullCalendar (month/week/day) e eventos mock tipados."
   handoff:
     latest:
       created_at: "2026-06-06"

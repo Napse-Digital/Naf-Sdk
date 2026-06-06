@@ -655,3 +655,57 @@ next_agent:
     - "Push de main bloqueado: remote origin ausente (ver F0-git-publication-unblock)."
     - "Auth real e dados reais dependem dos endpoints /v1/* do Codex; frontend usa mocks tipados."
 ```
+
+## 2026-06-06 — Claude Code: F0-frontend-agents concluída
+
+### Entregue (`/agents`)
+
+- [x] Branch `claude/frontend-agents` a partir de `main`; lock criado e removido.
+- [x] **Página Agentes** `src/app/(app)/agents/page.tsx` (Topbar + CTA "Novo
+  agente" em breve) + `components/agents/agents-view.tsx` (client): 4 KPIs
+  (ativos, bloqueados por eval, em teste, falhas recentes), filtro por estado de
+  eval e tabela clicável.
+- [x] **Estados de eval da UI** (`components/agents/eval-badge.tsx`): PASS,
+  BLOCKED, SEM BASELINE, SEM MANIFESTO — **projeção derivada** dos contratos
+  (`AgentSpec.evalManifestId` + `EvalManifest.status/baselinePath/lastRunId`),
+  não um contrato novo (`lib/mocks/agents.ts:deriveEvalState`).
+- [x] **Detalhe em Sheet** `components/agents/agent-detail.tsx` com abas
+  (Contrato, Workflows, Tools, Memória, Eval); eval bloqueado/missing renderiza
+  BlockedState (causa + evidência + ação) conforme DESIGN.md §9.
+- [x] Mock `lib/mocks/agents.ts` (7 agentes cobrindo todos os estados de eval) +
+  `lib/mocks/contracts.ts` estendido (EvalManifest, WorkflowDefinition).
+- [x] `/agents` virou item ativo no `lib/nav.tsx` (removido `soon`).
+
+### Gates (PASS)
+
+- [x] `pnpm -C apps/web lint`: PASS.
+- [x] `pnpm -C apps/web build`: PASS — 5 rotas, `/agents` estática.
+- [x] `rg -n "NAF SDK" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md`:
+  PASS — 0 matches.
+- [x] Smoke: `/agents` → HTTP 200; KPIs e estados de eval confirmados no HTML.
+
+### Git / publicação
+
+- [x] Merge de `claude/frontend-agents` em `main`.
+- [ ] `git push origin main`: BLOCKED — remote `origin` ausente.
+
+### Próximo agente obrigatório
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "main"
+  mission: "F0-frontend-agenda"
+  scope: "Construir a página Agenda (/agenda) com FullCalendar (month/week/day) e eventos mock tipados, reutilizando o app shell. Uma página por vez, seguindo DESIGN.md."
+  files_or_areas:
+    - "apps/web/src/app/(app)/agenda"
+    - "apps/web/src/components"
+    - "apps/web/src/lib/mocks"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+  blockers:
+    - "Push de main bloqueado: remote origin ausente (ver F0-git-publication-unblock)."
+    - "FullCalendar já está no lockfile; checar import de CSS no App Router (Next 16)."
+```
