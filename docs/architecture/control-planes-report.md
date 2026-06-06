@@ -22,7 +22,7 @@ Este relatório consolida:
 
 - `.napse/` é a única nomenclatura e contrato portátil exposto.
 - Chavess é upstream técnico; seus nomes e contratos ficam encapsulados.
-- Napse Core é dono do adapter e expõe o Harness via `naf-mcp:interna`.
+- Napse Core é dono do adapter e expõe o Harness via `apps/mcp:interna`.
 - CLI e frontend usam os mesmos contratos canônicos e não orquestram em paralelo.
 - Todo agente exige manifesto, casos, baseline e PASS antes de ativação/release.
 - Toda sessão termina com cache checkpoint.

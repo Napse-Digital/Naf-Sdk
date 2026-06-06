@@ -1,0 +1,28 @@
+[project]
+name = "naf-cli"
+version = "0.0.0"
+description = "NAF SDK developer CLI for local, CI and harness operations."
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "Proprietary" }
+authors = [{ name = "Napse Digital" }]
+dependencies = [
+  "naf-sdk",
+  "naf-connectors",
+  "napse-core",
+]
+
+[project.scripts]
+naf = "naf_cli.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/naf_cli"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.uv.sources]
+naf-sdk = { workspace = true }
+naf-connectors = { workspace = true }
+napse-core = { workspace = true }

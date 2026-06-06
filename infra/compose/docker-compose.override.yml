@@ -5,7 +5,8 @@ services:
     build:
       target: runtime
     volumes:
-      - ../../apps/naf-api/src:/app/apps/naf-api/src:ro
-      - ../../packages/naf-sdk/src:/app/packages/naf-sdk/src:ro
+      - ../../apps/api/src:/app/apps/api/src:ro
+      - ../../packages/core/src:/app/packages/core/src:ro
+      - ../../packages/connectors/src:/app/packages/connectors/src:ro
       - ../../packages/napse-core/src:/app/packages/napse-core/src:ro
     command: ["uvicorn", "naf_api.app:create_app", "--factory", "--host", "0.0.0.0", "--port", "8000", "--reload"]

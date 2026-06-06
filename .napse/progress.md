@@ -267,11 +267,50 @@ ingeridos sem o worker.
 - [ ] Sincronizar nota em NAPSE-9 (observabilidade real exige worker +
   ClickHouse + S3) — próxima janela de /state-sync.
 
+## 2026-06-05 — M0.14: Dynamic Workflows e contratos de control plane
+
+### Código implementado
+
+- [x] `naf_sdk.contracts` criado com contratos mínimos para `AgentSpec`,
+  `WorkflowDefinition`, `WorkflowRun`, `WorkflowStep`, `ToolConnector`,
+  `MemoryItem`, `Event`, `EvalManifest` e `ModelSettings`.
+- [x] `naf_sdk.runtime.patterns` criado com 6 builders LangGraph:
+  `classify_and_act`, `fanout_and_synthesize`, `adversarial_verification`,
+  `generate_and_filter`, `tournament` e `loop_until_done`.
+- [x] `napse_core.roles` criado com papéis internos de auto-construção:
+  Planner, Generator, Evaluator e Fixer.
+- [x] `pydantic` adicionado como dependência explícita de `naf-sdk`.
+
+### Documentação Notion
+
+- [x] Pacote Markdown pronto para publicação no Notion:
+  `C:\Users\Usuário\AppData\Local\Temp\naf-sdk-notion-pages-dynamic-workflows.md`.
+- [ ] Publicação no Notion pendente nesta sessão Codex: ferramentas
+  `Notion:search/fetch/create/update` não estão expostas pelo tool registry.
+
+### Gates
+
+- [x] `uv sync --all-packages`: PASS.
+- [x] `uv run ruff format .`: PASS.
+- [x] `uv run ruff check .`: PASS.
+- [x] `uv run pyright`: PASS.
+- [x] `uv run pytest -q`: PASS — 23 testes.
+- [x] `uv run pytest -m "unit or not integration and not e2e and not contract and not evals" --cov --cov-report=term`: PASS — 21 testes, 97.04% coverage.
+
+### Próximos passos
+
+- Publicar o pacote Markdown no hub NAF SDK do Notion.
+- Registrar URLs das páginas publicadas em `.napse/context/sources.yaml`.
+- Implementar o próximo slice: persistence/checkpointer, eventos por etapa e
+  binding LLM/OpenRouter sobre os patterns.
+
 ## Decisões aplicadas (origem: Notion + Linear)
 
 - **Stack de dados (NAPSE-7 atualizada 2026-06-04)**: Postgres + Redis + Qdrant + Neo4j entram desde o início, cada um com função distinta. Supera a versão "pgvector-only".
 - **Auth (NAPSE-8)**: Auth própria + RLS no Postgres (GoTrue/Supabase descartados).
-- **Observabilidade IA (NAPSE-8)**: Langfuse, descartando LangSmith.
+- **Observabilidade IA (NAPSE-8)**: Langfuse é oficial. LangSmith só pode virar
+  provider adicional após state-sync formal em Notion/Linear; nesta sessão não
+  houve adapter direto, apenas `TraceProvider` neutro.
 - **Runtime (NAPSE-20)**: camada separada. MVP = embedded simples; formalização pós-MVP.
 - **Coordenação multiagente (NAPSE-6/20)**: regra de ouro — **NOF especifica · AgentCortex decide · Runtime executa.**
 - **GovernanceCortex (NAPSE-5)**: nome único do plano de governança transversal. `ClinicCortex` deixa de existir como nome de plano transversal.
@@ -280,9 +319,80 @@ ingeridos sem o worker.
 - **Continuidade**: toda sessão termina com cache checkpoint obrigatório em `.napse/`.
 - **Harness upstream**: Chavess fornece engine/control plane; Napse Core adapta e expõe exclusivamente `.napse/` via `naf-mcp:interna`.
 - **Evals por agente**: ativação e release exigem manifesto, casos, baseline e resultado PASS próprios.
+- **Dynamic workflows**: os seis padrões base inspirados em Claude Dynamic
+  Workflows foram implementados em LangGraph puro, sem dependência Deep Agents.
 
 ## Pendências para `/state-sync`
 
 - Revisar e remover ocorrências históricas de `ClinicCortex` na página Notion "Arquitetura da Empresa"; a decisão arquitetural atual já foi adicionada.
 - Página NOF está vazia — precisa ser preenchida antes da Missão F8 (Agente de Gestão do Conhecimento).
 - Implementar o adapter Chavess → Napse Core em NAPSE-30.
+
+## 2026-06-05 — F0: Backend/CLI/MCP/CI/memória + coordenação Claude
+
+### Coordenação multiagente
+
+- [x] Skill `handoff` usada para gerar handoff temporário ao Claude:
+  `C:\Users\Usuário\AppData\Local\Temp\naf-sdk-claude-frontend-handoff.md`.
+- [x] Checkpoint base M0.14 criado em branch
+  `codex/m0.14-dynamic-workflows-checkpoint`, commit `10cd66a`.
+- [x] Branch Claude criada: `claude/frontend-control-plane`.
+- [x] Branch Codex ativa: `codex/backend-cli-mcp-ci-memory`.
+- [x] Missões locais criadas:
+  `.napse/missions/F0-backend-cli-mcp-ci-memory.md` e
+  `.napse/missions/F0-frontend-control-plane.md`.
+- [x] Lock Codex criada durante a sessão:
+  `.napse/locks/F0-backend-cli-mcp-ci-memory.lock`.
+- [x] Lock Codex removida ao final da sessão.
+
+### Código implementado
+
+- [x] Layout migrado para:
+  `packages/{core,cli,connectors,shared,napse-core}` e
+  `apps/{api,mcp,worker}`. `apps/web` permanece reservado ao Claude/frontend.
+- [x] `packages/cli` criado com comando `naf` usando stdlib `argparse` e
+  identidade `NAPSE` em `@`.
+- [x] `packages/core/src/naf_sdk/memory` criado com interfaces:
+  `MemoryService`, `MemoryRepository`, `VectorMemoryAdapter`,
+  `GraphMemoryAdapter`, `SessionCache` e adapters in-memory de bootstrap.
+- [x] `packages/core/src/naf_sdk/observability` criado com `TraceProvider`
+  vendor-neutral; sem adapter LangSmith/Langfuse concreto neste corte.
+- [x] `packages/connectors` criado com registry genérico de conectores planejados,
+  sem adapters concretos WhatsApp/Evolution.
+- [x] `apps/api` expõe `/v1/status`, `/v1/memory/backends`,
+  `/v1/workflows/patterns` e `/v1/connectors`.
+- [x] `apps/mcp` expõe descritores MCP dependency-free derivados dos operation IDs
+  de `apps/api`; binding com MCP SDK real fica para slice autorizado.
+- [x] Dockerfiles/compose override atualizados para o novo layout.
+- [x] CI atualizado com gates de branch, mapa do repositório, contrato REST/MCP e
+  smoke integration sem `|| true`.
+- [x] `.napse/context/repository-map.md` criado como mapa canônico local.
+
+### Notion e Linear
+
+- [ ] Sincronização externa pendente nesta sessão Codex: o tool registry expôs
+  apenas ferramentas de thread/automation, não operações Notion/Linear.
+- [ ] Publicar no Notion as páginas pendentes de M0.14 e a atualização F0:
+  PRD, Especificação Técnica, Relatório Harness/CLI/Frontend e Arquitetura da
+  Empresa.
+- [ ] Atualizar Linear com as missões Codex/Claude, branches, gates, arquivos
+  tocados e bloqueio de Notion/Linear no Codex.
+
+### Gates executados
+
+- [x] `uv sync --all-packages`: PASS.
+- [x] `uv run ruff format .`: PASS.
+- [x] `uv run ruff check .`: PASS.
+- [x] `uv run pyright`: PASS.
+- [x] `uv run pytest -q`: PASS — 42 testes.
+- [x] `uv run pytest -m contract -q`: PASS — 3 testes de contrato.
+- [x] `uv run pytest -m "unit or not integration and not e2e and not contract and not evals" --cov --cov-report=term`: PASS — 39 testes, 96.05% coverage.
+- [x] YAML parse (`sources.yaml`, `config.yaml`, eval manifest): PASS.
+- [x] `git diff --check`: PASS.
+
+### Observações
+
+- O warning do `fastapi.testclient` recomenda `httpx2`, mas nenhuma stack foi
+  trocada porque isso exigiria autorização.
+- `langsmith` aparece no ambiente como dependência transitiva do stack
+  LangChain/LangGraph, não como provider direto implementado pelo NAF SDK.

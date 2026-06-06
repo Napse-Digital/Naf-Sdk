@@ -1,0 +1,67 @@
+"""MCP tool descriptors derived from canonical API operation IDs.
+
+Responsibility: define the bootstrap MCP surface without adding an MCP SDK
+dependency yet, while keeping every tool aligned to REST contract names.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+
+from naf_api.routes.contracts import API_OPERATION_IDS
+from naf_connectors import default_connector_registry
+
+
+@dataclass(frozen=True)
+class McpToolDescriptor:
+    """Static MCP descriptor used by contract tests and future server binding."""
+
+    name: str
+    operation_id: str
+    surface: str
+    description: str
+    input_schema: dict[str, object] = field(default_factory=dict)
+
+
+def list_mcp_tools() -> tuple[McpToolDescriptor, ...]:
+    """Return MCP descriptors mapped one-to-one to API operation IDs."""
+
+    return (
+        McpToolDescriptor(
+            name="napse_get_framework_status",
+            operation_id="get_framework_status",
+            surface="interna",
+            description="Read framework status, phase and internal control-plane state.",
+        ),
+        McpToolDescriptor(
+            name="napse_list_memory_backends",
+            operation_id="list_memory_backends",
+            surface="plataforma",
+            description="List the planned Postgres/Redis/Qdrant/Neo4j memory split.",
+        ),
+        McpToolDescriptor(
+            name="napse_list_workflow_patterns",
+            operation_id="list_workflow_patterns",
+            surface="plataforma",
+            description="List LangGraph workflow patterns supported by the runtime.",
+        ),
+        McpToolDescriptor(
+            name="napse_list_tool_connectors",
+            operation_id="list_tool_connectors",
+            surface="plataforma",
+            description="List generic connector catalog and capabilities.",
+        ),
+    )
+
+
+def validate_mcp_contract_alignment() -> bool:
+    """Check that MCP descriptors derive from known API operation IDs."""
+
+    operation_ids = {tool.operation_id for tool in list_mcp_tools()}
+    return operation_ids == set(API_OPERATION_IDS)
+
+
+def test_connector(connector_id: str) -> dict[str, object]:
+    """Expose connector test semantics for future MCP server wiring."""
+
+    return default_connector_registry().test(connector_id)

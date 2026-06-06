@@ -1,0 +1,165 @@
+"""Minimal NAF SDK contracts used across API, MCP, CLI and frontend plans."""
+
+from __future__ import annotations
+
+from datetime import UTC, datetime
+from enum import StrEnum
+
+from pydantic import BaseModel, ConfigDict, Field
+
+
+class ContractModel(BaseModel):
+    """Base model for public-ready contracts."""
+
+    model_config = ConfigDict(extra="forbid", frozen=True)
+
+
+class AgentStatus(StrEnum):
+    DRAFT = "draft"
+    BLOCKED = "blocked"
+    ACTIVE = "active"
+    PAUSED = "paused"
+    ARCHIVED = "archived"
+
+
+class WorkflowPattern(StrEnum):
+    CLASSIFY_AND_ACT = "classify_and_act"
+    FANOUT_AND_SYNTHESIZE = "fanout_and_synthesize"
+    ADVERSARIAL_VERIFICATION = "adversarial_verification"
+    GENERATE_AND_FILTER = "generate_and_filter"
+    TOURNAMENT = "tournament"
+    LOOP_UNTIL_DONE = "loop_until_done"
+
+
+class WorkflowStepKind(StrEnum):
+    INPUT = "input"
+    CLASSIFIER = "classifier"
+    PLANNER = "planner"
+    AGENT = "agent"
+    TOOL = "tool"
+    MEMORY = "memory"
+    VALIDATION = "validation"
+    SYNTHESIS = "synthesis"
+    OUTPUT = "output"
+
+
+class WorkflowRunStatus(StrEnum):
+    PENDING = "pending"
+    RUNNING = "running"
+    BLOCKED = "blocked"
+    SUCCEEDED = "succeeded"
+    FAILED = "failed"
+    CANCELLED = "cancelled"
+
+
+class ToolConnectorStatus(StrEnum):
+    AVAILABLE = "available"
+    CONNECTED = "connected"
+    DEGRADED = "degraded"
+    DISABLED = "disabled"
+    ERROR = "error"
+
+
+class MemoryScope(StrEnum):
+    SYSTEM = "system"
+    TENANT = "tenant"
+
+
+class EventType(StrEnum):
+    AGENT = "agent"
+    WORKFLOW = "workflow"
+    TOOL_CALL = "tool_call"
+    MEMORY = "memory"
+    GATE = "gate"
+    EVAL = "eval"
+    CHECKPOINT = "checkpoint"
+    AUDIT = "audit"
+
+
+class EvalStatus(StrEnum):
+    MISSING = "missing"
+    BLOCKED = "blocked"
+    PASSING = "passing"
+    FAILING = "failing"
+
+
+class ModelSettings(ContractModel):
+    """LLM provider configuration without binding the runtime to a provider."""
+
+    provider: str = "openrouter"
+    model: str = "openrouter/auto"
+    temperature: float = Field(default=0.2, ge=0.0, le=2.0)
+
+
+class AgentSpec(ContractModel):
+    id: str
+    name: str
+    description: str = ""
+    status: AgentStatus = AgentStatus.DRAFT
+    model_settings: ModelSettings = Field(default_factory=ModelSettings)
+    workflow_id: str | None = None
+    tool_connector_ids: tuple[str, ...] = ()
+    eval_manifest_id: str | None = None
+
+
+class WorkflowStep(ContractModel):
+    id: str
+    name: str
+    kind: WorkflowStepKind
+    config: dict[str, object] = Field(default_factory=dict)
+
+
+class WorkflowDefinition(ContractModel):
+    id: str
+    name: str
+    pattern: WorkflowPattern
+    version: str = "0.1.0"
+    steps: tuple[WorkflowStep, ...] = ()
+
+
+class WorkflowRun(ContractModel):
+    id: str
+    workflow_id: str
+    status: WorkflowRunStatus = WorkflowRunStatus.PENDING
+    current_step_id: str | None = None
+    started_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    finished_at: datetime | None = None
+    output: dict[str, object] = Field(default_factory=dict)
+
+
+class ToolConnector(ContractModel):
+    id: str
+    name: str
+    status: ToolConnectorStatus = ToolConnectorStatus.AVAILABLE
+    capabilities: tuple[str, ...] = ()
+    tenant_scoped: bool = True
+    config_schema: dict[str, object] = Field(default_factory=dict)
+
+
+class MemoryItem(ContractModel):
+    id: str
+    scope: MemoryScope
+    content: str
+    source: str
+    metadata: dict[str, object] = Field(default_factory=dict)
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class Event(ContractModel):
+    id: str
+    event_type: EventType
+    subject_id: str
+    message: str
+    payload: dict[str, object] = Field(default_factory=dict)
+    correlation_id: str | None = None
+    created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+
+
+class EvalManifest(ContractModel):
+    id: str
+    agent_id: str
+    status: EvalStatus = EvalStatus.MISSING
+    cases_path: str
+    baseline_path: str
+    thresholds: dict[str, float] = Field(default_factory=dict)
+    last_run_id: str | None = None

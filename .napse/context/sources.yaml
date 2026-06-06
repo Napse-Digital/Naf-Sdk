@@ -198,17 +198,82 @@ local_sources:
     decision: "Chavess é upstream técnico do Harness; Napse Core adapta e expõe exclusivamente contratos `.napse/`."
 
 local_reports:
+  dynamic_workflows:
+    generated_at: "2026-06-05"
+    status: notion_publish_pending_tool_unavailable
+    temp_markdown_path: "C:/Users/Usuário/AppData/Local/Temp/naf-sdk-notion-pages-dynamic-workflows.md"
+    intended_notion_pages:
+      - "NAF SDK — Alignment Audit: Telas, Harness e Dynamic Workflows"
+      - "NAF SDK — Mapa do Repositório"
+      - "NAF SDK — Framework Documentation"
+    implementation_refs:
+      - packages/core/src/naf_sdk/contracts/models.py
+      - packages/core/src/naf_sdk/runtime/patterns.py
+      - packages/napse-core/src/napse_core/roles.py
+      - tests/unit/test_runtime_patterns.py
+      - tests/contract/test_public_contracts.py
+    external_refs:
+      - https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph
+      - https://docs.langchain.com/oss/python/langgraph/persistence
+      - https://docs.langchain.com/oss/python/langgraph/interrupts
+    gates:
+      ruff_check: pass
+      pyright: pass
+      pytest: "pass — 23 tests"
+      coverage: "pass — 97.04%"
+  f0_backend_cli_mcp_ci_memory:
+    generated_at: "2026-06-05"
+    status: local_checkpoint_complete_external_sync_pending
+    owner: Codex
+    branch: codex/backend-cli-mcp-ci-memory
+    base_checkpoint:
+      branch: codex/m0.14-dynamic-workflows-checkpoint
+      commit: 10cd66a
+    paired_frontend_branch: claude/frontend-control-plane
+    notion_sync_status: blocked_tool_unavailable
+    linear_sync_status: blocked_tool_unavailable
+    notion_linear_blocker: "Nesta sessão, tool_search expôs apenas ferramentas de thread/automation; operações Notion/Linear não estavam disponíveis."
+    mission_files:
+      - .napse/missions/F0-backend-cli-mcp-ci-memory.md
+      - .napse/missions/F0-frontend-control-plane.md
+    handoff_path: "C:/Users/Usuário/AppData/Local/Temp/naf-sdk-claude-frontend-handoff.md"
+    implementation_refs:
+      - packages/core/src/naf_sdk/memory/services.py
+      - packages/core/src/naf_sdk/observability/trace.py
+      - packages/cli/src/naf_cli/main.py
+      - packages/connectors/src/naf_connectors/registry.py
+      - apps/api/src/naf_api/routes/contracts.py
+      - apps/mcp/src/naf_mcp/tools.py
+      - .github/workflows/ci.yml
+      - .napse/context/repository-map.md
+    decisions:
+      stack_added: false
+      cli_stack: "stdlib argparse"
+      mcp_sdk_binding: deferred_until_authorized
+      langsmith_direct_provider: deferred_pending_notion_linear_state_sync
+      langsmith_note: "Presente apenas como dependência transitiva LangChain/LangGraph no ambiente."
+      frontend_scope: "Claude Code only; Codex did not implement apps/web."
+    gates:
+      uv_sync_all_packages: pass
+      ruff_format: pass
+      ruff_check: pass
+      pyright: pass
+      pytest: "pass — 42 tests"
+      contract: "pass — 3 tests"
+      coverage: "pass — 96.05%"
+      yaml_parse: pass
+      git_diff_check: pass
   handoff:
     latest:
-      created_at: "2026-06-04T19:48:48-03:00"
+      created_at: "2026-06-05"
       target: "Claude Code"
-      path: "C:/Users/Usuário/AppData/Local/Temp/naf-sdk-claude-code-handoff.md"
+      path: "C:/Users/Usuário/AppData/Local/Temp/naf-sdk-claude-frontend-handoff.md"
       status: prepared
       focus:
-        - "Publicar o relatório consolidado no Notion."
-        - "Sincronizar NAPSE-30, NAPSE-34 e NAPSE-35 no Linear."
-        - "Registrar URLs/evidências na cache `.napse/`."
-        - "Destravar testes unitários e cobertura antes do commit."
+        - "Implementar somente frontend/control plane visual."
+        - "Consumir contratos de apps/api e apps/mcp sem shapes paralelos."
+        - "Publicar/sincronizar Notion e Linear se MCPs estiverem disponíveis."
+        - "Atualizar repository-map, progress e sources ao final."
   control_planes:
     consolidated: docs/architecture/control-planes-report.md
     harness: docs/architecture/harness-chavess-audit.md

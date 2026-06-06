@@ -6,7 +6,7 @@ Linear: NAPSE-34
 
 ## Princípios
 
-- Frontend é control plane visual sobre contratos canônicos de `naf-api`/`naf-mcp`.
+- Frontend é control plane visual sobre contratos canônicos de `apps/api`/`apps/mcp`.
 - Não contém lógica paralela de orquestração.
 - Acompanha agentes, missões, tasks, gates, evals, memória, tools e auditoria.
 - Configura tools/connectors posteriormente, com escopo tenant-aware.
@@ -47,7 +47,7 @@ Bloqueios
 ```
 
 Dados: progresso, locks, gates, evals, eventos e checkpoint.
-Contratos: `naf-mcp:interna`.
+Contratos: `apps/mcp:interna`.
 
 ## 2. Agentes
 
@@ -111,7 +111,7 @@ Exibe:
 - Gates e resultado do Evaluator.
 - Histórico de handoff.
 
-Contratos: Napse Core missions/tasks via `naf-mcp:interna`.
+Contratos: Napse Core missions/tasks via `apps/mcp:interna`.
 
 ## 5. Gates
 

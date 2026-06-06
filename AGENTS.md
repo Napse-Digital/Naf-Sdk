@@ -20,14 +20,14 @@
 
 ## Stack & fronteiras
 
-- Python 3.12 + uv. Monorepo: `packages/{naf-sdk, napse-core}`, `apps/{naf-api, naf-mcp, naf-worker}`, `agents/knowledge-management`.
+- Python 3.12 + uv. Monorepo: `packages/{core, cli, connectors, shared, napse-core}`, `apps/{api, mcp, worker, web}`, `agents/knowledge-management`.
 - Regra de ouro: **NOF especifica · AgentCortex decide · Runtime executa.**
-- `naf-mcp` deriva contratos do `naf-api`. Nunca inventar paralelos.
+- `apps/mcp` deriva contratos de `apps/api`. Nunca inventar paralelos.
 
 ## Não confundir
 
 - `Napse Core skills` (`/grill-me`, `/tdd`…) → metodologia build-time, em `packages/napse-core`.
-- `SDK skills` (MemorySkill, ContextSkill…) → unidades runtime do NAF SDK, em `packages/naf-sdk`.
+- `SDK skills` (MemorySkill, ContextSkill…) → unidades runtime do NAF SDK, em `packages/core`.
 - `Cortex engines` (MemoryCortex, AgentCortex…) → product-facing do CortexOS, **fora deste repositório**.
 
 ## Fim

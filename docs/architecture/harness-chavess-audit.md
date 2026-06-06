@@ -27,7 +27,7 @@ detalhes internos do upstream não podem vazar.
 - Napse Core possui o adapter e as políticas específicas da Napse.
 - `.napse/` é a única nomenclatura e contrato portátil exposto.
 - Contratos e nomes internos do upstream ficam encapsulados.
-- Expor o Harness pela superfície interna do `naf-mcp`.
+- Expor o Harness pela superfície interna de `apps/mcp`.
 
 ## Lacunas do adapter
 

@@ -16,13 +16,17 @@
 
 ```
 packages/
-├── naf-sdk/          # contratos + runtime LangGraph + operacional + SDK skills
+├── core/             # contratos + runtime LangGraph + operacional + SDK skills
+├── cli/              # CLI dev/local/CI (`naf`)
+├── connectors/       # registry/adapters genéricos de tools/conectores
+├── shared/           # utilitários leves não-domínio
 └── napse-core/       # Harness, NOF, missões, tasks, gates, state-sync
 
 apps/
-├── naf-api/          # FastAPI /v1/* — adapter REST fino sobre o SDK
-├── naf-mcp/          # servidor MCP — adapter MCP fino sobre o SDK (superfícies plataforma + interna)
-└── naf-worker/       # execução assíncrona
+├── api/              # FastAPI /v1/* — adapter REST fino sobre o SDK
+├── mcp/              # servidor MCP — adapter MCP fino sobre o SDK (superfícies plataforma + interna)
+├── worker/           # execução assíncrona
+└── web/              # frontend/control plane visual (Claude; stack pendente)
 
 agents/
 └── knowledge-management/   # primeiro agente específico do NOF (F8)

@@ -1,6 +1,6 @@
 # `napse-core`
 
-Capacidades internas de Harness/NOF construídas sobre o NAF SDK. Exposto pelo `naf-mcp` apenas na superfície **interna**.
+Capacidades internas de Harness/NOF construídas sobre o NAF SDK. Exposto por `apps/mcp` apenas na superfície **interna**.
 
 ## Conteúdo (à medida que materializar)
 
@@ -24,7 +24,7 @@ portátil em `.napse/`.
 
 O Chavess fornece a engine/control plane upstream do Harness. O Napse Core
 encapsula essa engine por um adapter e expõe exclusivamente contratos Napse,
-usando `.napse/` como única nomenclatura portátil e `naf-mcp:interna` como
+usando `.napse/` como única nomenclatura portátil e `apps/mcp:interna` como
 superfície MCP. Nenhum nome ou contrato interno do upstream deve vazar.
 
 O adapter ainda precisa ser materializado em NAPSE-30.
@@ -33,3 +33,9 @@ O adapter ainda precisa ser materializado em NAPSE-30.
 
 Todo agente precisa de manifesto, casos, baseline e PASS antes de ativação ou
 release. O Evaluator é independente do Generator e não corrige o próprio achado.
+
+## Papéis de auto-construção
+
+`napse_core.roles` define o contrato inicial para Planner, Generator, Evaluator
+e Fixer. Todos exigem eval, checkpoint e aprovação para ações sensíveis; Planner
+e Evaluator não escrevem arquivos.

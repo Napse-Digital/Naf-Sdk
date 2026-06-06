@@ -100,7 +100,7 @@ A partir da F2, o próprio desenvolvimento passa a dogfoodar o Napse MCP.
 - WhatsApp/Evolution e outros canais são adapters substituíveis planejados, mas configurados posteriormente.
 - **NAF CLI** (NAPSE-35) será o control plane via terminal. Deve exibir a identidade `NAPSE` desenhada com caracteres `@`.
 - **Frontend** (NAPSE-34) será um control plane visual. O design final aguarda imagens de referência.
-- CLI e frontend consomem os mesmos contratos canônicos de `naf-api`/`naf-mcp`; não implementam orquestração paralela.
+- CLI e frontend consomem os mesmos contratos canônicos de `apps/api`/`apps/mcp`; não implementam orquestração paralela.
 - Ambas as superfícies deverão tornar progresso, estado, pendências e auditoria mais fáceis de acompanhar pelo usuário.
 
 ## 7. Continuidade entre sessões
@@ -115,3 +115,33 @@ O Napse Core entrega o Harness próprio da Napse usando o Chavess como engine
 upstream por trás de um adapter. O usuário acompanha a operação por MCP, CLI e
 frontend, e `.napse/` permanece como única nomenclatura e contrato portátil
 canônico. A existência e os contratos internos do upstream não são expostos.
+
+## 9. Dynamic workflows e telas de referência
+
+As telas de integrações, orquestração, fluxos e chat do agente são compatíveis
+com a direção do produto, mas dependem de contratos e runtime que ainda estão
+em construção. O primeiro corte foi entregue com contratos públicos mínimos e
+seis padrões LangGraph determinísticos, sem frontend no monorepo e sem
+dependência de LLM para esta fase.
+
+O frontend continua contract-first; CLI e frontend devem visualizar os mesmos
+contratos de agentes, workflows, tools, memória, eventos e evals. Adapters
+concretos como WhatsApp/Evolution continuam posteriores.
+
+## 10. F0 multiagente e control planes
+
+A partir de 2026-06-05, a implementação foi dividida entre agentes:
+
+- **Codex** executa backend/API, CLI, MCP, CI/CD, memória, contratos e serviços core.
+- **Claude Code** executa somente frontend/control plane visual.
+
+O frontend deve usar linguagem de produto Napse, não o nome interno `NAF SDK`.
+O nome `NAF SDK` permanece em CLI/backend interno e documentação técnica.
+
+Criação de agentes no framework exige:
+
+- manifesto de eval por agente;
+- casos, baseline, thresholds e último resultado PASS antes de ativação;
+- checkpoint e lock para ações sensíveis;
+- separação entre contrato de agente, workflow, tool, memória e evento;
+- consumo dos contratos canônicos do core/API/MCP, sem shapes paralelos.

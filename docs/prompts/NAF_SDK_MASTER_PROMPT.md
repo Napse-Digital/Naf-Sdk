@@ -2,7 +2,7 @@
 
 > **Fonte canônica única** para Claude Code e Codex.
 > `AGENTS.md` e `CLAUDE.md` apontam para este arquivo.
-> Versão: v0.2 (Missão 0.13 — 2026-06-04).
+> Versão: v0.3 (F0 — backend/CLI/MCP/memória — 2026-06-05).
 
 ---
 
@@ -46,7 +46,7 @@ Quando duas fontes discordam, **a mais alta vence**. Sempre consulte de cima par
 |---|---|---|---|
 | **NOF** | Metodologia/contratos | Políticas de coordenação, regras de handoff, definição de estado, políticas de supervisão | Executar nada |
 | **AgentCortex** | CortexOS (pós-MVP) | Registry, routing, seleção de agente, decisão de handoff | Substrato de execução |
-| **Cortex Runtime** | `packages/naf-sdk` (este repo) | Filas, eventos, sessões, estado, retries, lifecycle, executor de grafo (LangGraph) | Workflow lógico (FlowCortex), montagem de contexto (ContextCortex), routing de agentes (AgentCortex) |
+| **Cortex Runtime** | `packages/core` (este repo; package Python `naf-sdk`) | Filas, eventos, sessões, estado, retries, lifecycle, executor de grafo (LangGraph) | Workflow lógico (FlowCortex), montagem de contexto (ContextCortex), routing de agentes (AgentCortex) |
 
 ### Fronteira Runtime × Operacional
 
@@ -63,19 +63,23 @@ Mudou a **mecânica** → runtime. Mudou **significado** → operacional.
 
 ```
 packages/
-├── naf-sdk/          # contratos + runtime LangGraph + operacional + SDK skills
+├── core/             # contratos + runtime LangGraph + operacional + SDK skills
+├── cli/              # CLI dev/local/CI (`naf`)
+├── connectors/       # registry/adapters genéricos de tools/conectores
+├── shared/           # utilitários leves não-domínio
 └── napse-core/       # Harness, NOF, missões, tasks, gates, state-sync
 
 apps/
-├── naf-api/          # FastAPI /v1/* — adapter REST fino sobre o SDK
-├── naf-mcp/          # servidor MCP — adapter MCP fino sobre o SDK
-└── naf-worker/       # execução assíncrona/runtime
+├── api/              # FastAPI /v1/* — adapter REST fino sobre o SDK
+├── mcp/              # servidor MCP — adapter MCP fino sobre o SDK
+├── worker/           # execução assíncrona/runtime
+└── web/              # frontend/control plane visual (Claude; stack pendente)
 
 agents/
 └── knowledge-management/   # primeiro agente específico do NOF (F8)
 ```
 
-`naf-mcp` expõe ferramentas **derivadas dos mesmos contratos** usados pelo `naf-api`. Nomes MCP derivados dos operation IDs canônicos. **Nunca inventar contratos paralelos.**
+`apps/mcp` expõe ferramentas **derivadas dos mesmos contratos** usados por `apps/api`. Nomes MCP derivados dos operation IDs canônicos. **Nunca inventar contratos paralelos.**
 
 O Harness/Napse Core usa o **Chavess como engine/control plane upstream**, atrás
 de um adapter pertencente ao `napse-core`. `.napse/` é a única nomenclatura e o
@@ -83,18 +87,18 @@ de um adapter pertencente ao `napse-core`. `.napse/` é a única nomenclatura e 
 internos do upstream nunca vazam para agentes, CLI, frontend ou consumidores
 MCP. O Chavess é upstream técnico, não fonte de verdade de produto.
 
-Superfícies do `naf-mcp`:
+Superfícies de `apps/mcp`:
 
 - `plataforma` — primitivas do SDK (consumidores externos).
 - `interna` — Harness, Napse Core, dogfooding (apenas runtime interno).
 
-Cliente MCP de saída (outbound): parte da `ToolingSkill` em `packages/naf-sdk`.
+Cliente MCP de saída (outbound): parte da `ToolingSkill` em `packages/core`.
 
 Tools e conectores:
 
 - O NAF SDK implementa contratos e mecânica genérica de Tool/Connector via MCP.
 - WhatsApp/Evolution e outros canais são adapters concretos substituíveis, planejados agora e configurados posteriormente.
-- CLI e frontend são control planes sobre os mesmos contratos canônicos de `naf-api`/`naf-mcp`; nunca carregam orquestração paralela.
+- CLI e frontend são control planes sobre os mesmos contratos canônicos de `apps/api`/`apps/mcp`; nunca carregam orquestração paralela.
 
 ## 4. Stack travada (NAPSE-7, NAPSE-8)
 
@@ -115,7 +119,7 @@ Os 4 datastores entram **desde o início** (NAPSE-7 atualizada 2026-06-04). Não
 ## 5. Cut do MVP
 
 ### Incluir desde o início
-- 4 datastores, auth própria, Langfuse, RLS, runtime LangGraph mínimo, Harness, MCP de inbound (`naf-mcp`) e outbound (ToolingSkill).
+- 4 datastores, auth própria, Langfuse, RLS, runtime LangGraph mínimo, Harness, MCP de inbound (`apps/mcp`) e outbound (ToolingSkill).
 
 ### Adiar
 - **SchedulerSkill**.
@@ -124,7 +128,7 @@ Os 4 datastores entram **desde o início** (NAPSE-7 atualizada 2026-06-04). Não
 ### Fora deste repositório
 - Código ou IaC de **CortexOS, verticais, ClinicCortex (nome morto)**, MedCortex, VetCortex, etc.
 - Frontend (épico próprio, NAPSE-18/19 reconciliados separados).
-- Implementação da NAF CLI (NAPSE-35), até os contratos `naf-api` ↔ `naf-mcp` estabilizarem.
+- Implementação completa da NAF CLI (NAPSE-35), até os contratos `apps/api` ↔ `apps/mcp` estabilizarem.
 
 ## 6. Fases (ordem e issues)
 
@@ -136,7 +140,7 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 |---|---|---|
 | F0 — Bootstrap | FastAPI + LangGraph + Docker compose + `/health` `/ready` + CI básico | NAPSE-9 |
 | F1 — Tenancy & Auth | Workspace, GoTrue + RLS, RBAC | NAPSE-10, 11 |
-| F2 — Núcleo de agentes | Agent/Session/Message, runtime LangGraph mínimo, 1 agente E2E. **Harness ON** antes de codar agentes. **Napse Core construído e exposto via `naf-mcp` superfície interna.** Dogfooding começa aqui. | NAPSE-15 |
+| F2 — Núcleo de agentes | Agent/Session/Message, runtime LangGraph mínimo, 1 agente E2E. **Harness ON** antes de codar agentes. **Napse Core construído e exposto via `apps/mcp` superfície interna.** Dogfooding começa aqui. | NAPSE-15 |
 | F3 — Memória | MemoryItem nos 4 stores + planos system/tenant | NAPSE-14 |
 | F4 — Skills & Workflows | Context, Memory, Search, Tooling, Audit, Policy. Workflow/Step runner. Outbound MCP | NAPSE-26 |
 | F5 — Conversation & Tools | MCP-only no MVP. Evolution/WhatsApp adiados | NAPSE-13 ajustar |
@@ -213,7 +217,7 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 | `pytest_unit` | unit tests verdes | local + CI |
 | `coverage_min_80_changed` | cobertura ≥ 80% nos arquivos alterados | local + CI |
 | `pytest_integration` | testes contra serviços Docker | CI com `docker compose` |
-| `contract_rest_mcp` | `naf-api` e `naf-mcp` derivam dos mesmos operation IDs | CI |
+| `contract_rest_mcp` | `apps/api` e `apps/mcp` derivam dos mesmos operation IDs | CI |
 | `rls_tenant_isolation` | isolamento entre tenants em Postgres, Redis, Qdrant, Neo4j | CI |
 | `e2e_agent` | sessão → contexto → skills → MCP → memória → auditoria → resposta | CI |
 | `eval_contract_per_agent` | cada agente possui manifesto, casos e baseline; ativação/release bloqueados sem PASS | local + CI |
@@ -236,7 +240,7 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 
 ## 13. Anti-patterns proibidos
 
-- Inventar contratos paralelos no `naf-mcp` (sempre derivar do `naf-api`).
+- Inventar contratos paralelos em `apps/mcp` (sempre derivar de `apps/api`).
 - Adiar abstração obrigatória (memória nos 4 stores, RLS) para "depois".
 - Codar antes de ler comentários do Linear nas issues relevantes.
 - Atualizar Notion automaticamente sem evento de auditoria.
