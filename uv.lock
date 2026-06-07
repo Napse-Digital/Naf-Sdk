@@ -438,6 +438,7 @@ dependencies = [
     { name = "naf-connectors" },
     { name = "naf-sdk" },
     { name = "napse-core" },
+    { name = "pyyaml" },
 ]
 
 [package.metadata]
@@ -445,6 +446,7 @@ requires-dist = [
     { name = "naf-connectors", editable = "packages/connectors" },
     { name = "naf-sdk", editable = "packages/core" },
     { name = "napse-core", editable = "packages/napse-core" },
+    { name = "pyyaml", specifier = ">=6.0.0" },
 ]
 
 [[package]]
@@ -484,6 +486,7 @@ source = { editable = "packages/core" }
 dependencies = [
     { name = "langchain-core" },
     { name = "langgraph" },
+    { name = "psycopg", extra = ["binary"] },
     { name = "pydantic" },
 ]
 
@@ -491,6 +494,7 @@ dependencies = [
 requires-dist = [
     { name = "langchain-core", specifier = ">=0.3.0" },
     { name = "langgraph", specifier = ">=0.4.0" },
+    { name = "psycopg", extras = ["binary"], specifier = ">=3.2.0" },
     { name = "pydantic", specifier = ">=2.10.0" },
 ]
 

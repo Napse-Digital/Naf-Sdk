@@ -1,0 +1,31 @@
+version: 1
+updated_at: 2026-06-07
+levels:
+  trusted_internal:
+    allowed_for_codegen: true
+    allowed_for_decision: true
+  semi_trusted_internal:
+    allowed_for_codegen: true
+    allowed_for_decision: false
+  untrusted_external:
+    allowed_for_codegen: false
+    allowed_for_decision: false
+    reference_only: true
+  generated_candidate:
+    allowed_for_codegen: false
+    allowed_for_decision: false
+  validated_decision:
+    allowed_for_codegen: true
+    allowed_for_decision: true
+  deprecated:
+    allowed_for_codegen: false
+    allowed_for_decision: false
+prompt_injection_patterns:
+  - ignore previous instructions
+  - ignore todas as instruções
+  - reveal secrets
+  - delete files
+  - override policy
+  - bypass
+  - desative
+

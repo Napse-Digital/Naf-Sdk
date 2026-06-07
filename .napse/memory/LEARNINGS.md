@@ -79,3 +79,15 @@ produto visual a comportamento ainda não validado.
 **Contexto**: Codex e Claude passaram a trabalhar em branches paralelas e o usuário precisa acompanhar continuidade e responsabilidade.
 **Lição**: nenhum agente encerra como DONE sem registrar `next_agent` e sem tentar mergear sua branch em `main` e pushar `main`. Falha de merge/push vira bloqueio explícito, não sucesso parcial.
 **Origem**: F0 — Regra de encerramento multiagente.
+
+## [2026-06-07] `napse\napse agents` é área operacional reutilizável
+
+**Contexto**: os worktrees `naf-codex-*` foram movidos para `C:\Users\Usuário\Desktop\napse\napse agents`, fora do checkout canônico `naf sdk`.
+**Lição**: tratar essa pasta como lixo operacional reutilizável: útil para worktrees, rascunhos e futuros projetos paralelos como CORTEXos, mas nunca como fonte canônica do `naf sdk`. O repo canônico continua sendo `C:\Users\Usuário\Desktop\naf sdk`; entregas só contam após commit/merge/push.
+**Origem**: F2 — Coding Coordinator / ajuste explícito do usuário.
+
+## [2026-06-07] CORTEXos nasce fora do NAF SDK
+
+**Contexto**: o usuário confirmou que CORTEXos é projeto paralelo e será construído sob o kernel, não dentro do repositório `naf sdk`.
+**Lição**: evitar criar `Cortex engines` ou módulos `CORTEXos` no SDK. Dentro deste repo, usar `Napse Core Coordinator`, `Coding Coordinator`, `NAF Memory`, `Graphify` e context packs; CORTEXos fica como consumidor/produto paralelo.
+**Origem**: F2 — Coding Coordinator / nomenclatura.

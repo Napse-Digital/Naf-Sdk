@@ -95,6 +95,43 @@ class MemoryScope(StrEnum):
     TENANT = "tenant"
 
 
+class MemoryItemKind(StrEnum):
+    DOC = "doc"
+    CODE = "code"
+    DECISION = "decision"
+    EPISODE = "episode"
+    TASK = "task"
+    MISSION = "mission"
+    SKILL = "skill"
+    EVAL = "eval"
+    RUNBOOK = "runbook"
+    TEMPLATE = "template"
+    EXTERNAL = "external"
+
+
+class AgentScope(StrEnum):
+    CODEX = "codex"
+    CLAUDE = "claude"
+    SHARED = "shared"
+    OPS = "ops"
+
+
+class TrustLevel(StrEnum):
+    TRUSTED_INTERNAL = "trusted_internal"
+    SEMI_TRUSTED_INTERNAL = "semi_trusted_internal"
+    UNTRUSTED_EXTERNAL = "untrusted_external"
+    GENERATED_CANDIDATE = "generated_candidate"
+    VALIDATED_DECISION = "validated_decision"
+    DEPRECATED = "deprecated"
+
+
+class MemoryStatus(StrEnum):
+    ACTIVE = "active"
+    STALE = "stale"
+    DEPRECATED = "deprecated"
+    QUARANTINED = "quarantined"
+
+
 class EventType(StrEnum):
     AGENT = "agent"
     WORKFLOW = "workflow"
@@ -220,11 +257,33 @@ class ToolConnector(ContractModel):
 
 class MemoryItem(ContractModel):
     id: str
+    tenant_id: str = "default"
+    repo_id: str = "default"
+    kind: MemoryItemKind = MemoryItemKind.DOC
+    title: str = ""
     scope: MemoryScope
     content: str
+    summary: str = ""
     source: str
+    source_path: str | None = None
+    source_url: str | None = None
+    source_hash: str | None = None
+    chunk_index: int = 0
+    module: str | None = None
+    agent_scope: AgentScope = AgentScope.SHARED
+    trust_level: TrustLevel = TrustLevel.TRUSTED_INTERNAL
+    status: MemoryStatus = MemoryStatus.ACTIVE
+    valid_from: datetime | None = None
+    valid_until: datetime | None = None
+    last_verified_at: datetime | None = None
+    tags: tuple[str, ...] = ()
+    relationships: tuple[str, ...] = ()
+    embedding_model: str | None = None
+    allowed_for_codegen: bool = True
+    allowed_for_decision: bool = True
     metadata: dict[str, object] = Field(default_factory=dict)
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
+    updated_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
 
 class Event(ContractModel):

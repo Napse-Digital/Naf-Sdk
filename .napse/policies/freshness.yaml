@@ -1,0 +1,11 @@
+version: 1
+updated_at: 2026-06-07
+review_days:
+  decision: 30
+  architecture: 45
+  external_reference: 14
+  code_summary: 7
+  episode: 30
+  skill: 30
+  eval: 30
+

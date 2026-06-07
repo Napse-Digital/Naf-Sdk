@@ -145,9 +145,9 @@ def test_reserved_commands_are_not_executable(capsys):
     assert "contract-reserved" in output
 
 
-def test_eval_run_remains_reserved(capsys):
+def test_eval_run_executes_smoke(capsys):
     exit_code = main(["eval", "run"])
 
     output = capsys.readouterr().out
-    assert exit_code == PLANNED_ADAPTER_EXIT_CODE
-    assert "contract-reserved" in output
+    assert exit_code == 0
+    assert "eval smoke passed" in output

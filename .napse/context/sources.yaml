@@ -1,6 +1,6 @@
 schema: napse-sources/v0
-last_read_at: "2026-06-06"
-last_write_at: "2026-06-06"
+last_read_at: "2026-06-07"
+last_write_at: "2026-06-07"
 
 git:
   origin:
@@ -729,7 +729,7 @@ local_reports:
     generated_at: "2026-06-06"
     owner: Codex
     branch: codex/control-plane-workflows-readmodel
-    worktree: "C:/Users/Usuário/Desktop/naf-codex-workflows-readmodel"
+    worktree: "C:/Users/Usuário/Desktop/napse/napse agents/naf-codex-workflows-readmodel"
     status: merged_to_main_and_pushed
     merge:
       target: main
@@ -1045,3 +1045,59 @@ local_reports:
       NAPSE-30: "ca1300ef-432f-4bbe-9a57-b6b0e0473f82"
       NAPSE-34: "e4659541-a982-437e-8189-4523c82e1de4"
       NAPSE-35: "2270c738-fd76-49d9-97ea-2bea5c373c12"
+
+coding_agent_delivery:
+  completed_at: "2026-06-07"
+  owner: Codex
+  branch: codex/f2-coding-agent
+  worktree: "C:/Users/Usuário/Desktop/napse/napse agents/naf-codex-coding-agent"
+  status: implemented_pending_merge
+  workspace_note: "Worktree em pasta operacional reutilizável; não é fonte canônica do repo."
+  canonical_names:
+    agent: "Napse Core Coordinator"
+    runtime_role: "Coding Coordinator"
+    memory: "NAF Memory"
+    graph: "Graphify"
+    external_project: "CORTEXos"
+  nomenclature_note: "CORTEXos é projeto paralelo sob o kernel; Cortex engines não são criados dentro do repo naf sdk."
+  local_artifacts:
+    context_pack: ".napse/context/context-packs/mission-001-coding-agent.json"
+    repo_graph: ".napse/context/repo-graph.json"
+    repo_understanding: ".napse/context/repo-understanding.json"
+    episode_memory: ".napse/memory/episodes/mission-001-coding-agent.json"
+    mission: ".napse/missions/mission-001-coding-agent.yaml"
+  source_of_truth_updates:
+    notion:
+      updated_at: "2026-06-07"
+      pages:
+        naf_sdk_tech_spec:
+          id: "37568944-b1d1-8150-8b25-f774ccf7918a"
+          summary: "Coding Coordinator, Graphify, NAF Memory, Postgres/Qdrant/cache/grafo e ownership Codex/Claude."
+        napse_core:
+          id: "37168944-b1d1-80d9-9d82-df6cfd8bfb5e"
+          summary: "Napse Core Coordinator como agente runtime/worker, separado de CORTEXos."
+        arquitetura_tecnica:
+          id: "37368944-b1d1-814b-a2b0-c939a8da4ec0"
+          summary: "Termos canônicos e stores de memória documentados."
+    linear:
+      updated_at: "2026-06-07"
+      comments:
+        NAPSE-30: "9d3fd802-7260-4784-8b00-3b9cccf43ba3"
+        NAPSE-15: "27476fec-48ab-412e-82fc-95918d040838"
+        NAPSE-14: "68fb43c9-04fc-4c3e-93e9-ade8827b990a"
+      final_comments:
+        NAPSE-30: "2a539316-655c-4f5e-95a0-311ea45f992b"
+        NAPSE-14: "5cc29756-0fdd-46d4-bed1-783641239ba0"
+        NAPSE-15: "f7a5f1b6-cb43-4691-a6a7-fba45ef18935"
+  gates:
+    uv_sync: pass
+    pytest: "pass — uv run python -m pytest -q — 86 tests"
+    ruff_check: pass
+    ruff_format_check: pass
+    pyright: "pass — uv run python -m pyright — 0 errors"
+    mission_smoke: "pass — eval_passed=True"
+    policy_check: pass
+  next_agent:
+    owner: "Claude Code"
+    branch: "claude/frontend-coding-agent-console"
+    mission: "F2-frontend-coding-agent-console"

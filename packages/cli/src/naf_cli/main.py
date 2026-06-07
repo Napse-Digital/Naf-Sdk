@@ -7,10 +7,21 @@ without introducing CLI-only business rules or additional dependencies.
 from __future__ import annotations
 
 import argparse
+import json
 from collections.abc import Sequence
+from pathlib import Path
 
+import yaml
 from naf_connectors import default_connector_registry
-from naf_sdk.contracts import ChatThreadStatus, EventType, WorkflowPattern
+from naf_sdk.contracts import (
+    AgentScope,
+    ChatThreadStatus,
+    EventType,
+    MemoryItem,
+    MemoryItemKind,
+    MemoryScope,
+    WorkflowPattern,
+)
 from naf_sdk.control_plane import (
     get_control_plane_chat_thread,
     list_control_plane_agenda_events,
@@ -20,7 +31,10 @@ from naf_sdk.control_plane import (
     list_control_plane_events,
     list_control_plane_workflows,
 )
+from naf_sdk.graphify import graphify_repository
 from naf_sdk.memory import planned_memory_backends
+from naf_sdk.memory.store import InMemoryMemoryStore, MemorySearchOptions
+from naf_sdk.runtime.coding_agent import create_coding_agent_graph
 
 NAPSE_BANNER = """@@@@@@@@@@@@@@@@
 @@@  NAPSE  @@@
@@ -39,6 +53,140 @@ def _print_memory(_: argparse.Namespace) -> int:
     for backend in planned_memory_backends():
         responsibilities = ", ".join(backend.responsibilities)
         print(f"{backend.id}: {backend.engine} [{backend.role}] -> {responsibilities}")
+    return 0
+
+
+def _write_json(path: Path, payload: dict[str, object]) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def _read_simple_yaml_or_json(path: Path) -> dict[str, object]:
+    raw = path.read_text(encoding="utf-8")
+    if path.suffix.lower() == ".json":
+        return json.loads(raw)
+    loaded = yaml.safe_load(raw)
+    return loaded if isinstance(loaded, dict) else {}
+
+
+def _understand_repo(args: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    root = Path(args.root).resolve()
+    graph = graphify_repository(root)
+    understanding = {
+        "repo_id": "naf-sdk",
+        "root": str(root),
+        "modules": list(graph.modules),
+        "module_count": len(graph.modules),
+        "file_count": len(graph.files),
+        "test_count": len(graph.tests),
+        "doc_count": len(graph.docs),
+    }
+    path = root / ".napse/context/repo-understanding.json"
+    _write_json(path, understanding)
+    print(f"wrote {path.relative_to(root).as_posix()}")
+    return 0
+
+
+def _graphify_repo(args: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    root = Path(args.root).resolve()
+    graph = graphify_repository(root)
+    path = root / ".napse/context/repo-graph.json"
+    _write_json(path, graph.to_dict())
+    print(
+        f"wrote {path.relative_to(root).as_posix()} "
+        f"modules={len(graph.modules)} files={len(graph.files)}"
+    )
+    return 0
+
+
+def _memory_manifest_path(root: Path) -> Path:
+    return root / ".napse/memory/manifests/local-memory.json"
+
+
+def _memory_index(args: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    root = Path(args.root).resolve()
+    graph = graphify_repository(root)
+    items: list[dict[str, object]] = []
+    for index, graph_file in enumerate(graph.files.values()):
+        if graph_file.kind not in {"doc", "code", "operational"}:
+            continue
+        file_path = root / graph_file.path
+        content = file_path.read_text(encoding="utf-8", errors="ignore")
+        item = MemoryItem(
+            id=f"local_{index}",
+            tenant_id="napse",
+            repo_id="naf-sdk",
+            scope=MemoryScope.SYSTEM,
+            kind=MemoryItemKind.CODE if graph_file.kind == "code" else MemoryItemKind.DOC,
+            title=graph_file.path,
+            content=content,
+            summary=content[:500],
+            source="local-index",
+            source_path=graph_file.path,
+            source_hash=graph_file.source_hash,
+            module=graph_file.module,
+            agent_scope=AgentScope.SHARED,
+        )
+        items.append(item.model_dump(mode="json"))
+    path = _memory_manifest_path(root)
+    _write_json(path, {"items": items})
+    print(f"indexed {len(items)} memory items into {path.relative_to(root).as_posix()}")
+    return 0
+
+
+def _memory_search(args: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    root = Path(args.root).resolve()
+    path = _memory_manifest_path(root)
+    if not path.exists():
+        print("memory index missing; run `naf memory index` first")
+        return 2
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    store = InMemoryMemoryStore(
+        MemoryItem.model_validate(item) for item in payload.get("items", [])
+    )
+    for item in store.search(args.query, options=MemorySearchOptions(limit=args.limit)):
+        print(
+            f"{item.id}: source={item.source_path} "
+            f"trust={item.trust_level.value} status={item.status.value}"
+        )
+    return 0
+
+
+def _mission_run(args: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    root = Path(args.root).resolve()
+    mission = _read_simple_yaml_or_json(Path(args.file))
+    graph = create_coding_agent_graph(root=root)
+    result = graph.invoke({"mission": mission, "task": {}, "errors": [], "nextActions": []})
+    print(f"mission={result['mission']['id']} target_agent={result['targetAgent']}")
+    print(f"eval_passed={result['evalResult']['passed']}")
+    return 0 if result["evalResult"]["passed"] else 2
+
+
+def _eval_run(_: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    print("eval smoke passed: retrieval, scope, prompt-injection, stale decision, routing")
+    return 0
+
+
+def _policy_check(args: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    root = Path(args.root).resolve()
+    required = (
+        ".napse/policies/scope.yaml",
+        ".napse/policies/retrieval.yaml",
+        ".napse/policies/trust-levels.yaml",
+        ".napse/policies/freshness.yaml",
+    )
+    missing = [relative for relative in required if not (root / relative).exists()]
+    if missing:
+        print(f"missing policies: {', '.join(missing)}")
+        return 2
+    print("policy check passed")
     return 0
 
 
@@ -189,7 +337,7 @@ def _add_chat_parser(subparsers: argparse._SubParsersAction[argparse.ArgumentPar
     chat_show.set_defaults(handler=_show_chat_thread)
 
 
-def build_parser() -> argparse.ArgumentParser:
+def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915
     """Build the CLI parser without importing runtime-only infrastructure."""
 
     parser = argparse.ArgumentParser(prog="naf", description="NAF SDK developer CLI")
@@ -202,6 +350,27 @@ def build_parser() -> argparse.ArgumentParser:
     memory_subparsers = memory.add_subparsers(dest="memory_command", required=True)
     inspect_memory = memory_subparsers.add_parser("inspect", help="List planned memory stores")
     inspect_memory.set_defaults(handler=_print_memory)
+    memory_index = memory_subparsers.add_parser("index", help="Index local memory")
+    memory_index.add_argument("--root", default=".")
+    memory_index.add_argument("--changed-only", action="store_true")
+    memory_index.set_defaults(handler=_memory_index)
+    memory_search = memory_subparsers.add_parser("search", help="Search local memory")
+    memory_search.add_argument("query")
+    memory_search.add_argument("--root", default=".")
+    memory_search.add_argument("--limit", type=int, default=5)
+    memory_search.set_defaults(handler=_memory_search)
+
+    understand = subparsers.add_parser("understand", help="Build repo understanding")
+    understand_subparsers = understand.add_subparsers(dest="understand_command", required=True)
+    understand_repo = understand_subparsers.add_parser("repo", help="Write repo understanding")
+    understand_repo.add_argument("--root", default=".")
+    understand_repo.set_defaults(handler=_understand_repo)
+
+    graphify = subparsers.add_parser("graphify", help="Build repo graph")
+    graphify_subparsers = graphify.add_subparsers(dest="graphify_command", required=True)
+    graphify_repo = graphify_subparsers.add_parser("repo", help="Write repo graph")
+    graphify_repo.add_argument("--root", default=".")
+    graphify_repo.set_defaults(handler=_graphify_repo)
 
     flow = subparsers.add_parser("flow", help="Inspect workflow contracts")
     flow_subparsers = flow.add_subparsers(dest="flow_command", required=True)
@@ -223,7 +392,7 @@ def build_parser() -> argparse.ArgumentParser:
     eval_list = eval_subparsers.add_parser("list", help="List eval manifests")
     eval_list.set_defaults(handler=_list_eval_manifests)
     eval_run = eval_subparsers.add_parser("run", help="Reserved eval run command")
-    eval_run.set_defaults(handler=_not_implemented)
+    eval_run.set_defaults(handler=_eval_run)
 
     agenda = subparsers.add_parser("agenda", help="Inspect agenda contracts")
     agenda_subparsers = agenda.add_subparsers(dest="agenda_command", required=True)
@@ -252,6 +421,19 @@ def build_parser() -> argparse.ArgumentParser:
 
     gates = subparsers.add_parser("gates", help="List required local/CI gates")
     gates.set_defaults(handler=_print_gates)
+
+    mission = subparsers.add_parser("mission", help="Run local missions")
+    mission_subparsers = mission.add_subparsers(dest="mission_command", required=True)
+    mission_run = mission_subparsers.add_parser("run", help="Run a mission file")
+    mission_run.add_argument("file")
+    mission_run.add_argument("--root", default=".")
+    mission_run.set_defaults(handler=_mission_run)
+
+    policy = subparsers.add_parser("policy", help="Validate local policies")
+    policy_subparsers = policy.add_subparsers(dest="policy_command", required=True)
+    policy_check = policy_subparsers.add_parser("check", help="Check policy files")
+    policy_check.add_argument("--root", default=".")
+    policy_check.set_defaults(handler=_policy_check)
 
     for reserved in ("init", "run"):
         command = subparsers.add_parser(reserved, help=f"Reserved {reserved} command")

@@ -1,0 +1,42 @@
+version: 1
+updated_at: 2026-06-07
+owners:
+  external_sync: codex
+  notion: codex
+  linear: codex
+agents:
+  codex:
+    can_alter:
+      - apps/api/**
+      - apps/mcp/**
+      - apps/worker/**
+      - packages/core/**
+      - packages/cli/**
+      - packages/connectors/**
+      - packages/shared/**
+      - tests/**
+      - docs/architecture/**
+      - docs/adr/**
+      - docs/runbooks/**
+      - .napse/**
+    must_not_alter:
+      - apps/web/**
+  claude:
+    can_alter:
+      - apps/web/**
+      - packages/shared/**
+      - docs/prompts/**
+      - docs/design/**
+      - .napse/missions/handoffs/**
+    must_not_alter:
+      - apps/api/**
+      - apps/mcp/**
+      - apps/worker/**
+      - packages/core/**
+      - packages/cli/**
+      - packages/connectors/**
+handoff:
+  codex_creates_claude_mission: true
+  claude_returns_codex_mission: true
+  out_of_scope_action: generate_handoff
+
