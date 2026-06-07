@@ -864,6 +864,44 @@ local_reports:
       branch: main
       mission: F0-frontend-memory
       scope: "Página Memória (/memory, ref mamoria.png): arquitetura 4-stores + busca + itens (MemoryItem)."
+  f0_frontend_memory_delivery:
+    completed_at: "2026-06-07"
+    owner: "Claude Code"
+    branch: claude/frontend-memory
+    worktree: "C:/Users/Usuário/Desktop/naf-sdk-web (isolado)"
+    status: built_pending_merge
+    summary: "/memory: KPIs + arquitetura 4-stores (grafo radial) + memórias recentes (tabela busca/escopo) + retenção + eventos + detalhe (fixo xl / Sheet)."
+    contract_alignment:
+      memory_backends: "espelho exato de GET /memory/backends (list_memory_backends) — entregue por Codex"
+      memory_item: "MemoryItem/MemoryScope espelhados; sem read model de itens ainda (mock)"
+      hydration: "timestamps com timeZone America/Sao_Paulo"
+    files_added:
+      - apps/web/src/app/(app)/memory/page.tsx
+      - apps/web/src/components/memory/memory-view.tsx
+      - apps/web/src/components/memory/memory-architecture.tsx
+      - apps/web/src/components/memory/memory-detail.tsx
+      - apps/web/src/lib/mocks/memory.ts
+    files_changed:
+      - apps/web/src/lib/mocks/contracts.ts
+      - apps/web/src/lib/nav.tsx
+    gates:
+      frontend_lint: pass
+      frontend_build: "pass — 10 rotas, /memory estática"
+      frontend_internal_name_visible_check: "pass — 0 matches"
+    external_sync:
+      rule: "Notion + Linear a cada tarefa, creditando autor (Codex assina o que o Codex fez)."
+      linear: "NAPSE-34 comentado (entrega Claude + seção Codex)"
+      notion: "página de progresso do control plane atualizada (duas lanes)"
+    codex_next_mission:
+      owner: Codex
+      branch: codex/control-plane-memory-items
+      mission: F0-control-plane-memory-items
+      scope: "GET /memory/items (list_memory_items) + MCP + CLI, para /memory trocar mock por client."
+    next_agent:
+      owner: "Claude Code"
+      branch: main
+      mission: F0-frontend-logs
+      scope: "Página Logs/Auditoria (/logs) consumindo GET /v1/events (list_events) do Codex."
   handoff:
     latest:
       created_at: "2026-06-06"
