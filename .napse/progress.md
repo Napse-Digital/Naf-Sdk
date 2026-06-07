@@ -1431,7 +1431,7 @@ next_agent:
     - "Usar git worktree isolado (regra)."
 ```
 
-## 2026-06-06 — Codex: F0-control-plane-workflows-readmodel em fechamento
+## 2026-06-06 — Codex: F0-control-plane-workflows-readmodel concluída
 
 ### Escopo Codex
 
@@ -1476,9 +1476,10 @@ next_agent:
 - [x] `uv run pytest -q`: PASS — 67 tests.
 - [x] `uv run pytest -m contract -q`: PASS — 4 tests.
 - [x] `tools/ci/check_skill_choreography.py`: PASS.
-- [ ] Merge `codex/control-plane-workflows-readmodel` → `main`: pendente.
-- [ ] Push `codex/control-plane-workflows-readmodel`: pendente.
-- [ ] Push `main`: pendente.
+- [x] Merge `codex/control-plane-workflows-readmodel` → `main`: PASS
+  (fast-forward remoto `1ceb51c..88f34c0`).
+- [x] Push `codex/control-plane-workflows-readmodel`: PASS.
+- [x] Push `main`: PASS.
 
 ### Handoff para Claude
 

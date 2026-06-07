@@ -730,7 +730,14 @@ local_reports:
     owner: Codex
     branch: codex/control-plane-workflows-readmodel
     worktree: "C:/Users/Usuário/Desktop/naf-codex-workflows-readmodel"
-    status: implementation_gates_passed_pending_merge_push
+    status: merged_to_main_and_pushed
+    merge:
+      target: main
+      status: fast_forward_remote
+      commit: "88f34c0"
+    push:
+      branch: pass
+      main: pass
     external_sync:
       notion: blocked_tool_unavailable
       linear: blocked_tool_unavailable
