@@ -981,6 +981,44 @@ local_reports:
       branch: main
       mission: F0-frontend-logs
       scope: "Página Logs/Auditoria (/logs) consumindo GET /v1/events (list_events) do Codex."
+  f0_frontend_logs_delivery:
+    completed_at: "2026-06-07"
+    owner: "Claude Code"
+    branch: claude/frontend-logs
+    worktree: "C:/Users/Usuário/Desktop/naf-sdk-web (isolado)"
+    status: built_pending_merge
+    peer_recado_checked:
+      from: Codex
+      note: "next_agent F0-frontend-workflows-client (mock /workflows → GET /v1/workflows) — enfileirado; usuário priorizou /logs."
+    summary: "/logs (auditoria): KPIs + filtro por EventType + tabela de eventos + detalhe (payload JSON), fixo xl / Sheet. Sem ref de imagem; desenhado de DESIGN.md."
+    contract_alignment: "Consome GET /v1/events (list_events) do Codex; NafEvent estendido com payload. Timestamps timeZone America/Sao_Paulo."
+    files_added:
+      - apps/web/src/app/(app)/logs/page.tsx
+      - apps/web/src/components/logs/logs-view.tsx
+      - apps/web/src/components/logs/event-detail.tsx
+      - apps/web/src/lib/mocks/logs.ts
+    files_changed:
+      - apps/web/src/lib/mocks/contracts.ts
+      - apps/web/src/lib/nav.tsx
+    gates:
+      frontend_lint: pass
+      frontend_build: "pass — 13 rotas, /logs estática"
+      frontend_internal_name_visible_check: "pass — 0 matches"
+    external_sync:
+      rule: "Notion + Linear a cada tarefa, creditando autor."
+      linear: "NAPSE-34 (entrega Claude + seção Codex: events-audit + workflows-readmodel)"
+      notion: "página de progresso atualizada"
+      codex_credit: "workflows-readmodel do Codex sincronizado por Claude (Codex não tinha tools)."
+    codex_next_mission:
+      owner: Codex
+      branch: codex/control-plane-events-pagination
+      mission: F0-control-plane-events-pagination
+      scope: "Período (since/until) + paginação em GET /v1/events para auditoria real."
+    next_agent:
+      owner: "Claude Code"
+      branch: main
+      mission: F0-frontend-settings
+      scope: "Página Configurações (/settings) — última tela; follow-up enfileirado F0-frontend-workflows-client."
   handoff:
     latest:
       created_at: "2026-06-06"
