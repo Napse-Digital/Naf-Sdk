@@ -8,6 +8,7 @@ from naf_sdk.control_plane.catalog import (
     list_control_plane_chat_turns,
     list_control_plane_eval_manifests,
     list_control_plane_events,
+    list_control_plane_workflows,
 )
 
 __all__ = [
@@ -18,4 +19,5 @@ __all__ = [
     "list_control_plane_chat_turns",
     "list_control_plane_eval_manifests",
     "list_control_plane_events",
+    "list_control_plane_workflows",
 ]

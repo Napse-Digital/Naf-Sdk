@@ -31,6 +31,8 @@ def test_mcp_tools_include_connector_operation():
 
     assert tools["list_tool_connectors"].name == "napse_list_tool_connectors"
     assert tools["get_framework_status"].surface == "interna"
+    assert tools["list_workflows"].name == "napse_list_workflows"
+    assert tools["list_workflows"].surface == "plataforma"
     assert tools["list_agents"].name == "napse_list_agents"
     assert tools["list_eval_manifests"].surface == "interna"
     assert tools["list_agenda_events"].name == "napse_list_agenda_events"

@@ -40,6 +40,12 @@ def list_mcp_tools() -> tuple[McpToolDescriptor, ...]:
             description="List the planned Postgres/Redis/Qdrant/Neo4j memory split.",
         ),
         McpToolDescriptor(
+            name="napse_list_workflows",
+            operation_id="list_workflows",
+            surface="plataforma",
+            description="List pattern-driven workflow definitions for control planes.",
+        ),
+        McpToolDescriptor(
             name="napse_list_workflow_patterns",
             operation_id="list_workflow_patterns",
             surface="plataforma",

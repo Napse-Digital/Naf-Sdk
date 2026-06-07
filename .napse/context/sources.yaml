@@ -725,6 +725,78 @@ local_reports:
       branch: main
       mission: F0-frontend-workflows
       scope: "Antes de construir /workflows, alinhar worktree isolado, uso das skills em docs/skills e higiene de cache validada; depois implementar canvas @xyflow/react sobre WorkflowDefinition/WorkflowStep."
+  f0_control_plane_workflows_readmodel:
+    generated_at: "2026-06-06"
+    owner: Codex
+    branch: codex/control-plane-workflows-readmodel
+    worktree: "C:/Users/Usuário/Desktop/naf-codex-workflows-readmodel"
+    status: implementation_gates_passed_pending_merge_push
+    external_sync:
+      notion: blocked_tool_unavailable
+      linear: blocked_tool_unavailable
+      note: "tool_search não expôs ferramentas callable de Notion/Linear nesta sessão; cache local e handoff Claude usados como fonte operacional."
+    mission_files:
+      - .napse/missions/F0-control-plane-workflows-readmodel.md
+    summary: "Read model canônico de WorkflowDefinition exposto por core, REST, MCP e CLI para a página /workflows, sem persistência real e sem frontend."
+    implementation_refs:
+      - packages/core/src/naf_sdk/control_plane/catalog.py
+      - packages/core/src/naf_sdk/control_plane/__init__.py
+      - apps/api/src/naf_api/routes/contracts.py
+      - apps/mcp/src/naf_mcp/tools.py
+      - packages/cli/src/naf_cli/main.py
+      - tests/unit/test_control_plane_catalog.py
+      - tests/unit/test_api_contract_routes.py
+      - tests/unit/test_mcp_descriptors.py
+      - tests/unit/test_cli.py
+      - tests/contract/test_public_contracts.py
+    api_operation_ids_added:
+      - list_workflows
+    mcp_descriptors_added:
+      - napse_list_workflows
+    cli_commands_added:
+      - "naf workflows list"
+    workflow_ids_seeded:
+      - wf_atendimento
+      - wf_vendas
+      - wf_financeiro
+    decisions:
+      stack_added: false
+      persistence_added: false
+      frontend_changed_by_codex: false
+      workflow_topology: "pattern-driven; derivada de WorkflowPattern"
+      graph_edges_added: false
+      mcp_surface: plataforma
+    gates:
+      uv_sync_all_packages: pass
+      ruff_format_check: "pass — após aplicar ruff format nos arquivos tocados"
+      ruff_check: pass
+      pyright: "pass — 0 errors"
+      pytest: "pass — 67 tests"
+      contract: "pass — 4 tests"
+      skill_choreography_gate: pass
+    handoff_to_peer:
+      peer: "Claude Code"
+      delivered: "Codex adicionou WorkflowDefinition read model para /workflows: core list_control_plane_workflows, REST GET /v1/workflows, MCP napse_list_workflows e CLI naf workflows list."
+      peer_next_mission: F0-frontend-workflows-client
+      contract_notes:
+        - "Frontend deve consumir WorkflowDefinition como shape canônico; sem edges/DAG paralelo."
+        - "GET /v1/workflows retorna workflows pattern-driven; topology = função de WorkflowPattern."
+        - "napse_list_workflows fica na superfície plataforma."
+      blockers:
+        - "Runner real, execução de workflow e persistência fora de F0."
+        - "Notion/Linear sync externo pendente por ausência de ferramenta callable nesta sessão Codex."
+    codex_next_mission:
+      owner: Codex
+      branch: codex/control-plane-workflow-runs-contract
+      mission: F0-control-plane-workflow-runs-contract
+      scope: "Quando priorizado, expor read model de WorkflowRun/status para execução observável, sem runner real ou persistência."
+      blockers:
+        - "Aguardar prioridade do peer/humano após o frontend consumir /v1/workflows."
+    next_agent:
+      owner: "Claude Code"
+      branch: claude/frontend-workflows-client
+      mission: F0-frontend-workflows-client
+      scope: "Trocar mock de /workflows pelo client GET /v1/workflows e manter canvas pattern-driven."
   f0_frontend_agenda_delivery:
     completed_at: "2026-06-06"
     owner: "Claude Code"

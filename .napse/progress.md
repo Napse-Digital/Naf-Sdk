@@ -1430,3 +1430,106 @@ next_agent:
   blockers:
     - "Usar git worktree isolado (regra)."
 ```
+
+## 2026-06-06 — Codex: F0-control-plane-workflows-readmodel em fechamento
+
+### Escopo Codex
+
+- [x] Worktree isolado criado em
+  `C:\Users\Usuário\Desktop\naf-codex-workflows-readmodel`.
+- [x] Branch criada: `codex/control-plane-workflows-readmodel`.
+- [x] Lock criada: `.napse/locks/F0-control-plane-workflows-readmodel.lock`.
+- [x] Missão local criada:
+  `.napse/missions/F0-control-plane-workflows-readmodel.md`.
+- [x] Fontes locais obrigatórias relidas: master prompt, produto, arquitetura e
+  progresso.
+- [x] Notion/Linear checados via tool registry; ferramentas callable não
+  disponíveis nesta sessão.
+
+### Implementado
+
+- [x] Read model público `list_control_plane_workflows()` em
+  `naf_sdk.control_plane`, usando `WorkflowDefinition` canônico.
+- [x] Catálogo F0 determinístico de workflows:
+  `wf_atendimento`, `wf_vendas` e `wf_financeiro`.
+- [x] REST `GET /v1/workflows`, `operation_id="list_workflows"`, resposta
+  `{ "workflows": [WorkflowDefinition] }`.
+- [x] MCP descriptor `napse_list_workflows`, `operation_id="list_workflows"`,
+  superfície `plataforma`.
+- [x] CLI `naf workflows list` com banner `NAPSE`.
+- [x] Testes unitários/contract atualizados para catálogo, API, MCP e CLI.
+
+### Decisão de contrato
+
+- [x] `WorkflowDefinition` segue pattern-driven: o frontend deve derivar a
+  topologia do canvas a partir de `WorkflowPattern`.
+- [x] Nenhum campo `edges`, DAG ou grafo livre foi adicionado ao contrato.
+- [x] `steps` permanece como lista/tupla de nós ordenados.
+
+### Gates
+
+- [x] `uv sync --all-packages`: PASS.
+- [x] `uv run ruff format --check .`: PASS após aplicar `uv run ruff format .`
+  nos arquivos tocados.
+- [x] `uv run ruff check .`: PASS.
+- [x] `uv run pyright`: PASS (0 errors, 0 warnings).
+- [x] `uv run pytest -q`: PASS — 67 tests.
+- [x] `uv run pytest -m contract -q`: PASS — 4 tests.
+- [x] `tools/ci/check_skill_choreography.py`: PASS.
+- [ ] Merge `codex/control-plane-workflows-readmodel` → `main`: pendente.
+- [ ] Push `codex/control-plane-workflows-readmodel`: pendente.
+- [ ] Push `main`: pendente.
+
+### Handoff para Claude
+
+```yaml
+handoff_to_peer:
+  peer: "Claude Code"
+  delivered: "Codex expôs o read model canônico de workflows: core list_control_plane_workflows, REST GET /v1/workflows, MCP napse_list_workflows e CLI naf workflows list."
+  peer_next_mission: "F0-frontend-workflows-client"
+  contract_notes:
+    - "Frontend /workflows pode trocar o mock por GET /v1/workflows."
+    - "Use WorkflowDefinition como shape canônico; não criar shape paralelo com edges."
+    - "A topologia do canvas deve ser derivada de WorkflowPattern; steps são os nós."
+    - "Endpoint disponível: GET /v1/workflows."
+    - "MCP plataforma: napse_list_workflows, operation_id list_workflows."
+  blockers:
+    - "Runner real, execução de workflow, persistência e DAG livre continuam fora de F0."
+    - "Notion/Linear não estavam callable nesta sessão Codex; sync externo precisa ser assumido por Claude ou sessão com MCP disponível."
+```
+
+### Próxima missão Codex pendente
+
+```yaml
+codex_next_mission:
+  owner: "Codex"
+  branch: "codex/control-plane-workflow-runs-contract"
+  mission: "F0-control-plane-workflow-runs-contract"
+  scope: "Quando priorizado, expor read model de WorkflowRun/status para execução observável, sem runner real ou persistência."
+  blockers:
+    - "Aguardar prioridade do peer/humano após o frontend consumir /v1/workflows."
+```
+
+### Próximo agente obrigatório
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "claude/frontend-workflows-client"
+  mission: "F0-frontend-workflows-client"
+  scope: "Trocar mock de /workflows pelo client GET /v1/workflows e manter canvas pattern-driven a partir de WorkflowPattern."
+  files_or_areas:
+    - "apps/web/src/app/(app)/workflows"
+    - "apps/web/src/components/workflows"
+    - "apps/web/src/lib/mocks"
+    - "apps/web/src/lib"
+  required_gates:
+    - "Usar worktree/clone isolado; não compartilhar HEAD/índice com Codex."
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+    - "Contrato frontend deve espelhar WorkflowDefinition/WorkflowStep sem edges paralelas."
+  blockers:
+    - "Execução real de workflows, runner e persistência continuam fora de F0."
+    - "Cache só pode ser limpo após validação de inutilidade/derivabilidade e dependência entre worktrees."
+```

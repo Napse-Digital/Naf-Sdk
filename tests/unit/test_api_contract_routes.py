@@ -37,6 +37,27 @@ def test_memory_backend_route_lists_authorized_stores():
     ]
 
 
+def test_workflows_route_lists_pattern_driven_definitions():
+    client = TestClient(create_app())
+
+    response = client.get("/v1/workflows")
+
+    assert response.status_code == HTTP_OK
+    workflows = response.json()["workflows"]
+    assert [workflow["id"] for workflow in workflows] == [
+        "wf_atendimento",
+        "wf_vendas",
+        "wf_financeiro",
+    ]
+    assert workflows[0]["pattern"] == "classify_and_act"
+    assert [step["kind"] for step in workflows[0]["steps"]] == [
+        "input",
+        "classifier",
+        "output",
+    ]
+    assert "edges" not in workflows[0]
+
+
 def test_connectors_route_marks_adapters_as_planned():
     client = TestClient(create_app())
 

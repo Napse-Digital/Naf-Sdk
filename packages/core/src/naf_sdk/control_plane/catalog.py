@@ -33,11 +33,11 @@ from naf_sdk.contracts import (
 _BASE_TIME = datetime(2026, 6, 8, 9, 0, tzinfo=UTC)
 
 
-def _workflow_definitions() -> dict[str, WorkflowDefinition]:
-    """Return workflow definitions reused by agents and agenda events."""
+def list_control_plane_workflows() -> tuple[WorkflowDefinition, ...]:
+    """Return pattern-driven workflow definitions for control-plane consumers."""
 
-    return {
-        "wf_atendimento": WorkflowDefinition(
+    return (
+        WorkflowDefinition(
             id="wf_atendimento",
             name="Atendimento inteligente",
             pattern=WorkflowPattern.CLASSIFY_AND_ACT,
@@ -49,7 +49,7 @@ def _workflow_definitions() -> dict[str, WorkflowDefinition]:
                 WorkflowStep(id="respond", name="Responder", kind=WorkflowStepKind.OUTPUT),
             ),
         ),
-        "wf_vendas": WorkflowDefinition(
+        WorkflowDefinition(
             id="wf_vendas",
             name="Qualificação de leads",
             pattern=WorkflowPattern.FANOUT_AND_SYNTHESIZE,
@@ -59,7 +59,7 @@ def _workflow_definitions() -> dict[str, WorkflowDefinition]:
                 WorkflowStep(id="handoff", name="Enviar ao CRM", kind=WorkflowStepKind.TOOL),
             ),
         ),
-        "wf_financeiro": WorkflowDefinition(
+        WorkflowDefinition(
             id="wf_financeiro",
             name="Relatório financeiro semanal",
             pattern=WorkflowPattern.LOOP_UNTIL_DONE,
@@ -71,7 +71,7 @@ def _workflow_definitions() -> dict[str, WorkflowDefinition]:
                 WorkflowStep(id="deliver", name="Entregar resumo", kind=WorkflowStepKind.OUTPUT),
             ),
         ),
-    }
+    )
 
 
 def list_control_plane_agents() -> tuple[AgentSpec, ...]:

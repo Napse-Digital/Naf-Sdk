@@ -39,6 +39,17 @@ def test_flow_visualize_lists_dynamic_patterns(capsys):
     assert "loop_until_done" in output
 
 
+def test_workflows_list_prints_canonical_definitions(capsys):
+    exit_code = main(["workflows", "list"])
+
+    output = capsys.readouterr().out
+    assert exit_code == 0
+    assert "@@@  NAPSE  @@@" in output
+    assert "wf_atendimento" in output
+    assert "classify_and_act" in output
+    assert "wf_financeiro" in output
+
+
 def test_agents_list_prints_eval_gate_state(capsys):
     exit_code = main(["agents", "list"])
 

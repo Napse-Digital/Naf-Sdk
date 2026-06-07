@@ -18,6 +18,7 @@ from naf_sdk.control_plane import (
     list_control_plane_chat_threads,
     list_control_plane_eval_manifests,
     list_control_plane_events,
+    list_control_plane_workflows,
 )
 from naf_sdk.memory import planned_memory_backends
 
@@ -45,6 +46,16 @@ def _print_flows(_: argparse.Namespace) -> int:
     print(NAPSE_BANNER)
     for pattern in WorkflowPattern:
         print(pattern.value)
+    return 0
+
+
+def _list_workflows(_: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    for workflow in list_control_plane_workflows():
+        print(
+            f"{workflow.id}: {workflow.name} "
+            f"pattern={workflow.pattern.value} steps={len(workflow.steps)}"
+        )
     return 0
 
 
@@ -196,6 +207,11 @@ def build_parser() -> argparse.ArgumentParser:
     flow_subparsers = flow.add_subparsers(dest="flow_command", required=True)
     visualize = flow_subparsers.add_parser("visualize", help="List supported workflow patterns")
     visualize.set_defaults(handler=_print_flows)
+
+    workflows = subparsers.add_parser("workflows", help="Inspect workflow definitions")
+    workflows_subparsers = workflows.add_subparsers(dest="workflows_command", required=True)
+    workflows_list = workflows_subparsers.add_parser("list", help="List workflow definitions")
+    workflows_list.set_defaults(handler=_list_workflows)
 
     agents = subparsers.add_parser("agents", help="Inspect agent contracts")
     agents_subparsers = agents.add_subparsers(dest="agents_command", required=True)

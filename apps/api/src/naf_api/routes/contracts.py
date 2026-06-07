@@ -17,6 +17,7 @@ from naf_sdk.control_plane import (
     list_control_plane_chat_turns,
     list_control_plane_eval_manifests,
     list_control_plane_events,
+    list_control_plane_workflows,
 )
 from naf_sdk.memory import planned_memory_backends
 
@@ -49,6 +50,17 @@ async def list_memory_backends() -> dict[str, object]:
                 "responsibilities": list(backend.responsibilities),
             }
             for backend in planned_memory_backends()
+        ]
+    }
+
+
+@router.get("/workflows", operation_id="list_workflows")
+async def list_workflows() -> dict[str, object]:
+    """List workflow definitions; topology is derived from each pattern."""
+
+    return {
+        "workflows": [
+            workflow.model_dump(mode="json") for workflow in list_control_plane_workflows()
         ]
     }
 
@@ -187,6 +199,7 @@ async def list_chat_turns(
 API_OPERATION_IDS = (
     "get_framework_status",
     "list_memory_backends",
+    "list_workflows",
     "list_workflow_patterns",
     "list_tool_connectors",
     "list_agents",

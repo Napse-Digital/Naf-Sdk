@@ -5,15 +5,40 @@ filtering before database-backed services exist.
 """
 
 import pytest
-from naf_sdk.contracts import ChatThreadStatus, ChatTurnStatus, EventType, MessageRole
+from naf_sdk.contracts import (
+    ChatThreadStatus,
+    ChatTurnStatus,
+    EventType,
+    MessageRole,
+    WorkflowPattern,
+    WorkflowStepKind,
+)
 from naf_sdk.control_plane import (
     get_control_plane_chat_thread,
     list_control_plane_chat_threads,
     list_control_plane_chat_turns,
     list_control_plane_events,
+    list_control_plane_workflows,
 )
 
 pytestmark = pytest.mark.unit
+
+
+def test_control_plane_workflows_are_deterministic_and_pattern_driven():
+    workflows = list_control_plane_workflows()
+
+    assert [workflow.id for workflow in workflows] == [
+        "wf_atendimento",
+        "wf_vendas",
+        "wf_financeiro",
+    ]
+    assert workflows[0].pattern == WorkflowPattern.CLASSIFY_AND_ACT
+    assert [step.kind for step in workflows[0].steps] == [
+        WorkflowStepKind.INPUT,
+        WorkflowStepKind.CLASSIFIER,
+        WorkflowStepKind.OUTPUT,
+    ]
+    assert "edges" not in workflows[0].model_dump()
 
 
 def test_control_plane_events_cover_audit_log_categories():

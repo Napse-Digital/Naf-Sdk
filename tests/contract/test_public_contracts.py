@@ -20,8 +20,11 @@ from naf_sdk.contracts import (
     Message,
     ToolConnector,
     WorkflowDefinition,
+    WorkflowPattern,
     WorkflowRun,
+    WorkflowStepKind,
 )
+from naf_sdk.control_plane import list_control_plane_workflows
 
 pytestmark = pytest.mark.contract
 
@@ -68,3 +71,15 @@ def test_surface_packages_import_without_defining_parallel_contracts():
 def test_mcp_tools_match_api_operation_ids():
     assert naf_mcp.validate_mcp_contract_alignment() is True
     assert {tool.operation_id for tool in naf_mcp.list_mcp_tools()} == set(API_OPERATION_IDS)
+
+
+def test_workflow_catalog_uses_canonical_pattern_and_step_enums():
+    workflows = list_control_plane_workflows()
+
+    assert workflows
+    for workflow in workflows:
+        assert isinstance(workflow, WorkflowDefinition)
+        assert WorkflowPattern(workflow.pattern.value) == workflow.pattern
+        assert "edges" not in workflow.model_dump()
+        for step in workflow.steps:
+            assert WorkflowStepKind(step.kind.value) == step.kind
