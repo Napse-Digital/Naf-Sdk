@@ -32,5 +32,5 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Memória", href: "/memory", icon: Sparkles },
   { label: "Integrações", href: "/integrations", icon: Plug },
   { label: "Logs", href: "/logs", icon: ScrollText },
-  { label: "Configurações", href: "/settings", icon: Settings, soon: true },
+  { label: "Configurações", href: "/settings", icon: Settings },
 ];
