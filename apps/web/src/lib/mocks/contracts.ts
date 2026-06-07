@@ -88,11 +88,14 @@ export interface ToolConnector {
   tenantScoped: boolean;
 }
 
+// Espelha GET /events (list_events) — Event canônico
+// (packages/core/src/naf_sdk/contracts/models.py).
 export interface NafEvent {
   id: string;
   eventType: EventType;
   subjectId: string;
   message: string;
+  payload: Record<string, unknown>;
   correlationId: string | null;
   createdAt: string;
 }
