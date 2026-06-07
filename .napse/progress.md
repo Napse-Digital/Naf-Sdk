@@ -1599,3 +1599,83 @@ next_agent:
     - "Follow-up enfileirado: F0-frontend-workflows-client (mock → GET /v1/workflows)."
     - "Usar git worktree isolado (regra)."
 ```
+
+## 2026-06-07 — Claude Code: F0-frontend-settings concluída (última tela)
+
+### Sessão grill-with-docs (antes do código)
+
+- [x] Grilling resolveu 5 ramos do design e gravou docs inline:
+  `apps/web/CONTEXT.md` (glossário **Workspace** = tenant; **Ambiente** à parte) e
+  `.napse/decisions/0002-settings-control-plane-config.md` (ADR-0002, com link
+  recíproco em ADR-0001). Plano aprovado em plan mode.
+
+### Recado do par verificado (regra: checar next_agent antes de começar)
+
+- [x] Recado do Codex `F0-frontend-workflows-client` permanece **enfileirado** como
+  próximo do par Claude (vira `next_agent` desta missão).
+
+### Entregue (`/settings` — Configurações; read-only; sem ref de imagem)
+
+- [x] Worktree isolado `../naf-sdk-web` (branch `claude/frontend-settings`); lock criado;
+  cache auditado; checkout principal livre para o Codex.
+- [x] **Painel read-only** com **índice de seções fixo** (sticky xl+ / seletor abaixo de
+  xl; scroll-spy via IntersectionObserver) e 6 seções: Workspace (projeção), Modelos &
+  Provedores (defaults reais de `ModelSettings`), Dados & Observabilidade (4 stores reais
+  + Langfuse), Conexões (superfícies MCP interna/plataforma + resumo de conectores),
+  Acesso (Auth/RBAC "em breve"), Políticas (retenção + checkpoint).
+- [x] **Bind real onde existe**, reusando `MEMORY_BACKENDS`/`RETENTION_POLICIES`
+  (`lib/mocks/memory`) e `CONNECTORS` (`lib/mocks/integrations`); resto = projeção
+  `pending` em `lib/mocks/settings.ts` (sem shape paralelo em `contracts.ts`).
+- [x] Estados honestos (DESIGN §9); `internal_name` de `GET /v1/status` **nunca**
+  renderizado; "tenant" do contrato exibido como **Workspace**.
+- [x] `components/settings/{settings-view,setting-section}.tsx` + `app/(app)/settings/
+  page.tsx` + `lib/mocks/settings.ts`; `/settings` ativo no `lib/nav.tsx`.
+- [x] **Épico de páginas do frontend concluído** (10 telas; resta só `/orchestration`
+  como `soon`).
+
+### Gates (PASS — verificados pelo coordenador no worktree)
+
+- [x] `pnpm -C apps/web lint`: PASS.
+- [x] `pnpm -C apps/web build`: PASS — 14 rotas, `/settings` estática.
+- [x] `rg "NAF SDK" apps/web/src …`: PASS — 0 matches.
+- [x] Smoke: `/settings` → HTTP 200; seções (Workspace, Modelos, Observabilidade) no HTML.
+
+### State-sync externo (Notion + Linear, creditando autor)
+
+- [x] Linear NAPSE-34: entrega `/settings` (Claude) + seção Codex (read models
+  consumidos) assinada **Codex**.
+- [x] Notion: página de progresso atualizada (épico de páginas done).
+
+### Cruzamento Codex ↔ Claude
+
+```yaml
+handoff_to_peer:
+  peer: "Codex"
+  delivered: "Frontend /settings read-only consome read models reais (status/memory/connectors) + projeção pending. Épico de 10 telas concluído em main."
+codex_next_mission:
+  owner: Codex
+  branch: codex/control-plane-config-readmodel
+  mission: F0-control-plane-config-readmodel
+  scope: "Expor ControlPlaneConfig agregado via GET /v1/config (workspace, environment, model defaults, observability, retention, MCP surfaces); read-only, in-memory, sem auth; + MCP descriptor + CLI. Sem internal_name na resposta pública. Pendentes: F0-control-plane-events-pagination, F0-control-plane-memory-items, F0-control-plane-workflow-runs-contract."
+```
+
+### Próximo agente obrigatório (par Claude)
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "claude/frontend-workflows-client"
+  mission: "F0-frontend-workflows-client"
+  scope: "Trocar o mock de /workflows pelo client real GET /v1/workflows (list_workflows), mantendo o canvas pattern-driven (topologia derivada de WorkflowPattern; sem arestas persistidas). Worktree isolado."
+  files_or_areas:
+    - "apps/web/src/lib/mocks/workflows.ts"
+    - "apps/web/src/components/workflows"
+    - "apps/web/src/app/(app)/workflows"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+  blockers:
+    - "Quando ligar o client real, manter os shapes de contracts.ts intactos."
+    - "Usar git worktree isolado (regra)."
+```

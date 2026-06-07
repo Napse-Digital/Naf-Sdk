@@ -1019,6 +1019,53 @@ local_reports:
       branch: main
       mission: F0-frontend-settings
       scope: "Página Configurações (/settings) — última tela; follow-up enfileirado F0-frontend-workflows-client."
+  f0_frontend_settings_delivery:
+    completed_at: "2026-06-07"
+    owner: "Claude Code"
+    branch: claude/frontend-settings
+    worktree: "C:/Users/Usuário/Desktop/naf-sdk-web (isolado)"
+    status: built_pending_merge
+    grill_with_docs:
+      context_md: apps/web/CONTEXT.md
+      adr: .napse/decisions/0002-settings-control-plane-config.md
+      glossary: "Workspace = rótulo Napse-facing de tenant; Ambiente = eixo separado read-only."
+    peer_recado_checked:
+      from: Codex
+      note: "F0-frontend-workflows-client permanece enfileirado — vira next_agent desta missão."
+    summary: "/settings read-only: índice de seções fixo (scroll-spy) + 6 seções (workspace, modelos, dados/observabilidade, conexões/MCP, acesso, políticas). Sem ref de imagem; desenhado de DESIGN.md + §10."
+    contract_alignment:
+      bound_real: "datastores (MEMORY_BACKENDS), conectores (CONNECTORS), defaults de ModelSettings; GET /v1/status sem internal_name."
+      projection_pending: "identidade do workspace, ambiente, observability, superfícies MCP, retenção — em lib/mocks/settings.ts; trocar por GET /v1/config."
+      no_parallel_shape: true
+    files_added:
+      - apps/web/src/app/(app)/settings/page.tsx
+      - apps/web/src/components/settings/settings-view.tsx
+      - apps/web/src/components/settings/setting-section.tsx
+      - apps/web/src/lib/mocks/settings.ts
+    files_changed:
+      - apps/web/src/lib/nav.tsx
+    gates:
+      frontend_lint: pass
+      frontend_build: "pass — 14 rotas, /settings estática"
+      frontend_internal_name_visible_check: "pass — 0 matches"
+      smoke_http: "pass — /settings HTTP 200"
+    epic_status: "páginas do frontend concluídas (10 telas; resta /orchestration como soon)."
+    external_sync:
+      rule: "Notion + Linear a cada tarefa, creditando autor."
+      linear: "NAPSE-34 (entrega Claude + seção Codex: read models consumidos)"
+      notion: "página de progresso atualizada (épico de páginas done)"
+    codex_next_mission:
+      owner: Codex
+      branch: codex/control-plane-config-readmodel
+      mission: F0-control-plane-config-readmodel
+      scope: "ControlPlaneConfig agregado via GET /v1/config (workspace, environment, model defaults, observability, retention, MCP surfaces); read-only, in-memory, sem auth; + MCP + CLI; sem internal_name na resposta pública."
+      blockers:
+        - "Pendentes do par: F0-control-plane-events-pagination, F0-control-plane-memory-items, F0-control-plane-workflow-runs-contract."
+    next_agent:
+      owner: "Claude Code"
+      branch: claude/frontend-workflows-client
+      mission: F0-frontend-workflows-client
+      scope: "Trocar mock de /workflows pelo client GET /v1/workflows mantendo canvas pattern-driven."
   handoff:
     latest:
       created_at: "2026-06-06"
