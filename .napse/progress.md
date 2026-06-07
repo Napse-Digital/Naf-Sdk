@@ -1364,3 +1364,69 @@ next_agent:
     - "Busca/dados reais de memória dependem dos stores do Codex; usar mock."
     - "Usar git worktree isolado (regra)."
 ```
+
+## 2026-06-07 — Claude Code: F0-frontend-memory concluída (worktree isolado)
+
+### Entregue (`/memory`, ref mamoria.png)
+
+- [x] Worktree isolado `../naf-sdk-web` (branch `claude/frontend-memory`); cache
+  auditado; checkout principal livre (Codex em worktree próprio).
+- [x] KPIs + **Arquitetura de memória** (grafo radial dos 4 stores) + **Memórias
+  recentes** (tabela com busca + filtro de escopo) + **Políticas de retenção** +
+  **Eventos de memória** + detalhe (coluna fixa xl / Sheet).
+- [x] **Espelha contratos canônicos**: `MemoryItem`/`MemoryScope` +
+  `MemoryBackend` (este = espelho exato de `GET /memory/backends`/
+  `list_memory_backends` do **Codex**). Timestamps com timeZone fixo (anti-hydration).
+- [x] `components/memory/{memory-view,memory-architecture,memory-detail}.tsx` +
+  `lib/mocks/memory.ts`; `/memory` ativo no `lib/nav.tsx`.
+
+### Gates (PASS — verificados pelo coordenador no worktree)
+
+- [x] `pnpm -C apps/web lint`: PASS.
+- [x] `pnpm -C apps/web build`: PASS — 10 rotas, `/memory` estática.
+- [x] `rg "NAF SDK" apps/web/src`: PASS — 0 matches.
+
+### Backend do par (Codex) — atribuído ao Codex
+
+- [x] `GET /memory/backends` (`list_memory_backends`) consumido como contrato da
+  arquitetura — **entregue por Codex**.
+- [~] **FALTA** read model de `MemoryItem` (`GET /memory/items`) — handoff abaixo.
+
+### State-sync externo (regra nova: Notion + Linear a cada tarefa, creditando autor)
+
+- [x] Linear NAPSE-34: entrega `/memory` assinada Claude Code + seção do que o
+  Codex entregou assinada Codex.
+- [x] Notion: página de progresso do control plane atualizada com as duas lanes.
+
+### Cruzamento Codex ↔ Claude
+
+```yaml
+handoff_to_peer:
+  peer: "Codex"
+  delivered: "Frontend /memory consome MemoryBackend (list_memory_backends) e MemoryItem (mock); arquitetura 4-stores alinhada ao backend do Codex."
+codex_next_mission:
+  owner: Codex
+  branch: codex/control-plane-memory-items
+  mission: F0-control-plane-memory-items
+  scope: "Expor list_control_plane_memory_items() + GET /memory/items (list_memory_items, filtros scope/source/limit) + MCP + CLI, para /memory trocar o mock por client real."
+```
+
+### Próximo agente obrigatório (par Claude)
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "main"
+  mission: "F0-frontend-logs"
+  scope: "Construir a página Logs/Auditoria (/logs): tabela de Event/auditoria consumindo o read model GET /v1/events (list_events) do Codex (events-audit), com filtros por tipo/subject. Worktree isolado."
+  files_or_areas:
+    - "apps/web/src/app/(app)/logs"
+    - "apps/web/src/components"
+    - "apps/web/src/lib/mocks"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+  blockers:
+    - "Usar git worktree isolado (regra)."
+```
