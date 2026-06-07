@@ -1435,8 +1435,9 @@ next_agent:
 
 ### Escopo Codex
 
-- [x] Worktree isolado criado em
-  `C:\Users\Usuário\Desktop\naf-codex-workflows-readmodel`.
+- [x] Worktree isolado criado originalmente em
+  `C:\Users\Usuário\Desktop\naf-codex-workflows-readmodel`; hoje registrado em
+  `C:\Users\Usuário\Desktop\napse\napse agents\naf-codex-workflows-readmodel`.
 - [x] Branch criada: `codex/control-plane-workflows-readmodel`.
 - [x] Lock criada: `.napse/locks/F0-control-plane-workflows-readmodel.lock`.
 - [x] Missão local criada:
@@ -1598,4 +1599,126 @@ next_agent:
   blockers:
     - "Follow-up enfileirado: F0-frontend-workflows-client (mock → GET /v1/workflows)."
     - "Usar git worktree isolado (regra)."
+```
+
+## 2026-06-07 — Codex: F2 Coding Coordinator / AI-first layer concluído
+
+### Leitura e decisão de escopo
+
+- [x] Fonte canônica local lida: master prompt, produto, arquitetura, progresso e snapshot `.napse/`.
+- [x] Linear/Notion MCPs ficaram callable nesta sessão; sync externo feito pelo Codex.
+- [x] Decisão de nomenclatura registrada: **Napse Core Coordinator** é o nome funcional do agente neste repo; **CORTEXos** é projeto paralelo sob o kernel; **Cortex engines** continuam fora do `naf sdk`.
+- [x] Redundâncias evitadas:
+  - `Coding Coordinator` para a camada runtime/worker.
+  - `Graphify` para grafo estrutural local.
+  - `NAF Memory` para memória runtime do SDK.
+  - `Context pack` para pacote governado entregue ao worker/agente.
+
+### Entregue
+
+- [x] Worktree isolado `C:/Users/Usuário/Desktop/napse/napse agents/naf-codex-coding-agent`, branch `codex/f2-coding-agent`.
+- [x] Grafo LangGraph local-first do Coding Coordinator em `packages/core/src/naf_sdk/runtime/coding_agent/graph.py`.
+- [x] Wrapper do worker em `apps/worker/src/naf_worker/graphs/coding_agent/graph.py`.
+- [x] Graphify local em `packages/core/src/naf_sdk/graphify/repository.py`, gerando `.napse/context/repo-graph.json` e `.napse/context/repo-understanding.json`.
+- [x] Memória runtime:
+  - Postgres source of truth (`PostgresMemoryStore`) + migração `infra/migrations/versions/0002_memory_items.py`.
+  - Redis-shaped local cache (`InMemorySessionCache`) para sessão/locks antes do adapter Redis real.
+  - Qdrant adapter HTTP em `packages/connectors/src/naf_connectors/qdrant/memory_store.py`.
+  - Graphify/InMemoryGraphMemoryAdapter como fallback de graph memory antes do Neo4j real.
+- [x] Quatro tipos operacionais de memória implementados no fluxo: doc, code, decision e episode.
+- [x] Validação da própria memória: missões/tasks finalizadas são removidas/excluídas da memória ativa antes do retrieval.
+- [x] Memória de progresso sumarizada ao fim da sessão: `.napse/memory/episodes/mission-001-coding-agent.json`.
+- [x] Context pack governado: `.napse/context/context-packs/mission-001-coding-agent.json`.
+- [x] Roteamento Codex/Claude:
+  - Codex: core, worker, CLI, connectors, docs técnicos, Notion e Linear.
+  - Claude: frontend e handoffs de UI; não atualiza Notion/Linear.
+  - Notion/Linear modelados como MCPs externos, não dependências embutidas do agente.
+- [x] CLI local:
+  - `naf understand repo`
+  - `naf graphify repo`
+  - `naf memory index`
+  - `naf memory search`
+  - `naf mission run`
+  - `naf eval run`
+  - `naf policy check`
+- [x] ADRs, arquitetura e runbook adicionados:
+  - `docs/adr/ADR-0006-langgraph-coding-agent.md`
+  - `docs/adr/ADR-0007-semantic-memory-four-stores.md`
+  - `docs/adr/ADR-0008-agent-ownership-and-nomenclature.md`
+  - `docs/architecture/coding-agent-langgraph.md`
+  - `docs/architecture/semantic-memory.md`
+  - `docs/runbooks/run-coding-agent-local.md`
+
+### Gates
+
+- [x] `uv sync --all-packages`: PASS.
+- [x] `uv run python -m pytest -q`: PASS — 86 testes.
+- [x] `uv run ruff check .`: PASS.
+- [x] `uv run ruff format --check .`: PASS.
+- [x] `uv run python -m pyright`: PASS — 0 errors.
+- [x] `uv run naf mission run .napse/missions/mission-001-coding-agent.yaml --root .`: PASS — `eval_passed=True`.
+- [x] `uv run naf policy check --root .`: PASS.
+
+### State-sync externo
+
+- [x] Notion atualizado:
+  - `NAF SDK — Especificação Técnica`
+  - `Napse Core`
+  - `Arquitetura Técnica`
+- [x] Linear comentado:
+  - NAPSE-30
+  - NAPSE-15
+  - NAPSE-14
+
+### Cruzamento Codex ↔ Claude
+
+```yaml
+handoff_to_peer:
+  peer: "Claude Code"
+  delivered: "Codex entregou o Coding Coordinator local-first em LangGraph, Graphify, memória com Postgres/Qdrant/cache/grafo, validação de memória ativa e context pack governado."
+  peer_next_mission: "F2-frontend-coding-agent-console"
+  contract_notes:
+    - "Claude não atualiza Notion nem Linear; essas ferramentas aparecem como MCPs externos conectados e o owner de sync é Codex."
+    - "Claude deve consumir os artefatos `.napse/context/context-packs/*.json`, `.napse/context/repo-graph.json` e `.napse/memory/episodes/*.json` como read-only."
+    - "Não criar nomes paralelos para Cortex engines dentro deste repo; usar Napse Core Coordinator / Coding Coordinator / NAF Memory / Graphify."
+    - "Se construir UI, manter em `apps/web/**` e tratar dados como mocks/read-only até Codex expor contratos REST/MCP específicos."
+  blockers:
+    - "Neo4j e Redis concretos ainda são adapters posteriores; fallback local está implementado."
+    - "Qdrant adapter existe, mas depende de Qdrant rodando para uso real."
+```
+
+### Próxima missão Codex pendente
+
+```yaml
+codex_next_mission:
+  owner: "Codex"
+  branch: "codex/f2-memory-production-wiring"
+  mission: "F2-memory-production-wiring"
+  scope: "Adicionar adapters concretos Redis/Neo4j, conectar Postgres/Qdrant por config/env no worker e expor read models REST/MCP para context packs, memory episodes e memory validation reports."
+  blockers:
+    - "Requer decisão de credenciais/env locais para Postgres, Redis, Qdrant e Neo4j."
+    - "Não substituir MCPs externos de Notion/Linear por dependência interna."
+```
+
+### Próximo agente obrigatório
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "claude/frontend-coding-agent-console"
+  mission: "F2-frontend-coding-agent-console"
+  scope: "Construir superfície frontend read-only para visualizar status do Coding Coordinator, context packs, Graphify e memória episódica usando mocks derivados dos artefatos `.napse` gerados pelo Codex."
+  files_or_areas:
+    - "apps/web/src/app/(app)/agents"
+    - "apps/web/src/components"
+    - "apps/web/src/lib/mocks"
+  required_gates:
+    - "Usar worktree/clone isolado; não compartilhar HEAD/índice com Codex."
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+    - "Tratar `.napse/context/context-packs/*.json` e `.napse/memory/episodes/*.json` como fonte read-only."
+  blockers:
+    - "Sem endpoints REST/MCP novos para context packs ainda; Codex precisa expor contratos em missão posterior."
+    - "Claude não deve atualizar Notion/Linear."
 ```

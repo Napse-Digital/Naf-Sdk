@@ -1,0 +1,10 @@
+id: coding-agent-smoke
+agent_id: coding-agent
+status: draft
+cases:
+  - name: routes_backend_to_codex
+  - name: routes_frontend_to_claude
+  - name: writes_episode_memory
+thresholds:
+  pass_rate: 1.0
+

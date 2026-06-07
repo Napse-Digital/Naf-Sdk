@@ -1,0 +1,21 @@
+id: mission-001-coding-agent
+title: Implementar agente de codificação LangGraph do NAF
+tenantId: napse
+repoId: naf-sdk
+objective: Criar o primeiro grafo LangGraph para orquestrar Codex e Claude com memória semântica, Graphify, Postgres, Qdrant e fallback local.
+expectedAgent: codex
+scope:
+  - packages/core
+  - packages/connectors
+  - packages/cli
+  - apps/worker
+  - .napse
+successCriteria:
+  - grafo executa localmente
+  - consegue classificar tarefa
+  - consegue gerar context pack
+  - consegue rotear Codex/Claude
+  - consegue validar cache ativo da memória
+  - consegue registrar episode memory
+  - evals mínimos passam
+

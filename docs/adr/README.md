@@ -28,3 +28,9 @@ ADRs em ordem cronológica. Quando uma ADR for superada por outra, link bidireci
 - ADR-0003 — Observabilidade Langfuse (NAPSE-8).
 - ADR-0004 — Fronteira NOF × AgentCortex × Runtime (NAPSE-6 + NAPSE-20).
 - ADR-0005 — GovernanceCortex como nome único do plano transversal (NAPSE-5).
+
+**ADRs materializadas no repo**:
+
+- ADR-0006 — Coding agent LangGraph local-first.
+- ADR-0007 — NAF Memory com quatro stores e fallback local.
+- ADR-0008 — Ownership Codex/Claude e nomenclatura kernel.

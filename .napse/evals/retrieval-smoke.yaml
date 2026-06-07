@@ -1,0 +1,9 @@
+id: retrieval-smoke
+agent_id: coding-agent
+status: draft
+cases:
+  - name: retrieves_trusted_context
+  - name: excludes_completed_missions_and_tasks
+thresholds:
+  pass_rate: 1.0
+

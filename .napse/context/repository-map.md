@@ -2,7 +2,61 @@
 
 > Mapa canônico local gerado a partir de arquivos rastreados e novos arquivos planejados para commit. Deve ser atualizado sempre que arquivos forem adicionados, removidos ou tiverem função alterada.
 
-Última atualização: 2026-06-06
+Última atualização: 2026-06-07
+
+## Adições 2026-06-07 — Coding Coordinator / AI-first layer
+
+| Caminho | Camada | Função | Status | Relação |
+|---|---|---|---|---|
+| `.napse/context/context-packs/.gitkeep` | harness/cache | Diretório versionado para context packs governados por missão. | configuração/asset | checkpoint/harness |
+| `.napse/context/context-packs/mission-001-coding-agent.json` | harness/cache | Context pack smoke gerado pelo Coding Coordinator. | gerado | checkpoint/harness |
+| `.napse/context/repo-graph.json` | harness/cache | Grafo Graphify local do repositório. | gerado | checkpoint/harness |
+| `.napse/context/repo-understanding.json` | harness/cache | Sumário estrutural do repositório usado pelo agente. | gerado | checkpoint/harness |
+| `.napse/evals/coding-agent-smoke.yaml` | harness/cache | Manifesto de eval smoke do Coding Coordinator. | implementado | gates |
+| `.napse/evals/prompt-injection.yaml` | harness/cache | Eval de quarentena/confiança para memória recuperada. | implementado | gates |
+| `.napse/evals/retrieval-smoke.yaml` | harness/cache | Eval de recuperação de memória/context pack. | implementado | gates |
+| `.napse/evals/scope-boundary.yaml` | harness/cache | Eval de roteamento Codex/Claude por escopo. | implementado | gates |
+| `.napse/memory/episodes/.gitkeep` | harness/cache | Diretório versionado para memória episódica sumarizada. | configuração/asset | checkpoint/harness |
+| `.napse/memory/episodes/mission-001-coding-agent.json` | harness/cache | Episódio smoke documentado pelo agente ao fim da missão. | gerado | checkpoint/harness |
+| `.napse/memory/manifests/.gitkeep` | harness/cache | Diretório versionado para manifestos de memória. | configuração/asset | checkpoint/harness |
+| `.napse/memory/quarantine/.gitkeep` | harness/cache | Diretório versionado para itens rejeitados/quarentenados. | configuração/asset | checkpoint/harness |
+| `.napse/missions/handoffs/.gitkeep` | harness/cache | Diretório versionado para handoffs Codex/Claude. | configuração/asset | checkpoint/harness |
+| `.napse/missions/mission-001-coding-agent.yaml` | harness/cache | Missão local smoke do Coding Coordinator. | implementado | checkpoint/harness |
+| `.napse/policies/freshness.yaml` | harness/cache | Política de frescor/revalidação de memória. | implementado | checkpoint/harness |
+| `.napse/policies/retrieval.yaml` | harness/cache | Política de retrieval/context pack. | implementado | checkpoint/harness |
+| `.napse/policies/scope.yaml` | harness/cache | Política de escopo e ownership Codex/Claude. | implementado | checkpoint/harness |
+| `.napse/policies/trust-levels.yaml` | harness/cache | Política de confiança das fontes de memória. | implementado | checkpoint/harness |
+| `apps/worker/src/naf_worker/graphs/__init__.py` | app:worker | Namespace dos grafos executáveis pelo worker. | implementado | worker |
+| `apps/worker/src/naf_worker/graphs/coding_agent/__init__.py` | app:worker | Export do Coding Coordinator no worker. | implementado | worker |
+| `apps/worker/src/naf_worker/graphs/coding_agent/graph.py` | app:worker | Wrapper fino do grafo LangGraph do core. | implementado | worker |
+| `docs/adr/ADR-0006-langgraph-coding-agent.md` | docs | ADR do Coding Coordinator em LangGraph. | documentação | arquitetura |
+| `docs/adr/ADR-0007-semantic-memory-four-stores.md` | docs | ADR da memória semântica em quatro stores. | documentação | arquitetura |
+| `docs/adr/ADR-0008-agent-ownership-and-nomenclature.md` | docs | ADR de ownership Codex/Claude e nomenclatura. | documentação | arquitetura |
+| `docs/architecture/coding-agent-langgraph.md` | docs | Desenho técnico do grafo do Coding Coordinator. | documentação | arquitetura |
+| `docs/architecture/semantic-memory.md` | docs | Desenho técnico de Postgres, Redis/cache, Qdrant e Neo4j/Graphify. | documentação | arquitetura |
+| `docs/runbooks/run-coding-agent-local.md` | docs | Runbook local para graphify, memória, missão e gates. | documentação | operação |
+| `infra/migrations/versions/0002_memory_items.py` | infra | Migração Postgres para `naf_memory_items`, source of truth da memória. | implementado | memória |
+| `packages/connectors/src/naf_connectors/qdrant/__init__.py` | package:connectors | Export do adapter Qdrant HTTP. | implementado | memória |
+| `packages/connectors/src/naf_connectors/qdrant/memory_store.py` | package:connectors | Store vetorial Qdrant via HTTP stdlib. | implementado | memória |
+| `packages/core/src/naf_sdk/coding_agent/__init__.py` | package:core | Export de roteamento Codex/Claude. | implementado | core/runtime |
+| `packages/core/src/naf_sdk/coding_agent/routing.py` | package:core | Classificador de escopo e destino do agente. | implementado | core/runtime |
+| `packages/core/src/naf_sdk/graphify/__init__.py` | package:core | Export de Graphify. | implementado | core/runtime |
+| `packages/core/src/naf_sdk/graphify/repository.py` | package:core | Graphify local de módulos, arquivos, testes e docs. | implementado | core/runtime |
+| `packages/core/src/naf_sdk/memory/chunker.py` | package:core | Chunkers para doc, código, decisão e episódio. | implementado | memória |
+| `packages/core/src/naf_sdk/memory/context_pack.py` | package:core | Builder de context pack governado. | implementado | memória |
+| `packages/core/src/naf_sdk/memory/policies.py` | package:core | Políticas de prompt injection e frescor. | implementado | memória |
+| `packages/core/src/naf_sdk/memory/store.py` | package:core | Store in-memory/Postgres e validação de cache ativo. | implementado | memória |
+| `packages/core/src/naf_sdk/runtime/coding_agent/__init__.py` | package:core | Export do grafo LangGraph do Coding Coordinator. | implementado | core/runtime |
+| `packages/core/src/naf_sdk/runtime/coding_agent/graph.py` | package:core | Grafo LangGraph local-first do Coding Coordinator. | implementado | core/runtime |
+| `tests/unit/test_cli_coding_agent.py` | tests | Testes CLI de understand/graphify/memory/mission/eval. | implementado | gates |
+| `tests/unit/test_coding_agent_graph.py` | tests | Teste smoke do grafo LangGraph. | implementado | gates |
+| `tests/unit/test_coding_agent_scope.py` | tests | Testes de roteamento Codex/Claude. | implementado | gates |
+| `tests/unit/test_context_pack.py` | tests | Teste do builder de context pack. | implementado | gates |
+| `tests/unit/test_graphify.py` | tests | Testes do Graphify local. | implementado | gates |
+| `tests/unit/test_memory_chunker.py` | tests | Testes dos chunkers de memória. | implementado | gates |
+| `tests/unit/test_memory_policies.py` | tests | Testes de políticas de memória. | implementado | gates |
+| `tests/unit/test_memory_store.py` | tests | Testes de store, busca e limpeza de missões concluídas. | implementado | gates |
+| `tests/unit/test_qdrant_memory_store.py` | tests | Testes do adapter Qdrant com transport fake. | implementado | gates |
 
 | Caminho | Camada | Função | Status | Relação |
 |---|---|---|---|---|

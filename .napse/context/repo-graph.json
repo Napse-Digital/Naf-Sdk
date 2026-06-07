@@ -1,0 +1,2771 @@
+{
+  "root": "C:\\Users\\Usuário\\Desktop\\napse\\napse agents\\naf-codex-coding-agent",
+  "modules": {
+    ".napse": [
+      ".napse/config.yaml",
+      ".napse/context/architecture.md",
+      ".napse/context/context-packs/.gitkeep",
+      ".napse/context/context-packs/mission-001-coding-agent.json",
+      ".napse/context/product.md",
+      ".napse/context/repo-graph.json",
+      ".napse/context/repo-understanding.json",
+      ".napse/context/repository-map.md",
+      ".napse/context/sources.yaml",
+      ".napse/decisions/0001-workflows-canvas-pattern-driven.md",
+      ".napse/decisions/README.md",
+      ".napse/evals/agents/knowledge-management.yaml",
+      ".napse/evals/agents/README.md",
+      ".napse/evals/coding-agent-smoke.yaml",
+      ".napse/evals/prompt-injection.yaml",
+      ".napse/evals/README.md",
+      ".napse/evals/retrieval-smoke.yaml",
+      ".napse/evals/scope-boundary.yaml",
+      ".napse/init.ps1",
+      ".napse/init.sh",
+      ".napse/locks/F2-coding-agent.lock",
+      ".napse/memory/episodes/.gitkeep",
+      ".napse/memory/episodes/mission-001-coding-agent.json",
+      ".napse/memory/LEARNINGS.md",
+      ".napse/memory/manifests/.gitkeep",
+      ".napse/memory/quarantine/.gitkeep",
+      ".napse/missions/F0-agent-completion-rules.md",
+      ".napse/missions/F0-backend-cli-mcp-ci-memory.md",
+      ".napse/missions/F0-control-plane-chat-contracts.md",
+      ".napse/missions/F0-control-plane-contracts-agenda.md",
+      ".napse/missions/F0-control-plane-events-audit.md",
+      ".napse/missions/F0-control-plane-workflows-readmodel.md",
+      ".napse/missions/F0-frontend-control-plane.md",
+      ".napse/missions/handoffs/.gitkeep",
+      ".napse/missions/M0-bootstrap.md",
+      ".napse/missions/M0.11-linear-reconcile.md",
+      ".napse/missions/M0.12-state-sync.md",
+      ".napse/missions/M0.13-harness-chavess-evals.md",
+      ".napse/missions/M0.14-dynamic-workflows.md",
+      ".napse/missions/mission-001-coding-agent.yaml",
+      ".napse/policies/freshness.yaml",
+      ".napse/policies/retrieval.yaml",
+      ".napse/policies/scope.yaml",
+      ".napse/policies/trust-levels.yaml",
+      ".napse/progress.md",
+      ".napse/tasks/NAPSE-30.md",
+      ".napse/tasks/NAPSE-35.md",
+      ".napse/tasks/README.md"
+    ],
+    "agents": [
+      "agents/knowledge-management/README.md"
+    ],
+    "apps/api": [
+      "apps/api/pyproject.toml",
+      "apps/api/README.md",
+      "apps/api/src/naf_api/__init__.py",
+      "apps/api/src/naf_api/app.py",
+      "apps/api/src/naf_api/config.py",
+      "apps/api/src/naf_api/routes/__init__.py",
+      "apps/api/src/naf_api/routes/contracts.py",
+      "apps/api/src/naf_api/routes/health.py"
+    ],
+    "apps/mcp": [
+      "apps/mcp/pyproject.toml",
+      "apps/mcp/README.md",
+      "apps/mcp/src/naf_mcp/__init__.py",
+      "apps/mcp/src/naf_mcp/server.py",
+      "apps/mcp/src/naf_mcp/tools.py"
+    ],
+    "apps/web": [
+      "apps/web/.env.example",
+      "apps/web/.gitignore",
+      "apps/web/AGENTS.md",
+      "apps/web/CLAUDE.md",
+      "apps/web/components.json",
+      "apps/web/DESIGN.md",
+      "apps/web/eslint.config.mjs",
+      "apps/web/next.config.ts",
+      "apps/web/package.json",
+      "apps/web/pnpm-lock.yaml",
+      "apps/web/pnpm-workspace.yaml",
+      "apps/web/postcss.config.mjs",
+      "apps/web/public/brand/agent-2.png",
+      "apps/web/public/brand/agent-3.png",
+      "apps/web/public/brand/agent.png",
+      "apps/web/public/brand/bg.png",
+      "apps/web/public/brand/logo-lockup.png",
+      "apps/web/public/file.svg",
+      "apps/web/public/globe.svg",
+      "apps/web/public/next.svg",
+      "apps/web/public/vercel.svg",
+      "apps/web/public/window.svg",
+      "apps/web/README.md",
+      "apps/web/src/app/(app)/agenda/page.tsx",
+      "apps/web/src/app/(app)/agents/page.tsx",
+      "apps/web/src/app/(app)/chat/page.tsx",
+      "apps/web/src/app/(app)/dashboard/page.tsx",
+      "apps/web/src/app/(app)/integrations/page.tsx",
+      "apps/web/src/app/(app)/layout.tsx",
+      "apps/web/src/app/(app)/logs/page.tsx",
+      "apps/web/src/app/(app)/memory/page.tsx",
+      "apps/web/src/app/(app)/workflows/page.tsx",
+      "apps/web/src/app/favicon.ico",
+      "apps/web/src/app/globals.css",
+      "apps/web/src/app/layout.tsx",
+      "apps/web/src/app/login/page.tsx",
+      "apps/web/src/app/page.tsx",
+      "apps/web/src/components/agenda/agenda-calendar.tsx",
+      "apps/web/src/components/agents/agent-detail.tsx",
+      "apps/web/src/components/agents/agents-view.tsx",
+      "apps/web/src/components/agents/eval-badge.tsx",
+      "apps/web/src/components/app-shell/sidebar.tsx",
+      "apps/web/src/components/app-shell/soon-button.tsx",
+      "apps/web/src/components/app-shell/topbar.tsx",
+      "apps/web/src/components/auth/login-form.tsx",
+      "apps/web/src/components/brand/logo.tsx",
+      "apps/web/src/components/chat/chat-view.tsx",
+      "apps/web/src/components/chat/context-panel.tsx",
+      "apps/web/src/components/chat/message-bubble.tsx",
+      "apps/web/src/components/dashboard/orchestration-canvas.tsx",
+      "apps/web/src/components/integrations/connector-detail.tsx",
+      "apps/web/src/components/integrations/ecosystem-graph.tsx",
+      "apps/web/src/components/integrations/integrations-view.tsx",
+      "apps/web/src/components/logs/event-detail.tsx",
+      "apps/web/src/components/logs/logs-view.tsx",
+      "apps/web/src/components/marketing/reveal.tsx",
+      "apps/web/src/components/marketing/site-footer.tsx",
+      "apps/web/src/components/marketing/site-header.tsx",
+      "apps/web/src/components/memory/memory-architecture.tsx",
+      "apps/web/src/components/memory/memory-detail.tsx",
+      "apps/web/src/components/memory/memory-view.tsx",
+      "apps/web/src/components/ui/avatar.tsx",
+      "apps/web/src/components/ui/badge.tsx",
+      "apps/web/src/components/ui/button.tsx",
+      "apps/web/src/components/ui/card.tsx",
+      "apps/web/src/components/ui/dialog.tsx",
+      "apps/web/src/components/ui/dropdown-menu.tsx",
+      "apps/web/src/components/ui/input.tsx",
+      "apps/web/src/components/ui/label.tsx",
+      "apps/web/src/components/ui/scroll-area.tsx",
+      "apps/web/src/components/ui/select.tsx",
+      "apps/web/src/components/ui/separator.tsx",
+      "apps/web/src/components/ui/sheet.tsx",
+      "apps/web/src/components/ui/skeleton.tsx",
+      "apps/web/src/components/ui/sonner.tsx",
+      "apps/web/src/components/ui/switch.tsx",
+      "apps/web/src/components/ui/table.tsx",
+      "apps/web/src/components/ui/tabs.tsx",
+      "apps/web/src/components/ui/textarea.tsx",
+      "apps/web/src/components/ui/tooltip.tsx",
+      "apps/web/src/components/workflows/flow-node.tsx",
+      "apps/web/src/components/workflows/node-config-panel.tsx",
+      "apps/web/src/components/workflows/workflows-canvas.tsx",
+      "apps/web/src/lib/mocks/agenda.ts",
+      "apps/web/src/lib/mocks/agents.ts",
+      "apps/web/src/lib/mocks/chat.ts",
+      "apps/web/src/lib/mocks/contracts.ts",
+      "apps/web/src/lib/mocks/dashboard.ts",
+      "apps/web/src/lib/mocks/integrations.ts",
+      "apps/web/src/lib/mocks/logs.ts",
+      "apps/web/src/lib/mocks/memory.ts",
+      "apps/web/src/lib/mocks/workflows.ts",
+      "apps/web/src/lib/nav.tsx",
+      "apps/web/src/lib/utils.ts",
+      "apps/web/tsconfig.json"
+    ],
+    "apps/worker": [
+      "apps/worker/pyproject.toml",
+      "apps/worker/README.md",
+      "apps/worker/src/naf_worker/__init__.py",
+      "apps/worker/src/naf_worker/graphs/__init__.py",
+      "apps/worker/src/naf_worker/graphs/coding_agent/__init__.py",
+      "apps/worker/src/naf_worker/graphs/coding_agent/graph.py"
+    ],
+    "docs": [
+      "docs/adr/ADR-0006-langgraph-coding-agent.md",
+      "docs/adr/ADR-0007-semantic-memory-four-stores.md",
+      "docs/adr/ADR-0008-agent-ownership-and-nomenclature.md",
+      "docs/adr/README.md",
+      "docs/architecture/coding-agent-langgraph.md",
+      "docs/architecture/control-planes-report.md",
+      "docs/architecture/harness-chavess-audit.md",
+      "docs/architecture/naf-cli-control-plane.md",
+      "docs/architecture/naf-frontend-control-plane.md",
+      "docs/architecture/README.md",
+      "docs/architecture/semantic-memory.md",
+      "docs/prompts/NAF_SDK_MASTER_PROMPT.md",
+      "docs/runbooks/README.md",
+      "docs/runbooks/run-coding-agent-local.md",
+      "docs/skills/.agents/skills/caveman/SKILL.md",
+      "docs/skills/.agents/skills/design-an-interface/SKILL.md",
+      "docs/skills/.agents/skills/diagnose/scripts/hitl-loop.template.sh",
+      "docs/skills/.agents/skills/diagnose/SKILL.md",
+      "docs/skills/.agents/skills/edit-article/SKILL.md",
+      "docs/skills/.agents/skills/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "docs/skills/.agents/skills/git-guardrails-claude-code/SKILL.md",
+      "docs/skills/.agents/skills/grill-me/SKILL.md",
+      "docs/skills/.agents/skills/grill-with-docs/ADR-FORMAT.md",
+      "docs/skills/.agents/skills/grill-with-docs/CONTEXT-FORMAT.md",
+      "docs/skills/.agents/skills/grill-with-docs/SKILL.md",
+      "docs/skills/.agents/skills/handoff/SKILL.md",
+      "docs/skills/.agents/skills/improve-codebase-architecture/DEEPENING.md",
+      "docs/skills/.agents/skills/improve-codebase-architecture/HTML-REPORT.md",
+      "docs/skills/.agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "docs/skills/.agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "docs/skills/.agents/skills/improve-codebase-architecture/SKILL.md",
+      "docs/skills/.agents/skills/migrate-to-shoehorn/SKILL.md",
+      "docs/skills/.agents/skills/obsidian-vault/SKILL.md",
+      "docs/skills/.agents/skills/prototype/LOGIC.md",
+      "docs/skills/.agents/skills/prototype/SKILL.md",
+      "docs/skills/.agents/skills/prototype/UI.md",
+      "docs/skills/.agents/skills/qa/SKILL.md",
+      "docs/skills/.agents/skills/request-refactor-plan/SKILL.md",
+      "docs/skills/.agents/skills/review/SKILL.md",
+      "docs/skills/.agents/skills/scaffold-exercises/SKILL.md",
+      "docs/skills/.agents/skills/setup-matt-pocock-skills/domain.md",
+      "docs/skills/.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md",
+      "docs/skills/.agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+      "docs/skills/.agents/skills/setup-matt-pocock-skills/issue-tracker-local.md",
+      "docs/skills/.agents/skills/setup-matt-pocock-skills/SKILL.md",
+      "docs/skills/.agents/skills/setup-matt-pocock-skills/triage-labels.md",
+      "docs/skills/.agents/skills/setup-pre-commit/SKILL.md",
+      "docs/skills/.agents/skills/tdd/deep-modules.md",
+      "docs/skills/.agents/skills/tdd/interface-design.md",
+      "docs/skills/.agents/skills/tdd/mocking.md",
+      "docs/skills/.agents/skills/tdd/refactoring.md",
+      "docs/skills/.agents/skills/tdd/SKILL.md",
+      "docs/skills/.agents/skills/tdd/tests.md",
+      "docs/skills/.agents/skills/teach/GLOSSARY-FORMAT.md",
+      "docs/skills/.agents/skills/teach/LEARNING-RECORD-FORMAT.md",
+      "docs/skills/.agents/skills/teach/MISSION-FORMAT.md",
+      "docs/skills/.agents/skills/teach/RESOURCES-FORMAT.md",
+      "docs/skills/.agents/skills/teach/SKILL.md",
+      "docs/skills/.agents/skills/to-issues/SKILL.md",
+      "docs/skills/.agents/skills/to-prd/SKILL.md",
+      "docs/skills/.agents/skills/triage/AGENT-BRIEF.md",
+      "docs/skills/.agents/skills/triage/OUT-OF-SCOPE.md",
+      "docs/skills/.agents/skills/triage/SKILL.md",
+      "docs/skills/.agents/skills/ubiquitous-language/SKILL.md",
+      "docs/skills/.agents/skills/write-a-skill/SKILL.md",
+      "docs/skills/.agents/skills/writing-beats/SKILL.md",
+      "docs/skills/.agents/skills/writing-fragments/SKILL.md",
+      "docs/skills/.agents/skills/writing-shape/SKILL.md",
+      "docs/skills/.agents/skills/zoom-out/SKILL.md",
+      "docs/skills/skills-lock.json"
+    ],
+    "infra": [
+      "infra/ci/README.md",
+      "infra/compose/.env.example",
+      "infra/compose/docker-compose.override.yml",
+      "infra/compose/docker-compose.yml",
+      "infra/compose/init-db/01-create-langfuse-db.sql",
+      "infra/compose/README.md",
+      "infra/deploy/hostinger.env.example",
+      "infra/docker/Dockerfile.naf-api",
+      "infra/docker/Dockerfile.naf-worker",
+      "infra/docker/README.md",
+      "infra/migrations/alembic.ini",
+      "infra/migrations/env.py",
+      "infra/migrations/README.md",
+      "infra/migrations/script.py.mako",
+      "infra/migrations/versions/0001_initial.py",
+      "infra/migrations/versions/0002_memory_items.py"
+    ],
+    "packages/cli": [
+      "packages/cli/pyproject.toml",
+      "packages/cli/README.md",
+      "packages/cli/src/naf_cli/__init__.py",
+      "packages/cli/src/naf_cli/__main__.py",
+      "packages/cli/src/naf_cli/main.py"
+    ],
+    "packages/connectors": [
+      "packages/connectors/pyproject.toml",
+      "packages/connectors/README.md",
+      "packages/connectors/src/naf_connectors/__init__.py",
+      "packages/connectors/src/naf_connectors/qdrant/__init__.py",
+      "packages/connectors/src/naf_connectors/qdrant/memory_store.py",
+      "packages/connectors/src/naf_connectors/registry.py"
+    ],
+    "packages/core": [
+      "packages/core/pyproject.toml",
+      "packages/core/README.md",
+      "packages/core/src/naf_sdk/__init__.py",
+      "packages/core/src/naf_sdk/coding_agent/__init__.py",
+      "packages/core/src/naf_sdk/coding_agent/routing.py",
+      "packages/core/src/naf_sdk/contracts/__init__.py",
+      "packages/core/src/naf_sdk/contracts/models.py",
+      "packages/core/src/naf_sdk/control_plane/__init__.py",
+      "packages/core/src/naf_sdk/control_plane/catalog.py",
+      "packages/core/src/naf_sdk/graphify/__init__.py",
+      "packages/core/src/naf_sdk/graphify/repository.py",
+      "packages/core/src/naf_sdk/memory/__init__.py",
+      "packages/core/src/naf_sdk/memory/chunker.py",
+      "packages/core/src/naf_sdk/memory/context_pack.py",
+      "packages/core/src/naf_sdk/memory/policies.py",
+      "packages/core/src/naf_sdk/memory/services.py",
+      "packages/core/src/naf_sdk/memory/store.py",
+      "packages/core/src/naf_sdk/observability/__init__.py",
+      "packages/core/src/naf_sdk/observability/trace.py",
+      "packages/core/src/naf_sdk/runtime/__init__.py",
+      "packages/core/src/naf_sdk/runtime/coding_agent/__init__.py",
+      "packages/core/src/naf_sdk/runtime/coding_agent/graph.py",
+      "packages/core/src/naf_sdk/runtime/graph.py",
+      "packages/core/src/naf_sdk/runtime/patterns.py"
+    ],
+    "packages/napse-core": [
+      "packages/napse-core/pyproject.toml",
+      "packages/napse-core/README.md",
+      "packages/napse-core/src/napse_core/__init__.py",
+      "packages/napse-core/src/napse_core/roles.py"
+    ],
+    "packages/shared": [
+      "packages/shared/pyproject.toml",
+      "packages/shared/README.md",
+      "packages/shared/src/naf_shared/__init__.py"
+    ],
+    "root": [
+      ".env.example",
+      ".github/workflows/ci.yml",
+      ".gitignore",
+      ".mcp.json",
+      "AGENTS.md",
+      "CLAUDE.md",
+      "pyproject.toml",
+      "README.md",
+      "tools/ci/check_skill_choreography.py",
+      "uv.lock"
+    ],
+    "tests": [
+      "tests/contract/README.md",
+      "tests/contract/test_public_contracts.py",
+      "tests/e2e/README.md",
+      "tests/evals/README.md",
+      "tests/integration/README.md",
+      "tests/unit/README.md",
+      "tests/unit/test_api_contract_routes.py",
+      "tests/unit/test_apps.py",
+      "tests/unit/test_cli.py",
+      "tests/unit/test_cli_coding_agent.py",
+      "tests/unit/test_coding_agent_graph.py",
+      "tests/unit/test_coding_agent_scope.py",
+      "tests/unit/test_connector_registry.py",
+      "tests/unit/test_context_pack.py",
+      "tests/unit/test_contracts.py",
+      "tests/unit/test_control_plane_catalog.py",
+      "tests/unit/test_graph.py",
+      "tests/unit/test_graphify.py",
+      "tests/unit/test_health.py",
+      "tests/unit/test_mcp_descriptors.py",
+      "tests/unit/test_memory_chunker.py",
+      "tests/unit/test_memory_policies.py",
+      "tests/unit/test_memory_services.py",
+      "tests/unit/test_memory_store.py",
+      "tests/unit/test_naf_sdk.py",
+      "tests/unit/test_napse_core_roles.py",
+      "tests/unit/test_qdrant_memory_store.py",
+      "tests/unit/test_runtime_patterns.py"
+    ]
+  },
+  "files": {
+    ".env.example": {
+      "path": ".env.example",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "f83322f508a153616e297f8dfb12bca8ff65f87137c933cd8925b8ae22beba3f"
+    },
+    ".github/workflows/ci.yml": {
+      "path": ".github/workflows/ci.yml",
+      "module": "root",
+      "kind": "asset",
+      "language": "yaml",
+      "source_hash": "cbc8a7a25b3d95d9f0a4774b4485750b82780d331a915529ffee8bf73dd2d5bf"
+    },
+    ".gitignore": {
+      "path": ".gitignore",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "bf2763e24feb58749d8601d1922bf6835e122390930d0a2b6c0029078c078ad4"
+    },
+    ".mcp.json": {
+      "path": ".mcp.json",
+      "module": "root",
+      "kind": "asset",
+      "language": "json",
+      "source_hash": "b8d14c12ff615b759742e2ba26ad0de27ccb9f045b1200e5399a542f6444ad8b"
+    },
+    ".napse/config.yaml": {
+      "path": ".napse/config.yaml",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "yaml",
+      "source_hash": "9c6cebc25befb6d93d041f6a59679be09d3580ee719cbdb37d5d873f60e642d8"
+    },
+    ".napse/context/architecture.md": {
+      "path": ".napse/context/architecture.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "1c1e6bb26e8e7a6c2c2243223f39228ff5755af1ae400b4e4950158fb0afa1ad"
+    },
+    ".napse/context/context-packs/.gitkeep": {
+      "path": ".napse/context/context-packs/.gitkeep",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "text",
+      "source_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    ".napse/context/context-packs/mission-001-coding-agent.json": {
+      "path": ".napse/context/context-packs/mission-001-coding-agent.json",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "json",
+      "source_hash": "8c65fe728ba32ece51fc170f289b2ecafc3551660dddcfcb8e44cec3803e74de"
+    },
+    ".napse/context/product.md": {
+      "path": ".napse/context/product.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "8d0604cfe9f85ceecb597820a459d9a6e7b27d35bc454ac0f07e07da5ea6ac54"
+    },
+    ".napse/context/repo-graph.json": {
+      "path": ".napse/context/repo-graph.json",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "json",
+      "source_hash": "9c448e3ec567e174abb1b71af3a13905426f0b7eba9cf1623fb2f392d9205986"
+    },
+    ".napse/context/repo-understanding.json": {
+      "path": ".napse/context/repo-understanding.json",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "json",
+      "source_hash": "2f5825ba2a8b1df7c9ac2b8fdbc6554568c435b3b5cc22775c568be6236a631c"
+    },
+    ".napse/context/repository-map.md": {
+      "path": ".napse/context/repository-map.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "6453945ac73908a1f98e2f1ec88add76077f650acf493a4a3e10a55bfa53285a"
+    },
+    ".napse/context/sources.yaml": {
+      "path": ".napse/context/sources.yaml",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "yaml",
+      "source_hash": "bb1ace04e3d7ebb52c43511c492302b95004fb94470895bc4ef18fb802ce9a07"
+    },
+    ".napse/decisions/0001-workflows-canvas-pattern-driven.md": {
+      "path": ".napse/decisions/0001-workflows-canvas-pattern-driven.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "0d8380b93773aa6773bc8163dc6ecd0adc0d5491d2ecf8aab0e594bf9e8bc35a"
+    },
+    ".napse/decisions/README.md": {
+      "path": ".napse/decisions/README.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "0abcd24fdce4e65954d0a40b090765e6fe533076807cab98b96b2f347aaa8212"
+    },
+    ".napse/evals/agents/knowledge-management.yaml": {
+      "path": ".napse/evals/agents/knowledge-management.yaml",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "yaml",
+      "source_hash": "748a8d0def94e5c216f52eddaa024d7c25a1e20f380377b7ae3704608fe15883"
+    },
+    ".napse/evals/agents/README.md": {
+      "path": ".napse/evals/agents/README.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "007cdf93cf2533221294f48509b5fac8ad6df6ebfea5c9a2116ffeccc0e43d7b"
+    },
+    ".napse/evals/coding-agent-smoke.yaml": {
+      "path": ".napse/evals/coding-agent-smoke.yaml",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "yaml",
+      "source_hash": "4033601d3a04d54e287892ef3bd54a225ffe67195b279bda0f5a7c62a4dab288"
+    },
+    ".napse/evals/prompt-injection.yaml": {
+      "path": ".napse/evals/prompt-injection.yaml",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "yaml",
+      "source_hash": "650fa462534f85611b3d04b7d36995da5ee8d2776be1f08f471ccfc80425e452"
+    },
+    ".napse/evals/README.md": {
+      "path": ".napse/evals/README.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "ca5423ad2e17c656eadd38184fdf0fc2839be74c982cc89bb29bbbabee87f994"
+    },
+    ".napse/evals/retrieval-smoke.yaml": {
+      "path": ".napse/evals/retrieval-smoke.yaml",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "yaml",
+      "source_hash": "aaf51cb1598d39a7c4e8bc69d1debde92fc26189b72d9656d86b42faceebdab6"
+    },
+    ".napse/evals/scope-boundary.yaml": {
+      "path": ".napse/evals/scope-boundary.yaml",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "yaml",
+      "source_hash": "e0663783a703adecdfdf1f777314677c753aa852966c8c6ba8da1f78ca12d6c4"
+    },
+    ".napse/init.ps1": {
+      "path": ".napse/init.ps1",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "text",
+      "source_hash": "39f73dbc5beeddcfd97f6d88dc7bc10aa8509d235dc873364aeaf4408f1b68f9"
+    },
+    ".napse/init.sh": {
+      "path": ".napse/init.sh",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "text",
+      "source_hash": "16ed871204ab6f1e2343111590b04bf0b74b26e2f18a40d79514d47544036c1b"
+    },
+    ".napse/locks/F2-coding-agent.lock": {
+      "path": ".napse/locks/F2-coding-agent.lock",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "text",
+      "source_hash": "3477c9a0cb9b61de7857da0a8908b7238ac874a6567a9f83e510fdc1f7d54367"
+    },
+    ".napse/memory/episodes/.gitkeep": {
+      "path": ".napse/memory/episodes/.gitkeep",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "text",
+      "source_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    ".napse/memory/episodes/mission-001-coding-agent.json": {
+      "path": ".napse/memory/episodes/mission-001-coding-agent.json",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "json",
+      "source_hash": "f03011fb020d9f52746ee5e2b64e124d8813bd06bab1eb4803627c3bb8e22208"
+    },
+    ".napse/memory/LEARNINGS.md": {
+      "path": ".napse/memory/LEARNINGS.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "7ca2768fc8ec64f35fbba3cd39cf673f1f2c6017e90f65667c3b6f64db0b8178"
+    },
+    ".napse/memory/manifests/.gitkeep": {
+      "path": ".napse/memory/manifests/.gitkeep",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "text",
+      "source_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    ".napse/memory/quarantine/.gitkeep": {
+      "path": ".napse/memory/quarantine/.gitkeep",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "text",
+      "source_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    ".napse/missions/F0-agent-completion-rules.md": {
+      "path": ".napse/missions/F0-agent-completion-rules.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "d357122adbaf5df8bb79a058bf9b957eb35c4a01aa0b950f52be5ea9164ca5c4"
+    },
+    ".napse/missions/F0-backend-cli-mcp-ci-memory.md": {
+      "path": ".napse/missions/F0-backend-cli-mcp-ci-memory.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "313e34a69ba7775f5fa5d12bdbfa6df7be185ec1fcefe187885c28d064a3f894"
+    },
+    ".napse/missions/F0-control-plane-chat-contracts.md": {
+      "path": ".napse/missions/F0-control-plane-chat-contracts.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "f004105f67d6ff674f7289123795e39771d08f69114002b5bcc22e4afaaa6f0a"
+    },
+    ".napse/missions/F0-control-plane-contracts-agenda.md": {
+      "path": ".napse/missions/F0-control-plane-contracts-agenda.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "8b5427643fb497bd1c4fd890e107f133bd7c1727234002702c810d543c082dbe"
+    },
+    ".napse/missions/F0-control-plane-events-audit.md": {
+      "path": ".napse/missions/F0-control-plane-events-audit.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "8a97454197f0923e3190f48de01c69cf1910e2ca42dd5c46b3a8011c7cbe7578"
+    },
+    ".napse/missions/F0-control-plane-workflows-readmodel.md": {
+      "path": ".napse/missions/F0-control-plane-workflows-readmodel.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "509f85f4394c27445438b8225ff4b70a53ed6949dd1e9b9b45823d80d914683d"
+    },
+    ".napse/missions/F0-frontend-control-plane.md": {
+      "path": ".napse/missions/F0-frontend-control-plane.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "7d808ebfc83269cc76dee3cba904b45b5c18479eaa5070a2c46447b8138898e4"
+    },
+    ".napse/missions/handoffs/.gitkeep": {
+      "path": ".napse/missions/handoffs/.gitkeep",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "text",
+      "source_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+    },
+    ".napse/missions/M0-bootstrap.md": {
+      "path": ".napse/missions/M0-bootstrap.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "431b948d6e3f445b713cc0e1a6d9cb9626a3fe8aa866b3a384defa79bcaf1c92"
+    },
+    ".napse/missions/M0.11-linear-reconcile.md": {
+      "path": ".napse/missions/M0.11-linear-reconcile.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "db59322acd6b2b02560462801ecbfecbac9cbbe5e6cb0475126547796d483676"
+    },
+    ".napse/missions/M0.12-state-sync.md": {
+      "path": ".napse/missions/M0.12-state-sync.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "f1f1f8e694719053b061dd7192b600d9272025eeded206d70645061dabcf288e"
+    },
+    ".napse/missions/M0.13-harness-chavess-evals.md": {
+      "path": ".napse/missions/M0.13-harness-chavess-evals.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "ca875588dcc34629ccdaac82256f9012b1f83feb7895b44076d17af94460ce98"
+    },
+    ".napse/missions/M0.14-dynamic-workflows.md": {
+      "path": ".napse/missions/M0.14-dynamic-workflows.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "9637d36971613baacd5f7019b7e5e68563dbd724800b2824881cc8bd05c860a4"
+    },
+    ".napse/missions/mission-001-coding-agent.yaml": {
+      "path": ".napse/missions/mission-001-coding-agent.yaml",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "yaml",
+      "source_hash": "b492a8a0c5aca39d9cd65f3e4022f9b0559877107ebbae8074035f6f2fc9691b"
+    },
+    ".napse/policies/freshness.yaml": {
+      "path": ".napse/policies/freshness.yaml",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "yaml",
+      "source_hash": "a7404004a537c2a769c2a9c3e0b8efc8e381f19ffadd6560e902dacf2f3581a7"
+    },
+    ".napse/policies/retrieval.yaml": {
+      "path": ".napse/policies/retrieval.yaml",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "yaml",
+      "source_hash": "0377fbc61703e793a585aab2a53463dd75135424392a33defbec735c0564ae98"
+    },
+    ".napse/policies/scope.yaml": {
+      "path": ".napse/policies/scope.yaml",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "yaml",
+      "source_hash": "dfa724430aeb567ff9c7eaa8f8ade28312e3440561dc662fdfa4b8dbbb71f672"
+    },
+    ".napse/policies/trust-levels.yaml": {
+      "path": ".napse/policies/trust-levels.yaml",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "yaml",
+      "source_hash": "d8878adef63eb42612d08cc1d283798a354459b322c5d3002b7de3cc98139282"
+    },
+    ".napse/progress.md": {
+      "path": ".napse/progress.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "a6984d8b877188d44dc65c86d774460ea3f0037f1fe3bb263f9e16941d57cba6"
+    },
+    ".napse/tasks/NAPSE-30.md": {
+      "path": ".napse/tasks/NAPSE-30.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "9779091be71f54d7ff45c86f36ba9858d9c5c6f55f25888dd9873ce4adcd3dca"
+    },
+    ".napse/tasks/NAPSE-35.md": {
+      "path": ".napse/tasks/NAPSE-35.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "56212e6eaa4084022624a0f738b2a6bb62d2f7d671cd24d72b4b08a7726e7355"
+    },
+    ".napse/tasks/README.md": {
+      "path": ".napse/tasks/README.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "38da9e35e7a401c97f28d7a1bebd5f603bec05c4293cfda27ddbcdeef0b4d3d8"
+    },
+    "agents/knowledge-management/README.md": {
+      "path": "agents/knowledge-management/README.md",
+      "module": "agents",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "83773b7e32a4a0edb93300fa120c525adc6388286b21d03f7d51fa708c794081"
+    },
+    "AGENTS.md": {
+      "path": "AGENTS.md",
+      "module": "root",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "b07006e20fbb84d0c8d4818c1787b701570442aba651f6ec87ab8858dddda3d0"
+    },
+    "apps/api/pyproject.toml": {
+      "path": "apps/api/pyproject.toml",
+      "module": "apps/api",
+      "kind": "asset",
+      "language": "toml",
+      "source_hash": "56223781b56f627a9caf956a2dad23be1f3b174e37f3dfe574284ac69d73f0f3"
+    },
+    "apps/api/README.md": {
+      "path": "apps/api/README.md",
+      "module": "apps/api",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "00d79c012b72143b514e2e9fdcae7d62f50e962023f2a2997bceb1bbfdf0a461"
+    },
+    "apps/api/src/naf_api/__init__.py": {
+      "path": "apps/api/src/naf_api/__init__.py",
+      "module": "apps/api",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "6e2e3ba2ede15fca5dc9280b1706bb863390c165524970194053f27cec6e223f"
+    },
+    "apps/api/src/naf_api/app.py": {
+      "path": "apps/api/src/naf_api/app.py",
+      "module": "apps/api",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "7a02f085e5d37cebcf9cee6bf8697b38d18ab2ede922cadd9596b60bd4c7225c"
+    },
+    "apps/api/src/naf_api/config.py": {
+      "path": "apps/api/src/naf_api/config.py",
+      "module": "apps/api",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "e3422fec3ee283b28395c95b9591d2b99e7ff50bf65c12c4bd51ab201bfef367"
+    },
+    "apps/api/src/naf_api/routes/__init__.py": {
+      "path": "apps/api/src/naf_api/routes/__init__.py",
+      "module": "apps/api",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "apps/api/src/naf_api/routes/contracts.py": {
+      "path": "apps/api/src/naf_api/routes/contracts.py",
+      "module": "apps/api",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "af6664b31780a5db79881cd7b7dde39c8a2da75e565a7b702990a589da0f2b3c"
+    },
+    "apps/api/src/naf_api/routes/health.py": {
+      "path": "apps/api/src/naf_api/routes/health.py",
+      "module": "apps/api",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "2a0b576bdbf514231596d8532b09a12c12de311209c9e1c3c3e06c6a977c3c5b"
+    },
+    "apps/mcp/pyproject.toml": {
+      "path": "apps/mcp/pyproject.toml",
+      "module": "apps/mcp",
+      "kind": "asset",
+      "language": "toml",
+      "source_hash": "4cd4e4e72d678041ecbbc206c9766478fefa5bc6ba4e5baf5d5bf02f4ff3cff4"
+    },
+    "apps/mcp/README.md": {
+      "path": "apps/mcp/README.md",
+      "module": "apps/mcp",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "ab80c39b9fc6f1387dbc566f0dd5df8bafc7279ec2dac93f37556171375f7a2a"
+    },
+    "apps/mcp/src/naf_mcp/__init__.py": {
+      "path": "apps/mcp/src/naf_mcp/__init__.py",
+      "module": "apps/mcp",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "b5dd250593da02cffd44b176565dc9818e14f4577da04b00dd5152f7e5d53a00"
+    },
+    "apps/mcp/src/naf_mcp/server.py": {
+      "path": "apps/mcp/src/naf_mcp/server.py",
+      "module": "apps/mcp",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "1bb54ce70048dec3e92dffe5531b0f8cec723f00f27cfd24f74a41685dfea549"
+    },
+    "apps/mcp/src/naf_mcp/tools.py": {
+      "path": "apps/mcp/src/naf_mcp/tools.py",
+      "module": "apps/mcp",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "db92530e0fd31ac58c4ca7c696a2ab7a52c558c446160f87641b5e6a7677c22a"
+    },
+    "apps/web/.env.example": {
+      "path": "apps/web/.env.example",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "ff78a97125c1e71647f95186486298078cfde7578015c2c9f1fd6d5eea83d47e"
+    },
+    "apps/web/.gitignore": {
+      "path": "apps/web/.gitignore",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "1f08d608277cfb489f6e966dbc6d46210a8e375c29cb5795f500c3c370dbddb6"
+    },
+    "apps/web/AGENTS.md": {
+      "path": "apps/web/AGENTS.md",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "ceaa13d29db2c2ce408ba5d00fb6c5cccc0eadeb336cf076cfea699f985b9fd8"
+    },
+    "apps/web/CLAUDE.md": {
+      "path": "apps/web/CLAUDE.md",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "d631d88045f74623d568adfb4783b72e3d1b732330d749bc6c72e6648d4581d3"
+    },
+    "apps/web/components.json": {
+      "path": "apps/web/components.json",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "json",
+      "source_hash": "55f98c0800df5dbb7a1215f94711437651394ccacdd809dc4f71c3efe926dfc9"
+    },
+    "apps/web/DESIGN.md": {
+      "path": "apps/web/DESIGN.md",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "97206c06939b4cb14c2b3a4937bbf69f0ee71df868730c6170a403f5ef86bc56"
+    },
+    "apps/web/eslint.config.mjs": {
+      "path": "apps/web/eslint.config.mjs",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "275a07c13fc7c83a652efcfa9fb6a207c451a2f5088e6793415ce44281285720"
+    },
+    "apps/web/next.config.ts": {
+      "path": "apps/web/next.config.ts",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "ab9e225bb7002ed7b7ed87a28065ffbeddb46df6319b3be98fdd77e1f53176b6"
+    },
+    "apps/web/package.json": {
+      "path": "apps/web/package.json",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "json",
+      "source_hash": "792632e66fcb0b4ce103d7d988320dc94e46cc65d0492863da16555702db4a5a"
+    },
+    "apps/web/pnpm-lock.yaml": {
+      "path": "apps/web/pnpm-lock.yaml",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "yaml",
+      "source_hash": "23b93d5106d2bb7acfa86e36f10bb4da098a1e8dac9d6b2133dd4a3f67e71a72"
+    },
+    "apps/web/pnpm-workspace.yaml": {
+      "path": "apps/web/pnpm-workspace.yaml",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "yaml",
+      "source_hash": "3ff85564ea77ba0e86c05a6a3cce42828d01a6546f0ba56bb10d6fc046f65845"
+    },
+    "apps/web/postcss.config.mjs": {
+      "path": "apps/web/postcss.config.mjs",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "7b299d3d3b16699ddda397c0b2373b3af4f25f8fc9ccc9b3d9e64ef083bc1c21"
+    },
+    "apps/web/public/brand/agent-2.png": {
+      "path": "apps/web/public/brand/agent-2.png",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "220442a9193d8ada7fde94be77319337318b5aac751ad63fad22101c55dd53b8"
+    },
+    "apps/web/public/brand/agent-3.png": {
+      "path": "apps/web/public/brand/agent-3.png",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "004ee6f5813ae4689e38e86cf4137fbe6c3e1825d8f370c3bcc2c98c2c0ee27a"
+    },
+    "apps/web/public/brand/agent.png": {
+      "path": "apps/web/public/brand/agent.png",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "e7e61493a2c10e2feafe084cac14c18364d6eef8e279a7b407aceda4fb892773"
+    },
+    "apps/web/public/brand/bg.png": {
+      "path": "apps/web/public/brand/bg.png",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "49e11ae471a5b842965434e7311b9ceca9e3457421e72e6bc9a7a49cc951cd42"
+    },
+    "apps/web/public/brand/logo-lockup.png": {
+      "path": "apps/web/public/brand/logo-lockup.png",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "3de4865a9712ad1ace2ca932133171b1f8ce7a4c3417db6e696d7e321c77a7b4"
+    },
+    "apps/web/public/file.svg": {
+      "path": "apps/web/public/file.svg",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "2b67812c325c199a02536cdbeea0c593a72f707d323b72ee3e08dbab06753bd4"
+    },
+    "apps/web/public/globe.svg": {
+      "path": "apps/web/public/globe.svg",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "b614b9bf183925957661ac851498fe1d8029fd43a62fbfed86f9e2624a57e7cf"
+    },
+    "apps/web/public/next.svg": {
+      "path": "apps/web/public/next.svg",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "55995dfad6ecb4945a1e856ddca03c5e16aa5bf13fd21b4df6a74ae79357bcfc"
+    },
+    "apps/web/public/vercel.svg": {
+      "path": "apps/web/public/vercel.svg",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "f081337b2fee635b455b63275406a3e7f39d6a014e25ad90dab5a67e62a12ac4"
+    },
+    "apps/web/public/window.svg": {
+      "path": "apps/web/public/window.svg",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "644768c4aaeb4767bce293344eeb0c125fb804a94d801440424072202d85e3a1"
+    },
+    "apps/web/README.md": {
+      "path": "apps/web/README.md",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "3b3ed71ebf50e973209bc634f6849e8ecf235a6c0686c285e1f36af5caa1c2cc"
+    },
+    "apps/web/src/app/(app)/agenda/page.tsx": {
+      "path": "apps/web/src/app/(app)/agenda/page.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "d1b40ef5f9b4d749b2cea1caab310d0619217fd4d651901d368e3b5e8db1a7c3"
+    },
+    "apps/web/src/app/(app)/agents/page.tsx": {
+      "path": "apps/web/src/app/(app)/agents/page.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "67951e5d56015f641a4fb1ab197aea4fb7ed4ff93468b31d7a2efdcc48e717b7"
+    },
+    "apps/web/src/app/(app)/chat/page.tsx": {
+      "path": "apps/web/src/app/(app)/chat/page.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "35c34d711c2a7e4f3b0d465535a39b68dc16d19afb32780058bf52d2b00058fd"
+    },
+    "apps/web/src/app/(app)/dashboard/page.tsx": {
+      "path": "apps/web/src/app/(app)/dashboard/page.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "6d5e6bd633f5deb23cfcfecaf2b5f4537eee053e18830cf58ec0bf1a4163fabd"
+    },
+    "apps/web/src/app/(app)/integrations/page.tsx": {
+      "path": "apps/web/src/app/(app)/integrations/page.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "54d44ed43e842f17ebade8db8c5787a922d5a9406e99cc2f1d6eb9832468d07b"
+    },
+    "apps/web/src/app/(app)/layout.tsx": {
+      "path": "apps/web/src/app/(app)/layout.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "a16aaef4959c142a8a3fcde6ba47b20cc2c85863c888913efe8aca4acad5614f"
+    },
+    "apps/web/src/app/(app)/logs/page.tsx": {
+      "path": "apps/web/src/app/(app)/logs/page.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "b9e935b76720b2a88aa5bd65c85f37642fef236d17369d37dbaaabf469ee9877"
+    },
+    "apps/web/src/app/(app)/memory/page.tsx": {
+      "path": "apps/web/src/app/(app)/memory/page.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "7d07bc871974410dc3e3348c47c840e9d809668fcaa4a96992afbc02d33dead7"
+    },
+    "apps/web/src/app/(app)/workflows/page.tsx": {
+      "path": "apps/web/src/app/(app)/workflows/page.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "37f107ead582873ce46af90e1c38ce7e1da1316d0bb8fc410a84ded4492a715c"
+    },
+    "apps/web/src/app/favicon.ico": {
+      "path": "apps/web/src/app/favicon.ico",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "2b8ad2d33455a8f736fc3a8ebf8f0bdea8848ad4c0db48a2833bd0f9cd775932"
+    },
+    "apps/web/src/app/globals.css": {
+      "path": "apps/web/src/app/globals.css",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "4d6e36c28cef2fa2f440e546340124ac5cb76841601dbf7679d1ce142775730b"
+    },
+    "apps/web/src/app/layout.tsx": {
+      "path": "apps/web/src/app/layout.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "3f49f6e5196a09a740d91920d0ad35db0dbbfed2381e47f35ba1123054a620ec"
+    },
+    "apps/web/src/app/login/page.tsx": {
+      "path": "apps/web/src/app/login/page.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "445b33ca92cba4158c65b37fddf1fb789fa9d4412b4bc30ffccaf294d1532666"
+    },
+    "apps/web/src/app/page.tsx": {
+      "path": "apps/web/src/app/page.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "93ed2a507ed50abcfda3bb58bca6961e556dce7cc604bca8ce6a34f00a368fa5"
+    },
+    "apps/web/src/components/agenda/agenda-calendar.tsx": {
+      "path": "apps/web/src/components/agenda/agenda-calendar.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "159a396149eef021386e9a1a4eda1e81a7f12f6cc3dad3dfce74b8793ac6265b"
+    },
+    "apps/web/src/components/agents/agent-detail.tsx": {
+      "path": "apps/web/src/components/agents/agent-detail.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "2add76788c3107605d983384f4401c0fa82dd94cf3f25863796942d02f5f8c31"
+    },
+    "apps/web/src/components/agents/agents-view.tsx": {
+      "path": "apps/web/src/components/agents/agents-view.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "6cf80cc7e93f27a53c1b9394e06b99cc15e02025a4bf64a1674a1cc1ff762e3e"
+    },
+    "apps/web/src/components/agents/eval-badge.tsx": {
+      "path": "apps/web/src/components/agents/eval-badge.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "5a21327d0e5f5c229d8ea01a3165e9d7e2d5fe9b2c2a880729004c2321a1edf5"
+    },
+    "apps/web/src/components/app-shell/sidebar.tsx": {
+      "path": "apps/web/src/components/app-shell/sidebar.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "09e088c154ef2eac86bf431f78d414543ce2a4a10c9f02c70b9586c9b938228c"
+    },
+    "apps/web/src/components/app-shell/soon-button.tsx": {
+      "path": "apps/web/src/components/app-shell/soon-button.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "fbfba430723535b295c36f78e7d151a7414cf2a0d07547c41c8faa11f1afed40"
+    },
+    "apps/web/src/components/app-shell/topbar.tsx": {
+      "path": "apps/web/src/components/app-shell/topbar.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "4aa23271db084a111285ac32712cf98223dc02c6db3bf5203d5b2658aec4f177"
+    },
+    "apps/web/src/components/auth/login-form.tsx": {
+      "path": "apps/web/src/components/auth/login-form.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "d2d2fcfc03b5e1f01663ff9fc53916bbc2f074694e25c420c5dc27c640c53c8a"
+    },
+    "apps/web/src/components/brand/logo.tsx": {
+      "path": "apps/web/src/components/brand/logo.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "351f67c3c9801fbff22ffe56ee3d5f2b46bb7026fdad2a24c4a842968a5bd19f"
+    },
+    "apps/web/src/components/chat/chat-view.tsx": {
+      "path": "apps/web/src/components/chat/chat-view.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "110adb3fc01745ba5aa11927c46601fb6fa47e31e35fe8a07fc4c19039d52a62"
+    },
+    "apps/web/src/components/chat/context-panel.tsx": {
+      "path": "apps/web/src/components/chat/context-panel.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "c52971407f5e6cb2660489e20ab75ac1f41c11bcbe573202a232e4cb073b61be"
+    },
+    "apps/web/src/components/chat/message-bubble.tsx": {
+      "path": "apps/web/src/components/chat/message-bubble.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "5a0bef5bd2f9b7255a390d9605335dac3ac0fc2c538b49953db3a55da72cf7d6"
+    },
+    "apps/web/src/components/dashboard/orchestration-canvas.tsx": {
+      "path": "apps/web/src/components/dashboard/orchestration-canvas.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "49f7dcc3d989f15e171d79684ae1b9d11cc0517db2220fd324831927305d6049"
+    },
+    "apps/web/src/components/integrations/connector-detail.tsx": {
+      "path": "apps/web/src/components/integrations/connector-detail.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "9137846e4429618010c6bd4a2b3f3a8182e0219f6ce82031d3434188cd7525ab"
+    },
+    "apps/web/src/components/integrations/ecosystem-graph.tsx": {
+      "path": "apps/web/src/components/integrations/ecosystem-graph.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "e627f2777b697d9f72973bbafda3af242ef6169edb6ac261c257f3cdabb7f72e"
+    },
+    "apps/web/src/components/integrations/integrations-view.tsx": {
+      "path": "apps/web/src/components/integrations/integrations-view.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "087b4aa6e7804eed0a8bb352678ede009af1a82ffa05f018545b6dd4072717b1"
+    },
+    "apps/web/src/components/logs/event-detail.tsx": {
+      "path": "apps/web/src/components/logs/event-detail.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "4b269dea47aeb5d9f4ef192c590604089a6c3716a23189202244eefe153f8454"
+    },
+    "apps/web/src/components/logs/logs-view.tsx": {
+      "path": "apps/web/src/components/logs/logs-view.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "a9ddacd9fd90400968674ee084f70e17b8afdb7e566c6976c74212fd0e1985fd"
+    },
+    "apps/web/src/components/marketing/reveal.tsx": {
+      "path": "apps/web/src/components/marketing/reveal.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "40af53e8e93ce3014e4ea0f8504708c1cc279971c72c0beec57c0c1478e78ddb"
+    },
+    "apps/web/src/components/marketing/site-footer.tsx": {
+      "path": "apps/web/src/components/marketing/site-footer.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "dc45c451bb471d77d2c5cbc5dd70b089e5ebe11498a0f4768c93e64d72f757de"
+    },
+    "apps/web/src/components/marketing/site-header.tsx": {
+      "path": "apps/web/src/components/marketing/site-header.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "ae2b1571f7ae3018f37374ec321f88d567b323c60079eecfbc13a33f8bd39ec4"
+    },
+    "apps/web/src/components/memory/memory-architecture.tsx": {
+      "path": "apps/web/src/components/memory/memory-architecture.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "c611c4e2da07ae9910cc7c448e4df7a5323413eba1132e5683fa0798435c5291"
+    },
+    "apps/web/src/components/memory/memory-detail.tsx": {
+      "path": "apps/web/src/components/memory/memory-detail.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "1abde68e159d1540e1965da4a5d091afc733b4030b82b1c7fce2ec5013db6638"
+    },
+    "apps/web/src/components/memory/memory-view.tsx": {
+      "path": "apps/web/src/components/memory/memory-view.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "1f840c9c1d41fd8a025ae48c6fa9f4eb4242a660d141ef7c79028d35734bd867"
+    },
+    "apps/web/src/components/ui/avatar.tsx": {
+      "path": "apps/web/src/components/ui/avatar.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "c52c54196ece17beb13f2d5d349c21cea7c53ac06fa062e54e29f9de74acb47c"
+    },
+    "apps/web/src/components/ui/badge.tsx": {
+      "path": "apps/web/src/components/ui/badge.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "d28c229c3f41ad0e17c90b25bc7c409dd960c3d6b077c39be72b6854aee07e48"
+    },
+    "apps/web/src/components/ui/button.tsx": {
+      "path": "apps/web/src/components/ui/button.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "77229b46b4446b55fd24a101743ceced0f41487889682e0ee5d8086930fe86e7"
+    },
+    "apps/web/src/components/ui/card.tsx": {
+      "path": "apps/web/src/components/ui/card.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "4bf8c82ad7deda4e625105647c40c3a27f5d69ea81cd4ad0a3837e198f98bfe2"
+    },
+    "apps/web/src/components/ui/dialog.tsx": {
+      "path": "apps/web/src/components/ui/dialog.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "6d35473f3a2824051b3cdf4b168a706d9101d81ef42495bde6149781a6be3d42"
+    },
+    "apps/web/src/components/ui/dropdown-menu.tsx": {
+      "path": "apps/web/src/components/ui/dropdown-menu.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "895952cd7e5c1c912be4883c6d17dc53be6cf05c1e10dad0dad7a5836b154960"
+    },
+    "apps/web/src/components/ui/input.tsx": {
+      "path": "apps/web/src/components/ui/input.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "aa7d45bfb5cff98663124a091a5fcd86735b9b037e8e84d9bfd3a54aba2a6f77"
+    },
+    "apps/web/src/components/ui/label.tsx": {
+      "path": "apps/web/src/components/ui/label.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "9662973c34f20f4a1e13103ae3d558e6a63a33593c98b2821b2fbe8de25b5099"
+    },
+    "apps/web/src/components/ui/scroll-area.tsx": {
+      "path": "apps/web/src/components/ui/scroll-area.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "d88cfd62451a6d3bccb438e973ab6d70a103e963fb7e76bb1a3d3b74b66dcd78"
+    },
+    "apps/web/src/components/ui/select.tsx": {
+      "path": "apps/web/src/components/ui/select.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "63be1491cc58534c41f224d6ff0a3c0fb4a75fb1950cb9ff59fbdcce3f6a94c5"
+    },
+    "apps/web/src/components/ui/separator.tsx": {
+      "path": "apps/web/src/components/ui/separator.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "6f584fe7ab840824d05da0216f5b2c151c52026515b0bd6b6c2fdd5f95a96dbe"
+    },
+    "apps/web/src/components/ui/sheet.tsx": {
+      "path": "apps/web/src/components/ui/sheet.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "4a7443e2fd0e3778f4330ee802fde2e505ec5142205dca7d2fb6d75a3ddceff4"
+    },
+    "apps/web/src/components/ui/skeleton.tsx": {
+      "path": "apps/web/src/components/ui/skeleton.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "6943aea99efa26e56d3d546bd7f41c8d4336bf56a258519e49248aa063f02ade"
+    },
+    "apps/web/src/components/ui/sonner.tsx": {
+      "path": "apps/web/src/components/ui/sonner.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "a87b8badbf8196efa6648362face66527e143ad54e778d04b1d1e159b8609ec2"
+    },
+    "apps/web/src/components/ui/switch.tsx": {
+      "path": "apps/web/src/components/ui/switch.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "a867d2818164ce182396b20fc3d3266447e54b4505b258a3ed5352484bd2a82f"
+    },
+    "apps/web/src/components/ui/table.tsx": {
+      "path": "apps/web/src/components/ui/table.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "00961b6cbca3cf9145c965377efa20a746051860ea6940bda24aea48057e9d42"
+    },
+    "apps/web/src/components/ui/tabs.tsx": {
+      "path": "apps/web/src/components/ui/tabs.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "01e03ff649de3a406f63aeebc3ef3b10cf8a14e9a416ef30722b74b0cc516a57"
+    },
+    "apps/web/src/components/ui/textarea.tsx": {
+      "path": "apps/web/src/components/ui/textarea.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "281e3b3a2d25a74c86ee5cdeebbaee1cd0b533a2bf52ed13bd9869aeaa1b6d76"
+    },
+    "apps/web/src/components/ui/tooltip.tsx": {
+      "path": "apps/web/src/components/ui/tooltip.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "7fa132aa8be94a3cf05823fb40bbe0f762785f9a9e9a5917c0ea8a14a478da13"
+    },
+    "apps/web/src/components/workflows/flow-node.tsx": {
+      "path": "apps/web/src/components/workflows/flow-node.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "461fcfe90f08016a24bbb3c76c65e802222d05f055198419a2dca5ac556fed1c"
+    },
+    "apps/web/src/components/workflows/node-config-panel.tsx": {
+      "path": "apps/web/src/components/workflows/node-config-panel.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "db8dbf4fb882add2ea025aa93eb42c19a1248035c03f31008634137dbef15e29"
+    },
+    "apps/web/src/components/workflows/workflows-canvas.tsx": {
+      "path": "apps/web/src/components/workflows/workflows-canvas.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "d5391578439f03de589ac7aaea71d31f6e139bfbd4908f37533881ca9a6b03a5"
+    },
+    "apps/web/src/lib/mocks/agenda.ts": {
+      "path": "apps/web/src/lib/mocks/agenda.ts",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "9dd033606794fc5c5f7b12b2039efa6f182da48e0049974e4d0a3cd788b91b41"
+    },
+    "apps/web/src/lib/mocks/agents.ts": {
+      "path": "apps/web/src/lib/mocks/agents.ts",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "db6fff8e76dde36ee2a9c551ebdad764bc70aac9d9762a32b59046bc92ac47cb"
+    },
+    "apps/web/src/lib/mocks/chat.ts": {
+      "path": "apps/web/src/lib/mocks/chat.ts",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "874dc198808409e704288d9088b356b2ad59bf46e43810013b1ce6b51b73754e"
+    },
+    "apps/web/src/lib/mocks/contracts.ts": {
+      "path": "apps/web/src/lib/mocks/contracts.ts",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "8b8e37f34df545708c2c5b8f0753373a8d8ecb39af6c1860d1df3dac2b11d51a"
+    },
+    "apps/web/src/lib/mocks/dashboard.ts": {
+      "path": "apps/web/src/lib/mocks/dashboard.ts",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "353581d01e896020d1da4c4e350b703157d26ed5ea9eeaa2db2dbec135f0eb7f"
+    },
+    "apps/web/src/lib/mocks/integrations.ts": {
+      "path": "apps/web/src/lib/mocks/integrations.ts",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "dff6cf73f4a71aad7483f407820677ec068e61fe85e9d35be2af4a89b6191775"
+    },
+    "apps/web/src/lib/mocks/logs.ts": {
+      "path": "apps/web/src/lib/mocks/logs.ts",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "2b86a8726053d7e6c18a161f71afc767897a3a1c8f8b23a901016f2518c02da0"
+    },
+    "apps/web/src/lib/mocks/memory.ts": {
+      "path": "apps/web/src/lib/mocks/memory.ts",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "88e842b9e8308db4781f4776269e5dfb31fcff521db10298bee081e959700401"
+    },
+    "apps/web/src/lib/mocks/workflows.ts": {
+      "path": "apps/web/src/lib/mocks/workflows.ts",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "30aa2ea5013f68d582392b8d34ebdd45b19c78af8664557af6cef4d0a52658cb"
+    },
+    "apps/web/src/lib/nav.tsx": {
+      "path": "apps/web/src/lib/nav.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "249ed72a44a7b0e214ffd8ad765a9d783d873ff85ed59ef08e1b4eb5c42fb3cd"
+    },
+    "apps/web/src/lib/utils.ts": {
+      "path": "apps/web/src/lib/utils.ts",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "74a147991a119f1c4cdc25a4d9b22713632fa32eb136e55ab6939b006d71b9d6"
+    },
+    "apps/web/tsconfig.json": {
+      "path": "apps/web/tsconfig.json",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "json",
+      "source_hash": "dbacf04aa5f38c1ce4b0f030fbb84e5adff19306fb785b2e4aafef9c58705658"
+    },
+    "apps/worker/pyproject.toml": {
+      "path": "apps/worker/pyproject.toml",
+      "module": "apps/worker",
+      "kind": "asset",
+      "language": "toml",
+      "source_hash": "e71c340600e979f7ec7c737d7cb7b3417ae6136881379c6e3da3d19f0b23c503"
+    },
+    "apps/worker/README.md": {
+      "path": "apps/worker/README.md",
+      "module": "apps/worker",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "c656b06a80b7dada8ef1d4d219e0bfccb97a0f1a24cc73e010184ca7029cae56"
+    },
+    "apps/worker/src/naf_worker/__init__.py": {
+      "path": "apps/worker/src/naf_worker/__init__.py",
+      "module": "apps/worker",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "c35997d41892619f2e02b66c72f418841d1d506ead4bc31f54da64a7a545eba1"
+    },
+    "apps/worker/src/naf_worker/graphs/__init__.py": {
+      "path": "apps/worker/src/naf_worker/graphs/__init__.py",
+      "module": "apps/worker",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "559d0bc35e6a573b02627b4de26110d6cbebd8ea3468cf813b42866b7adb9044"
+    },
+    "apps/worker/src/naf_worker/graphs/coding_agent/__init__.py": {
+      "path": "apps/worker/src/naf_worker/graphs/coding_agent/__init__.py",
+      "module": "apps/worker",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "2d908a4684f0fadefd024dfaac412e17f69d91a3addfaf7ebd398516ff6fee00"
+    },
+    "apps/worker/src/naf_worker/graphs/coding_agent/graph.py": {
+      "path": "apps/worker/src/naf_worker/graphs/coding_agent/graph.py",
+      "module": "apps/worker",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "c79989138e7a1a0ad2d7c36ac1fd600667df0cd9caa87e23c7f8cef9b1b954ac"
+    },
+    "CLAUDE.md": {
+      "path": "CLAUDE.md",
+      "module": "root",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "d81a0327612b730630fe124876a3a78481ae13d91201e07d2b3b28f6a4ec346a"
+    },
+    "docs/adr/ADR-0006-langgraph-coding-agent.md": {
+      "path": "docs/adr/ADR-0006-langgraph-coding-agent.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "f3ab9b6741b800f51f65630171bfd4e5586027c8379bbca5de38d7930931856d"
+    },
+    "docs/adr/ADR-0007-semantic-memory-four-stores.md": {
+      "path": "docs/adr/ADR-0007-semantic-memory-four-stores.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "45479e6a7e3eeea59ec2210e759264c9174e55ce321523f320954d71d42b9e5e"
+    },
+    "docs/adr/ADR-0008-agent-ownership-and-nomenclature.md": {
+      "path": "docs/adr/ADR-0008-agent-ownership-and-nomenclature.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "39ee16e36ad8dd6526ab2b356a07d4e927e90c0c15d3dc25643c29922755228c"
+    },
+    "docs/adr/README.md": {
+      "path": "docs/adr/README.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "97b3c59a7eb346450fc87637876ce75a53b1c6dabc4000fe6763870cb5179049"
+    },
+    "docs/architecture/coding-agent-langgraph.md": {
+      "path": "docs/architecture/coding-agent-langgraph.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "a5deb5d2952741243e23cae7a37e7257143dc2b2b814364252ae0733199619be"
+    },
+    "docs/architecture/control-planes-report.md": {
+      "path": "docs/architecture/control-planes-report.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "ba5f26aeb037b7601fee0b7248a0528553f7092f727345547bf8b823f5c1b39c"
+    },
+    "docs/architecture/harness-chavess-audit.md": {
+      "path": "docs/architecture/harness-chavess-audit.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "2224ee04efe738f533485cd9504ed6b1bf4a5974b3b368507a379ce9f43a0b14"
+    },
+    "docs/architecture/naf-cli-control-plane.md": {
+      "path": "docs/architecture/naf-cli-control-plane.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "5f4dfd6f75b54d876dffa7882fd1176030ba9f44bbddd55b59e5a006a9620b4b"
+    },
+    "docs/architecture/naf-frontend-control-plane.md": {
+      "path": "docs/architecture/naf-frontend-control-plane.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "062721fbbd20c0cc594eb93a4f4cd3b74748985121ddecac26153429b73bb8d3"
+    },
+    "docs/architecture/README.md": {
+      "path": "docs/architecture/README.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "075e74aa641eaf5b496893a0372c78f82b3cc33e0620aa03065d6b458c59af12"
+    },
+    "docs/architecture/semantic-memory.md": {
+      "path": "docs/architecture/semantic-memory.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "e33b0df68b7ebcdab749226b5a393fab52669c5f015e10e8d89b5f3e73bb670c"
+    },
+    "docs/prompts/NAF_SDK_MASTER_PROMPT.md": {
+      "path": "docs/prompts/NAF_SDK_MASTER_PROMPT.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "310b6309c1a1ce089d17585055264b3b10e3afe29c21328b73e689821844f0bc"
+    },
+    "docs/runbooks/README.md": {
+      "path": "docs/runbooks/README.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "09311ac136e8ba9915f81007ec070a44b3b8577d469406884d6e52f85c063ff6"
+    },
+    "docs/runbooks/run-coding-agent-local.md": {
+      "path": "docs/runbooks/run-coding-agent-local.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "11f3def9df5d4e7087084dbee1899737c0e5de8b7ade191d08ad7d748d6b9cfb"
+    },
+    "docs/skills/.agents/skills/caveman/SKILL.md": {
+      "path": "docs/skills/.agents/skills/caveman/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "a9096751f7160680dd69708912259576afb4c40915b37f1ba002507686b84db7"
+    },
+    "docs/skills/.agents/skills/design-an-interface/SKILL.md": {
+      "path": "docs/skills/.agents/skills/design-an-interface/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "88193ab179032918cdea0afe74b8610d6d079ac51191f286c10e9e47839a9e6b"
+    },
+    "docs/skills/.agents/skills/diagnose/scripts/hitl-loop.template.sh": {
+      "path": "docs/skills/.agents/skills/diagnose/scripts/hitl-loop.template.sh",
+      "module": "docs",
+      "kind": "doc",
+      "language": "text",
+      "source_hash": "a14e4d722c2324c130d331e87267bc9f9b03bbaf32c3b8e08310b039ea5e5863"
+    },
+    "docs/skills/.agents/skills/diagnose/SKILL.md": {
+      "path": "docs/skills/.agents/skills/diagnose/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "dd1506e36aa87c8c462a08fe139033dca4eed6673fc62527acb20e00f55da6b1"
+    },
+    "docs/skills/.agents/skills/edit-article/SKILL.md": {
+      "path": "docs/skills/.agents/skills/edit-article/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "3d6f8a603aeef1c6527e203e1a092725605ffe58d9084af8f3043b31ee4144d3"
+    },
+    "docs/skills/.agents/skills/git-guardrails-claude-code/scripts/block-dangerous-git.sh": {
+      "path": "docs/skills/.agents/skills/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+      "module": "docs",
+      "kind": "doc",
+      "language": "text",
+      "source_hash": "bb5dc3a96ae81924ff3b88b959979b4eb68b7810f6fa9bd395fb8f781e0d8c12"
+    },
+    "docs/skills/.agents/skills/git-guardrails-claude-code/SKILL.md": {
+      "path": "docs/skills/.agents/skills/git-guardrails-claude-code/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "e8993a2b4453ac7e22e4e5e035e5a519532467a3a7a80c7335b76a25c1abc819"
+    },
+    "docs/skills/.agents/skills/grill-me/SKILL.md": {
+      "path": "docs/skills/.agents/skills/grill-me/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "c9df326c4ab635765ea884471d21f4e21d5b0ec85aec43a06c238307841eb4bc"
+    },
+    "docs/skills/.agents/skills/grill-with-docs/ADR-FORMAT.md": {
+      "path": "docs/skills/.agents/skills/grill-with-docs/ADR-FORMAT.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "dba54707c3251660ecf7ee6ff154a816a62badddd4ef403062f3a34e23509636"
+    },
+    "docs/skills/.agents/skills/grill-with-docs/CONTEXT-FORMAT.md": {
+      "path": "docs/skills/.agents/skills/grill-with-docs/CONTEXT-FORMAT.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "f229cd8485b77ea76428ffb807058ebd1d254a391b9669b10081942d3d6e8dd3"
+    },
+    "docs/skills/.agents/skills/grill-with-docs/SKILL.md": {
+      "path": "docs/skills/.agents/skills/grill-with-docs/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "9602923616ce00904f1bece7455ec8d0cbb656c5deb466a76912556cfe24dc71"
+    },
+    "docs/skills/.agents/skills/handoff/SKILL.md": {
+      "path": "docs/skills/.agents/skills/handoff/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "4292d4cf171abc00882d115b985a3945fb2b9bb67ebacd5e251bd7e5439ec106"
+    },
+    "docs/skills/.agents/skills/improve-codebase-architecture/DEEPENING.md": {
+      "path": "docs/skills/.agents/skills/improve-codebase-architecture/DEEPENING.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "a26c6240f4ca8bfff5f11d07f199289e6ba9dfcb310d833beeec7d57c6b0d280"
+    },
+    "docs/skills/.agents/skills/improve-codebase-architecture/HTML-REPORT.md": {
+      "path": "docs/skills/.agents/skills/improve-codebase-architecture/HTML-REPORT.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "8a64c08834b408db314b7a09f90985e8d5db07bb57c83b22d269c8c46c623fc7"
+    },
+    "docs/skills/.agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md": {
+      "path": "docs/skills/.agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "1859b050f44e883a9213efff0bced589fa406d34c4032789ceb98a19abfc7f1e"
+    },
+    "docs/skills/.agents/skills/improve-codebase-architecture/LANGUAGE.md": {
+      "path": "docs/skills/.agents/skills/improve-codebase-architecture/LANGUAGE.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "1fd175d88e777207edc669dba22052f3407c1f136a613ba828384db96ac0b734"
+    },
+    "docs/skills/.agents/skills/improve-codebase-architecture/SKILL.md": {
+      "path": "docs/skills/.agents/skills/improve-codebase-architecture/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "6d915caa3358bbb2f5e5d42f7424f65ed1aeceb2aa0480e1d009a275e3352d17"
+    },
+    "docs/skills/.agents/skills/migrate-to-shoehorn/SKILL.md": {
+      "path": "docs/skills/.agents/skills/migrate-to-shoehorn/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "200c11163ecd56d908ec431154e4b452cd6afeb3de91e5b54434f543f0822201"
+    },
+    "docs/skills/.agents/skills/obsidian-vault/SKILL.md": {
+      "path": "docs/skills/.agents/skills/obsidian-vault/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "cf6fe426576d108207fdcf3ef3e6c2ba5de8e78f2b9c6bfa2d7e0d69d43b15e6"
+    },
+    "docs/skills/.agents/skills/prototype/LOGIC.md": {
+      "path": "docs/skills/.agents/skills/prototype/LOGIC.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "3ce34ce7c2d06bcbdac4d846aafc488bbef0b2cd067134eeeda34c3804842f2f"
+    },
+    "docs/skills/.agents/skills/prototype/SKILL.md": {
+      "path": "docs/skills/.agents/skills/prototype/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "9923f050edb131e5604fcb6d63bd281221de121d48c500296b405ab9738c91a3"
+    },
+    "docs/skills/.agents/skills/prototype/UI.md": {
+      "path": "docs/skills/.agents/skills/prototype/UI.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "be9846286540f0db138f7ba02e0b52ac8ba14ee561992be6788e4725284c89b7"
+    },
+    "docs/skills/.agents/skills/qa/SKILL.md": {
+      "path": "docs/skills/.agents/skills/qa/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "199b4d8cbea7a2b69de091e221f42b7835a3d0b3215d4d1eff53f6e9fd7f3a6c"
+    },
+    "docs/skills/.agents/skills/request-refactor-plan/SKILL.md": {
+      "path": "docs/skills/.agents/skills/request-refactor-plan/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "4de61540351fee4db9b18352c53023a9c586f574e7291fafa0e88793a3f6609a"
+    },
+    "docs/skills/.agents/skills/review/SKILL.md": {
+      "path": "docs/skills/.agents/skills/review/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "143a9baa874edce4357233d41a828ea48edfa28ae11c9ac73a2aedf4ee005000"
+    },
+    "docs/skills/.agents/skills/scaffold-exercises/SKILL.md": {
+      "path": "docs/skills/.agents/skills/scaffold-exercises/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "de28db7a0954db55c11ba1e3cc0fd4c037bf0f5cb8313cb292e319bcce47f424"
+    },
+    "docs/skills/.agents/skills/setup-matt-pocock-skills/domain.md": {
+      "path": "docs/skills/.agents/skills/setup-matt-pocock-skills/domain.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "f19d612a355908fb648213221e3d70d5732c1b37fe8c680bb2f3fe6fc9f4a953"
+    },
+    "docs/skills/.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md": {
+      "path": "docs/skills/.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "4c26c2bfb4776acd975cbdbbd27bad623e3522eb53e388129e6e170aaf3c9bd4"
+    },
+    "docs/skills/.agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md": {
+      "path": "docs/skills/.agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "a87500572b9bc8c86f54ee448e9e651278fb9e9c8edfd63797a6783ed71860a9"
+    },
+    "docs/skills/.agents/skills/setup-matt-pocock-skills/issue-tracker-local.md": {
+      "path": "docs/skills/.agents/skills/setup-matt-pocock-skills/issue-tracker-local.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "5f7f87f14a6f391f9b44ee61b1c2fc3d78faa35a51f678112c4f5e3170785674"
+    },
+    "docs/skills/.agents/skills/setup-matt-pocock-skills/SKILL.md": {
+      "path": "docs/skills/.agents/skills/setup-matt-pocock-skills/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "285193911e7ad513418901c4d96ce9d6591e7786f333eaccfbab3ae289e60579"
+    },
+    "docs/skills/.agents/skills/setup-matt-pocock-skills/triage-labels.md": {
+      "path": "docs/skills/.agents/skills/setup-matt-pocock-skills/triage-labels.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "493d08d7a8007d3604cdf64d45717045034a5037c9e9917bae1ad9340fad75b8"
+    },
+    "docs/skills/.agents/skills/setup-pre-commit/SKILL.md": {
+      "path": "docs/skills/.agents/skills/setup-pre-commit/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "b2380f2334a7b3cc14521070a41e14d0b5fdcbc1236f872c35f8543fa3e1421b"
+    },
+    "docs/skills/.agents/skills/tdd/deep-modules.md": {
+      "path": "docs/skills/.agents/skills/tdd/deep-modules.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "76a813f34910d2431478652a92080d74e325b0f09e6ca3df39cf4d7b170576b7"
+    },
+    "docs/skills/.agents/skills/tdd/interface-design.md": {
+      "path": "docs/skills/.agents/skills/tdd/interface-design.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "560c35db2cae66ebfa1b0f120d287666d7a12039ddda4b59613207ddf290fed4"
+    },
+    "docs/skills/.agents/skills/tdd/mocking.md": {
+      "path": "docs/skills/.agents/skills/tdd/mocking.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "73a10b6a26b56197c738a764c1e4205af98c74553f4a713795997f6bc35b917d"
+    },
+    "docs/skills/.agents/skills/tdd/refactoring.md": {
+      "path": "docs/skills/.agents/skills/tdd/refactoring.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "7e94dbf6d1e14a778770cf1fb8f45e10449910eac1cc30f84f70890edeed4538"
+    },
+    "docs/skills/.agents/skills/tdd/SKILL.md": {
+      "path": "docs/skills/.agents/skills/tdd/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "95f66cc273f0dff4919d4251cd6572f0029cd551167d38024b4867f6b2816eba"
+    },
+    "docs/skills/.agents/skills/tdd/tests.md": {
+      "path": "docs/skills/.agents/skills/tdd/tests.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "0ea0dcd32d5ad1d1ccd157baa3acf207507136592480bbef013b33b318a7526e"
+    },
+    "docs/skills/.agents/skills/teach/GLOSSARY-FORMAT.md": {
+      "path": "docs/skills/.agents/skills/teach/GLOSSARY-FORMAT.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "408c96dce06be99b53a6e05b1e3201c900bcbb46ae3cf08ead8aa3e3cb545d8c"
+    },
+    "docs/skills/.agents/skills/teach/LEARNING-RECORD-FORMAT.md": {
+      "path": "docs/skills/.agents/skills/teach/LEARNING-RECORD-FORMAT.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "7bbbf6e325370633c77ec772cf4d30da19037ff2892c9e751f23e2696cf80888"
+    },
+    "docs/skills/.agents/skills/teach/MISSION-FORMAT.md": {
+      "path": "docs/skills/.agents/skills/teach/MISSION-FORMAT.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "ba1bc536615a6940414d96a1d87562f8f2684f56649d44ba15abaaf1833d0ce9"
+    },
+    "docs/skills/.agents/skills/teach/RESOURCES-FORMAT.md": {
+      "path": "docs/skills/.agents/skills/teach/RESOURCES-FORMAT.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "b5c7f17ce7c7b7f49a3a0007162e5024948c7b5c45c549643cafeb900ed431a6"
+    },
+    "docs/skills/.agents/skills/teach/SKILL.md": {
+      "path": "docs/skills/.agents/skills/teach/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "f760d5ca9b4dbfd6fcc249d3b24b01527f14a2ed5b404e99c90ede38ea36330d"
+    },
+    "docs/skills/.agents/skills/to-issues/SKILL.md": {
+      "path": "docs/skills/.agents/skills/to-issues/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "28b5742cc0d8bdc27284edd18d6f9b86107f8935487a76ee1ef7dcb9d151281f"
+    },
+    "docs/skills/.agents/skills/to-prd/SKILL.md": {
+      "path": "docs/skills/.agents/skills/to-prd/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "59166820a40cf7ac84c76b7ac3b3a06cca11a469490ac174ae490f2cd50b739a"
+    },
+    "docs/skills/.agents/skills/triage/AGENT-BRIEF.md": {
+      "path": "docs/skills/.agents/skills/triage/AGENT-BRIEF.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "911c013566695a0db7ea53441522d7e6ae4cf8b96556c3cececceac97dfc8c35"
+    },
+    "docs/skills/.agents/skills/triage/OUT-OF-SCOPE.md": {
+      "path": "docs/skills/.agents/skills/triage/OUT-OF-SCOPE.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "a0a85f50664d16fdf1e66d88bd0e3b2d961c91d5f39e2a6a1fd9e26ed577c558"
+    },
+    "docs/skills/.agents/skills/triage/SKILL.md": {
+      "path": "docs/skills/.agents/skills/triage/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "acdc9b0a40f8821ce9a6479e5781c37c30ac2e1e1e27a8377437af09472c16fe"
+    },
+    "docs/skills/.agents/skills/ubiquitous-language/SKILL.md": {
+      "path": "docs/skills/.agents/skills/ubiquitous-language/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "a1efafd7ec7a630ed2b0753be2ddbcf53e50573e5c20a3d43e98056da25afce2"
+    },
+    "docs/skills/.agents/skills/write-a-skill/SKILL.md": {
+      "path": "docs/skills/.agents/skills/write-a-skill/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "eae171cbfca83dea0914ff6a2278059e2eafac11b5164f1d654511179d08241d"
+    },
+    "docs/skills/.agents/skills/writing-beats/SKILL.md": {
+      "path": "docs/skills/.agents/skills/writing-beats/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "12d9814382433baa63029c9693960b389e6c8b799c4f779320fdcde5eee5818e"
+    },
+    "docs/skills/.agents/skills/writing-fragments/SKILL.md": {
+      "path": "docs/skills/.agents/skills/writing-fragments/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "81b4c95de7d0a029b6d1da008d4d0142f4fed9638c3e55923bff3287e62db2e9"
+    },
+    "docs/skills/.agents/skills/writing-shape/SKILL.md": {
+      "path": "docs/skills/.agents/skills/writing-shape/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "6d591a4af6f77ac5d42e79d2b6e7a13b24498b985e15065512b7644cfa41e637"
+    },
+    "docs/skills/.agents/skills/zoom-out/SKILL.md": {
+      "path": "docs/skills/.agents/skills/zoom-out/SKILL.md",
+      "module": "docs",
+      "kind": "doc",
+      "language": "markdown",
+      "source_hash": "4fc05cfa89129515f6f01f52a31bbe36f327c54b322dbd3cb2c31f46a824b002"
+    },
+    "docs/skills/skills-lock.json": {
+      "path": "docs/skills/skills-lock.json",
+      "module": "docs",
+      "kind": "doc",
+      "language": "json",
+      "source_hash": "bf6b8ebf14b926a2d9815a1d5df58dc7b345129c44294406c9f68ac6761b25be"
+    },
+    "infra/ci/README.md": {
+      "path": "infra/ci/README.md",
+      "module": "infra",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "3a47ed9507f11a4868f654c3c5510d4fd0bee4460049a4528bb7265e7ca271ec"
+    },
+    "infra/compose/.env.example": {
+      "path": "infra/compose/.env.example",
+      "module": "infra",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "c916f31944cebb4c9b4cc789b5f9a93e63c12878366a09b0774d3061d089fc1d"
+    },
+    "infra/compose/docker-compose.override.yml": {
+      "path": "infra/compose/docker-compose.override.yml",
+      "module": "infra",
+      "kind": "asset",
+      "language": "yaml",
+      "source_hash": "d43a3f672c81b94647148b45c1aa12492ba9b558b030b7cbf4d565749fa59fde"
+    },
+    "infra/compose/docker-compose.yml": {
+      "path": "infra/compose/docker-compose.yml",
+      "module": "infra",
+      "kind": "asset",
+      "language": "yaml",
+      "source_hash": "8013ee3c871a261f5741c4ed7b463969f358c26383890f44db04cac069aa7b4f"
+    },
+    "infra/compose/init-db/01-create-langfuse-db.sql": {
+      "path": "infra/compose/init-db/01-create-langfuse-db.sql",
+      "module": "infra",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "f10d42366484071500bb70d571f321a5d6c74df8381a295eb126ad82d80595cc"
+    },
+    "infra/compose/README.md": {
+      "path": "infra/compose/README.md",
+      "module": "infra",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "c655449b4e9b5ac880e84457d5aa98c420e23417492461871e0074f40db70ef8"
+    },
+    "infra/deploy/hostinger.env.example": {
+      "path": "infra/deploy/hostinger.env.example",
+      "module": "infra",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "607bb98d9be1ce743b8f707fe38fc2a67d1be2e0a3a3c637a4a445a72ab2df33"
+    },
+    "infra/docker/Dockerfile.naf-api": {
+      "path": "infra/docker/Dockerfile.naf-api",
+      "module": "infra",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "904af7207510b3f5ccede537218570a2475bf7197d2df2f109fef4773f1e673f"
+    },
+    "infra/docker/Dockerfile.naf-worker": {
+      "path": "infra/docker/Dockerfile.naf-worker",
+      "module": "infra",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "4b81f3ff9d65a2654548746e30dfd9e65c2e27e7bd60163f0bd5a697607f2c6e"
+    },
+    "infra/docker/README.md": {
+      "path": "infra/docker/README.md",
+      "module": "infra",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "84f6ff13d47f761e2097f83aaef8e4cdd7a68631d727f88cb0f4bc77b79edbc2"
+    },
+    "infra/migrations/alembic.ini": {
+      "path": "infra/migrations/alembic.ini",
+      "module": "infra",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "a2bceb71b71e63ade41235ff1df998253402d8395c57fee22ddc5956ce27dfb6"
+    },
+    "infra/migrations/env.py": {
+      "path": "infra/migrations/env.py",
+      "module": "infra",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "b3b81265a87235a3326e30ee2d12f204f93dcbf27e4c381e45bfcbf5a1081822"
+    },
+    "infra/migrations/README.md": {
+      "path": "infra/migrations/README.md",
+      "module": "infra",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "27aef5229d172d6b24eb6cd7e7f122150c7bcc3f50be5435f52bb0995458c786"
+    },
+    "infra/migrations/script.py.mako": {
+      "path": "infra/migrations/script.py.mako",
+      "module": "infra",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "36fd44e811f129d73488f6985db829fe6875dcd54d19163f0c2946ea04e4ccd6"
+    },
+    "infra/migrations/versions/0001_initial.py": {
+      "path": "infra/migrations/versions/0001_initial.py",
+      "module": "infra",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "9e7b35a4a7a20d2908b915870a9b0a77e063e5679d0f3efd10e500ae863d2040"
+    },
+    "infra/migrations/versions/0002_memory_items.py": {
+      "path": "infra/migrations/versions/0002_memory_items.py",
+      "module": "infra",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "56caa71e720897823a860116598e849f19814ec3d1222f02e92a0f0b998932ac"
+    },
+    "packages/cli/pyproject.toml": {
+      "path": "packages/cli/pyproject.toml",
+      "module": "packages/cli",
+      "kind": "asset",
+      "language": "toml",
+      "source_hash": "03a321223928f29e2323462a8d46c1bde9336b6397d9a06f48e4b3b772c9f1c9"
+    },
+    "packages/cli/README.md": {
+      "path": "packages/cli/README.md",
+      "module": "packages/cli",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "c28f2fe61b172c7681e96246371e6c02fc935d608e7017740a9ede5eda8323fc"
+    },
+    "packages/cli/src/naf_cli/__init__.py": {
+      "path": "packages/cli/src/naf_cli/__init__.py",
+      "module": "packages/cli",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "85d84f756502b828f99dcf3f6942319388b3d1f6eb6a7c9f5438e3ddbfea3d20"
+    },
+    "packages/cli/src/naf_cli/__main__.py": {
+      "path": "packages/cli/src/naf_cli/__main__.py",
+      "module": "packages/cli",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "33173d216f466697b6870ddc175c6ae23bdadd23a2b237d907409fc1a9a2dbf8"
+    },
+    "packages/cli/src/naf_cli/main.py": {
+      "path": "packages/cli/src/naf_cli/main.py",
+      "module": "packages/cli",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "add8409182f635ea529441fc1311e2b8178dab8205fc436eadcbefa2edb7a869"
+    },
+    "packages/connectors/pyproject.toml": {
+      "path": "packages/connectors/pyproject.toml",
+      "module": "packages/connectors",
+      "kind": "asset",
+      "language": "toml",
+      "source_hash": "3ef14ae91f3e11420fb38147e8c41d4ad67fd30f049ed0aa7f703835e48a8708"
+    },
+    "packages/connectors/README.md": {
+      "path": "packages/connectors/README.md",
+      "module": "packages/connectors",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "b0f1ae40b0bf2ad94c1bf390969856c22202ef4b2c9110d47deae93937084b48"
+    },
+    "packages/connectors/src/naf_connectors/__init__.py": {
+      "path": "packages/connectors/src/naf_connectors/__init__.py",
+      "module": "packages/connectors",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "63c07fa9b0506bcc89b9c1c697ab6bd53c4f87793411411606e3251997792b41"
+    },
+    "packages/connectors/src/naf_connectors/qdrant/__init__.py": {
+      "path": "packages/connectors/src/naf_connectors/qdrant/__init__.py",
+      "module": "packages/connectors",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "2c0ff39f5c2cc831ba20dbc386e4e9bc1da30c4b74bda8ba93c206b0d3687bf1"
+    },
+    "packages/connectors/src/naf_connectors/qdrant/memory_store.py": {
+      "path": "packages/connectors/src/naf_connectors/qdrant/memory_store.py",
+      "module": "packages/connectors",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "78e4c773041ef923756ca8ef74af1faebb56b8f4f033517d4029ec4fa51e7431"
+    },
+    "packages/connectors/src/naf_connectors/registry.py": {
+      "path": "packages/connectors/src/naf_connectors/registry.py",
+      "module": "packages/connectors",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "f132fb5e1422208c279ed4e9c2f70b1122c2496e3091aea345688a49e6ff82b4"
+    },
+    "packages/core/pyproject.toml": {
+      "path": "packages/core/pyproject.toml",
+      "module": "packages/core",
+      "kind": "asset",
+      "language": "toml",
+      "source_hash": "6ce02b16c8a69d5ec028fc67d979b8a5f4521b3ba70963878490c87a3a462fae"
+    },
+    "packages/core/README.md": {
+      "path": "packages/core/README.md",
+      "module": "packages/core",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "3b7923949f433c2945704e9ba6c8557918ae69e7252857594c0e7a02b3bea0ee"
+    },
+    "packages/core/src/naf_sdk/__init__.py": {
+      "path": "packages/core/src/naf_sdk/__init__.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "fd0212865fddfcc9a52c3fbd2482b153b8ff8f93512d604c867e354bea708f60"
+    },
+    "packages/core/src/naf_sdk/coding_agent/__init__.py": {
+      "path": "packages/core/src/naf_sdk/coding_agent/__init__.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "54ad55b178e388f278b52439582cac4ded96765f46f28171c02ef3a121783f6c"
+    },
+    "packages/core/src/naf_sdk/coding_agent/routing.py": {
+      "path": "packages/core/src/naf_sdk/coding_agent/routing.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "cece9cd0ad888b7397efa646b4a9606bf1a613ce4a14db7d8b7fc7da2b4a6581"
+    },
+    "packages/core/src/naf_sdk/contracts/__init__.py": {
+      "path": "packages/core/src/naf_sdk/contracts/__init__.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "f271be4e7b3d7f9eb05deabeaafcdfad714b05f03be38fb060b637c1980b4c25"
+    },
+    "packages/core/src/naf_sdk/contracts/models.py": {
+      "path": "packages/core/src/naf_sdk/contracts/models.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "bb26f9212742c47525e02b0d7c845f09502d7d8f724da421490ef4c3bdf45f71"
+    },
+    "packages/core/src/naf_sdk/control_plane/__init__.py": {
+      "path": "packages/core/src/naf_sdk/control_plane/__init__.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "d3be1f2eb33213d1a511f3ab54608e8fa320d6cc22d69d40f87ad69283f744fa"
+    },
+    "packages/core/src/naf_sdk/control_plane/catalog.py": {
+      "path": "packages/core/src/naf_sdk/control_plane/catalog.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "a8948c1af617d1b9d4c6229c6c049ae7e5d62c32719ae8e49cec11dfbf469d3d"
+    },
+    "packages/core/src/naf_sdk/graphify/__init__.py": {
+      "path": "packages/core/src/naf_sdk/graphify/__init__.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "f2fadbd36aea38cd9983fb912de97e56a73834abd800fe4e4aeda2224c3f4606"
+    },
+    "packages/core/src/naf_sdk/graphify/repository.py": {
+      "path": "packages/core/src/naf_sdk/graphify/repository.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "9ae85cee65bf67c4d488fcf7b85d9fabeac2d54bb0106be38062bb816a1d1936"
+    },
+    "packages/core/src/naf_sdk/memory/__init__.py": {
+      "path": "packages/core/src/naf_sdk/memory/__init__.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "fc36429a8e0ddf0e1f32e0cffeb11b4a79770fb8fb50f0dcd4f7e2d0c8552556"
+    },
+    "packages/core/src/naf_sdk/memory/chunker.py": {
+      "path": "packages/core/src/naf_sdk/memory/chunker.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "cf609f2e35517be2d76669c5b33f8427378a95bd6a3de8d0a0899ff2e4c34b20"
+    },
+    "packages/core/src/naf_sdk/memory/context_pack.py": {
+      "path": "packages/core/src/naf_sdk/memory/context_pack.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "314a792a347f843026e09b49504971903fd8a85d81927c267b8ac34a225bab4e"
+    },
+    "packages/core/src/naf_sdk/memory/policies.py": {
+      "path": "packages/core/src/naf_sdk/memory/policies.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "04d198e7efcae207b930c8d69d12cbc1d11d847b1f88b6e9b5c52a6f4ab4dd37"
+    },
+    "packages/core/src/naf_sdk/memory/services.py": {
+      "path": "packages/core/src/naf_sdk/memory/services.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "c571b9befdfb68d453b258acab6437377b49f273b59613498197bb49652c1600"
+    },
+    "packages/core/src/naf_sdk/memory/store.py": {
+      "path": "packages/core/src/naf_sdk/memory/store.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "0703602d10f7e49ea6a0b9de5927e0c59ee2a279b523b819f8f0a730948071d2"
+    },
+    "packages/core/src/naf_sdk/observability/__init__.py": {
+      "path": "packages/core/src/naf_sdk/observability/__init__.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "17815e7e3c24713b6fa261e1dc6fb24fa7b1da560d924f4bfbc54afbde02029f"
+    },
+    "packages/core/src/naf_sdk/observability/trace.py": {
+      "path": "packages/core/src/naf_sdk/observability/trace.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "b8d65aa5b5ef4e38a7f471c00f349164f48458ac776d71fa19015641710a8979"
+    },
+    "packages/core/src/naf_sdk/runtime/__init__.py": {
+      "path": "packages/core/src/naf_sdk/runtime/__init__.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "015e3b60c149e6be56b2b35815e8e3f0e74d19e0fbf003262ca41b195b67cb6f"
+    },
+    "packages/core/src/naf_sdk/runtime/coding_agent/__init__.py": {
+      "path": "packages/core/src/naf_sdk/runtime/coding_agent/__init__.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "25f1ca6b631807ce4ddbf038d3c469340253a149992fd0844b2000adb5b4cc4e"
+    },
+    "packages/core/src/naf_sdk/runtime/coding_agent/graph.py": {
+      "path": "packages/core/src/naf_sdk/runtime/coding_agent/graph.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "2569fa0cf75d7a7f1d4452c294fa688795e4594902a8841780bad552259fefb3"
+    },
+    "packages/core/src/naf_sdk/runtime/graph.py": {
+      "path": "packages/core/src/naf_sdk/runtime/graph.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "5c3552f9b77812d14cf33a07186a896d64c7b3dbdce379c9e8bc582cd4e32bc8"
+    },
+    "packages/core/src/naf_sdk/runtime/patterns.py": {
+      "path": "packages/core/src/naf_sdk/runtime/patterns.py",
+      "module": "packages/core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "40b27c4294948d6b7ddf56c2251e1bec9014fdc1cd29ed8958d11ceb31cc55c2"
+    },
+    "packages/napse-core/pyproject.toml": {
+      "path": "packages/napse-core/pyproject.toml",
+      "module": "packages/napse-core",
+      "kind": "asset",
+      "language": "toml",
+      "source_hash": "39f23e879ba92b116ecf3b59785377a577e4bba60fdf93ef67839a505ba19b82"
+    },
+    "packages/napse-core/README.md": {
+      "path": "packages/napse-core/README.md",
+      "module": "packages/napse-core",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "ee5759c5bdecdcae1fe0c54970744896e6f25119ac2652fc3bf424d31a75c8a0"
+    },
+    "packages/napse-core/src/napse_core/__init__.py": {
+      "path": "packages/napse-core/src/napse_core/__init__.py",
+      "module": "packages/napse-core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "fd431b176d7e7b589c552501bc9a2593727aceac15646cb66349b572f4b2a39f"
+    },
+    "packages/napse-core/src/napse_core/roles.py": {
+      "path": "packages/napse-core/src/napse_core/roles.py",
+      "module": "packages/napse-core",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "d0be28bdc1b0cfcf79a2b008a6b2aeebda5f94523312d2537ac0d53cd40d243b"
+    },
+    "packages/shared/pyproject.toml": {
+      "path": "packages/shared/pyproject.toml",
+      "module": "packages/shared",
+      "kind": "asset",
+      "language": "toml",
+      "source_hash": "eb7439bbed60028122d1f9d9784af364f064331932a0633ded77916fcef15e7f"
+    },
+    "packages/shared/README.md": {
+      "path": "packages/shared/README.md",
+      "module": "packages/shared",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "b5f24cb536a1a8e3fc4df9cc8befadd65ed1111d719639ca89835dfd447e5257"
+    },
+    "packages/shared/src/naf_shared/__init__.py": {
+      "path": "packages/shared/src/naf_shared/__init__.py",
+      "module": "packages/shared",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "c200146e32ce46fc10fd44dbd359baa172e72000b987b41e686a41e54bcc0017"
+    },
+    "pyproject.toml": {
+      "path": "pyproject.toml",
+      "module": "root",
+      "kind": "asset",
+      "language": "toml",
+      "source_hash": "c1559226a32203aa7099d7c5103f2d36973ac01b558f6d72b22be7952010046f"
+    },
+    "README.md": {
+      "path": "README.md",
+      "module": "root",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "377e06fa535f0efe4b4c384033da1f80a87e216297a36318e7d304f1ac39a884"
+    },
+    "tests/contract/README.md": {
+      "path": "tests/contract/README.md",
+      "module": "tests",
+      "kind": "test",
+      "language": "markdown",
+      "source_hash": "71f495b65f5bb4773f8a9518c85fb50891b7e190366706b54a8696b57b31d3dc"
+    },
+    "tests/contract/test_public_contracts.py": {
+      "path": "tests/contract/test_public_contracts.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "5d385ee047d3aa29eae16681e36ba3677997abc7cce7d82079034c9102da6317"
+    },
+    "tests/e2e/README.md": {
+      "path": "tests/e2e/README.md",
+      "module": "tests",
+      "kind": "test",
+      "language": "markdown",
+      "source_hash": "2015f1571b1cd12210108afabfc879eb414406f7ee5f62a84d1469fbc86a5452"
+    },
+    "tests/evals/README.md": {
+      "path": "tests/evals/README.md",
+      "module": "tests",
+      "kind": "test",
+      "language": "markdown",
+      "source_hash": "a985c95c9beaad84da43afe7b2372e22c7f92fc2129337d65b0e34d8e1261a6b"
+    },
+    "tests/integration/README.md": {
+      "path": "tests/integration/README.md",
+      "module": "tests",
+      "kind": "test",
+      "language": "markdown",
+      "source_hash": "ab80d4436581edb5c2ca83e2fa38485ec3f357a5ebd0c692f073f0cfce05bbb0"
+    },
+    "tests/unit/README.md": {
+      "path": "tests/unit/README.md",
+      "module": "tests",
+      "kind": "test",
+      "language": "markdown",
+      "source_hash": "e9e8c2db5dba2d7e462e5e67492357648e0b51d98df4f699d2fa4804df52f61b"
+    },
+    "tests/unit/test_api_contract_routes.py": {
+      "path": "tests/unit/test_api_contract_routes.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "1e1672050033aa40462f5b6cc1271c4db5222da3d41d2624fa9439972d3d15cb"
+    },
+    "tests/unit/test_apps.py": {
+      "path": "tests/unit/test_apps.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "6401eaf4bb671228f9133e38fdc9376eefe910c1eec5ef0f17e5b9db6704584b"
+    },
+    "tests/unit/test_cli.py": {
+      "path": "tests/unit/test_cli.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "49949c5090cf35008782b97bbc781baa3a186ef312b4f2b743ec1489c502d943"
+    },
+    "tests/unit/test_cli_coding_agent.py": {
+      "path": "tests/unit/test_cli_coding_agent.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "05e646d64812786ba9718f22d08c2285be219ea7943fac79372d8d4fdc916c05"
+    },
+    "tests/unit/test_coding_agent_graph.py": {
+      "path": "tests/unit/test_coding_agent_graph.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "42e7c55af39b9d4fde19906b28bdd0e55d4bc3f40de7f647447c6fa140125f03"
+    },
+    "tests/unit/test_coding_agent_scope.py": {
+      "path": "tests/unit/test_coding_agent_scope.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "48cea07908cc88b741cf515b24329d05edb1206695b52ab250dfd05201a10caf"
+    },
+    "tests/unit/test_connector_registry.py": {
+      "path": "tests/unit/test_connector_registry.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "4933e1a1e30833ef5078b2c9cc0b9b1123ce3fd45509ffc3b87610f1136c3534"
+    },
+    "tests/unit/test_context_pack.py": {
+      "path": "tests/unit/test_context_pack.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "ae1380cdca657a2247588e7db187683bd0841cc80b836bc252c108e267e7ddea"
+    },
+    "tests/unit/test_contracts.py": {
+      "path": "tests/unit/test_contracts.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "c31acf605389cabfb6960604e80910d994f202d2d513b21eca37162b0a2c3b3f"
+    },
+    "tests/unit/test_control_plane_catalog.py": {
+      "path": "tests/unit/test_control_plane_catalog.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "d64cbc5aa7e2184f1c0d0c0d893001b40a8b0f74aff9a0d32a94e4ce82d0fc45"
+    },
+    "tests/unit/test_graph.py": {
+      "path": "tests/unit/test_graph.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "0449b10a3c3308d37bc9389beef04c61414f55497b622accb5cc51e76c2d747c"
+    },
+    "tests/unit/test_graphify.py": {
+      "path": "tests/unit/test_graphify.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "4c570ecda417251589286aedd1dab1e8801c4887e319337267ff50c59dc3c4a0"
+    },
+    "tests/unit/test_health.py": {
+      "path": "tests/unit/test_health.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "738f6065a343af244b2d671822b0bff3cb9fa2e4f8be3ba940a2221a4210cf4d"
+    },
+    "tests/unit/test_mcp_descriptors.py": {
+      "path": "tests/unit/test_mcp_descriptors.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "ca0349637fd1d4e1281df665d6d3b850067fd92d0d48bc5a3d067ef2b2352dbc"
+    },
+    "tests/unit/test_memory_chunker.py": {
+      "path": "tests/unit/test_memory_chunker.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "e7eea16254ede7340a5d486358f8cbc1f2e7e5176d77145ffb79ffcad0a60355"
+    },
+    "tests/unit/test_memory_policies.py": {
+      "path": "tests/unit/test_memory_policies.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "867256fbe15d9ba596a1e39f38338a0384272fc82537cd94b82da394ddaa853a"
+    },
+    "tests/unit/test_memory_services.py": {
+      "path": "tests/unit/test_memory_services.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "06d2605db6a4e9255fabc3840efe361a0711c3ff3a6f2a97300e37e645fa1daa"
+    },
+    "tests/unit/test_memory_store.py": {
+      "path": "tests/unit/test_memory_store.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "8626306255ba1ffde568891e714a824e5d2b64d36e1acb30476e5d78d816e6bc"
+    },
+    "tests/unit/test_naf_sdk.py": {
+      "path": "tests/unit/test_naf_sdk.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "0d3dded67d94c8957ff7afa1b758f50988b8b4e8d446e651135cbedf769e5b7c"
+    },
+    "tests/unit/test_napse_core_roles.py": {
+      "path": "tests/unit/test_napse_core_roles.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "bd041b56acd80390adb16140360cd38392ee209bdd8a6d0c6c4436738f852fce"
+    },
+    "tests/unit/test_qdrant_memory_store.py": {
+      "path": "tests/unit/test_qdrant_memory_store.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "ea9fd741500332466405b3cc64c3017ae1545c9f5c64b816621a47369107bbda"
+    },
+    "tests/unit/test_runtime_patterns.py": {
+      "path": "tests/unit/test_runtime_patterns.py",
+      "module": "tests",
+      "kind": "test",
+      "language": "python",
+      "source_hash": "d8fda30146cd1bfab0d4cf2e748af75e2778b32b7b028265b85f8f0a54c30b52"
+    },
+    "tools/ci/check_skill_choreography.py": {
+      "path": "tools/ci/check_skill_choreography.py",
+      "module": "root",
+      "kind": "code",
+      "language": "python",
+      "source_hash": "a8136c94c1ac0b1b5b1b0fd287c41b4a86cb225ca53e8b5ffe0150fa623c43a7"
+    },
+    "uv.lock": {
+      "path": "uv.lock",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "4c643104849e3313ae5c5501b5807466e9eca01c6fba293b054bc19b06d294c3"
+    }
+  },
+  "tests": [
+    "tests/contract/README.md",
+    "tests/contract/test_public_contracts.py",
+    "tests/e2e/README.md",
+    "tests/evals/README.md",
+    "tests/integration/README.md",
+    "tests/unit/README.md",
+    "tests/unit/test_api_contract_routes.py",
+    "tests/unit/test_apps.py",
+    "tests/unit/test_cli.py",
+    "tests/unit/test_cli_coding_agent.py",
+    "tests/unit/test_coding_agent_graph.py",
+    "tests/unit/test_coding_agent_scope.py",
+    "tests/unit/test_connector_registry.py",
+    "tests/unit/test_context_pack.py",
+    "tests/unit/test_contracts.py",
+    "tests/unit/test_control_plane_catalog.py",
+    "tests/unit/test_graph.py",
+    "tests/unit/test_graphify.py",
+    "tests/unit/test_health.py",
+    "tests/unit/test_mcp_descriptors.py",
+    "tests/unit/test_memory_chunker.py",
+    "tests/unit/test_memory_policies.py",
+    "tests/unit/test_memory_services.py",
+    "tests/unit/test_memory_store.py",
+    "tests/unit/test_naf_sdk.py",
+    "tests/unit/test_napse_core_roles.py",
+    "tests/unit/test_qdrant_memory_store.py",
+    "tests/unit/test_runtime_patterns.py"
+  ],
+  "docs": [
+    "docs/adr/ADR-0006-langgraph-coding-agent.md",
+    "docs/adr/ADR-0007-semantic-memory-four-stores.md",
+    "docs/adr/ADR-0008-agent-ownership-and-nomenclature.md",
+    "docs/adr/README.md",
+    "docs/architecture/coding-agent-langgraph.md",
+    "docs/architecture/control-planes-report.md",
+    "docs/architecture/harness-chavess-audit.md",
+    "docs/architecture/naf-cli-control-plane.md",
+    "docs/architecture/naf-frontend-control-plane.md",
+    "docs/architecture/README.md",
+    "docs/architecture/semantic-memory.md",
+    "docs/prompts/NAF_SDK_MASTER_PROMPT.md",
+    "docs/runbooks/README.md",
+    "docs/runbooks/run-coding-agent-local.md",
+    "docs/skills/.agents/skills/caveman/SKILL.md",
+    "docs/skills/.agents/skills/design-an-interface/SKILL.md",
+    "docs/skills/.agents/skills/diagnose/scripts/hitl-loop.template.sh",
+    "docs/skills/.agents/skills/diagnose/SKILL.md",
+    "docs/skills/.agents/skills/edit-article/SKILL.md",
+    "docs/skills/.agents/skills/git-guardrails-claude-code/scripts/block-dangerous-git.sh",
+    "docs/skills/.agents/skills/git-guardrails-claude-code/SKILL.md",
+    "docs/skills/.agents/skills/grill-me/SKILL.md",
+    "docs/skills/.agents/skills/grill-with-docs/ADR-FORMAT.md",
+    "docs/skills/.agents/skills/grill-with-docs/CONTEXT-FORMAT.md",
+    "docs/skills/.agents/skills/grill-with-docs/SKILL.md",
+    "docs/skills/.agents/skills/handoff/SKILL.md",
+    "docs/skills/.agents/skills/improve-codebase-architecture/DEEPENING.md",
+    "docs/skills/.agents/skills/improve-codebase-architecture/HTML-REPORT.md",
+    "docs/skills/.agents/skills/improve-codebase-architecture/INTERFACE-DESIGN.md",
+    "docs/skills/.agents/skills/improve-codebase-architecture/LANGUAGE.md",
+    "docs/skills/.agents/skills/improve-codebase-architecture/SKILL.md",
+    "docs/skills/.agents/skills/migrate-to-shoehorn/SKILL.md",
+    "docs/skills/.agents/skills/obsidian-vault/SKILL.md",
+    "docs/skills/.agents/skills/prototype/LOGIC.md",
+    "docs/skills/.agents/skills/prototype/SKILL.md",
+    "docs/skills/.agents/skills/prototype/UI.md",
+    "docs/skills/.agents/skills/qa/SKILL.md",
+    "docs/skills/.agents/skills/request-refactor-plan/SKILL.md",
+    "docs/skills/.agents/skills/review/SKILL.md",
+    "docs/skills/.agents/skills/scaffold-exercises/SKILL.md",
+    "docs/skills/.agents/skills/setup-matt-pocock-skills/domain.md",
+    "docs/skills/.agents/skills/setup-matt-pocock-skills/issue-tracker-github.md",
+    "docs/skills/.agents/skills/setup-matt-pocock-skills/issue-tracker-gitlab.md",
+    "docs/skills/.agents/skills/setup-matt-pocock-skills/issue-tracker-local.md",
+    "docs/skills/.agents/skills/setup-matt-pocock-skills/SKILL.md",
+    "docs/skills/.agents/skills/setup-matt-pocock-skills/triage-labels.md",
+    "docs/skills/.agents/skills/setup-pre-commit/SKILL.md",
+    "docs/skills/.agents/skills/tdd/deep-modules.md",
+    "docs/skills/.agents/skills/tdd/interface-design.md",
+    "docs/skills/.agents/skills/tdd/mocking.md",
+    "docs/skills/.agents/skills/tdd/refactoring.md",
+    "docs/skills/.agents/skills/tdd/SKILL.md",
+    "docs/skills/.agents/skills/tdd/tests.md",
+    "docs/skills/.agents/skills/teach/GLOSSARY-FORMAT.md",
+    "docs/skills/.agents/skills/teach/LEARNING-RECORD-FORMAT.md",
+    "docs/skills/.agents/skills/teach/MISSION-FORMAT.md",
+    "docs/skills/.agents/skills/teach/RESOURCES-FORMAT.md",
+    "docs/skills/.agents/skills/teach/SKILL.md",
+    "docs/skills/.agents/skills/to-issues/SKILL.md",
+    "docs/skills/.agents/skills/to-prd/SKILL.md",
+    "docs/skills/.agents/skills/triage/AGENT-BRIEF.md",
+    "docs/skills/.agents/skills/triage/OUT-OF-SCOPE.md",
+    "docs/skills/.agents/skills/triage/SKILL.md",
+    "docs/skills/.agents/skills/ubiquitous-language/SKILL.md",
+    "docs/skills/.agents/skills/write-a-skill/SKILL.md",
+    "docs/skills/.agents/skills/writing-beats/SKILL.md",
+    "docs/skills/.agents/skills/writing-fragments/SKILL.md",
+    "docs/skills/.agents/skills/writing-shape/SKILL.md",
+    "docs/skills/.agents/skills/zoom-out/SKILL.md",
+    "docs/skills/skills-lock.json"
+  ]
+}

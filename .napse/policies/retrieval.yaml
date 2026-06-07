@@ -1,0 +1,24 @@
+version: 1
+updated_at: 2026-06-07
+active_memory:
+  exclude_statuses:
+    - stale
+    - deprecated
+    - quarantined
+  exclude_completed_kinds:
+    - mission
+    - task
+  completed_lifecycle_statuses:
+    - done
+    - completed
+    - merged
+    - closed
+    - archived
+episode_memory:
+  keep_completed_mission_summary: true
+  path: .napse/memory/episodes
+context_pack:
+  raw_chunks_allowed: false
+  stale_context_as_warning: true
+  untrusted_external_as_reference_only: true
+

@@ -1,0 +1,57 @@
+"""Smoke tests for the local-first coding-agent LangGraph."""
+
+from pathlib import Path
+
+import pytest
+from naf_sdk.runtime.coding_agent import create_coding_agent_graph
+
+pytestmark = pytest.mark.unit
+
+
+def test_coding_agent_graph_routes_codex_and_writes_episode(tmp_path: Path):
+    (tmp_path / "packages/core/src/naf_sdk/runtime").mkdir(parents=True)
+    (tmp_path / "packages/core/src/naf_sdk/runtime/graph.py").write_text("def graph(): pass\n")
+    graph = create_coding_agent_graph(root=tmp_path)
+
+    result = graph.invoke(
+        {
+            "mission": {
+                "id": "mission-1",
+                "title": "Implement API memory route",
+                "objective": "Add backend API and memory contract",
+                "tenantId": "napse",
+                "repoId": "naf-sdk",
+            },
+            "task": {},
+            "errors": [],
+            "nextActions": [],
+        }
+    )
+
+    assert result["targetAgent"] == "codex"
+    assert result["evalResult"]["passed"] is True
+    assert (tmp_path / ".napse/memory/episodes/mission-1.json").exists()
+
+
+def test_coding_agent_graph_frontend_task_generates_claude_handoff(tmp_path: Path):
+    (tmp_path / "apps/web/src/app").mkdir(parents=True)
+    (tmp_path / "apps/web/src/app/page.tsx").write_text("export default function Page() {}\n")
+    graph = create_coding_agent_graph(root=tmp_path)
+
+    result = graph.invoke(
+        {
+            "mission": {
+                "id": "mission-frontend",
+                "title": "Build settings page",
+                "objective": "Create frontend page in apps/web",
+                "tenantId": "napse",
+                "repoId": "naf-sdk",
+            },
+            "task": {},
+            "errors": [],
+            "nextActions": [],
+        }
+    )
+
+    assert result["targetAgent"] == "claude"
+    assert (tmp_path / ".napse/missions/handoffs/mission-frontend-claude.yaml").exists()
