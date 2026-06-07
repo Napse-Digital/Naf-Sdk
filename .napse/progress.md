@@ -1293,3 +1293,74 @@ next_agent:
     - "Execução real de workflows depende do runtime do Codex; usar mock por enquanto."
     - "Usar git worktree isolado para evitar colisão com o Codex na mesma árvore."
 ```
+
+## 2026-06-06 — Claude Code: F0-frontend-workflows concluída (worktree isolado + grill-with-docs)
+
+### Processo (novas regras estreadas)
+
+- [x] **Worktree isolado**: `git worktree add ../naf-sdk-web -b claude/frontend-workflows`;
+  `pnpm install` no worktree; todo o trabalho fora do checkout principal (Codex livre).
+- [x] **Cache auditado**: nenhum cache limpo automaticamente; `pnpm install`
+  reaproveitou o store; `.napse/`, lockfiles e `node_modules` intocados.
+- [x] **Skill `grill-with-docs`**: estressou o canvas contra o domínio; decisão
+  registrada em `.napse/decisions/0001-workflows-canvas-pattern-driven.md` e no
+  cabeçalho de `lib/mocks/workflows.ts`.
+
+### Decisão de domínio (grill)
+
+- [x] Canvas **pattern-driven**: topologia derivada de `WorkflowPattern` (6 builders
+  do runtime); **arestas são render-only** (`deriveFlow`), nunca persistidas. Sem
+  shape paralelo. Autoria de DAG livre adiada até contrato de grafo (missão Codex).
+
+### Entregue (`/workflows`, ref fluxos.png)
+
+- [x] 3 colunas: paleta de blocos (9 `WorkflowStepKind`) + canvas `@xyflow/react`
+  (nós custom por kind, `Background`/`Controls`/`MiniMap`, `nodesConnectable=false`)
+  + painel de config do nó. Topbar (Novo fluxo/Publicar/Executar teste) + KPIs.
+- [x] `components/workflows/{workflows-canvas,flow-node,node-config-panel}.tsx` +
+  `lib/mocks/workflows.ts` (3 fluxos em padrões diferentes + `deriveFlow`). `/workflows`
+  ativo no `lib/nav.tsx`.
+
+### Gates (PASS — verificados pelo coordenador no worktree)
+
+- [x] `pnpm -C apps/web lint`: PASS.
+- [x] `pnpm -C apps/web build`: PASS — `/workflows` estática.
+- [x] `rg "NAF SDK" apps/web/src`: PASS — 0 matches.
+
+### Cruzamento Codex ↔ Claude (peer handoff)
+
+```yaml
+handoff_to_peer:
+  peer: "Codex"
+  delivered: "Frontend /workflows (pattern-driven) consome WorkflowDefinition; arestas derivadas do pattern. Demais telas em main."
+  contract_notes:
+    - "Existe GET /workflows/patterns; FALTA read model das definições."
+    - "Decisão pattern-driven: não adicionar campo de arestas/grafo ao contrato agora."
+
+codex_next_mission:
+  owner: Codex
+  branch: codex/control-plane-workflows-readmodel
+  mission: F0-control-plane-workflows-readmodel
+  scope: "Expor list_control_plane_workflows() + GET /workflows (list_workflows) + MCP napse_list_workflows + CLI naf workflows list, para /workflows trocar o mock por client. Sem campo de arestas (topologia = pattern). Plano: C:/Users/Usuário/AppData/Local/Temp/naf-sdk-codex-mission-workflows-readmodel.md"
+```
+
+### Próximo agente obrigatório (par Claude)
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "main"
+  mission: "F0-frontend-memory"
+  scope: "Construir a página Memória (/memory, ref mamoria.png): arquitetura de memória (Postgres/Redis/Qdrant/Neo4j) + busca semântica + itens, reutilizando o app shell e mocks tipados (MemoryItem/MemoryScope). Worktree isolado. Uma página por vez."
+  files_or_areas:
+    - "apps/web/src/app/(app)/memory"
+    - "apps/web/src/components"
+    - "apps/web/src/lib/mocks"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+  blockers:
+    - "Busca/dados reais de memória dependem dos stores do Codex; usar mock."
+    - "Usar git worktree isolado (regra)."
+```

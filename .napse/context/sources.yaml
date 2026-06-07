@@ -831,6 +831,39 @@ local_reports:
       branch: main
       mission: F0-frontend-workflows
       scope: "Página Fluxos (/workflows): canvas editável com @xyflow/react (WorkflowDefinition/WorkflowStep)."
+  f0_frontend_workflows_delivery:
+    completed_at: "2026-06-06"
+    owner: "Claude Code"
+    branch: claude/frontend-workflows
+    worktree: "C:/Users/Usuário/Desktop/naf-sdk-web (isolado — nova regra)"
+    status: built_pending_merge
+    method: "worktree isolado + grill-with-docs + builder subagente + evaluator Claude"
+    domain_decision:
+      ref: ".napse/decisions/0001-workflows-canvas-pattern-driven.md"
+      summary: "Canvas pattern-driven: topologia derivada de WorkflowPattern (6 builders); arestas render-only (deriveFlow), nunca persistidas; sem shape paralelo."
+    files_added:
+      - apps/web/src/app/(app)/workflows/page.tsx
+      - apps/web/src/components/workflows/workflows-canvas.tsx
+      - apps/web/src/components/workflows/flow-node.tsx
+      - apps/web/src/components/workflows/node-config-panel.tsx
+      - apps/web/src/lib/mocks/workflows.ts
+      - .napse/decisions/0001-workflows-canvas-pattern-driven.md
+    files_changed:
+      - apps/web/src/lib/nav.tsx
+    gates:
+      frontend_lint: pass
+      frontend_build: "pass — 9 rotas, /workflows estática"
+      frontend_internal_name_visible_check: "pass — 0 matches"
+    codex_next_mission:
+      owner: Codex
+      branch: codex/control-plane-workflows-readmodel
+      mission: F0-control-plane-workflows-readmodel
+      scope: "list_control_plane_workflows() + GET /workflows (list_workflows) + MCP + CLI; sem campo de arestas (topologia = pattern). Plano em temp/naf-sdk-codex-mission-workflows-readmodel.md."
+    next_agent:
+      owner: "Claude Code"
+      branch: main
+      mission: F0-frontend-memory
+      scope: "Página Memória (/memory, ref mamoria.png): arquitetura 4-stores + busca + itens (MemoryItem)."
   handoff:
     latest:
       created_at: "2026-06-06"
