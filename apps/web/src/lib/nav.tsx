@@ -29,7 +29,7 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Agenda", href: "/agenda", icon: Calendar },
   { label: "Chat", href: "/chat", icon: MessageSquare },
   { label: "Fluxos", href: "/workflows", icon: Workflow },
-  { label: "Memória", href: "/memory", icon: Sparkles, soon: true },
+  { label: "Memória", href: "/memory", icon: Sparkles },
   { label: "Integrações", href: "/integrations", icon: Plug },
   { label: "Logs", href: "/logs", icon: ScrollText, soon: true },
   { label: "Configurações", href: "/settings", icon: Settings, soon: true },

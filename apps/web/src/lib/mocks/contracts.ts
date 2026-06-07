@@ -142,3 +142,24 @@ export interface AgendaEvent {
   workflowId: string | null;
   metadata: Record<string, unknown>;
 }
+
+// Memória — espelha contracts/models.py (MemoryScope, MemoryItem) e
+// memory/services.py (MemoryBackend, planned_memory_backends).
+export type MemoryScope = "system" | "tenant";
+
+export interface MemoryItem {
+  id: string;
+  scope: MemoryScope;
+  content: string;
+  source: string;
+  metadata: Record<string, unknown>;
+  createdAt: string; // ISO (Python created_at)
+}
+
+// Espelha GET /memory/backends (list_memory_backends).
+export interface MemoryBackend {
+  id: string;
+  engine: string;
+  role: string;
+  responsibilities: string[];
+}
