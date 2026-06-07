@@ -39,3 +39,8 @@ O canvas `/workflows` é **pattern-driven**, não um editor de DAG livre:
 
 Editor de arestas livre agora: rejeitado por inventar um shape que o backend não
 consome (anti-pattern "contratos paralelos").
+
+## Relacionada
+
+- [[0002-settings-control-plane-config]] — aplica a mesma postura contract-first:
+  contrato novo (ex.: `ControlPlaneConfig`) é missão do Codex, não invenção do frontend.
