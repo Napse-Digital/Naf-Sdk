@@ -31,6 +31,6 @@ export const NAV_ITEMS: NavItem[] = [
   { label: "Fluxos", href: "/workflows", icon: Workflow },
   { label: "Memória", href: "/memory", icon: Sparkles },
   { label: "Integrações", href: "/integrations", icon: Plug },
-  { label: "Logs", href: "/logs", icon: ScrollText, soon: true },
+  { label: "Logs", href: "/logs", icon: ScrollText },
   { label: "Configurações", href: "/settings", icon: Settings, soon: true },
 ];

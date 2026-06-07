@@ -1534,3 +1534,68 @@ next_agent:
     - "Execução real de workflows, runner e persistência continuam fora de F0."
     - "Cache só pode ser limpo após validação de inutilidade/derivabilidade e dependência entre worktrees."
 ```
+
+## 2026-06-07 — Claude Code: F0-frontend-logs concluída (worktree isolado)
+
+### Recado do par verificado (regra: checar next_agent antes de começar)
+
+- [x] Lido o recado do Codex: `next_agent F0-frontend-workflows-client` (trocar
+  mock de /workflows por `GET /v1/workflows`). **Enfileirado** como follow-up Claude;
+  o usuário priorizou `/logs` nesta missão.
+- [x] Codex publicou `workflows-readmodel` (`88f34c0`/`dc3a626`) mas **não
+  sincronizou Notion/Linear** (não callable) → eu credito o Codex no fechamento.
+
+### Entregue (`/logs` — Logs/Auditoria; sem ref de imagem, desenhado de DESIGN.md)
+
+- [x] Worktree isolado `../naf-sdk-web` (branch `claude/frontend-logs`); cache auditado.
+- [x] KPIs + busca + **filtro por `EventType`** (chips) + **tabela de eventos** +
+  detalhe (coluna fixa xl / Sheet) com **payload em JSON**. Timestamps timeZone fixo.
+- [x] **Consome o read model real** `GET /v1/events` (`list_events`) do **Codex**;
+  `NafEvent` estendido com `payload`. `components/logs/{logs-view,event-detail}.tsx`
+  + `lib/mocks/logs.ts`; `/logs` ativo no `lib/nav.tsx`.
+
+### Gates (PASS — verificados pelo coordenador no worktree)
+
+- [x] `pnpm -C apps/web lint`: PASS.
+- [x] `pnpm -C apps/web build`: PASS — 13 rotas, `/logs` estática.
+- [x] `rg "NAF SDK" apps/web/src`: PASS — 0 matches.
+
+### State-sync externo (Notion + Linear, creditando autor)
+
+- [x] Linear NAPSE-34: entrega `/logs` (Claude) + seção Codex (events-audit +
+  workflows-readmodel) assinada **Codex**.
+- [x] Notion: página de progresso atualizada (telas + contratos por autor).
+
+### Cruzamento Codex ↔ Claude
+
+```yaml
+handoff_to_peer:
+  peer: "Codex"
+  delivered: "Frontend /logs consome GET /v1/events (list_events). 9 telas em main."
+codex_next_mission:
+  owner: Codex
+  branch: codex/control-plane-events-pagination
+  mission: F0-control-plane-events-pagination
+  scope: "Adicionar filtro de período (since/until) + paginação (cursor/limit) a GET /v1/events para auditoria real. Pendentes também: F0-control-plane-memory-items; F0-control-plane-workflow-runs-contract (do Codex)."
+```
+
+### Próximo agente obrigatório (par Claude)
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "main"
+  mission: "F0-frontend-settings"
+  scope: "Construir a página Configurações (/settings): workspace/perfil, ambiente, integrações/segurança e preferências, reutilizando o app shell e mocks tipados. Última tela da sequência. Worktree isolado."
+  files_or_areas:
+    - "apps/web/src/app/(app)/settings"
+    - "apps/web/src/components"
+    - "apps/web/src/lib/mocks"
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
+  blockers:
+    - "Follow-up enfileirado: F0-frontend-workflows-client (mock → GET /v1/workflows)."
+    - "Usar git worktree isolado (regra)."
+```
