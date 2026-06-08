@@ -12,7 +12,7 @@ from collections.abc import Sequence
 from pathlib import Path
 
 import yaml
-from naf_connectors import default_connector_registry
+from naf_connectors import build_memory_components, default_connector_registry
 from naf_sdk.contracts import (
     AgentScope,
     ChatThreadStatus,
@@ -32,7 +32,11 @@ from naf_sdk.control_plane import (
     list_control_plane_workflows,
 )
 from naf_sdk.graphify import graphify_repository
-from naf_sdk.memory import planned_memory_backends
+from naf_sdk.memory import (
+    MemorySettings,
+    build_memory_store,
+    planned_memory_backends,
+)
 from naf_sdk.memory.store import InMemoryMemoryStore, MemorySearchOptions
 from naf_sdk.runtime.coding_agent import create_coding_agent_graph
 
@@ -137,18 +141,46 @@ def _memory_index(args: argparse.Namespace) -> int:
     return 0
 
 
+def _read_json_artifacts(directory: Path) -> list[tuple[str, dict[str, object]]]:
+    """Read every *.json artifact in a .napse directory as (name, payload)."""
+
+    if not directory.exists():
+        return []
+    artifacts: list[tuple[str, dict[str, object]]] = []
+    for path in sorted(directory.glob("*.json")):
+        try:
+            payload = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            continue
+        if isinstance(payload, dict):
+            artifacts.append((path.name, payload))
+    return artifacts
+
+
+def _count(value: object) -> int:
+    """Length of a list-shaped JSON value, treating anything else as empty."""
+
+    return len(value) if isinstance(value, list) else 0
+
+
 def _memory_search(args: argparse.Namespace) -> int:
     print(NAPSE_BANNER)
     root = Path(args.root).resolve()
-    path = _memory_manifest_path(root)
-    if not path.exists():
-        print("memory index missing; run `naf memory index` first")
-        return 2
-    payload = json.loads(path.read_text(encoding="utf-8"))
-    store = InMemoryMemoryStore(
-        MemoryItem.model_validate(item) for item in payload.get("items", [])
-    )
-    for item in store.search(args.query, options=MemorySearchOptions(limit=args.limit)):
+    options = MemorySearchOptions(limit=args.limit)
+    if getattr(args, "remote", False):
+        store = build_memory_store(MemorySettings.from_env(), seed_root=root)
+        results = store.search(args.query, options=options)
+    else:
+        path = _memory_manifest_path(root)
+        if not path.exists():
+            print("memory index missing; run `naf memory index` first")
+            return 2
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        local = InMemoryMemoryStore(
+            MemoryItem.model_validate(item) for item in payload.get("items", [])
+        )
+        results = local.search(args.query, options=options)
+    for item in results:
         print(
             f"{item.id}: source={item.source_path} "
             f"trust={item.trust_level.value} status={item.status.value}"
@@ -156,11 +188,48 @@ def _memory_search(args: argparse.Namespace) -> int:
     return 0
 
 
+def _memory_context_packs(args: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    root = Path(args.root).resolve()
+    for name, pack in _read_json_artifacts(root / ".napse/context/context-packs"):
+        print(
+            f"{name}: mission={pack.get('mission_id')} "
+            f"target={pack.get('target_agent')} objective={pack.get('objective')}"
+        )
+    return 0
+
+
+def _memory_episodes(args: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    root = Path(args.root).resolve()
+    for name, episode in _read_json_artifacts(root / ".napse/memory/episodes"):
+        mission = episode.get("mission") if isinstance(episode.get("mission"), dict) else {}
+        mission_id = mission.get("id") if isinstance(mission, dict) else None
+        print(f"{name}: agent={episode.get('agent_called')} mission={mission_id}")
+    return 0
+
+
+def _memory_reports(args: argparse.Namespace) -> int:
+    print(NAPSE_BANNER)
+    root = Path(args.root).resolve()
+    for name, report in _read_json_artifacts(root / ".napse/memory/validation"):
+        deleted = _count(report.get("deleted_ids"))
+        stale = _count(report.get("stale_ids"))
+        quarantined = _count(report.get("quarantined_ids"))
+        print(f"{name}: deleted={deleted} stale={stale} quarantined={quarantined}")
+    return 0
+
+
 def _mission_run(args: argparse.Namespace) -> int:
     print(NAPSE_BANNER)
     root = Path(args.root).resolve()
     mission = _read_simple_yaml_or_json(Path(args.file))
-    graph = create_coding_agent_graph(root=root)
+    components = build_memory_components(MemorySettings.from_env(), seed_root=root)
+    graph = create_coding_agent_graph(
+        root=root,
+        memory_store=components.store,
+        vector_store=components.vector,
+    )
     result = graph.invoke({"mission": mission, "task": {}, "errors": [], "nextActions": []})
     print(f"mission={result['mission']['id']} target_agent={result['targetAgent']}")
     print(f"eval_passed={result['evalResult']['passed']}")
@@ -358,7 +427,25 @@ def build_parser() -> argparse.ArgumentParser:  # noqa: PLR0915
     memory_search.add_argument("query")
     memory_search.add_argument("--root", default=".")
     memory_search.add_argument("--limit", type=int, default=5)
+    memory_search.add_argument(
+        "--remote",
+        action="store_true",
+        help="Search the env-configured store (NAF_*) instead of the local manifest",
+    )
     memory_search.set_defaults(handler=_memory_search)
+    memory_context_packs = memory_subparsers.add_parser(
+        "context-packs", help="List generated context packs"
+    )
+    memory_context_packs.add_argument("--root", default=".")
+    memory_context_packs.set_defaults(handler=_memory_context_packs)
+    memory_episodes = memory_subparsers.add_parser("episodes", help="List memory episodes")
+    memory_episodes.add_argument("--root", default=".")
+    memory_episodes.set_defaults(handler=_memory_episodes)
+    memory_reports = memory_subparsers.add_parser(
+        "reports", help="List active-memory validation reports"
+    )
+    memory_reports.add_argument("--root", default=".")
+    memory_reports.set_defaults(handler=_memory_reports)
 
     understand = subparsers.add_parser("understand", help="Build repo understanding")
     understand_subparsers = understand.add_subparsers(dest="understand_command", required=True)

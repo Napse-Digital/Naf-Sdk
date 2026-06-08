@@ -102,5 +102,7 @@ node_modules/
 !.napse/memory/manifests/.gitkeep
 .napse/memory/quarantine/*
 !.napse/memory/quarantine/.gitkeep
+.napse/memory/validation/*.json
+!.napse/memory/validation/.gitkeep
 
 .temp/

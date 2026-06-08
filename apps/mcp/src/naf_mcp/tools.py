@@ -40,6 +40,42 @@ def list_mcp_tools() -> tuple[McpToolDescriptor, ...]:
             description="List the planned Postgres/Redis/Qdrant/Neo4j memory split.",
         ),
         McpToolDescriptor(
+            name="napse_search_memory",
+            operation_id="search_memory",
+            surface="plataforma",
+            description="Search active NAF Memory (Postgres source of truth) by text and filters.",
+            input_schema={
+                "type": "object",
+                "properties": {
+                    "q": {"type": "string"},
+                    "tenant_id": {"type": "string"},
+                    "repo_id": {"type": "string"},
+                    "kind": {"type": "string"},
+                    "agent_scope": {"type": "string"},
+                    "status": {"type": "string"},
+                    "limit": {"type": "integer", "minimum": 1, "maximum": 200},
+                },
+            },
+        ),
+        McpToolDescriptor(
+            name="napse_list_memory_context_packs",
+            operation_id="list_memory_context_packs",
+            surface="interna",
+            description="List governed context packs emitted by the coding-agent runtime.",
+        ),
+        McpToolDescriptor(
+            name="napse_list_memory_episodes",
+            operation_id="list_memory_episodes",
+            surface="interna",
+            description="List summarized memory episodes from completed coordinator runs.",
+        ),
+        McpToolDescriptor(
+            name="napse_list_memory_validation_reports",
+            operation_id="list_memory_validation_reports",
+            surface="interna",
+            description="List validation reports of removed completed missions/tasks.",
+        ),
+        McpToolDescriptor(
             name="napse_list_workflows",
             operation_id="list_workflows",
             surface="plataforma",
