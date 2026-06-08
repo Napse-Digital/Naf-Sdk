@@ -8,6 +8,8 @@ license = { text = "Proprietary" }
 authors = [{ name = "Napse Digital" }]
 dependencies = [
   "naf-sdk",
+  "redis>=5.0.0",
+  "neo4j>=5.0.0",
 ]
 
 [tool.hatch.build.targets.wheel]

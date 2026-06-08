@@ -199,6 +199,10 @@ async def list_chat_turns(
 API_OPERATION_IDS = (
     "get_framework_status",
     "list_memory_backends",
+    "search_memory",
+    "list_memory_context_packs",
+    "list_memory_episodes",
+    "list_memory_validation_reports",
     "list_workflows",
     "list_workflow_patterns",
     "list_tool_connectors",

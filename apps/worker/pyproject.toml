@@ -8,6 +8,7 @@ license = { text = "Proprietary" }
 authors = [{ name = "Napse Digital" }]
 dependencies = [
   "naf-sdk",
+  "naf-connectors",
 ]
 
 [tool.hatch.build.targets.wheel]
@@ -19,3 +20,4 @@ build-backend = "hatchling.build"
 
 [tool.uv.sources]
 naf-sdk = { workspace = true }
+naf-connectors = { workspace = true }

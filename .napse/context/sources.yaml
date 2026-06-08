@@ -1,12 +1,12 @@
 schema: napse-sources/v0
-last_read_at: "2026-06-07"
-last_write_at: "2026-06-07"
+last_read_at: "2026-06-08"
+last_write_at: "2026-06-08"
 
 git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
-  current_known_commit: "cd3abb4"
+  current_known_commit: "4124be8"
   worktrees:
     - path: "C:/Users/Usuário/Desktop/naf sdk"
       branch: main
@@ -55,6 +55,12 @@ notion:
       id: "37968944-b1d1-81e4-94ba-d72ef3e51f04"
       title: "Missão Claude — NAF Memory production wiring"
       url: "https://app.notion.com/p/37968944b1d181e494bad72ef3e51f04"
+      last_update_summary: "Status de entrega da fatia 1–4 (commit 4124be8) anexado."
+    ai_production_best_practices_report:
+      id: "37968944-b1d1-815c-b6df-d47aeb6a3473"
+      title: "Boas práticas para agentes de IA em produção — NAF SDK stack"
+      url: "https://app.notion.com/p/37968944b1d1815cb6dfd47aeb6a3473"
+      note: "Relatório obrigatório de fechamento da missão; subpágina da missão Claude."
 
 linear:
   workspace: gabrielchaves
@@ -70,6 +76,9 @@ linear:
   comments:
     NAPSE-26: "7fffed02-7955-47d9-b82f-5556bbd8ccee"
     NAPSE-30: "5be53dcb-9b22-43ab-8a5e-a4ad54c16992"
+    NAPSE-26_recorte_f2: "06bdc415-b225-47fd-a23b-14a9490f6eb2"
+    NAPSE-26_entrega_f2: "30a15ad6-d6d0-4827-b932-47972ea26ad5"
+    NAPSE-27_entrega_f2: "27c7c209-ba07-48b4-802c-5010196c28af"
 
 canonical_naming:
   inside_naf_sdk:
@@ -109,17 +118,19 @@ operational_rules:
     rule: "*.env.example"
 
 local_context:
-  handoff_to_claude: ".napse/missions/handoffs/F2-claude-memory-system.md"
+  handoff_to_codex: ".napse/missions/handoffs/F3-codex-memory-deepening.md"
+  handoff_to_claude_previous: ".napse/missions/handoffs/F2-claude-memory-system.md"
   summary_for_claude: ".napse/context/context-summary-claude-memory-system.md"
   progress_snapshot: ".napse/progress.md"
   learnings: ".napse/memory/LEARNINGS.md"
 
 next_agent:
-  owner: "Claude Code"
-  branch: "claude/frontend-coding-agent-console"
-  worktree: "C:/Users/Usuário/Desktop/napse/napse agents/naf-sdk-web"
-  mission: "F2-memory-production-wiring"
-  scope: "Implementar NAF Memory conforme Notion: wiring Postgres/Qdrant, adapters Redis/Neo4j, validação de memória ativa, context packs/episódios/validation reports e REST/MCP/CLI quando couber."
+  owner: "Codex"
+  branch: "codex/f3-memory-deepening"
+  worktree: "worktree próprio do Codex, separado do worktree do Claude"
+  mission: "F3-memory-deepening"
+  handoff: ".napse/missions/handoffs/F3-codex-memory-deepening.md"
+  scope: "Aprofundar NAF Memory: embeddings reais para Qdrant, consumo de Redis/Neo4j no worker, RLS/isolamento tenant no Postgres, SearchSkill híbrido e smoke ao vivo via compose."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
@@ -129,3 +140,6 @@ next_agent:
     - "uv run python -m pyright"
     - "uv run python -m pytest -q"
     - "uv run naf policy check --root ."
+    - "uv run naf mission run .napse/missions/mission-001-coding-agent.yaml --root . se tocar worker/grafo/memoria"
+    - "smoke integration via compose se Docker disponível, sem secrets"
+  proxima_missao_do_par_claude: "Prioridade 5 — frontend read-only do Coding Coordinator em apps/web (clients reais de /v1/memory/*); Codex formaliza no handoff de fechamento."

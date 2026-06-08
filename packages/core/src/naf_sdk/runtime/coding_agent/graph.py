@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 import json
+import logging
 from pathlib import Path
-from typing import Any, NotRequired, TypedDict
+from typing import Any, NotRequired, Protocol, TypedDict
 
 from langgraph.graph import END, StateGraph
 from langgraph.graph.state import CompiledStateGraph
@@ -19,6 +20,7 @@ from naf_sdk.contracts import (
 )
 from naf_sdk.graphify import graphify_repository, impacted_modules_for_task
 from naf_sdk.memory.context_pack import build_context_pack
+from naf_sdk.memory.factory import seed_memory_items
 from naf_sdk.memory.store import (
     InMemoryMemoryStore,
     MemorySearchFilters,
@@ -26,6 +28,20 @@ from naf_sdk.memory.store import (
     MemoryStore,
     validate_active_memory_cache,
 )
+
+logger = logging.getLogger(__name__)
+
+
+class SemanticMemorySearch(Protocol):
+    """Vector-store search surface (e.g. QdrantMemoryStore) used for retrieval."""
+
+    def search(
+        self,
+        query: str,
+        filters: MemorySearchFilters | None = ...,
+        options: MemorySearchOptions | None = ...,
+        vector: tuple[float, ...] = ...,
+    ) -> tuple[MemoryItem, ...]: ...
 
 
 class CodingAgentState(TypedDict):
@@ -53,6 +69,7 @@ def _ensure_operational_dirs(root: Path) -> None:
         ".napse/context/context-packs",
         ".napse/memory/episodes",
         ".napse/memory/quarantine",
+        ".napse/memory/validation",
         ".napse/missions/handoffs",
     ):
         (root / relative).mkdir(parents=True, exist_ok=True)
@@ -87,44 +104,21 @@ def _objective(state: CodingAgentState) -> str:
 def _seed_memory(root: Path) -> InMemoryMemoryStore:
     """Seed local memory from existing durable repo context for MVP retrieval."""
 
-    items: list[MemoryItem] = []
-    for index, relative in enumerate(
-        (
-            ".napse/context/product.md",
-            ".napse/context/architecture.md",
-            ".napse/memory/LEARNINGS.md",
-            "docs/prompts/NAF_SDK_MASTER_PROMPT.md",
-        )
-    ):
-        path = root / relative
-        if path.exists():
-            content = path.read_text(encoding="utf-8")
-            summary = content[:500]
-            items.append(
-                MemoryItem(
-                    id=f"seed_{index}_{path.stem}",
-                    tenant_id="napse",
-                    repo_id="naf-sdk",
-                    scope=MemoryScope.SYSTEM,
-                    kind=MemoryItemKind.DOC,
-                    title=path.stem,
-                    content=content[:2000],
-                    summary=summary,
-                    source="local-cache",
-                    source_path=relative,
-                    metadata={"original_length": len(content)},
-                    agent_scope=AgentScope.SHARED,
-                    trust_level=TrustLevel.TRUSTED_INTERNAL,
-                )
-            )
-    return InMemoryMemoryStore(items)
+    return InMemoryMemoryStore(seed_memory_items(root))
 
 
 def create_coding_agent_graph(  # noqa: PLR0915
     root: str | Path = ".",
     memory_store: MemoryStore | None = None,
+    vector_store: SemanticMemorySearch | None = None,
 ) -> CompiledStateGraph:
-    """Build the local-first coding coordinator graph."""
+    """Build the local-first coding coordinator graph.
+
+    ``memory_store`` is the Postgres/in-memory source of truth. When
+    ``vector_store`` (e.g. Qdrant) is provided, semantic hits augment the
+    relational retrieval; Postgres remains authoritative and unavailability of
+    the vector store degrades gracefully to relational-only results.
+    """
 
     root_path = Path(root).resolve()
     store = memory_store or _seed_memory(root_path)
@@ -182,19 +176,37 @@ def create_coding_agent_graph(  # noqa: PLR0915
         }
 
     def retrieve_memory(state: CodingAgentState) -> dict[str, Any]:
-        validate_active_memory_cache(store)
+        report = validate_active_memory_cache(store)
+        _write_json(
+            root_path / f".napse/memory/validation/{_mission_id(state)}.json",
+            {
+                "mission_id": _mission_id(state),
+                "deleted_ids": list(report.deleted_ids),
+                "stale_ids": list(report.stale_ids),
+                "quarantined_ids": list(report.quarantined_ids),
+            },
+        )
         query = _objective(state)
         target_agent = TargetAgent(state.get("targetAgent", TargetAgent.CODEX.value))
         agent_scope = AgentScope.CODEX if target_agent != TargetAgent.CLAUDE else AgentScope.CLAUDE
-        retrieved = store.search(
-            query,
-            filters=MemorySearchFilters(
-                tenant_id=str(state["mission"].get("tenantId", "napse")),
-                repo_id=str(state["mission"].get("repoId", "naf-sdk")),
-                agent_scope=agent_scope,
-            ),
-            options=MemorySearchOptions(limit=8, include_stale=True),
+        filters = MemorySearchFilters(
+            tenant_id=str(state["mission"].get("tenantId", "napse")),
+            repo_id=str(state["mission"].get("repoId", "naf-sdk")),
+            agent_scope=agent_scope,
         )
+        options = MemorySearchOptions(limit=8, include_stale=True)
+        retrieved = list(store.search(query, filters=filters, options=options))
+        if vector_store is not None:
+            seen = {item.id for item in retrieved}
+            try:
+                semantic = vector_store.search(query, filters=filters, options=options)
+            except Exception as exc:
+                logger.warning("vector store search failed (%s); using relational results", exc)
+                semantic = ()
+            for item in semantic:
+                if item.id not in seen:
+                    retrieved.append(item)
+                    seen.add(item.id)
         return {
             "retrievalQuery": query,
             "retrievedMemory": [item.model_dump(mode="json") for item in retrieved],

@@ -5,6 +5,11 @@ MCP and agents can share the same memory semantics before concrete adapters are
 authorized and implemented.
 """
 
+from naf_sdk.memory.factory import (
+    MemorySettings,
+    build_memory_store,
+    seed_memory_items,
+)
 from naf_sdk.memory.services import (
     InMemoryGraphMemoryAdapter,
     InMemoryMemoryRepository,
@@ -43,12 +48,15 @@ __all__ = [
     "MemorySearchFilters",
     "MemorySearchOptions",
     "MemoryService",
+    "MemorySettings",
     "MemoryStore",
     "MemoryValidationReport",
     "PostgresMemoryStore",
     "SessionCache",
     "VectorMemoryAdapter",
+    "build_memory_store",
     "create_default_memory_service",
     "planned_memory_backends",
+    "seed_memory_items",
     "validate_active_memory_cache",
 ]
