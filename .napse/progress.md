@@ -1723,6 +1723,18 @@ next_agent:
     - "Se tocar core/worker/API/MCP, manter contratos canônicos e rodar gates Python completos além dos gates web."
 ```
 
+### Fechamento git pós-limite
+
+- [x] `main` pushada com o Coding Coordinator, regra nova de state-sync por agente e remoção de `.env.example` do índice.
+- [x] `.gitignore` atualizado para ignorar `*.env.example`; exemplos de env rastreados foram removidos do Git.
+- [x] Worktrees Codex removidos:
+  - `C:/Users/Usuário/Desktop/napse/napse agents/naf-codex-coding-agent`
+  - `C:/Users/Usuário/Desktop/napse/napse agents/naf-codex-workflows-readmodel`
+- [x] Branches locais antigas mergeadas removidas; localmente restam apenas `main` e `claude/frontend-coding-agent-console`.
+- [x] Branch remota `claude/frontend-coding-agent-console` criada para a próxima execução do Claude.
+- [x] Branches remotas antigas mergeadas removidas, exceto `codex/backend-cli-mcp-ci-memory`.
+- [ ] Bloqueio remoto: `codex/backend-cli-mcp-ci-memory` não pôde ser excluída porque o GitHub ainda a trata como branch default. Ela foi forçada para o mesmo commit de `main` (`8ed2236`), mas a exclusão exige mudar a default branch no GitHub para `main`.
+
 ## 2026-06-07 — Claude Code: F0-frontend-settings concluída (última tela)
 
 ### Sessão grill-with-docs (antes do código)
@@ -1801,4 +1813,30 @@ next_agent:
   blockers:
     - "Quando ligar o client real, manter os shapes de contracts.ts intactos."
     - "Usar git worktree isolado (regra)."
+```
+
+## 2026-06-07 — Codex: fechamento final de branches e próxima missão Claude
+
+- [x] `main` está pushada em `origin/main` no commit `8ed2236`.
+- [x] Localmente restam apenas `main` e `claude/frontend-coding-agent-console`.
+- [x] Worktree ativo do Claude: `C:/Users/Usuário/Desktop/napse/napse agents/naf-sdk-web`.
+- [x] Worktrees Codex removidos de `C:/Users/Usuário/Desktop/napse/napse agents/`.
+- [x] Branches remotas antigas mergeadas removidas, exceto `codex/backend-cli-mcp-ci-memory`.
+- [ ] Bloqueio GitHub: `codex/backend-cli-mcp-ci-memory` ainda é a default branch remota; ela aponta para o mesmo commit de `main`, mas só poderá ser excluída após alterar a default branch do repositório para `main`.
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "claude/frontend-coding-agent-console"
+  worktree: "C:/Users/Usuário/Desktop/napse/napse agents/naf-sdk-web"
+  mission: "F2-frontend-coding-agent-console + F2-memory-production-followup"
+  scope: "Construir a superfície read-only do Coding Coordinator e, se houver limite, continuar o wiring técnico de memória/context packs conforme gates."
+  required_gates:
+    - "pnpm -C apps/web lint"
+    - "pnpm -C apps/web build"
+    - "uv run ruff check . se tocar Python"
+    - "uv run python -m pytest -q se tocar contratos/core/worker/API/MCP"
+  blockers:
+    - "Cada agente atualiza sua própria task no Notion e no Linear quando as tools estiverem callable."
+    - "Não criar branches paralelas extras sem necessidade."
 ```

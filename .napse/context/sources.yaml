@@ -1151,3 +1151,18 @@ coding_agent_delivery:
     owner: "Claude Code"
     branch: "claude/frontend-coding-agent-console"
     mission: "F2-frontend-coding-agent-console + F2-memory-production-followup"
+  git_cleanup:
+    completed_at: "2026-06-07"
+    main_pushed: true
+    env_examples_untracked: true
+    local_branches_remaining:
+      - main
+      - claude/frontend-coding-agent-console
+    worktrees_remaining:
+      - "C:/Users/Usuário/Desktop/naf sdk"
+      - "C:/Users/Usuário/Desktop/napse/napse agents/naf-sdk-web"
+    remote_branches_remaining:
+      - main
+      - claude/frontend-coding-agent-console
+      - codex/backend-cli-mcp-ci-memory
+    remote_blocker: "`codex/backend-cli-mcp-ci-memory` ainda é default branch no GitHub; foi alinhada ao commit de main, mas só pode ser excluída após mudar default para main."
