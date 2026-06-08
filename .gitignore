@@ -92,5 +92,15 @@ node_modules/
 # --- napse contrato: locks e caches efêmeros ---
 .napse/locks/
 .napse/cache/
+.napse/context/repo-graph.json
+.napse/context/repo-understanding.json
+.napse/context/context-packs/*.json
+!.napse/context/context-packs/.gitkeep
+.napse/memory/episodes/*.json
+!.napse/memory/episodes/.gitkeep
+.napse/memory/manifests/*.json
+!.napse/memory/manifests/.gitkeep
+.napse/memory/quarantine/*
+!.napse/memory/quarantine/.gitkeep
 
 .temp/

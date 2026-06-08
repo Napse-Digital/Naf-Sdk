@@ -97,3 +97,15 @@ produto visual a comportamento ainda não validado.
 **Contexto**: a regra anterior centralizava Notion/Linear no Codex para a slice do Coding Coordinator.
 **Lição**: a partir de agora, Codex e Claude atualizam a própria task no Notion e no Linear quando as tools estiverem callable. Um agente pode citar entrega do par, mas deve creditar o autor e não substituir o state-sync externo da task do outro.
 **Origem**: correção explícita do usuário após F2 — Coding Coordinator.
+
+## [2026-06-07] Skills de memória do Napse Core ainda são catálogo, não código
+
+**Contexto**: Notion lista `/context-pack`, `/session-summarize`, `/memory-write`, `/memory-retrieve` e `/checkpoint`, mas `packages/napse-core` só contém README e roles.
+**Lição**: não bloquear execução procurando comandos inexistentes no Napse Core. Por enquanto, a implementação prática de contexto/memória vive em `packages/core/src/naf_sdk/memory/*`, no grafo do Coding Coordinator e nos checkpoints `.napse/*`.
+**Origem**: preparação da missão Claude `F2-memory-production-wiring`.
+
+## [2026-06-07] `.napse/progress.md` deve ser snapshot, não diário infinito
+
+**Contexto**: o arquivo acumulou bloqueios e next_agents já superados, fazendo missões concluídas reaparecerem como memória ativa.
+**Lição**: manter `progress.md` como estado atual e mover o histórico detalhado para Git/Notion/Linear. Saídas geradas como repo graph, context packs e episódios smoke são cache regenerável e devem ficar ignoradas.
+**Origem**: higiene de cache operacional após preparação da missão Claude de memória.

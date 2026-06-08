@@ -5,1164 +5,127 @@ last_write_at: "2026-06-07"
 git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
-    configured_at: "2026-06-06"
-    configured_by: Codex
+  canonical_branch: main
+  current_known_commit: "cd3abb4"
+  worktrees:
+    - path: "C:/Users/Usuário/Desktop/naf sdk"
+      branch: main
+    - path: "C:/Users/Usuário/Desktop/napse/napse agents/naf-sdk-web"
+      branch: "claude/frontend-coding-agent-console"
+  remote_blockers:
+    - "`codex/backend-cli-mcp-ci-memory` ainda era branch default remota; precisa mudar default para `main` antes de excluir."
 
 notion:
-  workspace_url: https://app.notion.com/
-  pages:
+  workspace_url: "https://app.notion.com/"
+  canonical_pages:
     naf_sdk_hub:
       id: "37368944-b1d1-801c-8a73-d0a8606add6a"
       title: "NAF SDK"
-      url: https://app.notion.com/p/37368944b1d1801c8a73d0a8606add6a
+      url: "https://app.notion.com/p/37368944b1d1801c8a73d0a8606add6a"
     naf_sdk_prd:
       id: "37568944-b1d1-813d-9a9e-da43ce181a3a"
       title: "NAF SDK — PRD"
-      url: https://app.notion.com/p/37568944b1d1813d9a9eda43ce181a3a
-      role: canonical_product_spec
-      last_write_at: "2026-06-04"
-      write_summary: "Decisão de escopo sobre tools, adapters posteriores, CLI e frontend adicionada; verificada sem duplicatas."
+      url: "https://app.notion.com/p/37568944b1d1813d9a9eda43ce181a3a"
     naf_sdk_tech_spec:
       id: "37568944-b1d1-8150-8b25-f774ccf7918a"
       title: "NAF SDK — Especificação Técnica"
-      url: https://app.notion.com/p/37568944b1d181508b25f774ccf7918a
-      role: canonical_technical_spec
-      last_write_at: "2026-06-04"
-      write_summary: "Fronteira técnica Tool/Connector, MCP e control planes adicionada; verificada sem duplicatas."
+      url: "https://app.notion.com/p/37568944b1d181508b25f774ccf7918a"
+      last_update_summary: "Missão Claude de memória, contratos/serviços e avaliação de ordem registrados."
     arquitetura_tecnica:
       id: "37368944-b1d1-814b-a2b0-c939a8da4ec0"
       title: "Arquitetura Técnica"
-      url: https://app.notion.com/p/37368944b1d1814ba2b0c939a8da4ec0
-      role: canonical_architecture
+      url: "https://app.notion.com/p/37368944b1d1814ba2b0c939a8da4ec0"
     arquitetura_empresa:
       id: "37168944-b1d1-80c8-93b5-fa4a2c505f29"
       title: "Arquitetura da Empresa"
-      url: https://app.notion.com/p/37168944b1d180c893b5fa4a2c505f29
-      role: company_architecture
-      last_write_at: "2026-06-04"
-      write_summary: "Decisão arquitetural sobre NAF SDK, adapters, CLI e frontend adicionada; verificada sem duplicatas."
-      notes: "Revisar ocorrências históricas de `ClinicCortex`; NAPSE-5 define `GovernanceCortex`."
+      url: "https://app.notion.com/p/37168944b1d180c893b5fa4a2c505f29"
+      note: "Pode conter nomenclatura histórica; decisões atuais devem prevalecer."
     nof:
       id: "37168944-b1d1-8050-9b4d-e241c5dff382"
       title: "NOF (Napse Operation Framework)"
-      url: https://app.notion.com/p/37168944b1d180509b4de241c5dff382
-      role: operation_framework
-      notes: "Página vazia. Preencher antes de F8 (Agente de Gestão do Conhecimento)."
+      url: "https://app.notion.com/p/37168944b1d180509b4de241c5dff382"
+      note: "Página estava vazia no início; F8 continua bloqueada até materialização."
     napse_core:
       id: "37168944-b1d1-80d9-9d82-df6cfd8bfb5e"
       title: "Napse Core"
-      url: https://app.notion.com/p/37168944b1d180d99d82df6cfd8bfb5e
-      role: skill_catalog
-    napse_design_system:
-      id: "37768944-b1d1-81fa-adf3-d83046964f31"
-      title: "Napse — Design System (Frontend Control Plane)"
-      url: https://app.notion.com/p/37768944b1d181faadf3d83046964f31
-      role: frontend_design_system
-      last_write_at: "2026-06-06"
-      write_summary: "Design system do control plane publicado por Claude Code (espelha apps/web/DESIGN.md): marca, cores, técnicas premium, stack, estado das telas e gates."
+      url: "https://app.notion.com/p/37168944b1d180d99d82df6cfd8bfb5e"
+      last_update_summary: "Skill check de memória/contexto registrado; skills ainda não implementadas em packages/napse-core."
+  pages_created:
+    claude_memory_system_mission:
+      id: "37968944-b1d1-81e4-94ba-d72ef3e51f04"
+      title: "Missão Claude — NAF Memory production wiring"
+      url: "https://app.notion.com/p/37968944b1d181e494bad72ef3e51f04"
 
 linear:
   workspace: gabrielchaves
   team: Napse
   team_id: "150d62d7-5bae-4a77-b0b3-0a7e73d06844"
-  foundation_project_id: "ba8278e3-9cea-4a4e-8fd3-409756d9d7dd"
   naf_sdk_mvp_project_id: "e09cbd82-6a6f-488c-8232-77edc7c68467"
-  naf_sdk_mvp_project_url: "https://linear.app/gabrielchaves/project/naf-sdk-mvp-364cd59c3282"
-  decisions_done:
-    - id: NAPSE-5
-      title: "Decidir o destino do ClinicCortex (vs Governance Layer)"
-      resolution: "ClinicCortex morre; plano transversal vira GovernanceCortex."
-    - id: NAPSE-6
-      title: "Definir a fronteira NOF × AgentCortex"
-      resolution: "NOF especifica · AgentCortex decide · Runtime executa."
-    - id: NAPSE-7
-      title: "Decidir stack de dados do MVP"
-      resolution: "4 datastores desde o início (Postgres, Redis, Qdrant, Neo4j). Supera pgvector-only."
-    - id: NAPSE-8
-      title: "Auth + observabilidade IA"
-      resolution: "GoTrue self-hosted + RLS no Postgres; Langfuse."
-    - id: NAPSE-20
-      title: "Cortex Runtime como camada separada"
-      resolution: "Runtime OWNS execução/filas/eventos/sessões/estado/orchestration runtime. NÃO OWNS workflow/contexto/routing."
-  issues_created_m0:
-    - id: NAPSE-26
-      title: "F4 — Skills & Workflows"
-      project: "NAF SDK — MVP"
-    - id: NAPSE-27
-      title: "F7 — Endpoints REST e contratos MCP versionados"
-      project: "NAF SDK — MVP"
-    - id: NAPSE-28
-      title: "F8 — Dogfooding interno (Agente de Gestão do Conhecimento)"
-      project: "NAF SDK — MVP"
-    - id: NAPSE-29
-      title: "naf-mcp — servidor MCP da Napse"
-      project: "NAF SDK — MVP"
-    - id: NAPSE-30
-      title: "napse-core — Harness, missões, tasks, gates, state-sync"
-      project: "NAF SDK — MVP"
-    - id: NAPSE-31
-      title: "ToolingSkill — outbound MCP client"
-      project: "NAF SDK — MVP"
-    - id: NAPSE-32
-      title: "CI/CD GitHub Actions completo"
-      project: "NAF SDK — MVP"
-    - id: NAPSE-33
-      title: "Adapter Notion headless (credencial de serviço)"
-      project: "NAF SDK — MVP"
-    - id: NAPSE-34
-      title: "Frontend NAF SDK — épico separado"
-      project: "NAF SDK — MVP"
-  issues_commented_m0:
-    - id: NAPSE-9
-      note: "Cross-link com Missão 0 — F0 parcialmente materializada."
-    - id: NAPSE-13
-      note: "Reduzido a MCP-only no MVP; Evolution/WhatsApp adiados."
-    - id: NAPSE-16
-      note: "Reduzido a GovernanceCortex base no MVP; Cortex-específicos em outras issues."
-    - id: NAPSE-18
-      note: "Realinhada para épico frontend separado (NAPSE-34)."
-    - id: NAPSE-19
-      note: "Demo de vertical, materializada após Gate de CortexOS."
-  issues_created_state_sync:
-    - id: NAPSE-35
-      title: "NAF CLI — control plane via terminal + identidade NAPSE em @"
-      project: "NAF SDK — MVP"
-      url: "https://linear.app/gabrielchaves/issue/NAPSE-35/naf-cli-control-plane-via-terminal-identidade-napse-em"
-  issues_commented_state_sync:
-    - id: NAPSE-13
-      note: "Conectores concretos são adapters posteriores configuráveis via CLI/frontend."
-    - id: NAPSE-29
-      note: "naf-mcp deve expor primitivas genéricas de Tool/Connector."
-    - id: NAPSE-31
-      note: "ToolingSkill é mecanismo outbound MCP genérico."
-    - id: NAPSE-34
-      note: "Frontend é control plane futuro e aguarda imagens de referência."
-    - id: NAPSE-35
-      note: "Dependências e vínculos registrados com NAPSE-13, 27, 29, 31 e 34."
-  pending_destructive_moves:
-    notes: "Próxima sessão / via /state-sync. Não executado em M0 por ser destrutivo."
-    move_to_naf_sdk_mvp:
-      - NAPSE-9
-      - NAPSE-10
-      - NAPSE-11
-      - NAPSE-13
-      - NAPSE-14
-      - NAPSE-15
-      - NAPSE-16
+  current_assessment:
+    summary: "Próxima entrega coerente como NAF Memory production wiring no SDK; não como fechamento de CortexOS."
+    status_gap:
+      - "NAPSE-14 e NAPSE-15 permanecem em CortexOS Kernel / Backlog."
+      - "NAPSE-26, NAPSE-27 e NAPSE-30 permanecem Backlog apesar de slices parciais em main."
+      - "Próximo agente deve declarar recorte na própria task antes de codar."
+  comments:
+    NAPSE-26: "7fffed02-7955-47d9-b82f-5556bbd8ccee"
+    NAPSE-30: "5be53dcb-9b22-43ab-8a5e-a4ad54c16992"
 
-mcp_endpoints:
-  notion:
-    docs: https://developers.notion.com/guides/mcp/get-started-with-mcp
-    auth: oauth_human_required
-    headless_strategy: "adapter interno com credencial de serviço"
-  linear:
-    docs: https://linear.app/docs/mcp
-    auth: oauth
-
-operational_rules:
-  end_of_session_cache_checkpoint:
-    required: true
-    minimum_targets:
-      - .napse/progress.md
-      - .napse/context/sources.yaml
-    conditional_targets:
-      - .napse/memory/LEARNINGS.md
-      - .napse/context/product.md
-      - .napse/context/architecture.md
-    rationale: "CLI/frontend melhorarão visibilidade do usuário, mas não substituem a continuidade portátil em `.napse/`."
-  agent_evals:
-    required_for_every_agent: true
-    activation_requires_passing_evals: true
-    release_requires_passing_evals: true
-    required_artifacts:
-      - .napse/evals/agents/<agent-id>.yaml
-      - tests/evals/agents/<agent-id>/
-      - .napse/evals/baselines/<agent-id>/
-    invalidated_by:
-      - prompt
-      - tools
-      - policies
-      - model
-      - memory
-      - workflow
-  agent_completion:
-    next_agent_required: true
-    done_requires_main_merge: true
-    done_requires_main_push: true
-    peer_handoff_output_required: true
-    peer_handoff_rule: "Codex gera a próxima missão Claude; Claude gera no próprio output a próxima missão Codex."
-    isolated_worktree_required_per_agent: true
-    isolated_worktree_rule: "Codex e Claude Code não podem trabalhar em paralelo no mesmo checkout/HEAD/índice; usar git worktree ou clone separado por agente, ou pausar um agente antes de operações git."
-    shared_worktree_incident_recorded_at: "2026-06-06"
-    shared_worktree_incident_summary: "Colisão Codex/Claude resetou índice, moveu HEAD e deslocou checkpoint para branch errada; trabalho recuperado, regra de isolamento tornou-se obrigatória."
-    cache_hygiene_requires_validation: true
-    cache_hygiene_rule: "O agente principal só limpa cache após listar candidatos, classificar inutilidade/derivabilidade, checar stage e dependência de outro agente/worktree; em dúvida, preservar e debater."
-    cache_never_delete:
-      - .napse/
-      - lockfiles
-      - .venv/
-      - node_modules/
-      - checkpoints
-      - baselines
-      - staged_files
-    next_agent_required_fields:
-      - owner
-      - branch
-      - mission
-      - scope
-      - files_or_areas
-      - required_gates
-      - blockers
-    blocked_if:
-      - merge_conflict
-      - missing_remote
-      - push_auth_failed
-      - branch_protection
-      - shared_worktree_between_active_agents
-    recorded_at: "2026-06-06"
-  skill_choreography_ci_gate:
-    required: true
-    script: tools/ci/check_skill_choreography.py
-    workflow: .github/workflows/ci.yml
-    checks:
-      - master_prompt_skill_markers
-      - next_agent_checkpoint
-      - peer_handoff_output_contract
-      - progress_and_sources_updated_when_repo_changes
-
-upstream_refs:
-  langfuse_compose:
-    url: https://raw.githubusercontent.com/langfuse/langfuse/main/docker-compose.yml
-    role: reference_for_v3_self_host
-    audited_at: "2026-06-05"
-    applied_to: infra/compose/docker-compose.yml
-    notes: "Healthchecks (mc ready local / wget --spider) e tags langfuse:3 / langfuse-worker:3 espelhados da fonte oficial."
-
-local_sources:
-  chavess:
-    repository: "C:/Users/Usuário/Desktop/herness/chavess"
-    role: harness_engine_control_plane_upstream
-    audited_at: "2026-06-04"
-    upstream_health:
-      typecheck: pass
-      tests: "pass — 7 files, 16 tests"
-    integration:
-      mode: embedded_adapter
-      adapter_owner: napse-core
-      status: planned
-      public_contract: .napse
-      upstream_naming_exposed: false
-    decision: "Chavess é upstream técnico do Harness; Napse Core adapta e expõe exclusivamente contratos `.napse/`."
-
-local_reports:
-  dynamic_workflows:
-    generated_at: "2026-06-05"
-    status: notion_publish_pending_tool_unavailable
-    temp_markdown_path: "C:/Users/Usuário/AppData/Local/Temp/naf-sdk-notion-pages-dynamic-workflows.md"
-    intended_notion_pages:
-      - "NAF SDK — Alignment Audit: Telas, Harness e Dynamic Workflows"
-      - "NAF SDK — Mapa do Repositório"
-      - "NAF SDK — Framework Documentation"
-    implementation_refs:
-      - packages/core/src/naf_sdk/contracts/models.py
-      - packages/core/src/naf_sdk/runtime/patterns.py
-      - packages/napse-core/src/napse_core/roles.py
-      - tests/unit/test_runtime_patterns.py
-      - tests/contract/test_public_contracts.py
-    external_refs:
-      - https://docs.langchain.com/oss/python/langgraph/thinking-in-langgraph
-      - https://docs.langchain.com/oss/python/langgraph/persistence
-      - https://docs.langchain.com/oss/python/langgraph/interrupts
-    gates:
-      ruff_check: pass
-      pyright: pass
-      pytest: "pass — 23 tests"
-      coverage: "pass — 97.04%"
-  f0_backend_cli_mcp_ci_memory:
-    generated_at: "2026-06-05"
-    status: local_checkpoint_complete_external_sync_pending
-    owner: Codex
-    branch: codex/backend-cli-mcp-ci-memory
-    base_checkpoint:
-      branch: codex/m0.14-dynamic-workflows-checkpoint
-      commit: 10cd66a
-    paired_frontend_branch: claude/frontend-control-plane
-    notion_sync_status: blocked_tool_unavailable
-    linear_sync_status: blocked_tool_unavailable
-    notion_linear_blocker: "Nesta sessão, tool_search expôs apenas ferramentas de thread/automation; operações Notion/Linear não estavam disponíveis."
-    mission_files:
-      - .napse/missions/F0-backend-cli-mcp-ci-memory.md
-      - .napse/missions/F0-frontend-control-plane.md
-    handoff_path: "C:/Users/Usuário/AppData/Local/Temp/naf-sdk-claude-frontend-handoff.md"
-    implementation_refs:
-      - packages/core/src/naf_sdk/memory/services.py
-      - packages/core/src/naf_sdk/observability/trace.py
-      - packages/cli/src/naf_cli/main.py
-      - packages/connectors/src/naf_connectors/registry.py
-      - apps/api/src/naf_api/routes/contracts.py
-      - apps/mcp/src/naf_mcp/tools.py
-      - .github/workflows/ci.yml
-      - .napse/context/repository-map.md
-    decisions:
-      stack_added: false
-      cli_stack: "stdlib argparse"
-      mcp_sdk_binding: deferred_until_authorized
-      langsmith_direct_provider: deferred_pending_notion_linear_state_sync
-      langsmith_note: "Presente apenas como dependência transitiva LangChain/LangGraph no ambiente."
-      frontend_scope: "Claude Code only; Codex did not implement apps/web."
-    gates:
-      uv_sync_all_packages: pass
-      ruff_format: pass
-      ruff_check: pass
-      pyright: pass
-      pytest: "pass — 42 tests"
-      contract: "pass — 3 tests"
-      coverage: "pass — 96.05%"
-      yaml_parse: pass
-      git_diff_check: pass
-  f0_agent_completion_rules:
-    generated_at: "2026-06-06"
-    status: local_main_merged_push_blocked_missing_remote
-    owner: Codex
-    branch: codex/agent-completion-rules
-    baseline_frontend:
-      branch: claude/frontend-control-plane
-      commit: 1c5c146
-      gates:
-        lint: pass
-        build: pass
-        internal_name_visible_check: pass
-      push_status: blocked_missing_origin
-    backend_branch:
-      branch: codex/backend-cli-mcp-ci-memory
-      commit: ba6fd7c
-      push_status: blocked_missing_origin
-    rule_branch:
-      branch: codex/agent-completion-rules
-      commit: 5c130bc
-      push_status: blocked_missing_origin
-    main_merges:
-      backend_cli_mcp_ci_memory:
-        branch: codex/backend-cli-mcp-ci-memory
-        merge_commit: 14f4813
-        status: merged_local
-      frontend_control_plane:
-        branch: claude/frontend-control-plane
-        merge_commit: 7c571f4
-        status: merged_local
-      agent_completion_rules:
-        branch: codex/agent-completion-rules
-        merge_commit: 18c21af
-        status: merged_local
-    main_push:
-      status: blocked_missing_origin
-      command: git push origin main
-      attempted_after_checkpoint: true
-    checkpoint:
-      local_commit: 624e570
-      locks_empty: true
-    repository_map:
-      path: .napse/context/repository-map.md
-      generated_from: git ls-files
-      tracked_entries: 172
-    rule_refs:
-      - docs/prompts/NAF_SDK_MASTER_PROMPT.md
-      - AGENTS.md
-      - CLAUDE.md
-      - .napse/context/product.md
-      - .napse/context/architecture.md
-    final_gates:
-      uv_sync_all_packages: pass
-      pnpm_install_web_frozen_lockfile: pass
-      ruff_format_check: pass
-      ruff_check: "pass — warning não bloqueante de escrita em .ruff_cache"
-      pyright: pass
-      pytest: "pass — 42 tests"
-      contract: "pass — 3 tests"
-      frontend_lint: pass
-      frontend_build: pass
-      frontend_internal_name_visible_check: "pass — sem matches"
-      yaml_parse: pass
-      git_diff_check: pass
-    external_sync:
-      notion: blocked_tool_unavailable
-      linear: blocked_tool_unavailable
-      resolved_by:
-        agent: "Claude Code"
-        at: "2026-06-06"
-        note: "Sync externo bloqueado no Codex foi assumido por Claude Code com MCP Notion/Linear disponíveis."
-        notion_design_system_page_id: "37768944-b1d1-81fa-adf3-d83046964f31"
-        notion_design_system_url: "https://app.notion.com/p/37768944b1d181faadf3d83046964f31"
-        linear_napse34_status: "In Progress (descrição corrigida: frontend agora em apps/web)"
-        linear_napse34_comment_id: "340b8005-56d4-4aa6-8189-81740b985c82"
-    next_agent:
-      owner: "Humano/Codex"
-      branch: main
-      mission: F0-git-publication-unblock
-      scope: "Configurar remote git origin, publicar main e branches de trabalho, e liberar Claude Code para continuar o frontend a partir de main."
-      files_or_areas:
-        - .git/config
-        - .napse/context/sources.yaml
-        - .napse/progress.md
-        - apps/web
-      required_gates:
-        - "git remote -v"
-        - "git push origin main"
-        - "git push -u origin claude/frontend-control-plane"
-        - "git push -u origin codex/backend-cli-mcp-ci-memory"
-        - "git push -u origin codex/agent-completion-rules"
-      blockers:
-        - "Remote origin ausente nesta máquina."
-        - "Notion/Linear sem ferramentas de escrita nesta sessão."
-        - "Arquivo não rastreado infra/deploy/hostinger.env.example permanece intocado por estar fora do escopo."
-  f0_frontend_dashboard_handoff:
-    generated_at: "2026-06-06"
-    status: ready_for_next_agent
-    owner: Codex
-    source_session: "continue para que eu possa chamar o next_agent"
-    handoff_path: "C:/Users/USURIO~2/AppData/Local/Temp/naf-sdk-next-agent-f0-frontend-dashboard.md"
-    next_agent:
-      owner: "Claude Code"
-      branch: main
-      mission: F0-frontend-dashboard
-      scope: "Construir a página Dashboard/Visão geral (/dashboard) com app shell e dados demo, seguindo apps/web/DESIGN.md e sem expor nomenclatura interna NAF SDK no frontend."
-      files_or_areas:
-        - apps/web/src/app
-        - apps/web/src/components
-        - apps/web/DESIGN.md
-        - .napse/progress.md
-        - .napse/context/sources.yaml
-        - .napse/context/repository-map.md
-      required_gates:
-        - "pnpm -C apps/web lint"
-        - "pnpm -C apps/web build"
-        - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
-      blockers:
-        - "Remote origin ausente nesta máquina; push de main permanece bloqueado até configurar origin."
-        - "Auth real do /login depende do endpoint de auth do Codex; usar mock/demo no frontend por enquanto."
-  f0_frontend_dashboard_delivery:
-    completed_at: "2026-06-06"
-    owner: "Claude Code"
-    status: done_local_push_blocked
-    summary: "/dashboard + app shell (sidebar/topbar) entregues; mocks tipados sobre os contratos; canvas node-graph presentacional."
-    files_added:
-      - apps/web/src/app/(app)/layout.tsx
-      - apps/web/src/app/(app)/dashboard/page.tsx
-      - apps/web/src/components/app-shell/sidebar.tsx
-      - apps/web/src/components/app-shell/topbar.tsx
-      - apps/web/src/components/app-shell/soon-button.tsx
-      - apps/web/src/components/dashboard/orchestration-canvas.tsx
-      - apps/web/src/lib/nav.tsx
-      - apps/web/src/lib/mocks/contracts.ts
-      - apps/web/src/lib/mocks/dashboard.ts
-    gates:
-      frontend_lint: pass
-      frontend_build: "pass — 4 rotas, /dashboard estática"
-      frontend_internal_name_visible_check: "pass — 0 matches"
-      smoke_http: "pass — / e /dashboard HTTP 200"
-    out_of_scope_untracked:
-      - "infra/deploy/hostinger.env.example (lane de deploy/CI; entregar na finalização)"
-    push:
-      status: blocked_missing_origin
-      command: git push origin main
-    next_agent:
-      owner: "Claude Code"
-      branch: main
-      mission: F0-frontend-agents
-      scope: "Página Agentes (/agents): lista + estados de eval (BLOCKED/ativação) + detalhe, reutilizando shell e mocks."
-  f0_frontend_agents_delivery:
-    completed_at: "2026-06-06"
-    owner: "Claude Code"
-    branch: claude/frontend-agents
-    status: done_local_push_blocked
-    summary: "Página /agents: KPIs, filtro por estado de eval, tabela e detalhe em Sheet (abas contrato/workflows/tools/memória/eval). Estados de eval são projeção derivada dos contratos."
-    files_added:
-      - apps/web/src/app/(app)/agents/page.tsx
-      - apps/web/src/components/agents/agents-view.tsx
-      - apps/web/src/components/agents/agent-detail.tsx
-      - apps/web/src/components/agents/eval-badge.tsx
-      - apps/web/src/lib/mocks/agents.ts
-    files_changed:
-      - apps/web/src/lib/mocks/contracts.ts
-      - apps/web/src/lib/nav.tsx
-    eval_states_ui:
-      note: "PASS/BLOCKED/MISSING_BASELINE/MISSING_MANIFEST derivados de AgentSpec.evalManifestId + EvalManifest.status/baselinePath/lastRunId; não é contrato novo."
-    gates:
-      frontend_lint: pass
-      frontend_build: "pass — 5 rotas, /agents estática"
-      frontend_internal_name_visible_check: "pass — 0 matches"
-      smoke_http: "pass — /agents HTTP 200"
-    merged_to_main: true
-    push:
-      status: blocked_missing_origin
-      command: git push origin main
-    next_agent:
-      owner: "Claude Code"
-      branch: main
-      mission: F0-frontend-agenda
-      scope: "Página Agenda (/agenda) com FullCalendar (month/week/day) e eventos mock tipados."
-  f0_control_plane_contracts_agenda:
-    generated_at: "2026-06-06"
-    owner: Codex
-    branch: codex/control-plane-contracts-agenda
-    status: merged_to_main_and_pushed
-    git_remote:
-      origin: "https://github.com/Napse-Digital/Naf-Sdk.git"
-    merge:
-      target: main
-      status: merged_local
-    push:
-      main: pass
-      branches:
-        codex/control-plane-contracts-agenda: pass
-        codex/backend-cli-mcp-ci-memory: pass
-        codex/agent-completion-rules: pass
-        codex/m0.14-dynamic-workflows-checkpoint: pass
-        claude/frontend-control-plane: pass
-        claude/frontend-agents: pass
-    summary: "Contratos/read models canônicos para agentes, evals e agenda expostos por core, REST, MCP e CLI; CI agora valida coreografia de skills/checkpoint/handoff."
-    implementation_refs:
-      - packages/core/src/naf_sdk/control_plane/catalog.py
-      - apps/api/src/naf_api/routes/contracts.py
-      - apps/mcp/src/naf_mcp/tools.py
-      - packages/cli/src/naf_cli/main.py
-      - tools/ci/check_skill_choreography.py
-    api_operation_ids_added:
-      - list_agents
-      - list_eval_manifests
-      - list_agenda_events
-    cli_commands_added:
-      - "naf agents list"
-      - "naf eval list"
-      - "naf agenda list"
-    gates:
-      ruff_format_check: pass
-      ruff_check: pass
-      pyright: pass
-      pytest: "pass — 50 tests"
-      contract: "pass — 3 tests"
-      yaml_parse: pass
-      git_diff_check: pass
-      skill_choreography_gate: pass
-    repository_map:
-      path: .napse/context/repository-map.md
-      tracked_entries: 190
-    handoff_to_peer:
-      peer: "Claude Code"
-      delivered: "Codex adicionou endpoints/read models para /agents e /agenda, com AgendaEvent canônico e catálogo F0 in-memory."
-      peer_next_mission: F0-frontend-agenda
-      contract_notes:
-        - "Frontend pode continuar usando mocks, mas o shape canônico já existe em /v1/agenda/events."
-        - "MCP expõe napse_list_agenda_events alinhado ao operation_id list_agenda_events."
-        - "CLI expõe naf agenda list para inspeção local."
-      blockers:
-        - "Persistência real de agenda/scheduler continua fora de F0; não implementar SchedulerSkill ainda."
-    next_agent:
-      owner: "Claude Code"
-      branch: main
-      mission: F0-frontend-agenda
-      scope: "Construir /agenda consumindo o shape de AgendaEvent; usar FullCalendar já autorizado no lockfile, sem backend real obrigatório."
-  f0_control_plane_events_audit:
-    generated_at: "2026-06-06"
-    owner: Codex
-    branch: codex/control-plane-events-audit
-    status: merged_to_main_and_pushed
-    merge:
-      target: main
-      status: merged_and_pushed
-      merge_commit: dc9d660
-    push:
-      branch: pass
-      main: pass
-    external_sync:
-      notion: blocked_tool_unavailable
-      linear: blocked_tool_unavailable
-      note: "tool_search não expôs ferramentas callable de Notion/Linear nesta sessão; cache local usado como fonte operacional."
-    mission_files:
-      - .napse/missions/F0-control-plane-events-audit.md
-    summary: "Read model canônico de Event/Audit exposto por core, REST, MCP e CLI para futura página /logs, sem persistência real."
-    implementation_refs:
-      - packages/core/src/naf_sdk/control_plane/catalog.py
-      - packages/core/src/naf_sdk/control_plane/__init__.py
-      - apps/api/src/naf_api/routes/contracts.py
-      - apps/mcp/src/naf_mcp/tools.py
-      - packages/cli/src/naf_cli/main.py
-      - tests/unit/test_control_plane_catalog.py
-      - tests/unit/test_api_contract_routes.py
-      - tests/unit/test_mcp_descriptors.py
-      - tests/unit/test_cli.py
-    api_operation_ids_added:
-      - list_events
-    mcp_descriptors_added:
-      - napse_list_events
-    cli_commands_added:
-      - "naf events list"
-    event_categories_seeded:
-      - audit
-      - checkpoint
-      - eval
-      - tool_call
-      - workflow
-    decisions:
-      stack_added: false
-      persistence_added: false
-      frontend_changed_by_codex: false
-      audit_contract: "Reusar Event/EventType; não criar AuditEvent paralelo."
-      mcp_surface: interna
-    gates:
-      uv_sync_all_packages: pass
-      ruff_format_check: pass
-      ruff_check: "pass — após auto-fix de ordenação de import"
-      pyright: "pass — 0 errors"
-      pytest: "pass — 54 tests"
-      contract: "pass — 3 tests"
-      skill_choreography_gate: pass
-    handoff_to_peer:
-      peer: "Claude Code"
-      delivered: "Codex adicionou Event/Audit read model para /logs: core list_control_plane_events, REST GET /v1/events, MCP napse_list_events e CLI naf events list."
-      peer_next_mission: F0-frontend-logs
-      contract_notes:
-        - "Frontend deve consumir Event como shape canônico; sem AuditEvent paralelo."
-        - "GET /v1/events aceita event_type, subject_id e limit."
-        - "napse_list_events é interno por conter auditoria/log operacional."
-      blockers:
-        - "Persistência real de eventos/auditoria fora de F0."
-        - "Notion/Linear sync externo pendente por ausência de ferramenta callable nesta sessão Codex."
-    codex_next_mission:
-      owner: Codex
-      branch: codex/control-plane-chat-contracts
-      mission: F0-control-plane-chat-contracts
-      scope: "Contratos/read models Message/ChatThread/ChatTurn + endpoints /v1/chat/* com catálogo F0 in-memory."
-      blockers:
-        - "Aguardar se Claude devolver outra prioridade explícita no peer handoff."
-    next_agent:
-      owner: "Claude Code"
-      branch: main
-      mission: F0-frontend-logs
-      scope: "Construir futura /logs consumindo Event e GET /v1/events quando a prioridade frontend chegar nessa tela."
-  f0_control_plane_chat_contracts:
-    generated_at: "2026-06-06"
-    owner: Codex
-    branch: codex/control-plane-chat-contracts
-    status: merged_to_main_and_pushed
-    merge:
-      target: main
-      status: already_on_main_and_pushed
-      commit: "0099344"
-    push:
-      branch: pass
-      main: pass
-    external_sync:
-      notion: blocked_tool_unavailable
-      linear: blocked_tool_unavailable
-      note: "tool_search não expôs ferramentas callable de Notion/Linear nesta sessão; cache local usado como fonte operacional."
-    mission_files:
-      - .napse/missions/F0-control-plane-chat-contracts.md
-    summary: "Contratos/read models canônicos Message/ChatThread/ChatTurn expostos por core, REST, MCP e CLI para a página /chat, sem streaming ou persistência real."
-    implementation_refs:
-      - packages/core/src/naf_sdk/contracts/models.py
-      - packages/core/src/naf_sdk/contracts/__init__.py
-      - packages/core/src/naf_sdk/control_plane/catalog.py
-      - packages/core/src/naf_sdk/control_plane/__init__.py
-      - apps/api/src/naf_api/routes/contracts.py
-      - apps/mcp/src/naf_mcp/tools.py
-      - packages/cli/src/naf_cli/main.py
-      - tests/unit/test_contracts.py
-      - tests/contract/test_public_contracts.py
-      - tests/unit/test_control_plane_catalog.py
-      - tests/unit/test_api_contract_routes.py
-      - tests/unit/test_mcp_descriptors.py
-      - tests/unit/test_cli.py
-    api_operation_ids_added:
-      - list_chat_threads
-      - get_chat_thread
-      - list_chat_turns
-    mcp_descriptors_added:
-      - napse_list_chat_threads
-      - napse_get_chat_thread
-      - napse_list_chat_turns
-    cli_commands_added:
-      - "naf chat threads"
-      - "naf chat show <thread_id>"
-    decisions:
-      stack_added: false
-      persistence_added: false
-      frontend_changed_by_codex: false
-      streaming_added: false
-      plan_metadata: "Planos visuais ficam em Message.metadata.plan; não há contrato PlanStep paralelo no core."
-    gates:
-      uv_sync_all_packages: pass
-      ruff_format_check: pass
-      ruff_check: pass
-      pyright: "pass — 0 errors"
-      pytest: "pass — 63 tests"
-      contract: "pass — 3 tests"
-      skill_choreography_gate: pass
-    handoff_to_peer:
-      peer: "Claude Code"
-      delivered: "Codex adicionou contratos/read models de chat: Message, ChatThread, ChatTurn; REST /v1/chat/*; MCP chat; CLI naf chat."
-      peer_next_mission: F0-frontend-workflows
-      contract_notes:
-        - "GET /v1/chat/threads lista threads; GET /v1/chat/threads/{thread_id} retorna thread, messages e turns."
-        - "Message.role usa user/agent/system/tool; mock atual já usa user/agent."
-        - "Message.metadata.plan carrega o plano exibido pela UI."
-        - "Antes de qualquer trabalho frontend, Claude deve operar em worktree/clone isolado do Codex."
-        - "Antes de implementar /workflows, debater como usar as skills vendorizadas em docs/skills e o método de higiene de cache validada."
-      blockers:
-        - "Sem envio de mensagem, streaming, LLM real ou persistência real em F0."
-        - "Notion/Linear sync externo pendente por ausência de ferramenta callable nesta sessão Codex."
-        - "É proibido continuar em working tree compartilhada com Codex ativo."
-        - "Não limpar caches sem validar inutilidade e dependências de continuidade."
-    codex_next_mission:
-      owner: Codex
-      branch: codex/control-plane-workflow-contracts
-      mission: F0-control-plane-workflow-contracts
-      scope: "Aprofundar read models de workflows para futura /workflows."
-      blockers:
-        - "Aguardar se Claude devolver outra prioridade explícita no peer handoff."
-    next_agent:
-      owner: "Claude Code"
-      branch: main
-      mission: F0-frontend-workflows
-      scope: "Antes de construir /workflows, alinhar worktree isolado, uso das skills em docs/skills e higiene de cache validada; depois implementar canvas @xyflow/react sobre WorkflowDefinition/WorkflowStep."
-  f0_control_plane_workflows_readmodel:
-    generated_at: "2026-06-06"
-    owner: Codex
-    branch: codex/control-plane-workflows-readmodel
-    worktree: "C:/Users/Usuário/Desktop/napse/napse agents/naf-codex-workflows-readmodel"
-    status: merged_to_main_and_pushed
-    merge:
-      target: main
-      status: fast_forward_remote
-      commit: "88f34c0"
-    push:
-      branch: pass
-      main: pass
-    external_sync:
-      notion: blocked_tool_unavailable
-      linear: blocked_tool_unavailable
-      note: "tool_search não expôs ferramentas callable de Notion/Linear nesta sessão; cache local e handoff Claude usados como fonte operacional."
-    mission_files:
-      - .napse/missions/F0-control-plane-workflows-readmodel.md
-    summary: "Read model canônico de WorkflowDefinition exposto por core, REST, MCP e CLI para a página /workflows, sem persistência real e sem frontend."
-    implementation_refs:
-      - packages/core/src/naf_sdk/control_plane/catalog.py
-      - packages/core/src/naf_sdk/control_plane/__init__.py
-      - apps/api/src/naf_api/routes/contracts.py
-      - apps/mcp/src/naf_mcp/tools.py
-      - packages/cli/src/naf_cli/main.py
-      - tests/unit/test_control_plane_catalog.py
-      - tests/unit/test_api_contract_routes.py
-      - tests/unit/test_mcp_descriptors.py
-      - tests/unit/test_cli.py
-      - tests/contract/test_public_contracts.py
-    api_operation_ids_added:
-      - list_workflows
-    mcp_descriptors_added:
-      - napse_list_workflows
-    cli_commands_added:
-      - "naf workflows list"
-    workflow_ids_seeded:
-      - wf_atendimento
-      - wf_vendas
-      - wf_financeiro
-    decisions:
-      stack_added: false
-      persistence_added: false
-      frontend_changed_by_codex: false
-      workflow_topology: "pattern-driven; derivada de WorkflowPattern"
-      graph_edges_added: false
-      mcp_surface: plataforma
-    gates:
-      uv_sync_all_packages: pass
-      ruff_format_check: "pass — após aplicar ruff format nos arquivos tocados"
-      ruff_check: pass
-      pyright: "pass — 0 errors"
-      pytest: "pass — 67 tests"
-      contract: "pass — 4 tests"
-      skill_choreography_gate: pass
-    handoff_to_peer:
-      peer: "Claude Code"
-      delivered: "Codex adicionou WorkflowDefinition read model para /workflows: core list_control_plane_workflows, REST GET /v1/workflows, MCP napse_list_workflows e CLI naf workflows list."
-      peer_next_mission: F0-frontend-workflows-client
-      contract_notes:
-        - "Frontend deve consumir WorkflowDefinition como shape canônico; sem edges/DAG paralelo."
-        - "GET /v1/workflows retorna workflows pattern-driven; topology = função de WorkflowPattern."
-        - "napse_list_workflows fica na superfície plataforma."
-      blockers:
-        - "Runner real, execução de workflow e persistência fora de F0."
-        - "Notion/Linear sync externo pendente por ausência de ferramenta callable nesta sessão Codex."
-    codex_next_mission:
-      owner: Codex
-      branch: codex/control-plane-workflow-runs-contract
-      mission: F0-control-plane-workflow-runs-contract
-      scope: "Quando priorizado, expor read model de WorkflowRun/status para execução observável, sem runner real ou persistência."
-      blockers:
-        - "Aguardar prioridade do peer/humano após o frontend consumir /v1/workflows."
-    next_agent:
-      owner: "Claude Code"
-      branch: claude/frontend-workflows-client
-      mission: F0-frontend-workflows-client
-      scope: "Trocar mock de /workflows pelo client GET /v1/workflows e manter canvas pattern-driven."
-  f0_frontend_agenda_delivery:
-    completed_at: "2026-06-06"
-    owner: "Claude Code"
-    branch: claude/frontend-agenda
-    status: merged_to_main_and_pushed
-    git_publication:
-      authorized_by: "humano (confirmou destino Napse-Digital/Naf-Sdk)"
-      main_push: "pass — e5b8fbf..380a6e6"
-      branch_push: "pass — origin/claude/frontend-agenda"
-      note: "Push de main inclui também /dashboard e /agents (antes bloqueados por origin ausente)."
-    method: "dynamic-workflow (coordenador Claude + builder subagente + evaluator Claude)"
-    summary: "/agenda com FullCalendar (mês/semana/dia), legenda de status, detalhe em Sheet; consome o contrato canônico AgendaEvent."
-    files_added:
-      - apps/web/src/app/(app)/agenda/page.tsx
-      - apps/web/src/components/agenda/agenda-calendar.tsx
-      - apps/web/src/lib/mocks/agenda.ts
-    files_changed:
-      - apps/web/src/lib/mocks/contracts.ts
-      - apps/web/src/lib/nav.tsx
-      - apps/web/src/app/globals.css
-    contract_alignment: "AgendaEvent/AgendaEventStatus espelhados em TS; shape-compatível com GET /v1/agenda/events."
-    gates:
-      frontend_lint: pass
-      frontend_build: "pass — 6 rotas, /agenda estática"
-      frontend_internal_name_visible_check: "pass — 0 matches"
-      smoke_http: "pass — /agenda HTTP 200"
-    handoff_to_peer:
-      peer: "Codex"
-      delivered: "Frontend consumindo AgendaEvent (/agenda) + /dashboard e /agents já em main; mocks shape-compatíveis com /v1/agenda/events, /v1/agents, /v1/evals/manifests."
-      blockers:
-        - "Auth/dados reais dependem dos endpoints do Codex."
-    codex_next_mission:
-      owner: Codex
-      branch: codex/control-plane-events-audit
-      mission: F0-control-plane-events-audit
-      scope: "Endpoints/read models de Event/Audit para a página /logs do frontend, sem persistência real ou stack nova."
-    next_agent:
-      owner: "Claude Code"
-      branch: main
-      mission: F0-frontend-chat
-      scope: "Página Chat (/chat): thread central + painel de memória/contexto/integrações."
-  f0_frontend_chat_delivery:
-    completed_at: "2026-06-06"
-    owner: "Claude Code"
-    branch: claude/frontend-chat
-    status: merged_to_main_and_pushed
-    method: "dynamic-workflow (coordenador Claude + builder subagente + evaluator/fixer Claude)"
-    summary: "/chat com thread (balões + plano estruturado + sugestões + input fixo) e painel de contexto (agente, memória, integrações, ações); coluna fixa em xl+, Sheet no mobile."
-    codex_verification: "origin/main == local; sem commits novos do Codex; sem contrato de chat no core."
-    files_added:
-      - apps/web/src/app/(app)/chat/page.tsx
-      - apps/web/src/components/chat/chat-view.tsx
-      - apps/web/src/components/chat/message-bubble.tsx
-      - apps/web/src/components/chat/context-panel.tsx
-      - apps/web/src/lib/mocks/chat.ts
-    files_changed:
-      - apps/web/src/lib/nav.tsx
-    fixer_note: "timeZone fixo em message-bubble.tsx para evitar mismatch de hydration SSR/CSR."
-    gates:
-      frontend_lint: pass
-      frontend_build: "pass — 7 rotas, /chat estática"
-      frontend_internal_name_visible_check: "pass — 0 matches"
-      smoke_http: "pass — /chat HTTP 200"
-    handoff_to_peer:
-      peer: "Codex"
-      delivered: "Frontend /chat usa projeção tipada de mensagens (sem contrato de chat no core ainda); demais páginas consomem contratos canônicos."
-    codex_next_mission:
-      owner: Codex
-      branch: codex/control-plane-chat-contracts
-      mission: F0-control-plane-chat-contracts
-      scope: "Message/ChatThread/ChatTurn + /v1/chat/* (catálogo F0); segue pendente F0-control-plane-events-audit para /logs."
-    next_agent:
-      owner: "Claude Code"
-      branch: main
-      mission: F0-frontend-integrations
-      scope: "Página Integrações (/integrations): ecossistema (grafo radial), biblioteca filtrável e detalhe/config (ToolConnector)."
-  f0_frontend_integrations_delivery:
-    completed_at: "2026-06-06"
-    owner: "Claude Code"
-    branch: claude/frontend-integrations
-    status: merged_to_main
-    method: "dynamic-workflow (coordenador Claude + builder subagente + evaluator Claude)"
-    summary: "/integrations: KPIs + grafo radial do ecossistema (node-graph) + biblioteca filtrável + detalhe (coluna fixa xl / Sheet). Espelha o read model real list_tool_connectors."
-    shared_tree_incident:
-      note: "Codex e Claude na mesma working tree; durante o fechamento do Codex o HEAD foi para main e esvaziou os arquivos não commitados da integração."
-      resolution: "Sem perda: trabalho estava commitado em claude/frontend-integrations (480fa58, local+origin); recuperado via merge em main."
-      recommendation: "Usar git worktree isolado por agente para evitar colisão de índice/working-tree e contenção dos checkpoints .napse."
-    contract_alignment: "Mock espelha GET /connectors (id/name/status/category/implementation_status/capabilities/surfaces); superset de demo dos 4 conectores do registry."
-    files_added:
-      - apps/web/src/app/(app)/integrations/page.tsx
-      - apps/web/src/components/integrations/integrations-view.tsx
-      - apps/web/src/components/integrations/ecosystem-graph.tsx
-      - apps/web/src/components/integrations/connector-detail.tsx
-      - apps/web/src/lib/mocks/integrations.ts
-    files_changed:
-      - apps/web/src/lib/nav.tsx
-    gates:
-      frontend_lint: pass
-      frontend_build: "pass — /integrations estática"
-      frontend_internal_name_visible_check: "pass — 0 matches"
-    merge_commit: c9c9d60
-    next_agent:
-      owner: "Claude Code"
-      branch: main
-      mission: F0-frontend-workflows
-      scope: "Página Fluxos (/workflows): canvas editável com @xyflow/react (WorkflowDefinition/WorkflowStep)."
-  f0_frontend_workflows_delivery:
-    completed_at: "2026-06-06"
-    owner: "Claude Code"
-    branch: claude/frontend-workflows
-    worktree: "C:/Users/Usuário/Desktop/naf-sdk-web (isolado — nova regra)"
-    status: built_pending_merge
-    method: "worktree isolado + grill-with-docs + builder subagente + evaluator Claude"
-    domain_decision:
-      ref: ".napse/decisions/0001-workflows-canvas-pattern-driven.md"
-      summary: "Canvas pattern-driven: topologia derivada de WorkflowPattern (6 builders); arestas render-only (deriveFlow), nunca persistidas; sem shape paralelo."
-    files_added:
-      - apps/web/src/app/(app)/workflows/page.tsx
-      - apps/web/src/components/workflows/workflows-canvas.tsx
-      - apps/web/src/components/workflows/flow-node.tsx
-      - apps/web/src/components/workflows/node-config-panel.tsx
-      - apps/web/src/lib/mocks/workflows.ts
-      - .napse/decisions/0001-workflows-canvas-pattern-driven.md
-    files_changed:
-      - apps/web/src/lib/nav.tsx
-    gates:
-      frontend_lint: pass
-      frontend_build: "pass — 9 rotas, /workflows estática"
-      frontend_internal_name_visible_check: "pass — 0 matches"
-    codex_next_mission:
-      owner: Codex
-      branch: codex/control-plane-workflows-readmodel
-      mission: F0-control-plane-workflows-readmodel
-      scope: "list_control_plane_workflows() + GET /workflows (list_workflows) + MCP + CLI; sem campo de arestas (topologia = pattern). Plano em temp/naf-sdk-codex-mission-workflows-readmodel.md."
-    next_agent:
-      owner: "Claude Code"
-      branch: main
-      mission: F0-frontend-memory
-      scope: "Página Memória (/memory, ref mamoria.png): arquitetura 4-stores + busca + itens (MemoryItem)."
-  f0_frontend_memory_delivery:
-    completed_at: "2026-06-07"
-    owner: "Claude Code"
-    branch: claude/frontend-memory
-    worktree: "C:/Users/Usuário/Desktop/naf-sdk-web (isolado)"
-    status: built_pending_merge
-    summary: "/memory: KPIs + arquitetura 4-stores (grafo radial) + memórias recentes (tabela busca/escopo) + retenção + eventos + detalhe (fixo xl / Sheet)."
-    contract_alignment:
-      memory_backends: "espelho exato de GET /memory/backends (list_memory_backends) — entregue por Codex"
-      memory_item: "MemoryItem/MemoryScope espelhados; sem read model de itens ainda (mock)"
-      hydration: "timestamps com timeZone America/Sao_Paulo"
-    files_added:
-      - apps/web/src/app/(app)/memory/page.tsx
-      - apps/web/src/components/memory/memory-view.tsx
-      - apps/web/src/components/memory/memory-architecture.tsx
-      - apps/web/src/components/memory/memory-detail.tsx
-      - apps/web/src/lib/mocks/memory.ts
-    files_changed:
-      - apps/web/src/lib/mocks/contracts.ts
-      - apps/web/src/lib/nav.tsx
-    gates:
-      frontend_lint: pass
-      frontend_build: "pass — 10 rotas, /memory estática"
-      frontend_internal_name_visible_check: "pass — 0 matches"
-    external_sync:
-      rule: "Notion + Linear a cada tarefa, creditando autor (Codex assina o que o Codex fez)."
-      linear: "NAPSE-34 comentado (entrega Claude + seção Codex)"
-      notion: "página de progresso do control plane atualizada (duas lanes)"
-    codex_next_mission:
-      owner: Codex
-      branch: codex/control-plane-memory-items
-      mission: F0-control-plane-memory-items
-      scope: "GET /memory/items (list_memory_items) + MCP + CLI, para /memory trocar mock por client."
-    next_agent:
-      owner: "Claude Code"
-      branch: main
-      mission: F0-frontend-logs
-      scope: "Página Logs/Auditoria (/logs) consumindo GET /v1/events (list_events) do Codex."
-  f0_frontend_logs_delivery:
-    completed_at: "2026-06-07"
-    owner: "Claude Code"
-    branch: claude/frontend-logs
-    worktree: "C:/Users/Usuário/Desktop/naf-sdk-web (isolado)"
-    status: built_pending_merge
-    peer_recado_checked:
-      from: Codex
-      note: "next_agent F0-frontend-workflows-client (mock /workflows → GET /v1/workflows) — enfileirado; usuário priorizou /logs."
-    summary: "/logs (auditoria): KPIs + filtro por EventType + tabela de eventos + detalhe (payload JSON), fixo xl / Sheet. Sem ref de imagem; desenhado de DESIGN.md."
-    contract_alignment: "Consome GET /v1/events (list_events) do Codex; NafEvent estendido com payload. Timestamps timeZone America/Sao_Paulo."
-    files_added:
-      - apps/web/src/app/(app)/logs/page.tsx
-      - apps/web/src/components/logs/logs-view.tsx
-      - apps/web/src/components/logs/event-detail.tsx
-      - apps/web/src/lib/mocks/logs.ts
-    files_changed:
-      - apps/web/src/lib/mocks/contracts.ts
-      - apps/web/src/lib/nav.tsx
-    gates:
-      frontend_lint: pass
-      frontend_build: "pass — 13 rotas, /logs estática"
-      frontend_internal_name_visible_check: "pass — 0 matches"
-    external_sync:
-      rule: "Notion + Linear a cada tarefa, creditando autor."
-      linear: "NAPSE-34 (entrega Claude + seção Codex: events-audit + workflows-readmodel)"
-      notion: "página de progresso atualizada"
-      codex_credit: "workflows-readmodel do Codex sincronizado por Claude (Codex não tinha tools)."
-    codex_next_mission:
-      owner: Codex
-      branch: codex/control-plane-events-pagination
-      mission: F0-control-plane-events-pagination
-      scope: "Período (since/until) + paginação em GET /v1/events para auditoria real."
-    next_agent:
-      owner: "Claude Code"
-      branch: main
-      mission: F0-frontend-settings
-      scope: "Página Configurações (/settings) — última tela; follow-up enfileirado F0-frontend-workflows-client."
-  f0_frontend_settings_delivery:
-    completed_at: "2026-06-07"
-    owner: "Claude Code"
-    branch: claude/frontend-settings
-    worktree: "C:/Users/Usuário/Desktop/naf-sdk-web (isolado)"
-    status: built_pending_merge
-    grill_with_docs:
-      context_md: apps/web/CONTEXT.md
-      adr: .napse/decisions/0002-settings-control-plane-config.md
-      glossary: "Workspace = rótulo Napse-facing de tenant; Ambiente = eixo separado read-only."
-    peer_recado_checked:
-      from: Codex
-      note: "F0-frontend-workflows-client permanece enfileirado — vira next_agent desta missão."
-    summary: "/settings read-only: índice de seções fixo (scroll-spy) + 6 seções (workspace, modelos, dados/observabilidade, conexões/MCP, acesso, políticas). Sem ref de imagem; desenhado de DESIGN.md + §10."
-    contract_alignment:
-      bound_real: "datastores (MEMORY_BACKENDS), conectores (CONNECTORS), defaults de ModelSettings; GET /v1/status sem internal_name."
-      projection_pending: "identidade do workspace, ambiente, observability, superfícies MCP, retenção — em lib/mocks/settings.ts; trocar por GET /v1/config."
-      no_parallel_shape: true
-    files_added:
-      - apps/web/src/app/(app)/settings/page.tsx
-      - apps/web/src/components/settings/settings-view.tsx
-      - apps/web/src/components/settings/setting-section.tsx
-      - apps/web/src/lib/mocks/settings.ts
-    files_changed:
-      - apps/web/src/lib/nav.tsx
-    gates:
-      frontend_lint: pass
-      frontend_build: "pass — 14 rotas, /settings estática"
-      frontend_internal_name_visible_check: "pass — 0 matches"
-      smoke_http: "pass — /settings HTTP 200"
-    epic_status: "páginas do frontend concluídas (10 telas; resta /orchestration como soon)."
-    external_sync:
-      rule: "Notion + Linear a cada tarefa, creditando autor."
-      linear: "NAPSE-34 (entrega Claude + seção Codex: read models consumidos)"
-      notion: "página de progresso atualizada (épico de páginas done)"
-    codex_next_mission:
-      owner: Codex
-      branch: codex/control-plane-config-readmodel
-      mission: F0-control-plane-config-readmodel
-      scope: "ControlPlaneConfig agregado via GET /v1/config (workspace, environment, model defaults, observability, retention, MCP surfaces); read-only, in-memory, sem auth; + MCP + CLI; sem internal_name na resposta pública."
-      blockers:
-        - "Pendentes do par: F0-control-plane-events-pagination, F0-control-plane-memory-items, F0-control-plane-workflow-runs-contract."
-    next_agent:
-      owner: "Claude Code"
-      branch: claude/frontend-workflows-client
-      mission: F0-frontend-workflows-client
-      scope: "Trocar mock de /workflows pelo client GET /v1/workflows mantendo canvas pattern-driven."
-  handoff:
-    latest:
-      created_at: "2026-06-06"
-      target: "Claude Code"
-      path: "C:/Users/USURIO~2/AppData/Local/Temp/naf-sdk-next-agent-f0-frontend-agenda.md"
-      status: prepared
-      focus:
-        - "Construir `/agenda` com FullCalendar usando o shape canônico AgendaEvent."
-        - "Manter frontend como linguagem de produto Napse, sem copy visível `NAF SDK`."
-        - "Não implementar SchedulerSkill, persistência ou auth real nesta página."
-        - "Rodar lint/build/frontend name gate e atualizar cache/checkpoint ao final."
-  control_planes:
-    consolidated: docs/architecture/control-planes-report.md
-    harness: docs/architecture/harness-chavess-audit.md
-    cli: docs/architecture/naf-cli-control-plane.md
-    frontend: docs/architecture/naf-frontend-control-plane.md
-    notion_publish_status: published
-    notion_publish_note: "Publicado via Claude Code com MCP Notion em 2026-06-04."
-    notion_page_id: "37568944-b1d1-8174-b66e-d8f31c92f4a1"
-    notion_page_url: "https://app.notion.com/p/37568944b1d18174b66ed8f31c92f4a1"
-    linear_sync_status: done
-    linear_sync_note: "NAPSE-30, 34, 35 atualizadas via Claude Code com MCP Linear em 2026-06-04."
-    linear_comment_ids:
-      NAPSE-30: "ca1300ef-432f-4bbe-9a57-b6b0e0473f82"
-      NAPSE-34: "e4659541-a982-437e-8189-4523c82e1de4"
-      NAPSE-35: "2270c738-fd76-49d9-97ea-2bea5c373c12"
-
-coding_agent_delivery:
-  completed_at: "2026-06-07"
-  owner: Codex
-  branch: codex/f2-coding-agent
-  worktree: "C:/Users/Usuário/Desktop/napse/napse agents/naf-codex-coding-agent"
-  status: merged_to_main
-  workspace_note: "Worktree em pasta operacional reutilizável; não é fonte canônica do repo."
-  external_sync_rule: "Cada agente atualiza sua própria task no Notion e no Linear quando as tools estiverem callable."
-  canonical_names:
+canonical_naming:
+  inside_naf_sdk:
     agent: "Napse Core Coordinator"
     runtime_role: "Coding Coordinator"
     memory: "NAF Memory"
     graph: "Graphify"
-    external_project: "CORTEXos"
-  nomenclature_note: "CORTEXos é projeto paralelo sob o kernel; Cortex engines não são criados dentro do repo naf sdk."
-  local_artifacts:
-    context_pack: ".napse/context/context-packs/mission-001-coding-agent.json"
-    repo_graph: ".napse/context/repo-graph.json"
-    repo_understanding: ".napse/context/repo-understanding.json"
-    episode_memory: ".napse/memory/episodes/mission-001-coding-agent.json"
-    mission: ".napse/missions/mission-001-coding-agent.yaml"
-  source_of_truth_updates:
-    notion:
-      updated_at: "2026-06-07"
-      pages:
-        naf_sdk_tech_spec:
-          id: "37568944-b1d1-8150-8b25-f774ccf7918a"
-          summary: "Coding Coordinator, Graphify, NAF Memory, Postgres/Qdrant/cache/grafo e ownership Codex/Claude."
-        napse_core:
-          id: "37168944-b1d1-80d9-9d82-df6cfd8bfb5e"
-          summary: "Napse Core Coordinator como agente runtime/worker, separado de CORTEXos."
-        arquitetura_tecnica:
-          id: "37368944-b1d1-814b-a2b0-c939a8da4ec0"
-          summary: "Termos canônicos e stores de memória documentados."
-    linear:
-      updated_at: "2026-06-07"
-      comments:
-        NAPSE-30: "9d3fd802-7260-4784-8b00-3b9cccf43ba3"
-        NAPSE-15: "27476fec-48ab-412e-82fc-95918d040838"
-        NAPSE-14: "68fb43c9-04fc-4c3e-93e9-ade8827b990a"
-      final_comments:
-        NAPSE-30: "2a539316-655c-4f5e-95a0-311ea45f992b"
-        NAPSE-14: "5cc29756-0fdd-46d4-bed1-783641239ba0"
-        NAPSE-15: "f7a5f1b6-cb43-4691-a6a7-fba45ef18935"
-      rule_correction_comment:
-        NAPSE-30: "7483b96e-ef35-4e9a-b9ce-177f8ca43442"
-  gates:
-    uv_sync: pass
-    pytest: "pass — uv run python -m pytest -q — 86 tests"
-    ruff_check: pass
-    ruff_format_check: pass
-    pyright: "pass — uv run python -m pyright — 0 errors"
-    mission_smoke: "pass — eval_passed=True"
-    policy_check: pass
-  next_agent:
-    owner: "Claude Code"
-    branch: "claude/frontend-coding-agent-console"
-    mission: "F2-frontend-coding-agent-console + F2-memory-production-followup"
-  git_cleanup:
-    completed_at: "2026-06-07"
-    main_pushed: true
-    env_examples_untracked: true
-    local_branches_remaining:
-      - main
-      - claude/frontend-coding-agent-console
-    worktrees_remaining:
-      - "C:/Users/Usuário/Desktop/naf sdk"
-      - "C:/Users/Usuário/Desktop/napse/napse agents/naf-sdk-web"
-    remote_branches_remaining:
-      - main
-      - claude/frontend-coding-agent-console
-      - codex/backend-cli-mcp-ci-memory
-    remote_blocker: "`codex/backend-cli-mcp-ci-memory` ainda é default branch no GitHub; foi alinhada ao commit de main, mas só pode ser excluída após mudar default para main."
+    package_core_runtime_skills: "SDK skills"
+    build_time_skills: "Napse Core skills"
+  outside_repo:
+    product_kernel: "CORTEXos"
+    product_engines:
+      - "MemoryCortex"
+      - "AgentCortex"
+      - "FlowCortex"
+
+operational_rules:
+  source_of_truth_order:
+    - notion
+    - linear
+    - adrs
+    - code
+    - napse_local
+  state_sync:
+    per_agent_ownership: true
+    rule: "Cada agente atualiza sua própria task no Notion e no Linear quando as tools estiverem callable."
+  cache_hygiene:
+    generated_napse_cache_ignored: true
+    active_memory_must_exclude_completed_missions: true
+    deleted_generated_artifacts:
+      - ".napse/context/repo-graph.json"
+      - ".napse/context/repo-understanding.json"
+      - ".napse/context/context-packs/mission-001-coding-agent.json"
+      - ".napse/memory/episodes/mission-001-coding-agent.json"
+  env_examples:
+    ignored_by_git: true
+    rule: "*.env.example"
+
+local_context:
+  handoff_to_claude: ".napse/missions/handoffs/F2-claude-memory-system.md"
+  summary_for_claude: ".napse/context/context-summary-claude-memory-system.md"
+  progress_snapshot: ".napse/progress.md"
+  learnings: ".napse/memory/LEARNINGS.md"
+
+next_agent:
+  owner: "Claude Code"
+  branch: "claude/frontend-coding-agent-console"
+  worktree: "C:/Users/Usuário/Desktop/napse/napse agents/naf-sdk-web"
+  mission: "F2-memory-production-wiring"
+  scope: "Implementar NAF Memory conforme Notion: wiring Postgres/Qdrant, adapters Redis/Neo4j, validação de memória ativa, context packs/episódios/validation reports e REST/MCP/CLI quando couber."
+  required_gates:
+    - "git worktree list"
+    - "git status --short --branch"
+    - "uv sync --all-packages"
+    - "uv run ruff check ."
+    - "uv run ruff format --check ."
+    - "uv run python -m pyright"
+    - "uv run python -m pytest -q"
+    - "uv run naf policy check --root ."
