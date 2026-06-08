@@ -1706,8 +1706,8 @@ codex_next_mission:
 next_agent:
   owner: "Claude Code"
   branch: "claude/frontend-coding-agent-console"
-  mission: "F2-frontend-coding-agent-console"
-  scope: "Construir superfície frontend read-only para visualizar status do Coding Coordinator, context packs, Graphify e memória episódica usando mocks derivados dos artefatos `.napse` gerados pelo Codex."
+  mission: "F2-frontend-coding-agent-console + F2-memory-production-followup"
+  scope: "Construir superfície frontend read-only para visualizar status do Coding Coordinator, context packs, Graphify e memória episódica; em seguida, dar sequência técnica ao que seria o próximo Codex: wiring de Postgres/Qdrant por config/env e preparação dos contratos REST/MCP para context packs, episodes e validation reports."
   files_or_areas:
     - "apps/web/src/app/(app)/agents"
     - "apps/web/src/components"
@@ -1719,8 +1719,8 @@ next_agent:
     - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
     - "Tratar `.napse/context/context-packs/*.json` e `.napse/memory/episodes/*.json` como fonte read-only."
   blockers:
-    - "Sem endpoints REST/MCP novos para context packs ainda; Codex precisa expor contratos em missão posterior."
-    - "Claude não deve atualizar Notion/Linear."
+    - "Claude não deve atualizar Notion/Linear; deixar state-sync externo pendente para Codex quando a sessão voltar."
+    - "Se tocar core/worker/API/MCP, manter contratos canônicos e rodar gates Python completos além dos gates web."
 ```
 
 ## 2026-06-07 — Claude Code: F0-frontend-settings concluída (última tela)

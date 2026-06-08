@@ -1098,7 +1098,7 @@ coding_agent_delivery:
   owner: Codex
   branch: codex/f2-coding-agent
   worktree: "C:/Users/Usuário/Desktop/napse/napse agents/naf-codex-coding-agent"
-  status: implemented_pending_merge
+  status: merged_to_main
   workspace_note: "Worktree em pasta operacional reutilizável; não é fonte canônica do repo."
   canonical_names:
     agent: "Napse Core Coordinator"
@@ -1147,4 +1147,4 @@ coding_agent_delivery:
   next_agent:
     owner: "Claude Code"
     branch: "claude/frontend-coding-agent-console"
-    mission: "F2-frontend-coding-agent-console"
+    mission: "F2-frontend-coding-agent-console + F2-memory-production-followup"
