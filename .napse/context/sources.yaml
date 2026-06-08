@@ -1100,6 +1100,7 @@ coding_agent_delivery:
   worktree: "C:/Users/Usuário/Desktop/napse/napse agents/naf-codex-coding-agent"
   status: merged_to_main
   workspace_note: "Worktree em pasta operacional reutilizável; não é fonte canônica do repo."
+  external_sync_rule: "Cada agente atualiza sua própria task no Notion e no Linear quando as tools estiverem callable."
   canonical_names:
     agent: "Napse Core Coordinator"
     runtime_role: "Coding Coordinator"
@@ -1136,6 +1137,8 @@ coding_agent_delivery:
         NAPSE-30: "2a539316-655c-4f5e-95a0-311ea45f992b"
         NAPSE-14: "5cc29756-0fdd-46d4-bed1-783641239ba0"
         NAPSE-15: "f7a5f1b6-cb43-4691-a6a7-fba45ef18935"
+      rule_correction_comment:
+        NAPSE-30: "7483b96e-ef35-4e9a-b9ce-177f8ca43442"
   gates:
     uv_sync: pass
     pytest: "pass — uv run python -m pytest -q — 86 tests"

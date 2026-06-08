@@ -151,7 +151,7 @@ def create_coding_agent_graph(  # noqa: PLR0915
                 "forbidden_scope": decision.forbidden_scope,
                 "confidence": decision.confidence,
                 "reasons": decision.reasons,
-                "external_sync_owner": "codex",
+                "external_sync_owner": "assigned_agent",
                 "external_tools": ("notion_mcp", "linear_mcp"),
             },
         }
@@ -215,7 +215,7 @@ def create_coding_agent_graph(  # noqa: PLR0915
             retrieved_chunks=retrieved,
             relevant_files=tuple(impacted.get("relevant_files", ())),
             related_tests=tuple(impacted.get("related_tests", ())),
-            forbidden_actions=("delete files", "bypass policy", "update Notion/Linear from Claude"),
+            forbidden_actions=("delete files", "bypass policy", "update another agent's task"),
             confidence=float(policy.get("confidence", 0.6)),
         )
         payload = pack.to_dict()
@@ -233,7 +233,7 @@ def create_coding_agent_graph(  # noqa: PLR0915
             "Validate scope and memory cache before edits.",
             "Implement backend/kernel changes inside Codex-owned paths.",
             "Run ruff, pyright, pytest and eval smoke.",
-            "Update Notion/Linear because Codex owns external sync.",
+            "Update the assigned Codex task in Notion and Linear.",
         ]
         if state.get("targetAgent") == TargetAgent.SHARED.value:
             plan.append(
@@ -258,7 +258,7 @@ def create_coding_agent_graph(  # noqa: PLR0915
             "contracts_relevant": pack.get("relevant_files", ()),
             "endpoints_expected": [],
             "restrictions": [
-                "Claude does not update Notion or Linear.",
+                "Claude updates only its assigned task in Notion and Linear.",
                 "Claude must not alter backend, worker, core, CLI or connector paths.",
             ],
             "allowed_files": ["apps/web/**", "packages/shared/**", ".napse/missions/handoffs/**"],
@@ -296,7 +296,7 @@ def create_coding_agent_graph(  # noqa: PLR0915
                 "relevant_files", ()
             ),
             "decisions": [
-                "Codex owns Notion/Linear sync.",
+                "Each assigned agent updates its own Notion/Linear task.",
                 "Completed missions/tasks are removed from active memory retrieval.",
             ],
             "result": result,

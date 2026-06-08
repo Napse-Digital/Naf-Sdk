@@ -1630,8 +1630,8 @@ next_agent:
 - [x] Memória de progresso sumarizada ao fim da sessão: `.napse/memory/episodes/mission-001-coding-agent.json`.
 - [x] Context pack governado: `.napse/context/context-packs/mission-001-coding-agent.json`.
 - [x] Roteamento Codex/Claude:
-  - Codex: core, worker, CLI, connectors, docs técnicos, Notion e Linear.
-  - Claude: frontend e handoffs de UI; não atualiza Notion/Linear.
+  - Codex: core, worker, CLI, connectors, docs técnicos e a própria task em Notion/Linear.
+  - Claude: frontend, handoffs de UI e a própria task em Notion/Linear.
   - Notion/Linear modelados como MCPs externos, não dependências embutidas do agente.
 - [x] CLI local:
   - `naf understand repo`
@@ -1678,7 +1678,7 @@ handoff_to_peer:
   delivered: "Codex entregou o Coding Coordinator local-first em LangGraph, Graphify, memória com Postgres/Qdrant/cache/grafo, validação de memória ativa e context pack governado."
   peer_next_mission: "F2-frontend-coding-agent-console"
   contract_notes:
-    - "Claude não atualiza Notion nem Linear; essas ferramentas aparecem como MCPs externos conectados e o owner de sync é Codex."
+    - "Cada agente atualiza sua própria task no Notion e no Linear quando as tools estiverem callable."
     - "Claude deve consumir os artefatos `.napse/context/context-packs/*.json`, `.napse/context/repo-graph.json` e `.napse/memory/episodes/*.json` como read-only."
     - "Não criar nomes paralelos para Cortex engines dentro deste repo; usar Napse Core Coordinator / Coding Coordinator / NAF Memory / Graphify."
     - "Se construir UI, manter em `apps/web/**` e tratar dados como mocks/read-only até Codex expor contratos REST/MCP específicos."
@@ -1719,7 +1719,7 @@ next_agent:
     - "rg -n \"NAF SDK\" apps/web/src apps/web/public apps/web/README.md apps/web/DESIGN.md"
     - "Tratar `.napse/context/context-packs/*.json` e `.napse/memory/episodes/*.json` como fonte read-only."
   blockers:
-    - "Claude não deve atualizar Notion/Linear; deixar state-sync externo pendente para Codex quando a sessão voltar."
+    - "Claude deve atualizar sua própria task no Notion/Linear quando as tools estiverem callable."
     - "Se tocar core/worker/API/MCP, manter contratos canônicos e rodar gates Python completos além dos gates web."
 ```
 

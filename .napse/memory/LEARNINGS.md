@@ -91,3 +91,9 @@ produto visual a comportamento ainda não validado.
 **Contexto**: o usuário confirmou que CORTEXos é projeto paralelo e será construído sob o kernel, não dentro do repositório `naf sdk`.
 **Lição**: evitar criar `Cortex engines` ou módulos `CORTEXos` no SDK. Dentro deste repo, usar `Napse Core Coordinator`, `Coding Coordinator`, `NAF Memory`, `Graphify` e context packs; CORTEXos fica como consumidor/produto paralelo.
 **Origem**: F2 — Coding Coordinator / nomenclatura.
+
+## [2026-06-07] Cada agente atualiza sua própria task externa
+
+**Contexto**: a regra anterior centralizava Notion/Linear no Codex para a slice do Coding Coordinator.
+**Lição**: a partir de agora, Codex e Claude atualizam a própria task no Notion e no Linear quando as tools estiverem callable. Um agente pode citar entrega do par, mas deve creditar o autor e não substituir o state-sync externo da task do outro.
+**Origem**: correção explícita do usuário após F2 — Coding Coordinator.

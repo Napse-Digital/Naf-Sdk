@@ -205,6 +205,7 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
   - **Fixer** — atua quando Evaluator falha. Pode pedir replanejamento se a falha for de design.
 - Após **3 falhas no mesmo gate**, bloquear e escalar.
 - Cada task amarra: Linear issue + missão local + branch + commits + gates + artefatos.
+- Cada agente atualiza a própria task no Notion e no Linear quando as tools estiverem callable. Não centralizar o state-sync externo em Codex ou Claude; o agente executor registra sua tarefa, seus gates, arquivos tocados, bloqueios e próximo handoff. Ao citar trabalho do par, creditar o autor e deixar o owner daquela task validar/atualizar sua própria fonte externa.
 - Antes de declarar `DONE`, o agente mergeia sua branch em `main` e faz push de `main`.
 - Se o merge ou push falhar por conflito, autenticação, remote ausente ou proteção de branch, a sessão termina como **bloqueada**, com causa registrada e próximo agente definido.
 - No output final, cada agente também escreve um bloco para o outro agente:

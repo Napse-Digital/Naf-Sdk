@@ -46,8 +46,8 @@
       "metadata": {
         "original_length": 7016
       },
-      "created_at": "2026-06-07T22:49:31.612903Z",
-      "updated_at": "2026-06-07T22:49:31.612903Z"
+      "created_at": "2026-06-08T02:11:06.748449Z",
+      "updated_at": "2026-06-08T02:11:06.748449Z"
     },
     {
       "id": "seed_3_NAF_SDK_MASTER_PROMPT",
@@ -76,10 +76,10 @@
       "allowed_for_codegen": true,
       "allowed_for_decision": true,
       "metadata": {
-        "original_length": 18553
+        "original_length": 18922
       },
-      "created_at": "2026-06-07T22:49:31.619169Z",
-      "updated_at": "2026-06-07T22:49:31.619169Z"
+      "created_at": "2026-06-08T02:11:06.757348Z",
+      "updated_at": "2026-06-08T02:11:06.757348Z"
     },
     {
       "id": "seed_1_architecture",
@@ -110,8 +110,8 @@
       "metadata": {
         "original_length": 10173
       },
-      "created_at": "2026-06-07T22:49:31.616098Z",
-      "updated_at": "2026-06-07T22:49:31.616098Z"
+      "created_at": "2026-06-08T02:11:06.752480Z",
+      "updated_at": "2026-06-08T02:11:06.752480Z"
     },
     {
       "id": "seed_2_LEARNINGS",
@@ -140,10 +140,10 @@
       "allowed_for_codegen": true,
       "allowed_for_decision": true,
       "metadata": {
-        "original_length": 6329
+        "original_length": 6815
       },
-      "created_at": "2026-06-07T22:49:31.617626Z",
-      "updated_at": "2026-06-07T22:49:31.617626Z"
+      "created_at": "2026-06-08T02:11:06.754982Z",
+      "updated_at": "2026-06-08T02:11:06.754982Z"
     }
   ],
   "external_references": [],
@@ -151,7 +151,7 @@
   "forbidden_actions": [
     "delete files",
     "bypass policy",
-    "update Notion/Linear from Claude"
+    "update another agent's task"
   ],
   "relevant_files": [
     "packages/core/pyproject.toml",
@@ -190,13 +190,14 @@
     "packages/connectors/src/naf_connectors/qdrant/__init__.py",
     "packages/connectors/src/naf_connectors/qdrant/memory_store.py",
     "packages/connectors/src/naf_connectors/registry.py",
-    "apps/web/.env.example",
     "apps/web/.gitignore",
     "apps/web/AGENTS.md",
     "apps/web/CLAUDE.md",
     "apps/web/components.json",
+    "apps/web/CONTEXT.md",
     "apps/web/DESIGN.md",
     "apps/web/eslint.config.mjs",
+    "apps/web/next-env.d.ts",
     "apps/web/next.config.ts",
     "apps/web/package.json",
     "apps/web/pnpm-lock.yaml",
@@ -221,6 +222,7 @@
     "apps/web/src/app/(app)/layout.tsx",
     "apps/web/src/app/(app)/logs/page.tsx",
     "apps/web/src/app/(app)/memory/page.tsx",
+    "apps/web/src/app/(app)/settings/page.tsx",
     "apps/web/src/app/(app)/workflows/page.tsx",
     "apps/web/src/app/favicon.ico",
     "apps/web/src/app/globals.css",
@@ -251,6 +253,8 @@
     "apps/web/src/components/memory/memory-architecture.tsx",
     "apps/web/src/components/memory/memory-detail.tsx",
     "apps/web/src/components/memory/memory-view.tsx",
+    "apps/web/src/components/settings/setting-section.tsx",
+    "apps/web/src/components/settings/settings-view.tsx",
     "apps/web/src/components/ui/avatar.tsx",
     "apps/web/src/components/ui/badge.tsx",
     "apps/web/src/components/ui/button.tsx",
@@ -281,14 +285,32 @@
     "apps/web/src/lib/mocks/integrations.ts",
     "apps/web/src/lib/mocks/logs.ts",
     "apps/web/src/lib/mocks/memory.ts",
+    "apps/web/src/lib/mocks/settings.ts",
     "apps/web/src/lib/mocks/workflows.ts",
     "apps/web/src/lib/nav.tsx",
     "apps/web/src/lib/utils.ts",
     "apps/web/tsconfig.json",
-    ".env.example",
+    ".claude/settings.local.json",
+    ".coverage",
+    ".env",
     ".github/workflows/ci.yml",
     ".gitignore",
     ".mcp.json",
+    ".python-version",
+    ".temp/agent-background-claro-2.png",
+    ".temp/agent-background-claro-3.png",
+    ".temp/agent-background-claro-4.png",
+    ".temp/agent-background-claro-5.png",
+    ".temp/agent-background-claro.png",
+    ".temp/background.png",
+    ".temp/chat.png",
+    ".temp/fluxos.png",
+    ".temp/integracao.png",
+    ".temp/landing.png",
+    ".temp/mamoria.png",
+    ".temp/napse-logo-in-background.png",
+    ".temp/orquestracao.png",
+    ".temp/tela.png",
     "AGENTS.md",
     "CLAUDE.md",
     "pyproject.toml",
@@ -349,8 +371,8 @@
       "metadata": {
         "original_length": 7016
       },
-      "created_at": "2026-06-07T22:49:31.612903Z",
-      "updated_at": "2026-06-07T22:49:31.612903Z"
+      "created_at": "2026-06-08T02:11:06.748449Z",
+      "updated_at": "2026-06-08T02:11:06.748449Z"
     },
     {
       "id": "seed_3_NAF_SDK_MASTER_PROMPT",
@@ -379,10 +401,10 @@
       "allowed_for_codegen": true,
       "allowed_for_decision": true,
       "metadata": {
-        "original_length": 18553
+        "original_length": 18922
       },
-      "created_at": "2026-06-07T22:49:31.619169Z",
-      "updated_at": "2026-06-07T22:49:31.619169Z"
+      "created_at": "2026-06-08T02:11:06.757348Z",
+      "updated_at": "2026-06-08T02:11:06.757348Z"
     },
     {
       "id": "seed_1_architecture",
@@ -413,8 +435,8 @@
       "metadata": {
         "original_length": 10173
       },
-      "created_at": "2026-06-07T22:49:31.616098Z",
-      "updated_at": "2026-06-07T22:49:31.616098Z"
+      "created_at": "2026-06-08T02:11:06.752480Z",
+      "updated_at": "2026-06-08T02:11:06.752480Z"
     },
     {
       "id": "seed_2_LEARNINGS",
@@ -443,10 +465,10 @@
       "allowed_for_codegen": true,
       "allowed_for_decision": true,
       "metadata": {
-        "original_length": 6329
+        "original_length": 6815
       },
-      "created_at": "2026-06-07T22:49:31.617626Z",
-      "updated_at": "2026-06-07T22:49:31.617626Z"
+      "created_at": "2026-06-08T02:11:06.754982Z",
+      "updated_at": "2026-06-08T02:11:06.754982Z"
     }
   ],
   "target_agent": "codex",

@@ -31,7 +31,10 @@ Ownership:
 - Claude altera frontend/control plane visual.
 - Codex cria a missão do Claude; Claude devolve a próxima missão Codex por
   handoff.
-- Apenas Codex atualiza Notion e Linear.
+- Cada agente atualiza a própria task no Notion e no Linear quando as tools
+  estiverem callable, registrando escopo, branch, gates, arquivos tocados e
+  bloqueios. Um agente não atualiza a task do outro; quando citar entrega do
+  par, credita o autor e deixa o owner validar/atualizar sua própria task.
 
 ## Consequências
 

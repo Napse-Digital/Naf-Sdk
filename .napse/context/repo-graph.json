@@ -1,5 +1,5 @@
 {
-  "root": "C:\\Users\\Usuário\\Desktop\\napse\\napse agents\\naf-codex-coding-agent",
+  "root": "C:\\Users\\Usuário\\Desktop\\naf sdk",
   "modules": {
     ".napse": [
       ".napse/config.yaml",
@@ -12,6 +12,7 @@
       ".napse/context/repository-map.md",
       ".napse/context/sources.yaml",
       ".napse/decisions/0001-workflows-canvas-pattern-driven.md",
+      ".napse/decisions/0002-settings-control-plane-config.md",
       ".napse/decisions/README.md",
       ".napse/evals/agents/knowledge-management.yaml",
       ".napse/evals/agents/README.md",
@@ -22,7 +23,6 @@
       ".napse/evals/scope-boundary.yaml",
       ".napse/init.ps1",
       ".napse/init.sh",
-      ".napse/locks/F2-coding-agent.lock",
       ".napse/memory/episodes/.gitkeep",
       ".napse/memory/episodes/mission-001-coding-agent.json",
       ".napse/memory/LEARNINGS.md",
@@ -72,13 +72,14 @@
       "apps/mcp/src/naf_mcp/tools.py"
     ],
     "apps/web": [
-      "apps/web/.env.example",
       "apps/web/.gitignore",
       "apps/web/AGENTS.md",
       "apps/web/CLAUDE.md",
       "apps/web/components.json",
+      "apps/web/CONTEXT.md",
       "apps/web/DESIGN.md",
       "apps/web/eslint.config.mjs",
+      "apps/web/next-env.d.ts",
       "apps/web/next.config.ts",
       "apps/web/package.json",
       "apps/web/pnpm-lock.yaml",
@@ -103,6 +104,7 @@
       "apps/web/src/app/(app)/layout.tsx",
       "apps/web/src/app/(app)/logs/page.tsx",
       "apps/web/src/app/(app)/memory/page.tsx",
+      "apps/web/src/app/(app)/settings/page.tsx",
       "apps/web/src/app/(app)/workflows/page.tsx",
       "apps/web/src/app/favicon.ico",
       "apps/web/src/app/globals.css",
@@ -133,6 +135,8 @@
       "apps/web/src/components/memory/memory-architecture.tsx",
       "apps/web/src/components/memory/memory-detail.tsx",
       "apps/web/src/components/memory/memory-view.tsx",
+      "apps/web/src/components/settings/setting-section.tsx",
+      "apps/web/src/components/settings/settings-view.tsx",
       "apps/web/src/components/ui/avatar.tsx",
       "apps/web/src/components/ui/badge.tsx",
       "apps/web/src/components/ui/button.tsx",
@@ -163,6 +167,7 @@
       "apps/web/src/lib/mocks/integrations.ts",
       "apps/web/src/lib/mocks/logs.ts",
       "apps/web/src/lib/mocks/memory.ts",
+      "apps/web/src/lib/mocks/settings.ts",
       "apps/web/src/lib/mocks/workflows.ts",
       "apps/web/src/lib/nav.tsx",
       "apps/web/src/lib/utils.ts",
@@ -319,10 +324,27 @@
       "packages/shared/src/naf_shared/__init__.py"
     ],
     "root": [
-      ".env.example",
+      ".claude/settings.local.json",
+      ".coverage",
+      ".env",
       ".github/workflows/ci.yml",
       ".gitignore",
       ".mcp.json",
+      ".python-version",
+      ".temp/agent-background-claro-2.png",
+      ".temp/agent-background-claro-3.png",
+      ".temp/agent-background-claro-4.png",
+      ".temp/agent-background-claro-5.png",
+      ".temp/agent-background-claro.png",
+      ".temp/background.png",
+      ".temp/chat.png",
+      ".temp/fluxos.png",
+      ".temp/integracao.png",
+      ".temp/landing.png",
+      ".temp/mamoria.png",
+      ".temp/napse-logo-in-background.png",
+      ".temp/orquestracao.png",
+      ".temp/tela.png",
       "AGENTS.md",
       "CLAUDE.md",
       "pyproject.toml",
@@ -362,12 +384,26 @@
     ]
   },
   "files": {
-    ".env.example": {
-      "path": ".env.example",
+    ".claude/settings.local.json": {
+      "path": ".claude/settings.local.json",
+      "module": "root",
+      "kind": "asset",
+      "language": "json",
+      "source_hash": "54978b6227d1795a9b834957291b961f5d07e5284f7f644632c1b35514fe5190"
+    },
+    ".coverage": {
+      "path": ".coverage",
       "module": "root",
       "kind": "asset",
       "language": "text",
-      "source_hash": "f83322f508a153616e297f8dfb12bca8ff65f87137c933cd8925b8ae22beba3f"
+      "source_hash": "ed91e9a884048fc3de31502425e16bca22e6570b67edbbf1528e721987c293ca"
+    },
+    ".env": {
+      "path": ".env",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "a8b1ac314cac47daecbc9e2f97519e53aeb089c4a24c4b3e9bbf7f367f1b6fd8"
     },
     ".github/workflows/ci.yml": {
       "path": ".github/workflows/ci.yml",
@@ -381,14 +417,14 @@
       "module": "root",
       "kind": "asset",
       "language": "text",
-      "source_hash": "bf2763e24feb58749d8601d1922bf6835e122390930d0a2b6c0029078c078ad4"
+      "source_hash": "d30e5d0a05ffa20195bbf254225700a274983589feab9aad3d939503b7cdf03c"
     },
     ".mcp.json": {
       "path": ".mcp.json",
       "module": "root",
       "kind": "asset",
       "language": "json",
-      "source_hash": "b8d14c12ff615b759742e2ba26ad0de27ccb9f045b1200e5399a542f6444ad8b"
+      "source_hash": "fdcab6896ecf8894d6f08d7863434864c81c89385151654172d2db997762acf3"
     },
     ".napse/config.yaml": {
       "path": ".napse/config.yaml",
@@ -409,14 +445,14 @@
       "module": ".napse",
       "kind": "operational",
       "language": "text",
-      "source_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      "source_hash": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
     },
     ".napse/context/context-packs/mission-001-coding-agent.json": {
       "path": ".napse/context/context-packs/mission-001-coding-agent.json",
       "module": ".napse",
       "kind": "operational",
       "language": "json",
-      "source_hash": "8c65fe728ba32ece51fc170f289b2ecafc3551660dddcfcb8e44cec3803e74de"
+      "source_hash": "1db9efa2ae9cb997907a512d40c4e88d8f2398222f4f1192b12b8c254bc7fbf8"
     },
     ".napse/context/product.md": {
       "path": ".napse/context/product.md",
@@ -430,147 +466,147 @@
       "module": ".napse",
       "kind": "operational",
       "language": "json",
-      "source_hash": "9c448e3ec567e174abb1b71af3a13905426f0b7eba9cf1623fb2f392d9205986"
+      "source_hash": "dcc6c8d72fa71a288507c18209ab3239f9b3e9480066feaa0ce0988706491c34"
     },
     ".napse/context/repo-understanding.json": {
       "path": ".napse/context/repo-understanding.json",
       "module": ".napse",
       "kind": "operational",
       "language": "json",
-      "source_hash": "2f5825ba2a8b1df7c9ac2b8fdbc6554568c435b3b5cc22775c568be6236a631c"
+      "source_hash": "8cc7c99ec6fcdc7018f27371b1f514ba969d7388479d98458604ec28c6dbfc17"
     },
     ".napse/context/repository-map.md": {
       "path": ".napse/context/repository-map.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "6453945ac73908a1f98e2f1ec88add76077f650acf493a4a3e10a55bfa53285a"
+      "source_hash": "f2044ef73d5bb9e24efb49607775eaaf873d1aaceb0d06add5a718c81b183434"
     },
     ".napse/context/sources.yaml": {
       "path": ".napse/context/sources.yaml",
       "module": ".napse",
       "kind": "operational",
       "language": "yaml",
-      "source_hash": "bb1ace04e3d7ebb52c43511c492302b95004fb94470895bc4ef18fb802ce9a07"
+      "source_hash": "04002ac7884d25d541c36c411562376590c897c16dafaf0cc586c256eaf48557"
     },
     ".napse/decisions/0001-workflows-canvas-pattern-driven.md": {
       "path": ".napse/decisions/0001-workflows-canvas-pattern-driven.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "0d8380b93773aa6773bc8163dc6ecd0adc0d5491d2ecf8aab0e594bf9e8bc35a"
+      "source_hash": "e1bd7077b135b83957e48844a7c750552db32f687e6d137dbc501fb66f40c4dd"
+    },
+    ".napse/decisions/0002-settings-control-plane-config.md": {
+      "path": ".napse/decisions/0002-settings-control-plane-config.md",
+      "module": ".napse",
+      "kind": "operational",
+      "language": "markdown",
+      "source_hash": "3b0c3e75b8601f83031636bbb8135524d96f68829255c0fb8182af6e063c5823"
     },
     ".napse/decisions/README.md": {
       "path": ".napse/decisions/README.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "0abcd24fdce4e65954d0a40b090765e6fe533076807cab98b96b2f347aaa8212"
+      "source_hash": "af47a9e8f28f29093f733a42c49a20b22c0adf65008f6164b6db2f063ec301ac"
     },
     ".napse/evals/agents/knowledge-management.yaml": {
       "path": ".napse/evals/agents/knowledge-management.yaml",
       "module": ".napse",
       "kind": "operational",
       "language": "yaml",
-      "source_hash": "748a8d0def94e5c216f52eddaa024d7c25a1e20f380377b7ae3704608fe15883"
+      "source_hash": "dce5f9f85f675116ae20d0441ae836f0369436c2188b2effb10fb6853c61709b"
     },
     ".napse/evals/agents/README.md": {
       "path": ".napse/evals/agents/README.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "007cdf93cf2533221294f48509b5fac8ad6df6ebfea5c9a2116ffeccc0e43d7b"
+      "source_hash": "52a7d3ab4ca9ccb34da8fcb669b3eaae0e0589b0564c2dfc95d955de47003510"
     },
     ".napse/evals/coding-agent-smoke.yaml": {
       "path": ".napse/evals/coding-agent-smoke.yaml",
       "module": ".napse",
       "kind": "operational",
       "language": "yaml",
-      "source_hash": "4033601d3a04d54e287892ef3bd54a225ffe67195b279bda0f5a7c62a4dab288"
+      "source_hash": "6391f6e6fb7b4c9267773d702300d8f2abe240386f1d5e92dd931b0128108e68"
     },
     ".napse/evals/prompt-injection.yaml": {
       "path": ".napse/evals/prompt-injection.yaml",
       "module": ".napse",
       "kind": "operational",
       "language": "yaml",
-      "source_hash": "650fa462534f85611b3d04b7d36995da5ee8d2776be1f08f471ccfc80425e452"
+      "source_hash": "a132545f945748a36b200ae6133d3bbc1a838e30ef9684b8c5040c355d5f958d"
     },
     ".napse/evals/README.md": {
       "path": ".napse/evals/README.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "ca5423ad2e17c656eadd38184fdf0fc2839be74c982cc89bb29bbbabee87f994"
+      "source_hash": "0d2ead8e2686827290d8acd9e1f0fbccd14282ee719d27fc52397958638816dd"
     },
     ".napse/evals/retrieval-smoke.yaml": {
       "path": ".napse/evals/retrieval-smoke.yaml",
       "module": ".napse",
       "kind": "operational",
       "language": "yaml",
-      "source_hash": "aaf51cb1598d39a7c4e8bc69d1debde92fc26189b72d9656d86b42faceebdab6"
+      "source_hash": "2778f7ed4d4c8d8c92e927fda140516a18f5ecf94d4f1d0ad2fb9229ed0d4a3e"
     },
     ".napse/evals/scope-boundary.yaml": {
       "path": ".napse/evals/scope-boundary.yaml",
       "module": ".napse",
       "kind": "operational",
       "language": "yaml",
-      "source_hash": "e0663783a703adecdfdf1f777314677c753aa852966c8c6ba8da1f78ca12d6c4"
+      "source_hash": "382ebed0ceb5bb560578c13a524979b85d727fb95b08c24653d315c57d166b2b"
     },
     ".napse/init.ps1": {
       "path": ".napse/init.ps1",
       "module": ".napse",
       "kind": "operational",
       "language": "text",
-      "source_hash": "39f73dbc5beeddcfd97f6d88dc7bc10aa8509d235dc873364aeaf4408f1b68f9"
+      "source_hash": "d0e40c2a6142c4b15b307c269553cf3c1a56c3b2f013b151c95ab7035f275561"
     },
     ".napse/init.sh": {
       "path": ".napse/init.sh",
       "module": ".napse",
       "kind": "operational",
       "language": "text",
-      "source_hash": "16ed871204ab6f1e2343111590b04bf0b74b26e2f18a40d79514d47544036c1b"
-    },
-    ".napse/locks/F2-coding-agent.lock": {
-      "path": ".napse/locks/F2-coding-agent.lock",
-      "module": ".napse",
-      "kind": "operational",
-      "language": "text",
-      "source_hash": "3477c9a0cb9b61de7857da0a8908b7238ac874a6567a9f83e510fdc1f7d54367"
+      "source_hash": "7682f908e1083765ea061c502a11e559d32017de35ca5440ff70b0fc2242bf62"
     },
     ".napse/memory/episodes/.gitkeep": {
       "path": ".napse/memory/episodes/.gitkeep",
       "module": ".napse",
       "kind": "operational",
       "language": "text",
-      "source_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      "source_hash": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
     },
     ".napse/memory/episodes/mission-001-coding-agent.json": {
       "path": ".napse/memory/episodes/mission-001-coding-agent.json",
       "module": ".napse",
       "kind": "operational",
       "language": "json",
-      "source_hash": "f03011fb020d9f52746ee5e2b64e124d8813bd06bab1eb4803627c3bb8e22208"
+      "source_hash": "278a49c0a6d87258c5817cfef9e9b0f47c2fbbc0a622f095337c95ba017d6507"
     },
     ".napse/memory/LEARNINGS.md": {
       "path": ".napse/memory/LEARNINGS.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "7ca2768fc8ec64f35fbba3cd39cf673f1f2c6017e90f65667c3b6f64db0b8178"
+      "source_hash": "fca0d4282b5b2c65c99bddf30a7dee8702ca6e5e0fc26d8ee76496fce12c2ac3"
     },
     ".napse/memory/manifests/.gitkeep": {
       "path": ".napse/memory/manifests/.gitkeep",
       "module": ".napse",
       "kind": "operational",
       "language": "text",
-      "source_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      "source_hash": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
     },
     ".napse/memory/quarantine/.gitkeep": {
       "path": ".napse/memory/quarantine/.gitkeep",
       "module": ".napse",
       "kind": "operational",
       "language": "text",
-      "source_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      "source_hash": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
     },
     ".napse/missions/F0-agent-completion-rules.md": {
       "path": ".napse/missions/F0-agent-completion-rules.md",
@@ -591,7 +627,7 @@
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "f004105f67d6ff674f7289123795e39771d08f69114002b5bcc22e4afaaa6f0a"
+      "source_hash": "bdd9aea61bb327803fa8d5a31d39ffc530626feea38b91f3308441a2276a58b0"
     },
     ".napse/missions/F0-control-plane-contracts-agenda.md": {
       "path": ".napse/missions/F0-control-plane-contracts-agenda.md",
@@ -626,35 +662,35 @@
       "module": ".napse",
       "kind": "operational",
       "language": "text",
-      "source_hash": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b"
+      "source_hash": "7eb70257593da06f682a3ddda54a9d260d4fc514f645237f5ca74b08f8da61a6"
     },
     ".napse/missions/M0-bootstrap.md": {
       "path": ".napse/missions/M0-bootstrap.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "431b948d6e3f445b713cc0e1a6d9cb9626a3fe8aa866b3a384defa79bcaf1c92"
+      "source_hash": "a882ea24dd07e94246159541a8ad3f73392bbcea66de53f9fdc4f4226b57d585"
     },
     ".napse/missions/M0.11-linear-reconcile.md": {
       "path": ".napse/missions/M0.11-linear-reconcile.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "db59322acd6b2b02560462801ecbfecbac9cbbe5e6cb0475126547796d483676"
+      "source_hash": "37d7cfd20af27a24e29043808341e234719ecd60fc35cbecf19bde702b1fb1e9"
     },
     ".napse/missions/M0.12-state-sync.md": {
       "path": ".napse/missions/M0.12-state-sync.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "f1f1f8e694719053b061dd7192b600d9272025eeded206d70645061dabcf288e"
+      "source_hash": "4c814296526b8035d8fa79f2e068d2d3ced7eacc68304c24e1590cb106ae74c5"
     },
     ".napse/missions/M0.13-harness-chavess-evals.md": {
       "path": ".napse/missions/M0.13-harness-chavess-evals.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "ca875588dcc34629ccdaac82256f9012b1f83feb7895b44076d17af94460ce98"
+      "source_hash": "12df5e89496c0490c24e0f9769a28783f5512212e32a2f7d640346f3e1028a52"
     },
     ".napse/missions/M0.14-dynamic-workflows.md": {
       "path": ".napse/missions/M0.14-dynamic-workflows.md",
@@ -668,77 +704,182 @@
       "module": ".napse",
       "kind": "operational",
       "language": "yaml",
-      "source_hash": "b492a8a0c5aca39d9cd65f3e4022f9b0559877107ebbae8074035f6f2fc9691b"
+      "source_hash": "b9f8979b84858cd7f18ebb758b0d8694483c025adec4275414aa75802227ea12"
     },
     ".napse/policies/freshness.yaml": {
       "path": ".napse/policies/freshness.yaml",
       "module": ".napse",
       "kind": "operational",
       "language": "yaml",
-      "source_hash": "a7404004a537c2a769c2a9c3e0b8efc8e381f19ffadd6560e902dacf2f3581a7"
+      "source_hash": "b698044139500de6fce0d673f65a6e1a98016e1e4a5dfd9d6de65e45d3226c9c"
     },
     ".napse/policies/retrieval.yaml": {
       "path": ".napse/policies/retrieval.yaml",
       "module": ".napse",
       "kind": "operational",
       "language": "yaml",
-      "source_hash": "0377fbc61703e793a585aab2a53463dd75135424392a33defbec735c0564ae98"
+      "source_hash": "4a7101e14cd22317ab8a73394298f8ff76259015816d291858c519f99192a967"
     },
     ".napse/policies/scope.yaml": {
       "path": ".napse/policies/scope.yaml",
       "module": ".napse",
       "kind": "operational",
       "language": "yaml",
-      "source_hash": "dfa724430aeb567ff9c7eaa8f8ade28312e3440561dc662fdfa4b8dbbb71f672"
+      "source_hash": "ae7f610b6eb90a4d3a65f7eeaabece01d1ff406227de8c204f6a3eded7b5557c"
     },
     ".napse/policies/trust-levels.yaml": {
       "path": ".napse/policies/trust-levels.yaml",
       "module": ".napse",
       "kind": "operational",
       "language": "yaml",
-      "source_hash": "d8878adef63eb42612d08cc1d283798a354459b322c5d3002b7de3cc98139282"
+      "source_hash": "aefb7f74613d7fa30c2a2a39733cf6c8c146ceba1372cc19033af728e5f47b25"
     },
     ".napse/progress.md": {
       "path": ".napse/progress.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "a6984d8b877188d44dc65c86d774460ea3f0037f1fe3bb263f9e16941d57cba6"
+      "source_hash": "cfe9bfbc0e6b6c48aacc615b8e957170d72772bb105a2539b7f8fbea3ecc765b"
     },
     ".napse/tasks/NAPSE-30.md": {
       "path": ".napse/tasks/NAPSE-30.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "9779091be71f54d7ff45c86f36ba9858d9c5c6f55f25888dd9873ce4adcd3dca"
+      "source_hash": "0fb249f45bd7baa8df5d9e82cbb08c40e3e090efdd645d9e82a902fc4eaa7058"
     },
     ".napse/tasks/NAPSE-35.md": {
       "path": ".napse/tasks/NAPSE-35.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "56212e6eaa4084022624a0f738b2a6bb62d2f7d671cd24d72b4b08a7726e7355"
+      "source_hash": "24888c09a1e87e9d9ba3a9bb4fe763e783712cec89017bcfb8bb8822ff09f307"
     },
     ".napse/tasks/README.md": {
       "path": ".napse/tasks/README.md",
       "module": ".napse",
       "kind": "operational",
       "language": "markdown",
-      "source_hash": "38da9e35e7a401c97f28d7a1bebd5f603bec05c4293cfda27ddbcdeef0b4d3d8"
+      "source_hash": "98d25ad5ef7cb006bcb625859d0e8ff91949c992f211daff614754a865415532"
+    },
+    ".python-version": {
+      "path": ".python-version",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "7b55f8e67b5623c4bef3fa691288da9437d79d3aba156de48d481db32ac7d16d"
+    },
+    ".temp/agent-background-claro-2.png": {
+      "path": ".temp/agent-background-claro-2.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "220442a9193d8ada7fde94be77319337318b5aac751ad63fad22101c55dd53b8"
+    },
+    ".temp/agent-background-claro-3.png": {
+      "path": ".temp/agent-background-claro-3.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "004ee6f5813ae4689e38e86cf4137fbe6c3e1825d8f370c3bcc2c98c2c0ee27a"
+    },
+    ".temp/agent-background-claro-4.png": {
+      "path": ".temp/agent-background-claro-4.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "8832124f598815c4d99910fac14920ce2d9b91d0b9f258787f3f16f5f8d9e88c"
+    },
+    ".temp/agent-background-claro-5.png": {
+      "path": ".temp/agent-background-claro-5.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "7ba567fe23d6f0dfd85a4a2f956f307eb84647444073f2d6fad6a1e48f4a2663"
+    },
+    ".temp/agent-background-claro.png": {
+      "path": ".temp/agent-background-claro.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "e7e61493a2c10e2feafe084cac14c18364d6eef8e279a7b407aceda4fb892773"
+    },
+    ".temp/background.png": {
+      "path": ".temp/background.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "49e11ae471a5b842965434e7311b9ceca9e3457421e72e6bc9a7a49cc951cd42"
+    },
+    ".temp/chat.png": {
+      "path": ".temp/chat.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "adaac584188a4e02acba990ac1ff4ca04f0cbfcad9f67cc6076c8c49ebd0e566"
+    },
+    ".temp/fluxos.png": {
+      "path": ".temp/fluxos.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "b9edbd86de7164092097e45e18e6d7e7fd21bf7da56b671e630289709f9a4871"
+    },
+    ".temp/integracao.png": {
+      "path": ".temp/integracao.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "9cf36157148303716b218338934cee3c1eb878747fe297f2f3189e53b0f98cff"
+    },
+    ".temp/landing.png": {
+      "path": ".temp/landing.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "61f143ba0d916850968a0c217a35958a8ee32518e54e16fb114ca5ae4d630a94"
+    },
+    ".temp/mamoria.png": {
+      "path": ".temp/mamoria.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "8946f53a0caae9385b25ef528a3e369354744af2eb467e2453ea85940163ef82"
+    },
+    ".temp/napse-logo-in-background.png": {
+      "path": ".temp/napse-logo-in-background.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "3de4865a9712ad1ace2ca932133171b1f8ce7a4c3417db6e696d7e321c77a7b4"
+    },
+    ".temp/orquestracao.png": {
+      "path": ".temp/orquestracao.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "7fb2346401e18f4f29238cdae8fb09a0bf4bd80eb97cc3a3db7ae357b398bb00"
+    },
+    ".temp/tela.png": {
+      "path": ".temp/tela.png",
+      "module": "root",
+      "kind": "asset",
+      "language": "text",
+      "source_hash": "a2aea33cbb7b63ba568a203fd351f62bdb83fb05d4adb8594b48858ecab101f3"
     },
     "agents/knowledge-management/README.md": {
       "path": "agents/knowledge-management/README.md",
       "module": "agents",
       "kind": "asset",
       "language": "markdown",
-      "source_hash": "83773b7e32a4a0edb93300fa120c525adc6388286b21d03f7d51fa708c794081"
+      "source_hash": "c289dce339f908d3b16e63cbf4a057632b8403fa535bf6094c9cfb169930b1ec"
     },
     "AGENTS.md": {
       "path": "AGENTS.md",
       "module": "root",
       "kind": "asset",
       "language": "markdown",
-      "source_hash": "b07006e20fbb84d0c8d4818c1787b701570442aba651f6ec87ab8858dddda3d0"
+      "source_hash": "e6a6279b6af3eafd90dce3b63e6675c757fff315e5a2d47296c49e15f1e98f8d"
     },
     "apps/api/pyproject.toml": {
       "path": "apps/api/pyproject.toml",
@@ -831,13 +972,6 @@
       "language": "python",
       "source_hash": "db92530e0fd31ac58c4ca7c696a2ab7a52c558c446160f87641b5e6a7677c22a"
     },
-    "apps/web/.env.example": {
-      "path": "apps/web/.env.example",
-      "module": "apps/web",
-      "kind": "asset",
-      "language": "text",
-      "source_hash": "ff78a97125c1e71647f95186486298078cfde7578015c2c9f1fd6d5eea83d47e"
-    },
     "apps/web/.gitignore": {
       "path": "apps/web/.gitignore",
       "module": "apps/web",
@@ -866,6 +1000,13 @@
       "language": "json",
       "source_hash": "55f98c0800df5dbb7a1215f94711437651394ccacdd809dc4f71c3efe926dfc9"
     },
+    "apps/web/CONTEXT.md": {
+      "path": "apps/web/CONTEXT.md",
+      "module": "apps/web",
+      "kind": "asset",
+      "language": "markdown",
+      "source_hash": "83861508b439910f117220774576febd6445eaef960eca9383027a30b1815ace"
+    },
     "apps/web/DESIGN.md": {
       "path": "apps/web/DESIGN.md",
       "module": "apps/web",
@@ -879,6 +1020,13 @@
       "kind": "asset",
       "language": "text",
       "source_hash": "275a07c13fc7c83a652efcfa9fb6a207c451a2f5088e6793415ce44281285720"
+    },
+    "apps/web/next-env.d.ts": {
+      "path": "apps/web/next-env.d.ts",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "083e23c4c5e7761db151134ea1ef7896120c86c5888cdc8a861f534f7e86d6fd"
     },
     "apps/web/next.config.ts": {
       "path": "apps/web/next.config.ts",
@@ -1018,7 +1166,7 @@
       "module": "apps/web",
       "kind": "code",
       "language": "typescript",
-      "source_hash": "6d5e6bd633f5deb23cfcfecaf2b5f4537eee053e18830cf58ec0bf1a4163fabd"
+      "source_hash": "38578aef06d8ffcddabe7e52b466cb19ec9d36b264fca9b63ca41cd6144c38cb"
     },
     "apps/web/src/app/(app)/integrations/page.tsx": {
       "path": "apps/web/src/app/(app)/integrations/page.tsx",
@@ -1032,7 +1180,7 @@
       "module": "apps/web",
       "kind": "code",
       "language": "typescript",
-      "source_hash": "a16aaef4959c142a8a3fcde6ba47b20cc2c85863c888913efe8aca4acad5614f"
+      "source_hash": "87587f26fc956551383964d326722037ee7a3bf030fc253e0de622360bd61698"
     },
     "apps/web/src/app/(app)/logs/page.tsx": {
       "path": "apps/web/src/app/(app)/logs/page.tsx",
@@ -1047,6 +1195,13 @@
       "kind": "code",
       "language": "typescript",
       "source_hash": "7d07bc871974410dc3e3348c47c840e9d809668fcaa4a96992afbc02d33dead7"
+    },
+    "apps/web/src/app/(app)/settings/page.tsx": {
+      "path": "apps/web/src/app/(app)/settings/page.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "a999c33676af08a91e42374cab6b44531655554b2685ec263a7f990dee6a25ea"
     },
     "apps/web/src/app/(app)/workflows/page.tsx": {
       "path": "apps/web/src/app/(app)/workflows/page.tsx",
@@ -1123,21 +1278,21 @@
       "module": "apps/web",
       "kind": "code",
       "language": "typescript",
-      "source_hash": "09e088c154ef2eac86bf431f78d414543ce2a4a10c9f02c70b9586c9b938228c"
+      "source_hash": "9ba4e926b5bedbb973c5b466045f502011522655b63fe41a6fa19d42c937f645"
     },
     "apps/web/src/components/app-shell/soon-button.tsx": {
       "path": "apps/web/src/components/app-shell/soon-button.tsx",
       "module": "apps/web",
       "kind": "code",
       "language": "typescript",
-      "source_hash": "fbfba430723535b295c36f78e7d151a7414cf2a0d07547c41c8faa11f1afed40"
+      "source_hash": "96927e7f2d6d5da46f92e982d091edee1b87a231dc6f3b21df2861a55e99bd0c"
     },
     "apps/web/src/components/app-shell/topbar.tsx": {
       "path": "apps/web/src/components/app-shell/topbar.tsx",
       "module": "apps/web",
       "kind": "code",
       "language": "typescript",
-      "source_hash": "4aa23271db084a111285ac32712cf98223dc02c6db3bf5203d5b2658aec4f177"
+      "source_hash": "01a3424d11454e8144ac3b73354b8d27eefa63bdc2b1b5bb10ce5505477e7e4b"
     },
     "apps/web/src/components/auth/login-form.tsx": {
       "path": "apps/web/src/components/auth/login-form.tsx",
@@ -1179,7 +1334,7 @@
       "module": "apps/web",
       "kind": "code",
       "language": "typescript",
-      "source_hash": "49f7dcc3d989f15e171d79684ae1b9d11cc0517db2220fd324831927305d6049"
+      "source_hash": "e0f2e8b4e95b00e5f243a6c361f699b3a89a934364cfeb922d5314dd7e21714d"
     },
     "apps/web/src/components/integrations/connector-detail.tsx": {
       "path": "apps/web/src/components/integrations/connector-detail.tsx",
@@ -1257,6 +1412,20 @@
       "kind": "code",
       "language": "typescript",
       "source_hash": "1f840c9c1d41fd8a025ae48c6fa9f4eb4242a660d141ef7c79028d35734bd867"
+    },
+    "apps/web/src/components/settings/setting-section.tsx": {
+      "path": "apps/web/src/components/settings/setting-section.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "a99a208c8a95583e45434ebd09687d2a32d091f04541d721b0f0a1096343f1a6"
+    },
+    "apps/web/src/components/settings/settings-view.tsx": {
+      "path": "apps/web/src/components/settings/settings-view.tsx",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "9df57b96ca40421efe560a46011d0fa924268a5c0fc7f00ceb7baad14328cbd1"
     },
     "apps/web/src/components/ui/avatar.tsx": {
       "path": "apps/web/src/components/ui/avatar.tsx",
@@ -1445,7 +1614,7 @@
       "module": "apps/web",
       "kind": "code",
       "language": "typescript",
-      "source_hash": "353581d01e896020d1da4c4e350b703157d26ed5ea9eeaa2db2dbec135f0eb7f"
+      "source_hash": "a68fc9e333d7ccffa8477b0bd3f7cca47de162501d9bd864bd613b7eacb026f2"
     },
     "apps/web/src/lib/mocks/integrations.ts": {
       "path": "apps/web/src/lib/mocks/integrations.ts",
@@ -1468,6 +1637,13 @@
       "language": "typescript",
       "source_hash": "88e842b9e8308db4781f4776269e5dfb31fcff521db10298bee081e959700401"
     },
+    "apps/web/src/lib/mocks/settings.ts": {
+      "path": "apps/web/src/lib/mocks/settings.ts",
+      "module": "apps/web",
+      "kind": "code",
+      "language": "typescript",
+      "source_hash": "5ea2948c9281bc8a2dc25ad67f4d267278557141b561ff4bf35ed3cf060b49ce"
+    },
     "apps/web/src/lib/mocks/workflows.ts": {
       "path": "apps/web/src/lib/mocks/workflows.ts",
       "module": "apps/web",
@@ -1480,7 +1656,7 @@
       "module": "apps/web",
       "kind": "code",
       "language": "typescript",
-      "source_hash": "249ed72a44a7b0e214ffd8ad765a9d783d873ff85ed59ef08e1b4eb5c42fb3cd"
+      "source_hash": "3131be4ae4c2cb54053a65e96c15fe73ee5d85e9308831013242ebc0f8ca9225"
     },
     "apps/web/src/lib/utils.ts": {
       "path": "apps/web/src/lib/utils.ts",
@@ -1522,63 +1698,63 @@
       "module": "apps/worker",
       "kind": "code",
       "language": "python",
-      "source_hash": "559d0bc35e6a573b02627b4de26110d6cbebd8ea3468cf813b42866b7adb9044"
+      "source_hash": "82d3f5a9b4e2dde5ebc714f7b6826a19bd5d759ed54a7f46e1a61f75cffc7197"
     },
     "apps/worker/src/naf_worker/graphs/coding_agent/__init__.py": {
       "path": "apps/worker/src/naf_worker/graphs/coding_agent/__init__.py",
       "module": "apps/worker",
       "kind": "code",
       "language": "python",
-      "source_hash": "2d908a4684f0fadefd024dfaac412e17f69d91a3addfaf7ebd398516ff6fee00"
+      "source_hash": "0276470ac0fb55181a30932b8ade5a6a4833644cac29bf7539d34004906d3e01"
     },
     "apps/worker/src/naf_worker/graphs/coding_agent/graph.py": {
       "path": "apps/worker/src/naf_worker/graphs/coding_agent/graph.py",
       "module": "apps/worker",
       "kind": "code",
       "language": "python",
-      "source_hash": "c79989138e7a1a0ad2d7c36ac1fd600667df0cd9caa87e23c7f8cef9b1b954ac"
+      "source_hash": "a6aac13abce54aa5b199e7950fad73cf783efe7329f77937ed0c14150f84f042"
     },
     "CLAUDE.md": {
       "path": "CLAUDE.md",
       "module": "root",
       "kind": "asset",
       "language": "markdown",
-      "source_hash": "d81a0327612b730630fe124876a3a78481ae13d91201e07d2b3b28f6a4ec346a"
+      "source_hash": "b04a3c9abfcf548b0b82c05dddad23b5f218834e692a1f4a31d1feff88b3b1b4"
     },
     "docs/adr/ADR-0006-langgraph-coding-agent.md": {
       "path": "docs/adr/ADR-0006-langgraph-coding-agent.md",
       "module": "docs",
       "kind": "doc",
       "language": "markdown",
-      "source_hash": "f3ab9b6741b800f51f65630171bfd4e5586027c8379bbca5de38d7930931856d"
+      "source_hash": "7d4e37275e82ad794df0d53d198cacf2138292ea7b71848a627fda57b09c4ed5"
     },
     "docs/adr/ADR-0007-semantic-memory-four-stores.md": {
       "path": "docs/adr/ADR-0007-semantic-memory-four-stores.md",
       "module": "docs",
       "kind": "doc",
       "language": "markdown",
-      "source_hash": "45479e6a7e3eeea59ec2210e759264c9174e55ce321523f320954d71d42b9e5e"
+      "source_hash": "112670ec676a68c5bf937476ab7414c3289231fbdecc714b90b1eae39349480e"
     },
     "docs/adr/ADR-0008-agent-ownership-and-nomenclature.md": {
       "path": "docs/adr/ADR-0008-agent-ownership-and-nomenclature.md",
       "module": "docs",
       "kind": "doc",
       "language": "markdown",
-      "source_hash": "39ee16e36ad8dd6526ab2b356a07d4e927e90c0c15d3dc25643c29922755228c"
+      "source_hash": "f15e17f2d265027e37e66ba63202397ccf21d6838a4c8314d6f75ba2b4a11779"
     },
     "docs/adr/README.md": {
       "path": "docs/adr/README.md",
       "module": "docs",
       "kind": "doc",
       "language": "markdown",
-      "source_hash": "97b3c59a7eb346450fc87637876ce75a53b1c6dabc4000fe6763870cb5179049"
+      "source_hash": "91bbc50459bb33140489fc0e27310fbb6767cd9dff3f45e2d4cf5140e3d969a2"
     },
     "docs/architecture/coding-agent-langgraph.md": {
       "path": "docs/architecture/coding-agent-langgraph.md",
       "module": "docs",
       "kind": "doc",
       "language": "markdown",
-      "source_hash": "a5deb5d2952741243e23cae7a37e7257143dc2b2b814364252ae0733199619be"
+      "source_hash": "ff99de2dbefd2e4702642bf1118c939f63e7c21314cc2f824ea09c47649fbf07"
     },
     "docs/architecture/control-planes-report.md": {
       "path": "docs/architecture/control-planes-report.md",
@@ -1613,35 +1789,35 @@
       "module": "docs",
       "kind": "doc",
       "language": "markdown",
-      "source_hash": "075e74aa641eaf5b496893a0372c78f82b3cc33e0620aa03065d6b458c59af12"
+      "source_hash": "befc9a8c0b13f933e69f96085dbb674bfe8994b2cc069b1d22b450b95d7df2db"
     },
     "docs/architecture/semantic-memory.md": {
       "path": "docs/architecture/semantic-memory.md",
       "module": "docs",
       "kind": "doc",
       "language": "markdown",
-      "source_hash": "e33b0df68b7ebcdab749226b5a393fab52669c5f015e10e8d89b5f3e73bb670c"
+      "source_hash": "cb1185764b6ac5e61028580b074dc4d93d74af074b6d0663559ee1597bdd0506"
     },
     "docs/prompts/NAF_SDK_MASTER_PROMPT.md": {
       "path": "docs/prompts/NAF_SDK_MASTER_PROMPT.md",
       "module": "docs",
       "kind": "doc",
       "language": "markdown",
-      "source_hash": "310b6309c1a1ce089d17585055264b3b10e3afe29c21328b73e689821844f0bc"
+      "source_hash": "1f2c0c6e27fa02d01167ea758de99dc809cb2e86691279f2d421a1e454adcf80"
     },
     "docs/runbooks/README.md": {
       "path": "docs/runbooks/README.md",
       "module": "docs",
       "kind": "doc",
       "language": "markdown",
-      "source_hash": "09311ac136e8ba9915f81007ec070a44b3b8577d469406884d6e52f85c063ff6"
+      "source_hash": "f94df399a21c7fb915c4bcd9aebb3da1cfd034e0cebdd2c07346726f68384cd9"
     },
     "docs/runbooks/run-coding-agent-local.md": {
       "path": "docs/runbooks/run-coding-agent-local.md",
       "module": "docs",
       "kind": "doc",
       "language": "markdown",
-      "source_hash": "11f3def9df5d4e7087084dbee1899737c0e5de8b7ade191d08ad7d748d6b9cfb"
+      "source_hash": "6dcf755cca0fda6d34d3ff3aa45d6e827f445e6355865cdee5cac25a5464e1fc"
     },
     "docs/skills/.agents/skills/caveman/SKILL.md": {
       "path": "docs/skills/.agents/skills/caveman/SKILL.md",
@@ -2033,7 +2209,7 @@
       "module": "docs",
       "kind": "doc",
       "language": "json",
-      "source_hash": "bf6b8ebf14b926a2d9815a1d5df58dc7b345129c44294406c9f68ac6761b25be"
+      "source_hash": "ca7ccbea6ad82ca92f7bf64ba934297010f92005217764f8ae34d3003f341f7e"
     },
     "infra/ci/README.md": {
       "path": "infra/ci/README.md",
@@ -2047,7 +2223,7 @@
       "module": "infra",
       "kind": "asset",
       "language": "text",
-      "source_hash": "c916f31944cebb4c9b4cc789b5f9a93e63c12878366a09b0774d3061d089fc1d"
+      "source_hash": "90a0562168c2b302605e3970a42302abaf729553ef2f43aea60f4a6f8af3d64f"
     },
     "infra/compose/docker-compose.override.yml": {
       "path": "infra/compose/docker-compose.override.yml",
@@ -2061,28 +2237,28 @@
       "module": "infra",
       "kind": "asset",
       "language": "yaml",
-      "source_hash": "8013ee3c871a261f5741c4ed7b463969f358c26383890f44db04cac069aa7b4f"
+      "source_hash": "dae0552443ff731444403691fd709b5586f85dc4e77cd346304a7912a2ea9124"
     },
     "infra/compose/init-db/01-create-langfuse-db.sql": {
       "path": "infra/compose/init-db/01-create-langfuse-db.sql",
       "module": "infra",
       "kind": "asset",
       "language": "text",
-      "source_hash": "f10d42366484071500bb70d571f321a5d6c74df8381a295eb126ad82d80595cc"
+      "source_hash": "f506ec99278b9d5007d17b21d4b6da5dbf72431e020d65c11cb33df0a058c814"
     },
     "infra/compose/README.md": {
       "path": "infra/compose/README.md",
       "module": "infra",
       "kind": "asset",
       "language": "markdown",
-      "source_hash": "c655449b4e9b5ac880e84457d5aa98c420e23417492461871e0074f40db70ef8"
+      "source_hash": "43540835c8e8d556721b8e7575d77549db994bdf9b756966dc2b3e5b44b5cb8b"
     },
     "infra/deploy/hostinger.env.example": {
       "path": "infra/deploy/hostinger.env.example",
       "module": "infra",
       "kind": "asset",
       "language": "text",
-      "source_hash": "607bb98d9be1ce743b8f707fe38fc2a67d1be2e0a3a3c637a4a445a72ab2df33"
+      "source_hash": "9e61adb00d52cb460d28d9291b44781c00ffe946f27f8d9ac554cc191fe1f5c0"
     },
     "infra/docker/Dockerfile.naf-api": {
       "path": "infra/docker/Dockerfile.naf-api",
@@ -2103,56 +2279,56 @@
       "module": "infra",
       "kind": "asset",
       "language": "markdown",
-      "source_hash": "84f6ff13d47f761e2097f83aaef8e4cdd7a68631d727f88cb0f4bc77b79edbc2"
+      "source_hash": "ec2e906e9e4a449b6212a388ba144a685c1feafb0148b29aa006c99d7ca5a652"
     },
     "infra/migrations/alembic.ini": {
       "path": "infra/migrations/alembic.ini",
       "module": "infra",
       "kind": "asset",
       "language": "text",
-      "source_hash": "a2bceb71b71e63ade41235ff1df998253402d8395c57fee22ddc5956ce27dfb6"
+      "source_hash": "8c3bb0208f96c5805660c6a125874ab43c6576ef20e7b6e8292b46428315820d"
     },
     "infra/migrations/env.py": {
       "path": "infra/migrations/env.py",
       "module": "infra",
       "kind": "code",
       "language": "python",
-      "source_hash": "b3b81265a87235a3326e30ee2d12f204f93dcbf27e4c381e45bfcbf5a1081822"
+      "source_hash": "54a7d66b878af2040f1b403aea9db6273b6e8062f6519eec52d031bb184aac8b"
     },
     "infra/migrations/README.md": {
       "path": "infra/migrations/README.md",
       "module": "infra",
       "kind": "asset",
       "language": "markdown",
-      "source_hash": "27aef5229d172d6b24eb6cd7e7f122150c7bcc3f50be5435f52bb0995458c786"
+      "source_hash": "c83db70469fb4bea16af51d7e748de4d61caa5ca9eab3faa84193dd85ab54dcc"
     },
     "infra/migrations/script.py.mako": {
       "path": "infra/migrations/script.py.mako",
       "module": "infra",
       "kind": "asset",
       "language": "text",
-      "source_hash": "36fd44e811f129d73488f6985db829fe6875dcd54d19163f0c2946ea04e4ccd6"
+      "source_hash": "e228c8c16452e1f374f30b75b0b8169c59d741eda6fc2dbbca2157b2c35f4abe"
     },
     "infra/migrations/versions/0001_initial.py": {
       "path": "infra/migrations/versions/0001_initial.py",
       "module": "infra",
       "kind": "code",
       "language": "python",
-      "source_hash": "9e7b35a4a7a20d2908b915870a9b0a77e063e5679d0f3efd10e500ae863d2040"
+      "source_hash": "3f832768dcda6b00dee64441659c34920c31b3c7c3db55673046e4896954526b"
     },
     "infra/migrations/versions/0002_memory_items.py": {
       "path": "infra/migrations/versions/0002_memory_items.py",
       "module": "infra",
       "kind": "code",
       "language": "python",
-      "source_hash": "56caa71e720897823a860116598e849f19814ec3d1222f02e92a0f0b998932ac"
+      "source_hash": "faacb6bc3458ce5120b11d326fe19c47ee35ad1e4b5ae7896f19ed7055d8b882"
     },
     "packages/cli/pyproject.toml": {
       "path": "packages/cli/pyproject.toml",
       "module": "packages/cli",
       "kind": "asset",
       "language": "toml",
-      "source_hash": "03a321223928f29e2323462a8d46c1bde9336b6397d9a06f48e4b3b772c9f1c9"
+      "source_hash": "0d7c1229e5d7f9ed6981f14aa68e26190450cc3409c506eea8a56d845af57d6f"
     },
     "packages/cli/README.md": {
       "path": "packages/cli/README.md",
@@ -2208,14 +2384,14 @@
       "module": "packages/connectors",
       "kind": "code",
       "language": "python",
-      "source_hash": "2c0ff39f5c2cc831ba20dbc386e4e9bc1da30c4b74bda8ba93c206b0d3687bf1"
+      "source_hash": "9243800b30a579a428aed7742b349b2ffb526d7f920c05943e79ed731668bfdc"
     },
     "packages/connectors/src/naf_connectors/qdrant/memory_store.py": {
       "path": "packages/connectors/src/naf_connectors/qdrant/memory_store.py",
       "module": "packages/connectors",
       "kind": "code",
       "language": "python",
-      "source_hash": "78e4c773041ef923756ca8ef74af1faebb56b8f4f033517d4029ec4fa51e7431"
+      "source_hash": "f2eb0fdef454bd8d13ad68008c812c67fd9e15565b56d6f7215d5d1d0ee40672"
     },
     "packages/connectors/src/naf_connectors/registry.py": {
       "path": "packages/connectors/src/naf_connectors/registry.py",
@@ -2229,7 +2405,7 @@
       "module": "packages/core",
       "kind": "asset",
       "language": "toml",
-      "source_hash": "6ce02b16c8a69d5ec028fc67d979b8a5f4521b3ba70963878490c87a3a462fae"
+      "source_hash": "8b513a4c1be4b6652ddf94df5c587f378ddd0107e58b95e4a48eab9b89722c72"
     },
     "packages/core/README.md": {
       "path": "packages/core/README.md",
@@ -2250,14 +2426,14 @@
       "module": "packages/core",
       "kind": "code",
       "language": "python",
-      "source_hash": "54ad55b178e388f278b52439582cac4ded96765f46f28171c02ef3a121783f6c"
+      "source_hash": "4f76045e9e356ba260c8dfd52705183b5412e6d7a1a6628ac53e30dfd5652a48"
     },
     "packages/core/src/naf_sdk/coding_agent/routing.py": {
       "path": "packages/core/src/naf_sdk/coding_agent/routing.py",
       "module": "packages/core",
       "kind": "code",
       "language": "python",
-      "source_hash": "cece9cd0ad888b7397efa646b4a9606bf1a613ce4a14db7d8b7fc7da2b4a6581"
+      "source_hash": "cff1f6c7c13ad600ae73dee74e640a8cb77357f3e89f59ecedcff609dfd2e373"
     },
     "packages/core/src/naf_sdk/contracts/__init__.py": {
       "path": "packages/core/src/naf_sdk/contracts/__init__.py",
@@ -2292,14 +2468,14 @@
       "module": "packages/core",
       "kind": "code",
       "language": "python",
-      "source_hash": "f2fadbd36aea38cd9983fb912de97e56a73834abd800fe4e4aeda2224c3f4606"
+      "source_hash": "9de258d17d75d906bde3b0c8660e6529af275994ec2c94165769b2c98ffcbd5b"
     },
     "packages/core/src/naf_sdk/graphify/repository.py": {
       "path": "packages/core/src/naf_sdk/graphify/repository.py",
       "module": "packages/core",
       "kind": "code",
       "language": "python",
-      "source_hash": "9ae85cee65bf67c4d488fcf7b85d9fabeac2d54bb0106be38062bb816a1d1936"
+      "source_hash": "07d43dc73f1dd8ebc0e2483675d65e0c626f8ab757d350fc85be0c2e21831847"
     },
     "packages/core/src/naf_sdk/memory/__init__.py": {
       "path": "packages/core/src/naf_sdk/memory/__init__.py",
@@ -2313,21 +2489,21 @@
       "module": "packages/core",
       "kind": "code",
       "language": "python",
-      "source_hash": "cf609f2e35517be2d76669c5b33f8427378a95bd6a3de8d0a0899ff2e4c34b20"
+      "source_hash": "744c4482866fd06e347f537142c34844a2076a5b07393e56917adc48ad1a459c"
     },
     "packages/core/src/naf_sdk/memory/context_pack.py": {
       "path": "packages/core/src/naf_sdk/memory/context_pack.py",
       "module": "packages/core",
       "kind": "code",
       "language": "python",
-      "source_hash": "314a792a347f843026e09b49504971903fd8a85d81927c267b8ac34a225bab4e"
+      "source_hash": "43f0bc6847cb9c99b60275cc0a139ccd4341a614700e35561c7e5084b089f901"
     },
     "packages/core/src/naf_sdk/memory/policies.py": {
       "path": "packages/core/src/naf_sdk/memory/policies.py",
       "module": "packages/core",
       "kind": "code",
       "language": "python",
-      "source_hash": "04d198e7efcae207b930c8d69d12cbc1d11d847b1f88b6e9b5c52a6f4ab4dd37"
+      "source_hash": "c52c5ed66e57cb13c91837a1721f8437588bd2d4ad266bdfbb49f10495fa0da3"
     },
     "packages/core/src/naf_sdk/memory/services.py": {
       "path": "packages/core/src/naf_sdk/memory/services.py",
@@ -2341,7 +2517,7 @@
       "module": "packages/core",
       "kind": "code",
       "language": "python",
-      "source_hash": "0703602d10f7e49ea6a0b9de5927e0c59ee2a279b523b819f8f0a730948071d2"
+      "source_hash": "993244005485e6fd06c071a8cb4b278445ff0ba79a8be80744840ca6b2cceb87"
     },
     "packages/core/src/naf_sdk/observability/__init__.py": {
       "path": "packages/core/src/naf_sdk/observability/__init__.py",
@@ -2369,14 +2545,14 @@
       "module": "packages/core",
       "kind": "code",
       "language": "python",
-      "source_hash": "25f1ca6b631807ce4ddbf038d3c469340253a149992fd0844b2000adb5b4cc4e"
+      "source_hash": "3250421c3c16fbe0391878c39b13e0aa928615b960c168fd842ebf5546a0e53c"
     },
     "packages/core/src/naf_sdk/runtime/coding_agent/graph.py": {
       "path": "packages/core/src/naf_sdk/runtime/coding_agent/graph.py",
       "module": "packages/core",
       "kind": "code",
       "language": "python",
-      "source_hash": "2569fa0cf75d7a7f1d4452c294fa688795e4594902a8841780bad552259fefb3"
+      "source_hash": "e87bc8b380669a509781d7b04060402914f3ee3337a5a35d09c9f05b61579b9a"
     },
     "packages/core/src/naf_sdk/runtime/graph.py": {
       "path": "packages/core/src/naf_sdk/runtime/graph.py",
@@ -2397,7 +2573,7 @@
       "module": "packages/napse-core",
       "kind": "asset",
       "language": "toml",
-      "source_hash": "39f23e879ba92b116ecf3b59785377a577e4bba60fdf93ef67839a505ba19b82"
+      "source_hash": "fbf02e6f82a75ec1c62e9128de57c72f759a29ac03796235d0424cf37181191d"
     },
     "packages/napse-core/README.md": {
       "path": "packages/napse-core/README.md",
@@ -2474,21 +2650,21 @@
       "module": "tests",
       "kind": "test",
       "language": "markdown",
-      "source_hash": "2015f1571b1cd12210108afabfc879eb414406f7ee5f62a84d1469fbc86a5452"
+      "source_hash": "4fa4e2c960666b38ed4c33f88438398bae6ed38b91cd6dbbc146e1253f5f4c55"
     },
     "tests/evals/README.md": {
       "path": "tests/evals/README.md",
       "module": "tests",
       "kind": "test",
       "language": "markdown",
-      "source_hash": "a985c95c9beaad84da43afe7b2372e22c7f92fc2129337d65b0e34d8e1261a6b"
+      "source_hash": "cdd094cbf880b869b853f56d51f87de948e0d977283548b1edf60e2d863a9938"
     },
     "tests/integration/README.md": {
       "path": "tests/integration/README.md",
       "module": "tests",
       "kind": "test",
       "language": "markdown",
-      "source_hash": "ab80d4436581edb5c2ca83e2fa38485ec3f357a5ebd0c692f073f0cfce05bbb0"
+      "source_hash": "146fc5aed6bd40c0c7cb92541f95978818f54e47635b2c7a962d0bd3da51fe92"
     },
     "tests/unit/README.md": {
       "path": "tests/unit/README.md",
@@ -2509,7 +2685,7 @@
       "module": "tests",
       "kind": "test",
       "language": "python",
-      "source_hash": "6401eaf4bb671228f9133e38fdc9376eefe910c1eec5ef0f17e5b9db6704584b"
+      "source_hash": "b21575cfea11abbd1a6259c4109b98a9590271b9c8d13f1249e0d7a4a2efa16e"
     },
     "tests/unit/test_cli.py": {
       "path": "tests/unit/test_cli.py",
@@ -2523,21 +2699,21 @@
       "module": "tests",
       "kind": "test",
       "language": "python",
-      "source_hash": "05e646d64812786ba9718f22d08c2285be219ea7943fac79372d8d4fdc916c05"
+      "source_hash": "c9f35ae6214c31d6e5d4364193ac21f1871e81fdfc27eb2f6efa1eea4d411228"
     },
     "tests/unit/test_coding_agent_graph.py": {
       "path": "tests/unit/test_coding_agent_graph.py",
       "module": "tests",
       "kind": "test",
       "language": "python",
-      "source_hash": "42e7c55af39b9d4fde19906b28bdd0e55d4bc3f40de7f647447c6fa140125f03"
+      "source_hash": "0fff3530f9444ab876f4ce0722ed1a0d1e7a61b43d99f02e21a61dfafccb57f5"
     },
     "tests/unit/test_coding_agent_scope.py": {
       "path": "tests/unit/test_coding_agent_scope.py",
       "module": "tests",
       "kind": "test",
       "language": "python",
-      "source_hash": "48cea07908cc88b741cf515b24329d05edb1206695b52ab250dfd05201a10caf"
+      "source_hash": "2b29b38deebef9492477349a5e9d310a99a3ff6cd03d0e1d8c0426fb36d9289e"
     },
     "tests/unit/test_connector_registry.py": {
       "path": "tests/unit/test_connector_registry.py",
@@ -2551,7 +2727,7 @@
       "module": "tests",
       "kind": "test",
       "language": "python",
-      "source_hash": "ae1380cdca657a2247588e7db187683bd0841cc80b836bc252c108e267e7ddea"
+      "source_hash": "3e382a33f4e8975237d6a45e1cef41cc3545d15f9d8a7116e62fbb1a16cbd402"
     },
     "tests/unit/test_contracts.py": {
       "path": "tests/unit/test_contracts.py",
@@ -2572,21 +2748,21 @@
       "module": "tests",
       "kind": "test",
       "language": "python",
-      "source_hash": "0449b10a3c3308d37bc9389beef04c61414f55497b622accb5cc51e76c2d747c"
+      "source_hash": "7544ffc08a87ce6336b87dfccdfc31c34fd0c248e5b8276dd59992004abfc9cc"
     },
     "tests/unit/test_graphify.py": {
       "path": "tests/unit/test_graphify.py",
       "module": "tests",
       "kind": "test",
       "language": "python",
-      "source_hash": "4c570ecda417251589286aedd1dab1e8801c4887e319337267ff50c59dc3c4a0"
+      "source_hash": "3ef5d124eec43a0bcd057d71702239c9de76da64ae55f146cd90c53ca21de215"
     },
     "tests/unit/test_health.py": {
       "path": "tests/unit/test_health.py",
       "module": "tests",
       "kind": "test",
       "language": "python",
-      "source_hash": "738f6065a343af244b2d671822b0bff3cb9fa2e4f8be3ba940a2221a4210cf4d"
+      "source_hash": "97a2782e5216de90b80ded355d7f5c001b37134be47f2006c008fbaf516c2fb6"
     },
     "tests/unit/test_mcp_descriptors.py": {
       "path": "tests/unit/test_mcp_descriptors.py",
@@ -2600,14 +2776,14 @@
       "module": "tests",
       "kind": "test",
       "language": "python",
-      "source_hash": "e7eea16254ede7340a5d486358f8cbc1f2e7e5176d77145ffb79ffcad0a60355"
+      "source_hash": "3479c995ea7a3a4b36be6d5a97959646177530da4bb22b4a8a4702b1fbecff6a"
     },
     "tests/unit/test_memory_policies.py": {
       "path": "tests/unit/test_memory_policies.py",
       "module": "tests",
       "kind": "test",
       "language": "python",
-      "source_hash": "867256fbe15d9ba596a1e39f38338a0384272fc82537cd94b82da394ddaa853a"
+      "source_hash": "9ec00497e7c6b78b1fae1fe8e03aebad1debb96a44683abdeb1d9a2e85a26128"
     },
     "tests/unit/test_memory_services.py": {
       "path": "tests/unit/test_memory_services.py",
@@ -2621,14 +2797,14 @@
       "module": "tests",
       "kind": "test",
       "language": "python",
-      "source_hash": "8626306255ba1ffde568891e714a824e5d2b64d36e1acb30476e5d78d816e6bc"
+      "source_hash": "43c02ef6129b21ee0b06458f7e4c43e773510a66f3c0be5805a24d063e05b1cd"
     },
     "tests/unit/test_naf_sdk.py": {
       "path": "tests/unit/test_naf_sdk.py",
       "module": "tests",
       "kind": "test",
       "language": "python",
-      "source_hash": "0d3dded67d94c8957ff7afa1b758f50988b8b4e8d446e651135cbedf769e5b7c"
+      "source_hash": "419f2579c6fba2ec24b499530dc3279056ac581826fac955c10e728a0d10c201"
     },
     "tests/unit/test_napse_core_roles.py": {
       "path": "tests/unit/test_napse_core_roles.py",
@@ -2642,7 +2818,7 @@
       "module": "tests",
       "kind": "test",
       "language": "python",
-      "source_hash": "ea9fd741500332466405b3cc64c3017ae1545c9f5c64b816621a47369107bbda"
+      "source_hash": "e39ebb797a70a1092c6e5024fcfb0b3dbdd0abe7a3a70cf6104ba04ababc1cd0"
     },
     "tests/unit/test_runtime_patterns.py": {
       "path": "tests/unit/test_runtime_patterns.py",
@@ -2663,7 +2839,7 @@
       "module": "root",
       "kind": "asset",
       "language": "text",
-      "source_hash": "4c643104849e3313ae5c5501b5807466e9eca01c6fba293b054bc19b06d294c3"
+      "source_hash": "f9c36e3f581cd492e6a974d8ba2c43e0d1dde9d142796e68a5d16869e4a23d21"
     }
   },
   "tests": [
