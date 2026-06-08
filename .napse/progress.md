@@ -1,6 +1,6 @@
 # NAF SDK — Progress Snapshot
 
-Atualizado em 2026-06-07 por Codex.
+Atualizado em 2026-06-08 por Claude Code.
 
 Este arquivo deixou de ser diário acumulado. O histórico detalhado continua em
 Git, Notion e Linear; aqui fica apenas o estado operacional atual, pendências
@@ -52,17 +52,29 @@ ativa.
   - CLI `naf understand/graphify/memory/mission/eval/policy`.
 - Regra `*.env.example` adicionada ao `.gitignore`; exemplos de env não devem
   ser enviados.
+- F2 NAF Memory production wiring (prioridades 1–4) por Claude (commit `4124be8`):
+  - `MemorySettings.from_env()` + `build_memory_store()` (core) e
+    `build_memory_components()` (connectors), Postgres source-of-truth com
+    fallback determinístico in-memory.
+  - Adapters concretos `RedisSessionCache` (TTL + lock) e
+    `Neo4jGraphMemoryAdapter` (MERGE + travessia), com clientes injetáveis.
+  - Runtime graph com `vector_store` (merge semântico) + persistência de
+    validation reports; worker e CLI compõem memória a partir de `NAF_*`.
+  - REST/MCP/CLI de leitura: `/v1/memory/{search,context-packs,episodes,validation-reports}`
+    com descriptors MCP 1:1 e cascas CLI.
+  - Adapters existem mas ainda não consumidos em profundidade no worker;
+    retrieval vetorial degenerado sem embeddings reais.
 
 ## Fontes Vivas Atualizadas Nesta Sessão
 
-- Notion `NAF SDK — Especificação Técnica`: missão Claude de memória e avaliação
-  de ordem adicionadas.
-- Notion `Napse Core`: skill check de memória/contexto adicionado.
-- Notion página criada:
-  `Missão Claude — NAF Memory production wiring`
-  (`https://app.notion.com/p/37968944b1d181e494bad72ef3e51f04`).
-- Linear NAPSE-26: comentário `7fffed02-7955-47d9-b82f-5556bbd8ccee`.
-- Linear NAPSE-30: comentário `5be53dcb-9b22-43ab-8a5e-a4ad54c16992`.
+- Notion página `Missão Claude — NAF Memory production wiring` atualizada com o
+  status de entrega da fatia 1–4.
+- Notion relatório criado: `Boas práticas para agentes de IA em produção — NAF
+  SDK stack` (`https://app.notion.com/p/37968944b1d1815cb6dfd47aeb6a3473`),
+  subpágina da missão.
+- Linear NAPSE-26: comentário recorte `06bdc415-b225-47fd-a23b-14a9490f6eb2` +
+  entrega `30a15ad6-d6d0-4827-b932-47972ea26ad5`.
+- Linear NAPSE-27: comentário entrega `27c7c209-ba07-48b4-802c-5010196c28af`.
 
 ## Avaliação De Ordem
 
@@ -102,13 +114,12 @@ por CLI/grafo quando necessários.
 
 ```yaml
 next_agent:
-  owner: "Claude Code"
-  branch: "claude/frontend-coding-agent-console"
-  worktree: "C:/Users/Usuário/Desktop/napse/napse agents/naf-sdk-web"
-  mission: "F2-memory-production-wiring"
-  handoff: ".napse/missions/handoffs/F2-claude-memory-system.md"
-  context_summary: ".napse/context/context-summary-claude-memory-system.md"
-  scope: "Implementar NAF Memory conforme Notion: wiring real Postgres/Qdrant, adapters Redis/Neo4j, validação de memória ativa, context packs/episódios/validation reports e superfícies REST/MCP/CLI quando couberem."
+  owner: "Codex"
+  branch: "codex/f3-memory-deepening"
+  worktree: "worktree próprio do Codex, separado do worktree do Claude"
+  mission: "F3-memory-deepening"
+  handoff: ".napse/missions/handoffs/F3-codex-memory-deepening.md"
+  scope: "Aprofundar NAF Memory: embeddings reais para Qdrant, consumo de Redis (lock/session) e Neo4j (relações) no worker, RLS/isolamento tenant no Postgres, SearchSkill híbrido e smoke ao vivo via compose."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
@@ -119,8 +130,12 @@ next_agent:
     - "uv run python -m pytest -q"
     - "uv run naf policy check --root ."
     - "uv run naf mission run .napse/missions/mission-001-coding-agent.yaml --root . se tocar worker/grafo/memoria"
+    - "smoke integration via compose se Docker disponível, sem secrets"
   blockers:
-    - "Não criar branches paralelas extras."
-    - "Cada agente atualiza a própria task no Notion e no Linear."
+    - "Worktree separado do Claude; não criar branches paralelas extras além de codex/f3-memory-deepening."
+    - "Não tocar apps/web — frontend é lane do Claude."
+    - "apps/mcp deriva de apps/api (paridade no teste de contrato)."
+    - "Cada agente atualiza a própria task no Notion e no Linear (NAPSE-26/27)."
     - "Não tratar MemoryCortex/AgentCortex como módulos deste repo."
+  proxima_missao_do_par_claude: "Prioridade 5 — frontend read-only do Coding Coordinator em apps/web, trocando mocks por clients reais de /v1/memory/*. Codex deve formalizar essa missão no handoff de fechamento."
 ```
