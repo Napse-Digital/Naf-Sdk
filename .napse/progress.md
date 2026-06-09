@@ -62,22 +62,25 @@ ativa.
     validation reports; worker e CLI compõem memória a partir de `NAF_*`.
   - REST/MCP/CLI de leitura: `/v1/memory/{search,context-packs,episodes,validation-reports}`
     com descriptors MCP 1:1 e cascas CLI.
-  - Adapters existem mas ainda não consumidos em profundidade no worker;
-    retrieval vetorial degenerado sem embeddings reais.
+- F3 NAF Memory deepening (commits `625b614`, `906d169`), smoke ao vivo dos 4 stores:
+  - Embeddings reais (`DeterministicEmbeddingProvider` default + `HttpEmbeddingProvider`)
+    + `QdrantMemoryStore.ensure_collection`; fim do vetor `[0.0]`.
+  - Hybrid search (relacional + vetorial + grafo) em `memory/search.py`, wirado no grafo.
+  - Worker/CLI consomem Redis (lock single-writer) e Neo4j (relações episode→mission +
+    módulos); episódios embedados no Qdrant.
+  - RLS por tenant: migration `0003_memory_rls` + `PostgresMemoryStore` `tenant_id`/`role`
+    (RLS bypassa superuser → app roda sob role restrito).
+  - `tests/integration` dos 4 stores (fixture `services_up` skip-if-down).
+  - Fix: `alembic.ini` → `postgresql+psycopg` (migrations rodam no psycopg3 do projeto).
 
 ## Fontes Vivas Atualizadas Nesta Sessão
 
-- Linear reconciliado para refletir `main` (`c5437bd`): NAPSE-26/27/29/32/35
-  movidas Backlog→In Progress com comentário de reconciliação.
-- NAPSE-9 (bootstrap NAF SDK mal-alocada no projeto CortexOS Kernel): comentário
-  de recomendação postado (mover para `NAF SDK — MVP` + Done); a mudança de
-  projeto/status aguarda confirmação do dono.
-- Nova regra de state-sync sem drift gravada em `CLAUDE.md` (Regra zero) e
-  `.napse/context/sources.yaml` (`operational_rules.state_sync.no_drift_rule`):
-  ao fim de cada tarefa, mover o status da issue e atualizar Notion; issue com
-  slice em `main` não fica em Backlog.
-- (Sessão anterior) Notion `Missão Claude — NAF Memory production wiring` +
-  relatório `Boas práticas para agentes de IA em produção — NAF SDK stack`.
+- F3 entregue e validado ao vivo (docker compose 4 stores). Linear NAPSE-26
+  (comentário `271c8a9e`) e NAPSE-32 (comentário `c0da7bfd`) atualizados; ambas
+  seguem In Progress.
+- NAPSE-9 continua aguardando decisão do dono (mover projeto + Done) — bloqueado
+  por guardrail; comentário de recomendação já postado.
+- Regra de state-sync sem drift vigente (`CLAUDE.md` + `sources.yaml`).
 
 ## Avaliação De Ordem
 
@@ -85,8 +88,8 @@ ativa.
 - Não é coerente tratar esta entrega como fechamento de `MemoryCortex` ou
   `AgentCortex`; esses nomes pertencem ao CortexOS.
 - NAPSE-14/15 continuam no projeto `CortexOS — Kernel mínimo`.
-- NAPSE-26/27/30 continuam em Backlog apesar de slices parciais já estarem em
-  `main`; o próximo agente deve declarar o recorte antes de codar.
+- NAPSE-26/27/29/32/35 estão In Progress refletindo os slices em `main`; NAPSE-30
+  segue Backlog (sem slice). NAPSE-9 aguarda decisão do dono (mover projeto + Done).
 
 ## Skill Check Napse Core
 
@@ -117,12 +120,11 @@ por CLI/grafo quando necessários.
 
 ```yaml
 next_agent:
-  owner: "Codex"
-  branch: "codex/f3-memory-deepening"
-  worktree: "worktree próprio do Codex, separado do worktree do Claude"
-  mission: "F3-memory-deepening"
-  handoff: ".napse/missions/handoffs/F3-codex-memory-deepening.md"
-  scope: "Aprofundar NAF Memory: embeddings reais para Qdrant, consumo de Redis (lock/session) e Neo4j (relações) no worker, RLS/isolamento tenant no Postgres, SearchSkill híbrido e smoke ao vivo via compose."
+  owner: "Claude Code"
+  branch: "claude/frontend-coding-agent-console"
+  worktree: "C:/Users/Usuário/Desktop/napse/napse agents/naf-sdk-web"
+  mission: "F4-skills-and-workflow-runner"
+  scope: "Materializar as 6 SDK skills (Context/Memory/Search/Tooling/Audit/Policy) como unidades em packages/core/.../skills/ reusando memory/search.py (hybrid), context_pack, policies e adapters; engine Workflow/Step com runner mínimo sobre LangGraph + endpoints /v1/workflows e /v1/workflows/{id}/run (NAPSE-26). ToolingSkill outbound MCP = NAPSE-31."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
@@ -133,12 +135,16 @@ next_agent:
     - "uv run python -m pytest -q"
     - "uv run naf policy check --root ."
     - "uv run naf mission run .napse/missions/mission-001-coding-agent.yaml --root . se tocar worker/grafo/memoria"
-    - "smoke integration via compose se Docker disponível, sem secrets"
+    - "smoke integration via compose quando tocar stores"
   blockers:
-    - "Worktree separado do Claude; não criar branches paralelas extras além de codex/f3-memory-deepening."
-    - "Não tocar apps/web — frontend é lane do Claude."
     - "apps/mcp deriva de apps/api (paridade no teste de contrato)."
-    - "Cada agente atualiza a própria task no Notion e no Linear (NAPSE-26/27)."
+    - "Estado sincronizado sem drift: mover status no Linear + atualizar Notion ao fim da tarefa."
     - "Não tratar MemoryCortex/AgentCortex como módulos deste repo."
-  proxima_missao_do_par_claude: "Prioridade 5 — frontend read-only do Coding Coordinator em apps/web, trocando mocks por clients reais de /v1/memory/*. Codex deve formalizar essa missão no handoff de fechamento."
+    - "NAPSE-9 aguarda decisão do dono (mover projeto + Done)."
+  notas_operacionais:
+    - "Há Postgres local na 5432: para smoke ao vivo, republicar o container em 5433 (POSTGRES_PORT=5433 docker compose up) e apontar NAF_DATABASE_URL/alembic para 5433."
+    - "RLS bypassa superuser: validar isolamento sob role não-superusuário (ver tests/integration)."
+  pendencias_abertas:
+    - "Prioridade 5 — frontend read-only do Coding Coordinator em apps/web, trocando mocks por clients reais de /v1/memory/* (lane frontend)."
+    - "Habilitar jobs rls-tenant-isolation/e2e/evals/deploy no CI (NAPSE-32)."
 ```
