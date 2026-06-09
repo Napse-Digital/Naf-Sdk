@@ -43,6 +43,17 @@ def _clean(value: str | None) -> str | None:
     return cleaned or None
 
 
+def _positive_int(value: str | None, *, default: int) -> int:
+    cleaned = (value or "").strip()
+    if not cleaned:
+        return default
+    try:
+        parsed = int(cleaned)
+    except ValueError:
+        return default
+    return parsed if parsed > 0 else default
+
+
 @dataclass(frozen=True)
 class MemorySettings:
     """Backend endpoints for NAF Memory, mirroring the NAF_* env used by the API."""
@@ -53,6 +64,10 @@ class MemorySettings:
     qdrant_collection: str = "naf_memory"
     neo4j_url: str | None = None
     enable_remote: bool = True
+    embeddings_url: str | None = None
+    embeddings_model: str = "text-embedding-3-small"
+    embeddings_api_key: str | None = None
+    embedding_dim: int = 256
 
     @classmethod
     def from_env(cls, environ: Mapping[str, str] | None = None) -> MemorySettings:
@@ -67,6 +82,10 @@ class MemorySettings:
             qdrant_collection=_clean(env.get("NAF_QDRANT_COLLECTION")) or "naf_memory",
             neo4j_url=_clean(env.get("NAF_NEO4J_URL")),
             enable_remote=enable_remote in _TRUTHY,
+            embeddings_url=_clean(env.get("NAF_EMBEDDINGS_URL")),
+            embeddings_model=_clean(env.get("NAF_EMBEDDINGS_MODEL")) or "text-embedding-3-small",
+            embeddings_api_key=_clean(env.get("NAF_EMBEDDINGS_API_KEY")),
+            embedding_dim=_positive_int(env.get("NAF_EMBEDDING_DIM"), default=256),
         )
 
 

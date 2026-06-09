@@ -13,11 +13,13 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from naf_sdk.memory import (
+    EmbeddingProvider,
     InMemoryGraphMemoryAdapter,
     InMemorySessionCache,
     MemorySettings,
     MemoryStore,
     SessionCache,
+    build_embedding_provider,
     build_memory_store,
 )
 from naf_sdk.memory.services import GraphMemoryAdapter
@@ -31,20 +33,27 @@ logger = logging.getLogger(__name__)
 
 @dataclass(frozen=True)
 class MemoryComponents:
-    """Bundle of the four memory surfaces handed to runtime/API/CLI."""
+    """Bundle of the memory surfaces handed to runtime/API/CLI."""
 
     store: MemoryStore
     vector: QdrantMemoryStore | None
     cache: SessionCache
     graph: GraphMemoryAdapter
+    embedder: EmbeddingProvider
 
 
-def build_vector_store(settings: MemorySettings) -> QdrantMemoryStore | None:
+def build_vector_store(
+    settings: MemorySettings, *, vector_size: int | None = None
+) -> QdrantMemoryStore | None:
     """Build the Qdrant semantic adapter when an endpoint is configured."""
 
     if not settings.qdrant_url:
         return None
-    return QdrantMemoryStore(url=settings.qdrant_url, collection=settings.qdrant_collection)
+    return QdrantMemoryStore(
+        url=settings.qdrant_url,
+        collection=settings.qdrant_collection,
+        vector_size=vector_size,
+    )
 
 
 def build_session_cache(settings: MemorySettings) -> SessionCache:
@@ -77,9 +86,11 @@ def build_memory_components(
     """Compose Postgres/Qdrant/Redis/Neo4j with in-memory fallbacks from settings."""
 
     settings = settings or MemorySettings.from_env()
+    embedder = build_embedding_provider(settings)
     return MemoryComponents(
         store=build_memory_store(settings, seed_root=seed_root),
-        vector=build_vector_store(settings),
+        vector=build_vector_store(settings, vector_size=embedder.dimensions),
         cache=build_session_cache(settings),
         graph=build_graph_memory(settings),
+        embedder=embedder,
     )

@@ -24,7 +24,7 @@ class QdrantHttpTransport:
     timeout: float = 10.0
 
     def request(self, method: str, path: str, payload: dict[str, object]) -> dict[str, object]:
-        body = json.dumps(payload).encode("utf-8")
+        body = json.dumps(payload).encode("utf-8") if payload else None
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["api-key"] = self.api_key
@@ -47,16 +47,37 @@ class QdrantMemoryStore:
         collection: str,
         api_key: str | None = None,
         transport: QdrantTransport | None = None,
+        vector_size: int | None = None,
     ) -> None:
         self.url = url
         self.collection = collection
         self.transport = transport or QdrantHttpTransport(url, api_key=api_key)
+        self.vector_size = vector_size
+        self._ensured = False
+
+    def ensure_collection(self, dimension: int | None = None, distance: str = "Cosine") -> None:
+        """Create the collection with the embedding dimension if it does not exist."""
+
+        size = dimension or self.vector_size
+        if size is None:
+            return
+        try:
+            self.transport.request("GET", f"/collections/{self.collection}", {})
+        except Exception:
+            self.transport.request(
+                "PUT",
+                f"/collections/{self.collection}",
+                {"vectors": {"size": size, "distance": distance}},
+            )
+        self._ensured = True
 
     def upsert(
         self,
         items: tuple[MemoryItem, ...] | list[MemoryItem],
         embeddings: dict[str, tuple[float, ...]] | None = None,
     ) -> None:
+        if not self._ensured and self.vector_size is not None:
+            self.ensure_collection()
         embeddings = embeddings or {}
         points = []
         for item in items:
