@@ -23,4 +23,7 @@ def create_worker_coding_agent_graph(root: str | Path = ".") -> CompiledStateGra
         root=root,
         memory_store=components.store,
         vector_store=components.vector,
+        cache=components.cache,
+        graph_memory=components.graph,
+        embedder=components.embedder,
     )

@@ -229,6 +229,9 @@ def _mission_run(args: argparse.Namespace) -> int:
         root=root,
         memory_store=components.store,
         vector_store=components.vector,
+        cache=components.cache,
+        graph_memory=components.graph,
+        embedder=components.embedder,
     )
     result = graph.invoke({"mission": mission, "task": {}, "errors": [], "nextActions": []})
     print(f"mission={result['mission']['id']} target_agent={result['targetAgent']}")

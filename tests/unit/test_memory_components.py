@@ -6,6 +6,7 @@ from naf_connectors.neo4j import Neo4jGraphMemoryAdapter
 from naf_connectors.qdrant import QdrantMemoryStore
 from naf_connectors.redis import RedisSessionCache
 from naf_sdk.memory import (
+    DeterministicEmbeddingProvider,
     InMemoryGraphMemoryAdapter,
     InMemoryMemoryStore,
     InMemorySessionCache,
@@ -13,6 +14,8 @@ from naf_sdk.memory import (
 )
 
 pytestmark = pytest.mark.unit
+
+EXPECTED_DIM = 128
 
 
 def test_components_default_to_in_memory_fallbacks():
@@ -22,6 +25,7 @@ def test_components_default_to_in_memory_fallbacks():
     assert components.vector is None
     assert isinstance(components.cache, InMemorySessionCache)
     assert isinstance(components.graph, InMemoryGraphMemoryAdapter)
+    assert isinstance(components.embedder, DeterministicEmbeddingProvider)
 
 
 def test_components_select_remote_adapters_when_configured():
@@ -29,6 +33,7 @@ def test_components_select_remote_adapters_when_configured():
         qdrant_url="http://qdrant.local",
         redis_url="redis://redis.local",
         neo4j_url="bolt://neo4j.local",
+        embedding_dim=EXPECTED_DIM,
     )
 
     components = build_memory_components(settings)
@@ -36,3 +41,4 @@ def test_components_select_remote_adapters_when_configured():
     assert isinstance(components.vector, QdrantMemoryStore)
     assert isinstance(components.cache, RedisSessionCache)
     assert isinstance(components.graph, Neo4jGraphMemoryAdapter)
+    assert components.vector.vector_size == components.embedder.dimensions == EXPECTED_DIM

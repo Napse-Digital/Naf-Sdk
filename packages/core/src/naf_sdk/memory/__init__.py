@@ -5,10 +5,20 @@ MCP and agents can share the same memory semantics before concrete adapters are
 authorized and implemented.
 """
 
+from naf_sdk.memory.embeddings import (
+    DeterministicEmbeddingProvider,
+    EmbeddingProvider,
+    HttpEmbeddingProvider,
+    build_embedding_provider,
+)
 from naf_sdk.memory.factory import (
     MemorySettings,
     build_memory_store,
     seed_memory_items,
+)
+from naf_sdk.memory.search import (
+    SemanticMemorySearch,
+    hybrid_search,
 )
 from naf_sdk.memory.services import (
     InMemoryGraphMemoryAdapter,
@@ -36,6 +46,9 @@ from naf_sdk.memory.store import (
 )
 
 __all__ = [
+    "DeterministicEmbeddingProvider",
+    "EmbeddingProvider",
+    "HttpEmbeddingProvider",
     "InMemoryGraphMemoryAdapter",
     "InMemoryMemoryRepository",
     "InMemoryMemoryStore",
@@ -52,10 +65,13 @@ __all__ = [
     "MemoryStore",
     "MemoryValidationReport",
     "PostgresMemoryStore",
+    "SemanticMemorySearch",
     "SessionCache",
     "VectorMemoryAdapter",
+    "build_embedding_provider",
     "build_memory_store",
     "create_default_memory_service",
+    "hybrid_search",
     "planned_memory_backends",
     "seed_memory_items",
     "validate_active_memory_cache",

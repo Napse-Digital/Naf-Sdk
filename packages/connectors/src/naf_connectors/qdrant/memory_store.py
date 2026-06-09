@@ -3,12 +3,23 @@
 from __future__ import annotations
 
 import json
+import uuid
 from dataclasses import dataclass
 from typing import Protocol
 from urllib import request
 
 from naf_sdk.contracts import MemoryItem
 from naf_sdk.memory.store import MemorySearchFilters, MemorySearchOptions
+
+
+def _point_id(item_id: str) -> str:
+    """Map an arbitrary MemoryItem id to a Qdrant-valid UUID point id.
+
+    Qdrant point ids must be uint64 or UUID; the canonical id is preserved in the
+    point payload (``payload.item.id``), so retrieval still returns the real id.
+    """
+
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, item_id))
 
 
 class QdrantTransport(Protocol):
@@ -24,7 +35,7 @@ class QdrantHttpTransport:
     timeout: float = 10.0
 
     def request(self, method: str, path: str, payload: dict[str, object]) -> dict[str, object]:
-        body = json.dumps(payload).encode("utf-8")
+        body = json.dumps(payload).encode("utf-8") if payload else None
         headers = {"Content-Type": "application/json"}
         if self.api_key:
             headers["api-key"] = self.api_key
@@ -47,16 +58,37 @@ class QdrantMemoryStore:
         collection: str,
         api_key: str | None = None,
         transport: QdrantTransport | None = None,
+        vector_size: int | None = None,
     ) -> None:
         self.url = url
         self.collection = collection
         self.transport = transport or QdrantHttpTransport(url, api_key=api_key)
+        self.vector_size = vector_size
+        self._ensured = False
+
+    def ensure_collection(self, dimension: int | None = None, distance: str = "Cosine") -> None:
+        """Create the collection with the embedding dimension if it does not exist."""
+
+        size = dimension or self.vector_size
+        if size is None:
+            return
+        try:
+            self.transport.request("GET", f"/collections/{self.collection}", {})
+        except Exception:
+            self.transport.request(
+                "PUT",
+                f"/collections/{self.collection}",
+                {"vectors": {"size": size, "distance": distance}},
+            )
+        self._ensured = True
 
     def upsert(
         self,
         items: tuple[MemoryItem, ...] | list[MemoryItem],
         embeddings: dict[str, tuple[float, ...]] | None = None,
     ) -> None:
+        if not self._ensured and self.vector_size is not None:
+            self.ensure_collection()
         embeddings = embeddings or {}
         points = []
         for item in items:
@@ -65,7 +97,7 @@ class QdrantMemoryStore:
                 vector = [0.0]
             points.append(
                 {
-                    "id": item.id,
+                    "id": _point_id(item.id),
                     "vector": vector,
                     "payload": {"item": item.model_dump(mode="json")},
                 }
@@ -98,12 +130,13 @@ class QdrantMemoryStore:
         ):
             if value is not None:
                 must.append({"key": f"item.{key}", "match": {"value": value}})
-        payload = {
+        payload: dict[str, object] = {
             "vector": list(vector),
             "limit": options.limit,
             "with_payload": True,
-            "filter": {"must": must} if must else None,
         }
+        if must:
+            payload["filter"] = {"must": must}
         response = self.transport.request(
             "POST",
             f"/collections/{self.collection}/points/search",

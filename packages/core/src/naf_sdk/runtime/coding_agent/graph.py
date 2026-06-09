@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import logging
 from pathlib import Path
-from typing import Any, NotRequired, Protocol, TypedDict
+from typing import Any, NotRequired, TypedDict
 
 from langgraph.graph import END, StateGraph
 from langgraph.graph.state import CompiledStateGraph
@@ -20,7 +20,10 @@ from naf_sdk.contracts import (
 )
 from naf_sdk.graphify import graphify_repository, impacted_modules_for_task
 from naf_sdk.memory.context_pack import build_context_pack
+from naf_sdk.memory.embeddings import EmbeddingProvider
 from naf_sdk.memory.factory import seed_memory_items
+from naf_sdk.memory.search import VectorMemoryStore, hybrid_search
+from naf_sdk.memory.services import GraphMemoryAdapter, SessionCache
 from naf_sdk.memory.store import (
     InMemoryMemoryStore,
     MemorySearchFilters,
@@ -30,18 +33,6 @@ from naf_sdk.memory.store import (
 )
 
 logger = logging.getLogger(__name__)
-
-
-class SemanticMemorySearch(Protocol):
-    """Vector-store search surface (e.g. QdrantMemoryStore) used for retrieval."""
-
-    def search(
-        self,
-        query: str,
-        filters: MemorySearchFilters | None = ...,
-        options: MemorySearchOptions | None = ...,
-        vector: tuple[float, ...] = ...,
-    ) -> tuple[MemoryItem, ...]: ...
 
 
 class CodingAgentState(TypedDict):
@@ -59,6 +50,8 @@ class CodingAgentState(TypedDict):
     evalResult: NotRequired[dict[str, Any]]
     policyResult: NotRequired[dict[str, Any]]
     episode: NotRequired[dict[str, Any]]
+    lockOwner: NotRequired[str]
+    lockAcquired: NotRequired[bool]
     nextActions: list[str]
     errors: list[str]
 
@@ -110,14 +103,18 @@ def _seed_memory(root: Path) -> InMemoryMemoryStore:
 def create_coding_agent_graph(  # noqa: PLR0915
     root: str | Path = ".",
     memory_store: MemoryStore | None = None,
-    vector_store: SemanticMemorySearch | None = None,
+    vector_store: VectorMemoryStore | None = None,
+    cache: SessionCache | None = None,
+    graph_memory: GraphMemoryAdapter | None = None,
+    embedder: EmbeddingProvider | None = None,
 ) -> CompiledStateGraph:
     """Build the local-first coding coordinator graph.
 
-    ``memory_store`` is the Postgres/in-memory source of truth. When
-    ``vector_store`` (e.g. Qdrant) is provided, semantic hits augment the
-    relational retrieval; Postgres remains authoritative and unavailability of
-    the vector store degrades gracefully to relational-only results.
+    ``memory_store`` is the Postgres/in-memory source of truth. Optional adapters
+    deepen the run and all degrade gracefully when unavailable: ``vector_store``
+    (Qdrant) + ``embedder`` add semantic hits, ``graph_memory`` (Neo4j) expands
+    related context and records episode relations, and ``cache`` (Redis) provides
+    a single-writer lock around the mission. Postgres stays authoritative.
     """
 
     root_path = Path(root).resolve()
@@ -129,10 +126,22 @@ def create_coding_agent_graph(  # noqa: PLR0915
         mission.setdefault("id", "mission-local")
         mission.setdefault("tenantId", "napse")
         mission.setdefault("repoId", "naf-sdk")
+        errors = list(state.get("errors", []))
+        owner = str(mission["id"])
+        acquired = False
+        if cache is not None:
+            try:
+                acquired = cache.acquire_lock(f"mission:{mission['id']}", owner)
+                if not acquired:
+                    errors.append(f"mission lock held by another writer: mission:{mission['id']}")
+            except Exception as exc:
+                logger.warning("session cache lock unavailable (%s); proceeding without lock", exc)
         return {
             "mission": mission,
             "task": dict(state.get("task", {})),
-            "errors": list(state.get("errors", [])),
+            "lockOwner": owner,
+            "lockAcquired": acquired,
+            "errors": errors,
             "nextActions": list(state.get("nextActions", [])),
         }
 
@@ -195,18 +204,15 @@ def create_coding_agent_graph(  # noqa: PLR0915
             agent_scope=agent_scope,
         )
         options = MemorySearchOptions(limit=8, include_stale=True)
-        retrieved = list(store.search(query, filters=filters, options=options))
-        if vector_store is not None:
-            seen = {item.id for item in retrieved}
-            try:
-                semantic = vector_store.search(query, filters=filters, options=options)
-            except Exception as exc:
-                logger.warning("vector store search failed (%s); using relational results", exc)
-                semantic = ()
-            for item in semantic:
-                if item.id not in seen:
-                    retrieved.append(item)
-                    seen.add(item.id)
+        retrieved = hybrid_search(
+            query,
+            store=store,
+            embedder=embedder,
+            vector=vector_store,
+            graph=graph_memory,
+            filters=filters,
+            options=options,
+        )
         return {
             "retrievalQuery": query,
             "retrievedMemory": [item.model_dump(mode="json") for item in retrieved],
@@ -317,27 +323,45 @@ def create_coding_agent_graph(  # noqa: PLR0915
         }
         path = root_path / f".napse/memory/episodes/{_mission_id(state)}.json"
         _write_json(path, episode)
-        store.upsert(
-            [
-                MemoryItem(
-                    id=f"episode_{_mission_id(state)}",
-                    tenant_id=str(state["mission"].get("tenantId", "napse")),
-                    repo_id=str(state["mission"].get("repoId", "naf-sdk")),
-                    scope=MemoryScope.SYSTEM,
-                    kind=MemoryItemKind.EPISODE,
-                    title=str(state["mission"].get("title", _mission_id(state))),
-                    content=json.dumps(episode, ensure_ascii=False),
-                    summary=(
-                        f"{state.get('targetAgent', TargetAgent.CODEX.value)} "
-                        f"handled {_objective(state)}"
-                    ),
-                    source="episode-memory",
-                    source_path=str(path.relative_to(root_path).as_posix()),
-                    agent_scope=AgentScope.OPS,
-                    trust_level=TrustLevel.TRUSTED_INTERNAL,
-                )
-            ]
+        episode_id = f"episode_{_mission_id(state)}"
+        episode_item = MemoryItem(
+            id=episode_id,
+            tenant_id=str(state["mission"].get("tenantId", "napse")),
+            repo_id=str(state["mission"].get("repoId", "naf-sdk")),
+            scope=MemoryScope.SYSTEM,
+            kind=MemoryItemKind.EPISODE,
+            title=str(state["mission"].get("title", _mission_id(state))),
+            content=json.dumps(episode, ensure_ascii=False),
+            summary=(
+                f"{state.get('targetAgent', TargetAgent.CODEX.value)} handled {_objective(state)}"
+            ),
+            source="episode-memory",
+            source_path=str(path.relative_to(root_path).as_posix()),
+            agent_scope=AgentScope.OPS,
+            trust_level=TrustLevel.TRUSTED_INTERNAL,
         )
+        store.upsert([episode_item])
+        if vector_store is not None and embedder is not None:
+            try:
+                vector_store.ensure_collection(embedder.dimensions)
+                vector_store.upsert(
+                    [episode_item],
+                    {episode_id: embedder.embed([episode_item.content])[0]},
+                )
+            except Exception as exc:
+                logger.warning("episode embedding upsert failed (%s)", exc)
+        if graph_memory is not None:
+            try:
+                graph_memory.link(episode_id, "summarizes", _mission_id(state))
+                for module in state.get("impactedModules", {}).get("modules", ()):
+                    graph_memory.link(episode_id, "touches", str(module))
+            except Exception as exc:
+                logger.warning("episode graph link failed (%s)", exc)
+        if cache is not None and state.get("lockAcquired"):
+            try:
+                cache.release_lock(f"mission:{_mission_id(state)}", str(state.get("lockOwner", "")))
+            except Exception as exc:
+                logger.warning("session cache unlock failed (%s)", exc)
         return {"episode": episode}
 
     builder = StateGraph(CodingAgentState)

@@ -1,5 +1,9 @@
 # F3 Codex Mission — NAF Memory deepening + live validation
 
+> ✅ **Entregue em 2026-06-09** (commits `625b614`, `906d169`), smoke ao vivo dos 4
+> stores validado. Próxima missão: `F4-skills-and-workflow-runner` (ver
+> `.napse/progress.md` → next_agent). Pendência separada: frontend prioridade 5.
+
 Owner: Codex
 Branch: `codex/f3-memory-deepening` (worktree próprio, separado do worktree do Claude)
 Repo canônico: `C:/Users/Usuário/Desktop/naf sdk`

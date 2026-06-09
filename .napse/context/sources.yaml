@@ -6,7 +6,7 @@ git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
-  current_known_commit: "4124be8"
+  current_known_commit: "906d169"
   worktrees:
     - path: "C:/Users/Usuário/Desktop/naf sdk"
       branch: main
@@ -82,6 +82,8 @@ linear:
     NAPSE-26_recorte_f2: "06bdc415-b225-47fd-a23b-14a9490f6eb2"
     NAPSE-26_entrega_f2: "30a15ad6-d6d0-4827-b932-47972ea26ad5"
     NAPSE-27_entrega_f2: "27c7c209-ba07-48b4-802c-5010196c28af"
+    NAPSE-26_f3: "271c8a9e-b6db-49a2-b97a-cb325bdb271d"
+    NAPSE-32_f3: "c0da7bfd-ad41-43ac-9dcb-148f3bc46353"
 
 canonical_naming:
   inside_naf_sdk:
@@ -130,12 +132,11 @@ local_context:
   learnings: ".napse/memory/LEARNINGS.md"
 
 next_agent:
-  owner: "Codex"
-  branch: "codex/f3-memory-deepening"
-  worktree: "worktree próprio do Codex, separado do worktree do Claude"
-  mission: "F3-memory-deepening"
-  handoff: ".napse/missions/handoffs/F3-codex-memory-deepening.md"
-  scope: "Aprofundar NAF Memory: embeddings reais para Qdrant, consumo de Redis/Neo4j no worker, RLS/isolamento tenant no Postgres, SearchSkill híbrido e smoke ao vivo via compose."
+  owner: "Claude Code"
+  branch: "claude/frontend-coding-agent-console"
+  worktree: "C:/Users/Usuário/Desktop/napse/napse agents/naf-sdk-web"
+  mission: "F4-skills-and-workflow-runner"
+  scope: "Materializar as 6 SDK skills (Context/Memory/Search/Tooling/Audit/Policy) em packages/core/.../skills/ reusando memory/search.py, context_pack, policies e adapters; engine Workflow/Step + runner LangGraph + endpoints /v1/workflows e /v1/workflows/{id}/run (NAPSE-26). ToolingSkill outbound MCP = NAPSE-31."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
@@ -146,5 +147,11 @@ next_agent:
     - "uv run python -m pytest -q"
     - "uv run naf policy check --root ."
     - "uv run naf mission run .napse/missions/mission-001-coding-agent.yaml --root . se tocar worker/grafo/memoria"
-    - "smoke integration via compose se Docker disponível, sem secrets"
-  proxima_missao_do_par_claude: "Prioridade 5 — frontend read-only do Coding Coordinator em apps/web (clients reais de /v1/memory/*); Codex formaliza no handoff de fechamento."
+    - "smoke integration via compose quando tocar stores"
+  notas_operacionais:
+    - "Postgres local ocupa a 5432: republicar container em 5433 (POSTGRES_PORT=5433) para smoke ao vivo; apontar NAF_DATABASE_URL/alembic para 5433."
+    - "RLS bypassa superuser: validar isolamento sob role não-superusuário (PostgresMemoryStore role=...)."
+  pendencias_abertas:
+    - "Prioridade 5 — frontend read-only do Coding Coordinator em apps/web (clients reais de /v1/memory/*)."
+    - "Habilitar jobs rls-tenant-isolation/e2e/evals/deploy no CI (NAPSE-32)."
+    - "NAPSE-9: mover projeto + Done (decisão do dono)."
