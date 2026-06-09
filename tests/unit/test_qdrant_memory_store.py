@@ -65,7 +65,9 @@ def test_qdrant_memory_store_upserts_and_searches_payloads():
     )
 
     assert results[0].id == "mem_1"
-    assert json.loads(json.dumps(transport.requests[0][2]))["points"][0]["id"] == "mem_1"
+    point = json.loads(json.dumps(transport.requests[0][2]))["points"][0]
+    assert point["payload"]["item"]["id"] == "mem_1"
+    assert point["id"] != "mem_1"  # Qdrant point id is a derived UUID
 
 
 def test_ensure_collection_creates_with_vector_size_when_missing():

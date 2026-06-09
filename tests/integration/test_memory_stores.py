@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import os
 
+import psycopg
 import pytest
 from naf_connectors.neo4j import Neo4jGraphMemoryAdapter
 from naf_connectors.qdrant import QdrantMemoryStore
@@ -15,6 +16,27 @@ from naf_connectors.redis import RedisSessionCache
 from naf_sdk.contracts import AgentScope, MemoryItem, MemoryScope
 from naf_sdk.memory.embeddings import DeterministicEmbeddingProvider
 from naf_sdk.memory.store import MemorySearchOptions, PostgresMemoryStore
+
+RLS_ROLE = "naf_rls_test"
+
+
+def _ensure_rls_role(dsn: str) -> None:
+    """Create a non-superuser role (RLS is bypassed by superusers) with grants."""
+
+    with psycopg.connect(dsn, autocommit=True) as conn:
+        conn.execute(
+            """
+            DO $$ BEGIN
+              IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'naf_rls_test') THEN
+                CREATE ROLE naf_rls_test NOSUPERUSER;
+              END IF;
+            END $$;
+            """
+        )
+        conn.execute("GRANT USAGE, CREATE ON SCHEMA public TO naf_rls_test")
+        conn.execute(
+            "GRANT SELECT, INSERT, UPDATE, DELETE ON naf_memory_items TO naf_rls_test"
+        )
 
 pytestmark = pytest.mark.integration
 
@@ -39,16 +61,18 @@ def _item(item_id: str, tenant_id: str, content: str) -> MemoryItem:
 
 
 def test_postgres_roundtrip_and_rls_isolation(services_up):
-    store_a = PostgresMemoryStore(DSN, tenant_id="itest-a")
-    store_b = PostgresMemoryStore(DSN, tenant_id="itest-b")
-    store_a.ensure_schema()
+    admin = PostgresMemoryStore(DSN)
+    admin.ensure_schema()
+    _ensure_rls_role(DSN)
+    store_a = PostgresMemoryStore(DSN, tenant_id="itest-a", role=RLS_ROLE)
+    store_b = PostgresMemoryStore(DSN, tenant_id="itest-b", role=RLS_ROLE)
     store_a.upsert([_item("rls_itest", "itest-a", "tenant a only")])
     try:
         assert store_a.get_by_id("rls_itest") is not None
         # RLS must hide tenant-a's row from a tenant-b session.
         assert store_b.get_by_id("rls_itest") is None
     finally:
-        store_a.delete(["rls_itest"])
+        admin.delete(["rls_itest"])
 
 
 def test_redis_cache_and_lock(services_up):

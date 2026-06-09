@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 from typing import Any, Protocol, cast
 
 import psycopg
+from psycopg import sql
 
 from naf_sdk.contracts import (
     AgentScope,
@@ -185,13 +186,19 @@ class PostgresMemoryStore:
         dsn: str,
         table_name: str = "naf_memory_items",
         tenant_id: str | None = None,
+        role: str | None = None,
     ) -> None:
         self.dsn = dsn
         self.table_name = table_name
         self.tenant_id = tenant_id
+        self.role = role
 
     def _connect(self):
         connection = psycopg.connect(self.dsn)
+        if self.role is not None:
+            # Row Level Security is bypassed by superusers; run under a restricted
+            # role so the tenant policy is actually enforced in production.
+            connection.execute(sql.SQL("SET ROLE {}").format(sql.Identifier(self.role)))
         if self.tenant_id is not None:
             # Defense-in-depth: scope the session so Row Level Security limits
             # every query to this tenant, beyond the explicit tenant filters.

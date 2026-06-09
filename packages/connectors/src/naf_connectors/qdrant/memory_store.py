@@ -3,12 +3,23 @@
 from __future__ import annotations
 
 import json
+import uuid
 from dataclasses import dataclass
 from typing import Protocol
 from urllib import request
 
 from naf_sdk.contracts import MemoryItem
 from naf_sdk.memory.store import MemorySearchFilters, MemorySearchOptions
+
+
+def _point_id(item_id: str) -> str:
+    """Map an arbitrary MemoryItem id to a Qdrant-valid UUID point id.
+
+    Qdrant point ids must be uint64 or UUID; the canonical id is preserved in the
+    point payload (``payload.item.id``), so retrieval still returns the real id.
+    """
+
+    return str(uuid.uuid5(uuid.NAMESPACE_URL, item_id))
 
 
 class QdrantTransport(Protocol):
@@ -86,7 +97,7 @@ class QdrantMemoryStore:
                 vector = [0.0]
             points.append(
                 {
-                    "id": item.id,
+                    "id": _point_id(item.id),
                     "vector": vector,
                     "payload": {"item": item.model_dump(mode="json")},
                 }
@@ -119,12 +130,13 @@ class QdrantMemoryStore:
         ):
             if value is not None:
                 must.append({"key": f"item.{key}", "match": {"value": value}})
-        payload = {
+        payload: dict[str, object] = {
             "vector": list(vector),
             "limit": options.limit,
             "with_payload": True,
-            "filter": {"must": must} if must else None,
         }
+        if must:
+            payload["filter"] = {"must": must}
         response = self.transport.request(
             "POST",
             f"/collections/{self.collection}/points/search",
