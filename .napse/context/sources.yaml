@@ -68,11 +68,14 @@ linear:
   team_id: "150d62d7-5bae-4a77-b0b3-0a7e73d06844"
   naf_sdk_mvp_project_id: "e09cbd82-6a6f-488c-8232-77edc7c68467"
   current_assessment:
-    summary: "Próxima entrega coerente como NAF Memory production wiring no SDK; não como fechamento de CortexOS."
+    summary: "Board reconciliado em 2026-06-09 para refletir main (c5437bd)."
+    reconciled_2026_06_09:
+      - "NAPSE-26/27/29/32/35 movidas Backlog→In Progress (slices em main)."
+      - "NAPSE-9 (bootstrap NAF SDK) mal-alocada no projeto CortexOS Kernel: recomendado mover para NAF SDK — MVP + Done; pendente de decisão do dono (move + Done bloqueado por guardrail automático)."
+      - "NAPSE-30/31/33/28 seguem Backlog (sem slice real em main)."
+      - "NAPSE-14/15 e demais do CortexOS Kernel intocadas (produto fora deste repo)."
     status_gap:
-      - "NAPSE-14 e NAPSE-15 permanecem em CortexOS Kernel / Backlog."
-      - "NAPSE-26, NAPSE-27 e NAPSE-30 permanecem Backlog apesar de slices parciais em main."
-      - "Próximo agente deve declarar recorte na própria task antes de codar."
+      - "NAPSE-9 aguarda confirmação do dono para mover de projeto + Done."
   comments:
     NAPSE-26: "7fffed02-7955-47d9-b82f-5556bbd8ccee"
     NAPSE-30: "5be53dcb-9b22-43ab-8a5e-a4ad54c16992"
@@ -105,6 +108,8 @@ operational_rules:
   state_sync:
     per_agent_ownership: true
     rule: "Cada agente atualiza sua própria task no Notion e no Linear quando as tools estiverem callable."
+    status_sync_each_task: true
+    no_drift_rule: "Ao fim de cada tarefa, mover o status da issue no Linear (Backlog→In Progress→In Review→Done) e atualizar o Notion para refletir o que entrou em main. Linear/Notion não podem ficar atrás do código: issue com slice em main não fica em Backlog. Respeitar source_of_truth_order."
   cache_hygiene:
     generated_napse_cache_ignored: true
     active_memory_must_exclude_completed_missions: true

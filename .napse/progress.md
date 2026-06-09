@@ -1,6 +1,6 @@
 # NAF SDK — Progress Snapshot
 
-Atualizado em 2026-06-08 por Claude Code.
+Atualizado em 2026-06-09 por Claude Code.
 
 Este arquivo deixou de ser diário acumulado. O histórico detalhado continua em
 Git, Notion e Linear; aqui fica apenas o estado operacional atual, pendências
@@ -67,14 +67,17 @@ ativa.
 
 ## Fontes Vivas Atualizadas Nesta Sessão
 
-- Notion página `Missão Claude — NAF Memory production wiring` atualizada com o
-  status de entrega da fatia 1–4.
-- Notion relatório criado: `Boas práticas para agentes de IA em produção — NAF
-  SDK stack` (`https://app.notion.com/p/37968944b1d1815cb6dfd47aeb6a3473`),
-  subpágina da missão.
-- Linear NAPSE-26: comentário recorte `06bdc415-b225-47fd-a23b-14a9490f6eb2` +
-  entrega `30a15ad6-d6d0-4827-b932-47972ea26ad5`.
-- Linear NAPSE-27: comentário entrega `27c7c209-ba07-48b4-802c-5010196c28af`.
+- Linear reconciliado para refletir `main` (`c5437bd`): NAPSE-26/27/29/32/35
+  movidas Backlog→In Progress com comentário de reconciliação.
+- NAPSE-9 (bootstrap NAF SDK mal-alocada no projeto CortexOS Kernel): comentário
+  de recomendação postado (mover para `NAF SDK — MVP` + Done); a mudança de
+  projeto/status aguarda confirmação do dono.
+- Nova regra de state-sync sem drift gravada em `CLAUDE.md` (Regra zero) e
+  `.napse/context/sources.yaml` (`operational_rules.state_sync.no_drift_rule`):
+  ao fim de cada tarefa, mover o status da issue e atualizar Notion; issue com
+  slice em `main` não fica em Backlog.
+- (Sessão anterior) Notion `Missão Claude — NAF Memory production wiring` +
+  relatório `Boas práticas para agentes de IA em produção — NAF SDK stack`.
 
 ## Avaliação De Ordem
 
