@@ -22,7 +22,8 @@ Este repositório constrói **o núcleo do NAF SDK**. CortexOS, Vertical Packs e
 | Adapter MCP | Superfícies plataforma + interna | **MCP server** (`apps/mcp`) |
 | Operational | Skills de negócio, policies, workflows, validação, auditoria | Python — `packages/core` (package `naf-sdk`, sobre runtime) |
 | Runtime | Graph executor, router, planner, tool dispatch — determinístico | **LangGraph** (Server self-hosted) |
-| Harness/Napse Core | Missões, tasks, gates, state-sync, evals | `packages/napse-core` |
+| Agent orchestration | Registry, routing, workflows, agent lifecycle, policies and evals | `packages/core` + `packages/napse-core` |
+| Coding toolkit integration | Software project/task execution, repository operations and quality gates | Chavess adapter (optional capability for coding agents) |
 | Memory & Context | Curto prazo, relacional, semântico, grafo | Redis · Postgres · Qdrant · Neo4j |
 | Integration | Modelos e ferramentas externas; adapters substituíveis | OpenRouter (LLM) · MCP (tools) |
 
@@ -152,18 +153,20 @@ escopo, arquivos/áreas, gates e bloqueios. O estado `DONE` de uma task exige
 branch mergeada em `main` e `main` pushada; conflito, remote ausente, autenticação
 ou proteção de branch encerram a sessão como bloqueada, não concluída.
 
-## 14. Harness Napse Core sobre upstream Chavess
+## 14. Chavess como toolkit especializada de coding
 
-- O **Chavess** fornece a engine/control plane upstream do Harness.
-- O **Napse Core** possui o adapter que traduz essa engine para contratos,
-  políticas, skills build-time e operação da Napse.
-- `.napse/` é a única nomenclatura e o contrato portátil canônico exposto.
-- Nomes, arquivos e contratos internos do upstream não vazam para o repositório,
-  agentes, CLI, frontend ou consumidores MCP.
-- A superfície pública do adapter é `apps/mcp:interna`; Chavess não é fonte de
-  verdade de produto.
-- Auditoria de 2026-06-04 confirmou que a engine upstream está saudável, mas o
-  adapter Napse Core ainda precisa ser materializado em NAPSE-30.
+- O **NAF SDK** é o framework geral de criação, composição, execução e avaliação
+de agentes. Ele atende agentes de qualquer domínio, não apenas coding agents.
+- **Chavess** é uma toolkit especializada de engenharia de software, consumida
+pelo coding agent como ferramentas/capacidades através de um adapter do NAF.
+- Chavess não é o runtime geral do NAF, não substitui seu lifecycle de agentes e
+não deve ser requisito para agentes de pesquisa, mídia ou operações.
+- O adapter deve traduzir operações Chavess para contratos de tool do NAF,
+expondo apenas capacidades explicitamente autorizadas e resultados estruturados.
+- O Napse Digital Desktop permanece o control plane visual do usuário; NAF API,
+MCP e CLI são superfícies de integração/automação, não control planes concorrentes.
+- Cada domínio mantém seu próprio runtime ou toolkit especializado quando
+necessário; o NAF coordena essas capacidades sem absorver suas responsabilidades.
 
 ## 15. Evals por agente
 
