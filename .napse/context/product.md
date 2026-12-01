@@ -98,10 +98,9 @@ A partir da F2, o próprio desenvolvimento passa a dogfoodar o Napse MCP.
 
 - O núcleo implementa contratos e mecânica genérica de Tool/Connector via MCP.
 - WhatsApp/Evolution e outros canais são adapters substituíveis planejados, mas configurados posteriormente.
-- **NAF CLI** (NAPSE-35) será o control plane via terminal. Deve exibir a identidade `NAPSE` desenhada com caracteres `@`.
-- **Frontend** (NAPSE-34) será um control plane visual. O design final aguarda imagens de referência.
-- CLI e frontend consomem os mesmos contratos canônicos de `apps/api`/`apps/mcp`; não implementam orquestração paralela.
-- Ambas as superfícies deverão tornar progresso, estado, pendências e auditoria mais fáceis de acompanhar pelo usuário.
+- **Napse Digital Desktop** é o control plane visual primário para comando, supervisão, progresso, estado, pendências, auditoria e aprovações.
+- **NAF CLI** é uma superfície técnica para desenvolvimento, diagnóstico, automação e CI; não constitui um segundo produto de control plane.
+- APIs e MCP expõem os contratos canônicos consumidos pelo Desktop, CLI e agentes; nenhuma superfície implementa orquestração paralela.
 
 ## 7. Continuidade entre sessões
 
@@ -114,12 +113,20 @@ checkpoint: owner, branch, missão, escopo, arquivos/áreas, gates e bloqueios.
 Uma task só é `DONE` quando sua branch foi mergeada em `main` e `main` foi
 pushada; falha de merge/push vira bloqueio explícito para o próximo agente.
 
-## 8. Harness Napse Core
+## 8. Relação com Chavess
 
-O Napse Core entrega o Harness próprio da Napse usando o Chavess como engine
-upstream por trás de um adapter. O usuário acompanha a operação por MCP, CLI e
-frontend, e `.napse/` permanece como única nomenclatura e contrato portátil
-canônico. A existência e os contratos internos do upstream não são expostos.
+O NAF SDK é um framework geral de agentes: cria, compõe, executa e avalia agentes
+para diferentes domínios, não apenas engenharia de software.
+
+Chavess é uma toolkit especializada de engenharia de software que pode ser
+registrada como conjunto de ferramentas/capacidades para um coding agent criado
+pelo NAF. Ela oferece operações de projeto, missão, tarefa, execução, gates e
+avaliação de código. Não substitui o runtime geral do NAF, não define a arquitetura
+de todos os agentes e não é o control plane do Napse Digital.
+
+O NAF deve consumir Chavess por um adapter de ferramentas com contratos explícitos.
+A integração não deve duplicar o lifecycle geral de agentes do NAF nem tornar os
+agentes de pesquisa, mídia ou operações dependentes de Chavess.
 
 ## 9. Dynamic workflows e telas de referência
 
