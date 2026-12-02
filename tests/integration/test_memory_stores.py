@@ -38,6 +38,7 @@ def _ensure_rls_role(dsn: str) -> None:
             "GRANT SELECT, INSERT, UPDATE, DELETE ON naf_memory_items TO naf_rls_test"
         )
 
+
 pytestmark = pytest.mark.integration
 
 DSN = os.environ.get("NAF_DATABASE_URL", "postgresql://naf:naf@localhost:5432/naf")
@@ -92,7 +93,9 @@ def test_qdrant_upsert_and_search(services_up):
     item = _item("q_itest", "napse", "qdrant integration vector search")
     vector = embedder.embed([item.content])[0]
     store.upsert([item], {"q_itest": vector})
-    results = store.search(item.content, options=MemorySearchOptions(limit=3), vector=vector)
+    results = store.search(
+        item.content, options=MemorySearchOptions(limit=3), vector=vector
+    )
     assert any(result.id == "q_itest" for result in results)
 
 

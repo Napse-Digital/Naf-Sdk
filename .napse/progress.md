@@ -157,3 +157,9 @@ next_agent:
     - "Prioridade 5 — frontend read-only do Coding Coordinator em apps/web, trocando mocks por clients reais de /v1/memory/* (lane frontend)."
     - "Habilitar jobs rls-tenant-isolation/e2e/evals/deploy no CI (NAPSE-32)."
 ```
+
+## 2026-12-02 — Ajuste de formatação após reconciliação
+
+- [x] CI do merge commit apontou uma única linha a reformatar em `tests/integration/test_memory_stores.py` (gate Ruff format; nenhum outro gate foi executado depois desse bloqueio).
+- [x] Correção limitada à quebra de linha do call de busca Qdrant; sem alteração de comportamento.
+- [ ] Reexecutar todos os gates no novo HEAD integrado.

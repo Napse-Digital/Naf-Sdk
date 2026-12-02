@@ -217,3 +217,11 @@ local_platform_consolidation:
     - "OS/network isolation for arbitrary child-agent tools is not implemented; unattended writable execution is not ready."
     - "Runtime adapters are not yet exposed through local API, worker contract and Desktop IPC."
     - "Desktop GitHub OAuth/PR operations, MCP runtime, full chat/mission/workflow UI and approval/review modules remain incomplete."
+
+merge_validation_follow_up:
+  updated_at: "2026-12-02"
+  status: final_gates_revalidation_pending
+  reason: "Ruff identified one overlong call in the main-side F3 integration test after the merge tree assembled both branches."
+  file: tests/integration/test_memory_stores.py
+  correction: "Apply Ruff multiline formatting to the Qdrant search call; no behavior change."
+  previous_integrated_head: "7bbe02a56f1b8688cb0520c588abb683e2ec147b"
