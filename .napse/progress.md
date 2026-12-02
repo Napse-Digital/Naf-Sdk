@@ -1987,3 +1987,24 @@ next_agent:
 - [x] Updated both operational checkpoints in the same commit to satisfy the current push choreography gate.
 - [ ] Re-run NAF Ruff format, Ruff lint, Pyright and unit tests on this commit.
 - [ ] Confirm Chavess Harness CI and Napse Desktop CI on this commit.
+
+## 2026-12-02 — Execução e medição do sprint (checkpoint)
+
+- Escopo retomado: consolidação local do NAF SDK + Napse Desktop, com runtimes
+  locais de coding agents, governança explícita de escrita/egress e validação
+  independente do harness.
+- Evidência de CI no HEAD `6d3cdc33849cfd1c1fb2498bd769646c9f37420d`
+  (PR merge-check `5f39cf3b687d81f935c9aaa60a3f8e15995c1c24`):
+  - Chavess Harness CI: PASS (typecheck, testes, build e init/audit da fixture).
+  - Napse Desktop CI: PASS (quality).
+  - NAF CI: FAIL no `ruff format --check`, exclusivamente em
+    `tests/unit/test_chavess_adapter.py`; lint, Pyright e Pytest não executaram.
+  - Integração Docker Compose: SKIPPED por dependência dos gates anteriores.
+- Diagnóstico exato: Ruff 0.15.16 exige remover a vírgula final após
+  `**kwargs: object` na assinatura multiline de `fake_run`. A vírgula foi
+  introduzida na tentativa anterior de formatação; comportamento do teste não muda.
+- Correção aplicada nesta execução; aguardando novo CI para validar format,
+  lint, Pyright e testes. Não declarar sprint concluído antes dos gates.
+- Estado do PR #2: aberto, draft, sem merge.
+- Próximo passo: aguardar e inspecionar todos os checks do novo HEAD; corrigir
+  somente falhas objetivas dentro do escopo autorizado e repetir a medição.

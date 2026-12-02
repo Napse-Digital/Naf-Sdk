@@ -1232,3 +1232,33 @@ local_platform_consolidation:
     chavess_upstream_check: ".github/workflows/chavess-upstream-check.yml"
     naf_ci: ".github/workflows/ci.yml"
     desktop_ci: ".github/workflows/desktop-ci.yml"
+
+execution_log:
+  - date: "2026-12-02"
+    branch: "feat/napse-local-platform-consolidation"
+    commit_before_execution: "6d3cdc33849cfd1c1fb2498bd769646c9f37420d"
+    pr: 2
+    latest_ci:
+      merge_commit: "5f39cf3b687d81f935c9aaa60a3f8e15995c1c24"
+      run: 46935977659
+      chavess_harness: "PASS"
+      desktop_quality: "PASS"
+      naf_ci: "FAIL — Ruff format only; tests/unit/test_chavess_adapter.py"
+      integration: "SKIPPED — upstream dependency gate failed"
+    change:
+      file: "tests/unit/test_chavess_adapter.py"
+      detail: "Removed the trailing comma after **kwargs: object from fake_run signature, matching Ruff 0.15.16."
+      behavior_change: false
+    validation_after_change: "Pending new CI run; no downstream gate is claimed PASS."
+    sprint_measurement:
+      mission_001:
+        source_desktop_imported: "implemented; Desktop CI PASS"
+        chavess_vendor_and_adapter: "implemented; Harness CI PASS; adapter test awaits NAF CI"
+        local_only_and_egress_boundary: "documented; full product verification remains incomplete"
+        release_and_runtime_gaps: "documented; not all integrations complete"
+      mission_002:
+        codex_and_claude_local_adapters: "implemented in branch; latest NAF CI not yet green"
+        approval_and_isolated_worktree_preconditions: "implemented as preconditions; not backed by persistent Approval Center"
+        unattended_write_safety: "NOT READY — OS/network isolation absent"
+        worker_streaming_cancellation_and_desktop_ipc: "NOT IMPLEMENTED"
+      overall: "IN_PROGRESS — no percentage assigned until acceptance criteria are reconciled and every criterion has evidence."
