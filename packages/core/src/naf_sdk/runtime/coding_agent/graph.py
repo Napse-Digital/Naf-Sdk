@@ -306,7 +306,9 @@ def create_coding_agent_graph(  # noqa: PLR0915
             prompt=runtime_prompt(state),
             permission=permission,
             approved_write=bool(config.get("approved_write", False)),
-            write_approval_id=str(config["write_approval_id"]) if config.get("write_approval_id") else None,
+            write_approval_id=str(config["write_approval_id"])
+            if config.get("write_approval_id")
+            else None,
             allow_external_egress=bool(config.get("allow_external_egress", False)),
             external_egress_approval_id=(
                 str(config["external_egress_approval_id"])
@@ -314,7 +316,9 @@ def create_coding_agent_graph(  # noqa: PLR0915
                 else None
             ),
             local_model_provider=str(config.get("local_model_provider", "ollama")),
-            local_model_base_url=str(config["local_model_base_url"]) if config.get("local_model_base_url") else None,
+            local_model_base_url=str(config["local_model_base_url"])
+            if config.get("local_model_base_url")
+            else None,
             credential_env=tuple(str(item) for item in credentials),
             timeout_seconds=int(config.get("timeout_seconds", 1800)),
         )

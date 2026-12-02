@@ -291,7 +291,9 @@ def build_runtime_command(
         command.append("-")
         return tuple(command)
 
-    permission_mode = "acceptEdits" if request.permission == WorkspacePermission.WORKSPACE_WRITE else "plan"
+    permission_mode = (
+        "acceptEdits" if request.permission == WorkspacePermission.WORKSPACE_WRITE else "plan"
+    )
     return (
         executable,
         "-p",
