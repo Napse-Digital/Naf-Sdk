@@ -1,6 +1,6 @@
 # NAF SDK — Progress Snapshot
 
-Atualizado em 2026-06-09 por Claude Code.
+Atualizado em 2026-12-02.
 
 Este arquivo deixou de ser diário acumulado. O histórico detalhado continua em
 Git, Notion e Linear; aqui fica apenas o estado operacional atual, pendências
@@ -35,6 +35,15 @@ ativa.
   não checkpoint canônico.
 
 ## Entregas Já Fechadas
+
+- Consolidação da plataforma local (PR #2):
+  - Desktop importado em `apps/desktop` a partir do snapshot `589358e`; control plane Electron local.
+  - Chavess vendorizado em `tooling/chavess` no commit `955bd03`; harness opcional de engenharia, sem dependência universal e sem ownership de identidade/runtime NAF.
+  - Adapters locais Codex CLI e Claude Code integrados ao Coding Coordinator; execução opt-in, read-only/plan por padrão, escrita e egress com approvals explícitos.
+  - Fronteira local-first documentada: sem execução hospedada e sem fallback silencioso local→cloud.
+  - Limitações remanescentes registradas em `docs/implementation/LOCAL-PLATFORM-MIGRATION.md`: streaming/cancelamento, Approval Center persistente, isolamento OS/rede, exposição de runtimes via API/worker/IPC e módulos Desktop ainda incompletos.
+- Compose de observabilidade: MinIO/SILO serve armazenamento S3 para eventos/mídia do Langfuse (não memória NAF); `minio-init` prepara o bucket e Langfuse aguarda `service_completed_successfully`.
+- Evidência pré-merge: CI run `46992754179`, commit `87eaea4`: Ruff format/lint, Pyright, unit, contrato REST↔MCP, bring-up dos serviços persistentes e API `/health` passaram. Os gates do HEAD de integração final ainda serão executados após reconciliar com a main.
 
 - Bootstrap do monorepo Python 3.12 + uv.
 - FastAPI, LangGraph mínimo, Docker Compose e observabilidade local.
@@ -148,3 +157,23 @@ next_agent:
     - "Prioridade 5 — frontend read-only do Coding Coordinator em apps/web, trocando mocks por clients reais de /v1/memory/* (lane frontend)."
     - "Habilitar jobs rls-tenant-isolation/e2e/evals/deploy no CI (NAPSE-32)."
 ```
+
+## 2026-12-02 — Ajuste de formatação após reconciliação
+
+- [x] CI do merge commit apontou uma única linha a reformatar em `tests/integration/test_memory_stores.py` (gate Ruff format; nenhum outro gate foi executado depois desse bloqueio).
+- [x] Correção limitada à quebra de linha do call de busca Qdrant; sem alteração de comportamento.
+- [ ] Reexecutar todos os gates no novo HEAD integrado.
+
+## 2026-12-02 — Correção Ruff aplicada
+
+- [x] Capturado o diff exato: duas chamadas estavam quebradas desnecessariamente; Ruff as mantém em uma única linha.
+- [x] Aplicado o diff oficial em `tests/integration/test_memory_stores.py`.
+- [x] Removida a instrumentação temporária do workflow; restaurado `ruff format --check .`.
+- [ ] Reexecutar todos os gates no HEAD corrigido.
+
+## 2026-12-02 — Healthcheck HTTP explícito da NAF API
+
+- [x] Observado: todos os serviços persistentes chegaram a estado saudável e `minio-init` terminou com sucesso; em um evento push isolado, o host smoke recebeu reset TCP (curl 56), enquanto o PR-event smoke passou.
+- [x] Identificada a lacuna: `naf-api` não tinha healthcheck Compose que verificasse o endpoint HTTP; `--wait` podia aguardar apenas o container em execução.
+- [x] Adicionado healthcheck interno real em `http://127.0.0.1:8000/health` e retries limitados no smoke externo.
+- [ ] Reexecutar gates finais no novo HEAD antes do merge.

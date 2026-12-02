@@ -105,4 +105,8 @@ node_modules/
 .napse/memory/validation/*.json
 !.napse/memory/validation/.gitkeep
 
+# --- Optional Chavess engineering workspace ---
+# Local, disposable harness state; vendored source remains in tooling/chavess/.
+.chavess/
+
 .temp/

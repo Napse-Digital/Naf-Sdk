@@ -1,6 +1,6 @@
 # NAF SDK — Repository Map
 
-Atualizado em 2026-06-07. Este mapa e um índice operacional resumido, não uma
+Atualizado em 2026-12-02, após a consolidação da plataforma local. Este mapa e um índice operacional resumido, não uma
 listagem completa de arquivos. Para inventário exato, use `git ls-files`.
 
 ## Raiz
@@ -41,26 +41,33 @@ Cache gerado e ignorado:
 - `apps/mcp`: descritores MCP derivados de contratos/API; não deve criar shape paralelo.
 - `apps/worker`: wrappers de grafos executáveis, incluindo Coding Coordinator.
 - `apps/web`: control plane Next.js/Napse-facing; frontend não carrega lógica central do framework.
+- `apps/desktop`: aplicação local Electron + React/TypeScript; control plane desktop com IPC isolado entre main/preload/renderer.
 
 ## Packages
 
-- `packages/core`: contratos, runtime LangGraph, control plane read models, memória, Graphify e Coding Coordinator.
+- `packages/core`: contratos, runtime LangGraph, control plane read models, memória F2/F3, Graphify, Coding Coordinator e adapters de execução local Codex CLI/Claude Code.
 - `packages/cli`: CLI operacional `naf`.
 - `packages/connectors`: registry e adapters concretos, incluindo Qdrant.
-- `packages/napse-core`: esqueleto build-time do Napse Core; atualmente README + roles. Skills de memória/contexto ainda não estão implementadas aqui.
+- `packages/napse-core`: harness build-time e adapter opcional para Chavess; não é runtime NAF nem dependência universal dos agentes.
 - `packages/shared`: pacote compartilhado mínimo.
 
 ## Infra
 
-- `infra/compose`: Docker Compose local para Postgres, Redis, Qdrant, Neo4j, Langfuse e dependências.
+- `infra/compose`: Docker Compose local para Postgres, Redis, Qdrant, Neo4j, ClickHouse, S3 compatível (SILO) e Langfuse; `minio-init` prepara o bucket antes do Langfuse.
 - `infra/docker`: Dockerfiles da API/worker.
 - `infra/migrations`: Alembic, incluindo `0002_memory_items.py`.
 - `infra/ci`: documentação de CI.
 
+## Tooling e workspace local
+
+- `tooling/chavess`: snapshot vendorizado do upstream Chavess, fixado por commit e com proveniência em `UPSTREAM.md`; uso opcional restrito a engenharia de software.
+- `.chavess/`: workspace/contrato local descartável do harness; ignorado pelo Git. Conhecimento e regras duráveis continuam em `.napse/`, docs e código versionado.
+
 ## Docs
 
 - `docs/adr`: decisões arquiteturais, incluindo LangGraph Coding Coordinator, memória 4-stores e ownership Codex/Claude.
-- `docs/architecture`: relatórios e desenhos técnicos.
+- `docs/architecture`: relatórios e desenhos técnicos, incluindo `local-first-platform.md` e `coding-agent-runtimes.md`.
+- `docs/engineering/chavess.md` e `docs/implementation/LOCAL-PLATFORM-MIGRATION.md`: fronteiras, proveniência e limitações da integração.
 - `docs/runbooks`: runbooks operacionais.
 
 ## Tests

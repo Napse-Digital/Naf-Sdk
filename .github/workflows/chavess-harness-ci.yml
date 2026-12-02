@@ -1,0 +1,72 @@
+name: Chavess Harness CI
+
+on:
+  push:
+    paths:
+      - "tooling/chavess/**"
+      - "packages/napse-core/**"
+      - "tests/unit/test_chavess_adapter.py"
+      - "scripts/dev/init-chavess.sh"
+      - "docs/engineering/chavess.md"
+      - ".github/workflows/chavess-harness-ci.yml"
+  pull_request:
+    paths:
+      - "tooling/chavess/**"
+      - "packages/napse-core/**"
+      - "tests/unit/test_chavess_adapter.py"
+      - "scripts/dev/init-chavess.sh"
+      - "docs/engineering/chavess.md"
+      - ".github/workflows/chavess-harness-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  chavess:
+    name: Vendored harness quality and clean initialization
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 10.33.0
+          run_install: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: tooling/chavess/pnpm-lock.yaml
+
+      - name: Install vendored harness dependencies
+        working-directory: tooling/chavess
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck harness
+        working-directory: tooling/chavess
+        run: pnpm run typecheck
+
+      - name: Test harness
+        working-directory: tooling/chavess
+        run: pnpm run test
+
+      - name: Build harness
+        working-directory: tooling/chavess
+        run: pnpm run build
+
+      - name: Initialize and audit a disposable fixture
+        working-directory: tooling/chavess
+        shell: bash
+        run: |
+          set -euo pipefail
+          fixture="$RUNNER_TEMP/chavess-fixture"
+          database="$RUNNER_TEMP/chavess-ci.sqlite"
+          mkdir -p "$fixture"
+          pnpm chavess --db "$database" init --cwd "$fixture" --name "Chavess CI Fixture"
+          pnpm chavess --db "$database" audit --cwd "$fixture" --json
+          test -f "$database"
+          test -f "$fixture/.chavess/config.json"

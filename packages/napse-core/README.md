@@ -1,41 +1,42 @@
-# `napse-core`
+# napse-core
 
-Capacidades internas de Harness/NOF construídas sobre o NAF SDK. Exposto por `apps/mcp` apenas na superfície **interna**.
+Capacidades internas de engenharia e operação construídas sobre o NAF SDK.
 
-## Conteúdo (à medida que materializar)
+## Responsabilidade
 
-- `harness/` — montagem de testes/avaliação, runner de evals, baselines.
-- `missions/` — modelo de missão, gates, ciclo de vida.
-- `tasks/` — modelo de task, lock, single-writer, ligação Linear ↔ branch ↔ commits.
-- `state_sync/` — Notion ↔ Linear ↔ código (bidirecional, bloqueia em conflito, evento de auditoria).
-- `checkpoint/` — cache checkpoint obrigatório ao final de toda sessão; registra progresso, fontes e aprendizados aplicáveis em `.napse/`.
-- `skills/` — implementação das skills build-time do Napse Core (`/grill-me`, `/to-prd`, `/to-issues`, `/tdd`, `/state-sync`, …).
-- `notion_service/` — adapter interno com credencial de serviço para execução headless (já que o MCP hospedado do Notion exige OAuth humano).
+- Contratos e papéis de agentes build-time (Planner, Generator, Evaluator, Fixer).
+- Missões, tasks, gates, evals e checkpoints.
+- Adapter NAF-facing opcional para o Chavess Engineering CLI.
+- Tradução de operações de harness para chamadas locais allowlisted; sem shell e
+  sem autoridade implícita para habilitar modo autônomo.
 
-## Status
+## Chavess opcional
 
-🚧 Esqueleto criado na Missão 0. Implementação a partir da F2 (Harness on antes do código de agentes).
+O código upstream vendorizado vive em tooling/chavess. O adapter pode invocá-lo
+quando estiver instalado, mas sua ausência não bloqueia NAF, Desktop, Web,
+construção de agentes ou os fluxos normais de desenvolvimento.
 
-O cache checkpoint é uma invariante do framework. CLI e frontend futuramente
-exibirão esse estado ao usuário, mas não substituem a persistência operacional
-portátil em `.napse/`.
+O estado operacional do harness é gerado localmente em .chavess/ e pode ser
+descartado. O adapter usa explicitamente .chavess/state.sqlite, allowlist,
+argumentos separados, shell=False e timeouts limitados. Ele não cria agentes
+nem mantém identidade, capacidades ou memória persistente.
 
-## Upstream Chavess
+## Separação de contratos
 
-O Chavess fornece a engine/control plane upstream do Harness. O Napse Core
-encapsula essa engine por um adapter e expõe exclusivamente contratos Napse,
-usando `.napse/` como única nomenclatura portátil e `apps/mcp:interna` como
-superfície MCP. Nenhum nome ou contrato interno do upstream deve vazar.
-
-O adapter ainda precisa ser materializado em NAPSE-30.
+- NAF SDK: identidade, construção, runtime, governança e memória persistente
+  dos agentes.
+- .napse/: contexto operacional durável, decisões, missões e memória do NAF.
+- .chavess/: estado temporário local e reconstruível do harness opcional.
+- packages/core: framework geral de agentes; não depende de Chavess para
+  agentes de pesquisa, mídia ou operações.
 
 ## Evals
 
 Todo agente precisa de manifesto, casos, baseline e PASS antes de ativação ou
 release. O Evaluator é independente do Generator e não corrige o próprio achado.
 
-## Papéis de auto-construção
+## Autoconstrução
 
-`napse_core.roles` define o contrato inicial para Planner, Generator, Evaluator
-e Fixer. Todos exigem eval, checkpoint e aprovação para ações sensíveis; Planner
-e Evaluator não escrevem arquivos.
+Agentes que alteram o próprio NAF trabalham em branch/worktree isolada. O
+processo ativo não pode sobrescrever o runtime que executa sua missão. Diffs,
+gates e evidências precedem aprovação e promoção do código.

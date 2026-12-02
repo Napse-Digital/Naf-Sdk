@@ -45,6 +45,18 @@ services:
       redis:
         condition: service_healthy
     restart: unless-stopped
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2)",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
 
   postgres:
     image: postgres:16-alpine
@@ -118,7 +130,7 @@ services:
     restart: unless-stopped
 
   minio:
-    image: minio/minio
+    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
     ports:
       - "${MINIO_API_PORT:-9090}:9000"
       - "${MINIO_CONSOLE_PORT:-9091}:9001"
@@ -129,14 +141,14 @@ services:
       - miniodata:/data
     command: server /data --console-address ':9001'
     healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9000/minio/health/live || exit 1"]
       interval: 5s
       timeout: 5s
       retries: 10
       start_period: 10s
 
   minio-init:
-    image: minio/mc
+    image: pgsty/mc:RELEASE.2026-11-12T00-00-00Z
     depends_on:
       minio:
         condition: service_healthy
@@ -156,6 +168,8 @@ services:
         condition: service_healthy
       minio:
         condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
     restart: unless-stopped
 
   langfuse-web:
@@ -173,6 +187,8 @@ services:
         condition: service_healthy
       minio:
         condition: service_healthy
+      minio-init:
+        condition: service_completed_successfully
     restart: unless-stopped
 
 volumes:

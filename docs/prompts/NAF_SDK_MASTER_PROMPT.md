@@ -86,11 +86,15 @@ agents/
 
 `apps/mcp` expõe ferramentas **derivadas dos mesmos contratos** usados por `apps/api`. Nomes MCP derivados dos operation IDs canônicos. **Nunca inventar contratos paralelos.**
 
-O Harness/Napse Core usa o **Chavess como engine/control plane upstream**, atrás
-de um adapter pertencente ao `napse-core`. `.napse/` é a única nomenclatura e o
-único contrato portátil exposto pelo framework. Detalhes, nomes e contratos
-internos do upstream nunca vazam para agentes, CLI, frontend ou consumidores
-MCP. O Chavess é upstream técnico, não fonte de verdade de produto.
+NAF SDK é a autoridade para identidade, construção, capacidades, configuração,
+runtime, governança e memória persistente dos agentes. Chavess é uma ferramenta
+opcional de engenharia de software, utilizável por agentes especializados de
+engenharia através de um adapter em `napse-core`. Não é agent factory, runtime
+NAF ou pré-requisito para desenvolver, testar ou operar o produto. `.chavess/`
+é estado local temporário e descartável; `.napse/`, `docs/`, código e histórico
+Git preservam o conhecimento canônico. GitHub Actions executa CI/CD; Chavess
+pode orquestrar/registrar esse ciclo quando estiver disponível, mas não o
+substitui.
 
 Superfícies de `apps/mcp`:
 
@@ -307,6 +311,8 @@ Critério de conclusão:
 - Encerrar sessão sem descrever o próximo agente.
 - Declarar task como concluída sem merge em `main` e push de `main`, salvo bloqueio registrado.
 - Ativar ou liberar agente sem evals próprios aprovados.
+- Tornar Chavess requisito de runtime, de construção de agentes ou de continuidade do desenvolvimento.
+- Armazenar identidade, capacidades, decisões ou conhecimento canônico exclusivamente em `.chavess/`.
 - Expor nomenclaturas ou contratos internos do upstream Chavess em paralelo a `.napse/`.
 
 ## 15. Quando em dúvida

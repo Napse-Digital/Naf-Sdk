@@ -2,9 +2,9 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, architecture/naf-general-agent-framework-chavess-toolkit, codex/backend-cli-mcp-ci-memory, feat/napse-local-platform-consolidation]
   pull_request:
-    branches: [main]
+    branches: [main, architecture/naf-general-agent-framework-chavess-toolkit, codex/backend-cli-mcp-ci-memory, feat/napse-local-platform-consolidation]
 
 concurrency:
   group: ci-${{ github.ref }}
@@ -128,10 +128,15 @@ jobs:
 
       - name: start services
         working-directory: infra/compose
-        run: docker compose up -d --build --wait
+        run: |
+          # Start the full stack; Compose gates Langfuse on successful bucket initialization.
+          docker compose up -d --build
+          # Wait only on long-running services. minio-init is intentionally one-shot.
+          docker compose up -d --wait --no-deps \
+            naf-api postgres redis qdrant neo4j clickhouse minio langfuse-worker langfuse-web
 
       - name: API health smoke
-        run: curl --fail --show-error --silent http://localhost:8000/health
+        run: curl --fail --show-error --silent --retry 5 --retry-all-errors --retry-delay 2 --max-time 10 http://localhost:8000/health
 
       - name: stop services
         if: always()

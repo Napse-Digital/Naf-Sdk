@@ -34,9 +34,8 @@ def _ensure_rls_role(dsn: str) -> None:
             """
         )
         conn.execute("GRANT USAGE, CREATE ON SCHEMA public TO naf_rls_test")
-        conn.execute(
-            "GRANT SELECT, INSERT, UPDATE, DELETE ON naf_memory_items TO naf_rls_test"
-        )
+        conn.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON naf_memory_items TO naf_rls_test")
+
 
 pytestmark = pytest.mark.integration
 
