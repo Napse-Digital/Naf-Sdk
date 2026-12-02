@@ -1,0 +1,16 @@
+node_modules/
+out/
+dist/
+dist-electron/
+release/
+coverage/
+*.log
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+.napse-local/
+.local-secrets/

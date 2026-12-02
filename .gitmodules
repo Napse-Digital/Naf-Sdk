@@ -1,0 +1,3 @@
+[submodule "tooling/chavess"]
+	path = tooling/chavess
+	url = https://github.com/gabriel-slchaves/chavess.git

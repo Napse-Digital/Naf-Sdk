@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "projectName": "Napse Platform",
+  "qualityGates": [
+    {
+      "name": "naf-lint",
+      "command": "uv run ruff check ."
+    },
+    {
+      "name": "naf-format",
+      "command": "uv run ruff format --check ."
+    },
+    {
+      "name": "naf-typecheck",
+      "command": "uv run python -m pyright"
+    },
+    {
+      "name": "naf-tests",
+      "command": "uv run python -m pytest -q"
+    },
+    {
+      "name": "desktop-typecheck",
+      "command": "pnpm --dir apps/desktop typecheck"
+    },
+    {
+      "name": "desktop-tests",
+      "command": "pnpm --dir apps/desktop test"
+    },
+    {
+      "name": "desktop-build",
+      "command": "pnpm --dir apps/desktop build"
+    }
+  ],
+  "defaultRun": {
+    "adapter": "process"
+  }
+}

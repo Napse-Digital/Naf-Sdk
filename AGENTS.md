@@ -7,35 +7,42 @@
 
 1. Leia `docs/prompts/NAF_SDK_MASTER_PROMPT.md` na íntegra.
 2. Leia `.napse/context/product.md` e `.napse/context/architecture.md`.
-3. Cheque `.napse/progress.md` para o estado atual.
-4. Cheque Linear (time Napse) e Notion (`NAF SDK — PRD`, `NAF SDK — Especificação Técnica`) para fontes vivas.
+3. Leia `.chavess/AGENTS.md`, `.chavess/progress.md` e a task ativa.
+4. Consulte `.napse/progress.md` para o estado do NAF.
+5. Use Notion/Linear somente quando as ferramentas estiverem disponíveis.
 
 ## Regra zero
 
-- **Plan Mode antes de código.** Sem plano aprovado, não editar arquivos.
-- **Um único escritor por task** — cria `.napse/locks/<TASK-ID>.lock` antes de editar.
-- **Worktree isolado por agente.** Codex e Claude Code não podem compartilhar o mesmo checkout/HEAD/índice enquanto trabalham em paralelo; use `git worktree` ou clone separado.
-- **Higiene de cache validada.** O agente principal só limpa cache após provar inutilidade: listar candidatos, classificar como derivável/descartável, confirmar que não está stageado nem serve continuidade, e só então remover. Nunca limpar `.napse/`, lockfiles, `.venv`, `node_modules` ou artefatos necessários.
-- **Após 3 falhas no mesmo gate, escalar.** Não fique em loop.
-- **Eval obrigatório por agente.** Sem manifesto, casos, baseline e PASS, não ativar/liberar agente.
-- **Fim de sessão exige checkpoint** em `.napse/progress.md` e `.napse/context/sources.yaml`.
-- **Cada agente atualiza sua própria task no Notion e no Linear** quando as tools estiverem callable; não centralizar state-sync externo em outro agente.
-- **Fim de sessão descreve o próximo agente** com owner, branch, missão, escopo, áreas, gates e bloqueios.
-- **Fim de sessão cruza Codex/Claude**: escreva o que entregou para o par e gere a próxima missão dele; espere o output do par trazer a sua próxima missão.
-- **Done exige merge em `main` e push de `main`**; se falhar, registrar bloqueio e próximo agente.
+- Plan Mode antes de código e tarefa Chavess registrada antes de alterações.
+- Um único escritor por task; locks em `.napse/locks/<TASK-ID>.lock` quando aplicável.
+- Worktree isolado por agente. Nunca compartilhar HEAD/índice em agentes concorrentes.
+- Avaliador independente do Generator; nenhuma task é DONE sem gates e evidências.
+- Após 3 falhas no mesmo gate, escalar.
+- Nunca limpar caches, locks ou contratos operacionais sem evidência de que são descartáveis.
+- Não registrar segredos em código, docs, logs ou artefatos.
+- Não marcar mocks/stubs/planned como implementados.
+- Todo output de implementação e documentação deve seguir o harness Chavess em `.chavess/`.
+- Trabalho normal deve ficar em até 5 arquivos por task; migrações mecânicas amplas precisam ser declaradas e avaliadas separadamente.
+
+## Local-only product boundary
+
+- Napse Digital Desktop, Web local, NAF API, workers, agentes, coding runtimes e persistência executam na máquina do usuário.
+- Conexões externas são saídas opcionais e explicitamente configuradas: GitHub, OpenRouter, Anthropic/Claude, OpenAI e afins.
+- Ollama é acessado localmente.
+- Codex e Claude Code são coding runtimes locais, não model providers.
+- Não implementar modo de execução hospedada do Napse Digital nem fallback cloud silencioso.
+- API/MCP HTTP bindam em loopback por padrão.
 
 ## Stack & fronteiras
 
-- Python 3.12 + uv. Monorepo: `packages/{core, cli, connectors, shared, napse-core}`, `apps/{api, mcp, worker, web}`, `agents/knowledge-management`.
-- Regra de ouro: **NOF especifica · AgentCortex decide · Runtime executa.**
-- `apps/mcp` deriva contratos de `apps/api`. Nunca inventar paralelos.
-
-## Não confundir
-
-- `Napse Core skills` (`/grill-me`, `/tdd`…) → metodologia build-time, em `packages/napse-core`.
-- `SDK skills` (MemorySkill, ContextSkill…) → unidades runtime do NAF SDK, em `packages/core`.
-- `Cortex engines` (MemoryCortex, AgentCortex…) → product-facing do CortexOS, **fora deste repositório**.
+- Python 3.12 + uv. Monorepo: `packages/{core,cli,connectors,shared,napse-core}`, `apps/{api,mcp,worker,web,desktop}`.
+- Chavess upstream: `tooling/chavess`; contrato de engenharia: `.chavess/`.
+- Contrato operacional NAF: `.napse/`. Não confundir os dois.
+- `apps/mcp` deriva contratos de `apps/api`; nunca inventar contratos paralelos.
+- NAF é framework geral. Chavess é toolkit especializada para coding agents.
 
 ## Fim
 
-Para tudo mais, **ver o master prompt**.
+Atualize `.chavess/progress.md`, `.chavess/memory/LEARNINGS.md` e
+`.napse/progress.md` conforme o escopo da sessão. Registrar arquivos,
+comandos, evidências, bloqueios e próximo agente.
