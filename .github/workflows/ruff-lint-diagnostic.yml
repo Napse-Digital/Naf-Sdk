@@ -1,0 +1,22 @@
+name: Ruff Lint Diagnostic
+
+on:
+  push:
+    branches:
+      - feat/napse-local-platform-consolidation
+
+permissions:
+  contents: read
+
+jobs:
+  lint-diff:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.11.19"
+      - run: uv python install 3.12
+      - run: uv sync --all-packages
+      - name: Show exact auto-fixable Ruff diff
+        run: uv run ruff check --diff packages/core/src/naf_sdk/coding_agent/runtimes.py tests/unit/test_coding_agent_graph.py tests/unit/test_coding_agent_runtimes.py || true
