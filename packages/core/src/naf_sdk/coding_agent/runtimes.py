@@ -222,8 +222,7 @@ def _validate_workspace_permission(
     worktrees_root = (repository_root / ".napse" / "worktrees").resolve()
     if not workspace_path.is_relative_to(worktrees_root) or workspace_path == worktrees_root:
         raise CodingRuntimePolicyError(
-            "Writable coding missions must use an isolated "
-            ".napse/worktrees/<mission> directory."
+            "Writable coding missions must use an isolated .napse/worktrees/<mission> directory."
         )
     if not request.approved_write or not request.write_approval_id:
         raise CodingRuntimePolicyError(
