@@ -91,7 +91,10 @@ class ChavessAdapter:
             )
         if not self.executable or any(not item.strip() for item in self.executable):
             raise ChavessAdapterError("A non-empty Chavess executable is required.")
-        if timeout_seconds < _MIN_TIMEOUT_SECONDS or timeout_seconds > _MAX_TIMEOUT_SECONDS:
+        if (
+            timeout_seconds < _MIN_TIMEOUT_SECONDS
+            or timeout_seconds > _MAX_TIMEOUT_SECONDS
+        ):
             raise ChavessAdapterError("timeout_seconds must be between 1 and 3600.")
 
     def is_available(self) -> bool:
@@ -118,7 +121,9 @@ class ChavessAdapter:
                 "the harness, or restore tooling/chavess and install its pnpm dependencies."
             )
 
-        timeout = timeout_seconds if timeout_seconds is not None else self.timeout_seconds
+        timeout = (
+            timeout_seconds if timeout_seconds is not None else self.timeout_seconds
+        )
         if timeout < _MIN_TIMEOUT_SECONDS or timeout > _MAX_TIMEOUT_SECONDS:
             raise ChavessAdapterError("timeout_seconds must be between 1 and 3600.")
 
@@ -198,7 +203,9 @@ class ChavessAdapter:
         if not arguments:
             raise ChavessAdapterError("A Chavess command is required.")
         if any("\x00" in item or "\n" in item or "\r" in item for item in arguments):
-            raise ChavessAdapterError("Command arguments cannot contain control characters.")
+            raise ChavessAdapterError(
+                "Command arguments cannot contain control characters."
+            )
         if any(
             item in _BLOCKED_OPTIONS or item.split("=", 1)[0] in _BLOCKED_OPTIONS
             for item in arguments
