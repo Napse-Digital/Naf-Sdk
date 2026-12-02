@@ -1,6 +1,6 @@
 schema: napse-sources/v0
-last_read_at: "2026-06-07"
-last_write_at: "2026-06-07"
+last_read_at: "2026-12-02"
+last_write_at: "2026-12-02"
 
 git:
   origin:
@@ -240,19 +240,40 @@ upstream_refs:
 
 local_sources:
   chavess:
-    repository: "C:/Users/Usuário/Desktop/herness/chavess"
-    role: harness_engine_control_plane_upstream
-    audited_at: "2026-06-04"
+    repository: "https://github.com/gabriel-slchaves/chavess"
+    vendored_path: "tooling/chavess/"
+    role: optional_software_engineering_harness
+    source_commit: "955bd03810764b572409bf86f80f49c11842c87a"
+    audited_at: "2026-12-02"
     upstream_health:
       typecheck: pass
-      tests: "pass — 7 files, 16 tests"
+      tests: pass
+      build: pass
+      disposable_fixture_init_and_audit: pass
+      evidence: "GitHub Actions Chavess Harness CI run 46900327700, commit 69dbeb25c5876dc3e9cb660340ae01580ac13460"
     integration:
-      mode: embedded_adapter
+      mode: optional_local_cli_adapter
       adapter_owner: napse-core
-      status: planned
-      public_contract: .napse
+      status: implemented_adapter_pending_full_naf_gate
+      local_state_path: ".chavess/state.sqlite"
+      disposable_state: true
+      public_contract: ".napse/"
       upstream_naming_exposed: false
-    decision: "Chavess é upstream técnico do Harness; Napse Core adapta e expõe exclusivamente contratos `.napse/`."
+    responsibility_boundary:
+      naf_owns: "Agent identity, construction, capabilities, configuration, runtime, governance and persistent agent memory."
+      chavess_owns: "Optional engineering task/session context and software-engineering workflow assistance only."
+      product_dependency: false
+      agent_factory: false
+      runtime_dependency: false
+    update_policy:
+      workflow: ".github/workflows/chavess-upstream-check.yml"
+      cadence: monthly
+      automatic_vendor_sync: false
+      review_required: true
+    canonical_docs:
+      - "docs/engineering/chavess.md"
+      - "docs/architecture/harness-chavess-audit.md"
+      - "docs/engineering/archive/chavess-context-2026-12-02/README.md"
 
 local_reports:
   dynamic_workflows:
@@ -1169,11 +1190,26 @@ coding_agent_delivery:
 
 
 local_platform_consolidation:
-  updated_at: "2026-12-01"
+  updated_at: "2026-12-02"
   naf_base_commit: "627bca9da7c0893a3faaf5adb8a0d0bc0c3092c7"
   desktop_source_commit: "589358edc82bd53215b51d5a0b3411083d0f20f1"
   chavess_source_commit: "955bd03810764b572409bf86f80f49c11842c87a"
   working_branch: "feat/napse-local-platform-consolidation"
   pull_request: 2
-  validation: "Pending actual local and GitHub Actions gate results"
+  validation:
+    chavess_harness_ci: "PASS — typecheck, tests, build and disposable fixture init/audit (run 46900327700; commit 69dbeb25c5876dc3e9cb660340ae01580ac13460)"
+    naf_ci_after_checkpoint_update: pending
+    desktop_ci_on_current_head: pending
+    full_local_validation: pending
+    note: "The first NAF CI attempt stopped at the skill choreography checkpoint because sources.yaml had not yet been updated. This commit records the canonical sources; rerun the full workflow before claiming NAF gates passed."
   execution_boundary: "Local-only Napse runtime; opt-in outbound provider APIs"
+  chavess_boundary: "Optional software-engineering harness; no dependency for NAF agent identity, construction, runtime or normal product development."
+  canonical_chavess_docs:
+    - "docs/engineering/chavess.md"
+    - "docs/architecture/harness-chavess-audit.md"
+    - "docs/engineering/archive/chavess-context-2026-12-02/README.md"
+  workflows:
+    chavess_harness_ci: ".github/workflows/chavess-harness-ci.yml"
+    chavess_upstream_check: ".github/workflows/chavess-upstream-check.yml"
+    naf_ci: ".github/workflows/ci.yml"
+    desktop_ci: ".github/workflows/desktop-ci.yml"
