@@ -94,10 +94,9 @@ class ChavessAdapter:
     def is_available(self) -> bool:
         """Return whether the Chavess submodule has been initialized locally."""
 
-        return (
-            (self.harness_root / "package.json").is_file()
-            and (self.harness_root / "cli" / "src" / "index.ts").is_file()
-        )
+        return (self.harness_root / "package.json").is_file() and (
+            self.harness_root / "cli" / "src" / "index.ts"
+        ).is_file()
 
     def invoke(
         self,
@@ -117,9 +116,7 @@ class ChavessAdapter:
                 "dependencies."
             )
 
-        timeout = (
-            timeout_seconds if timeout_seconds is not None else self.timeout_seconds
-        )
+        timeout = timeout_seconds if timeout_seconds is not None else self.timeout_seconds
         if timeout < 1 or timeout > 3600:
             raise ChavessAdapterError("timeout_seconds must be between 1 and 3600.")
 
@@ -186,24 +183,15 @@ class ChavessAdapter:
         if not arguments:
             raise ChavessAdapterError("A Chavess command is required.")
         if any("\x00" in item or "\n" in item or "\r" in item for item in arguments):
-            raise ChavessAdapterError(
-                "Command arguments cannot contain control characters."
-            )
+            raise ChavessAdapterError("Command arguments cannot contain control characters.")
         if any(
-            item in _BLOCKED_OPTIONS
-            or item.split("=", 1)[0] in _BLOCKED_OPTIONS
+            item in _BLOCKED_OPTIONS or item.split("=", 1)[0] in _BLOCKED_OPTIONS
             for item in arguments
         ):
             raise ChavessAdapterError(
                 "The requested option is reserved or requires a separate approval path."
             )
 
-        command = (
-            arguments[:2]
-            if arguments[0] in {"mission", "task", "memory"}
-            else arguments[:1]
-        )
+        command = arguments[:2] if arguments[0] in {"mission", "task", "memory"} else arguments[:1]
         if command not in _ALLOWED_COMMANDS:
-            raise ChavessAdapterError(
-                f"Chavess command is not allowlisted: {' '.join(command)}"
-            )
+            raise ChavessAdapterError(f"Chavess command is not allowlisted: {' '.join(command)}")

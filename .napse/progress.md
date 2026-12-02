@@ -1885,3 +1885,9 @@ next_agent:
 - Root NAF CI: branch gate, repository-map gate, workspace sync and Chavess skill gate passed; Ruff formatting check found a formatting issue in the newly added adapter.
 - Adapter formatting was corrected in the next commit; full Python lint/typecheck/test result pending CI rerun.
 - PR #2 remains draft; no merge or repository archival performed.
+
+## 2026-12-01 — Ruff feedback loop
+
+- Root CI confirmed the initial adapter needed a Ruff-specific formatting adjustment. The exact formatter diff was retrieved from the CI job and applied to the tracked adapter.
+- Temporary diagnostic CI step removed; only the normal formatting gate remains.
+- Latest CI run is pending for the corrected adapter revision.
