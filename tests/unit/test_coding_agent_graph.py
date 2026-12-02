@@ -4,6 +4,8 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
+
+from naf_sdk.coding_agent.runtimes import CodingRuntime, WorkspacePermission
 from naf_sdk.runtime.coding_agent import create_coding_agent_graph
 
 pytestmark = pytest.mark.unit
@@ -64,7 +66,7 @@ def test_coding_agent_graph_executes_codex_only_when_explicitly_enabled(
     monkeypatch: pytest.MonkeyPatch,
 ):
     (tmp_path / "packages/core/src/naf_sdk/runtime").mkdir(parents=True)
-    (tmp_path / "packages/core/src/naf_sdk/runtime/graph.py").write_text("def graph(): pass\\n")
+    (tmp_path / "packages/core/src/naf_sdk/runtime/graph.py").write_text("def graph(): pass\n")
     observed: dict[str, object] = {}
 
     def fake_run(request):
