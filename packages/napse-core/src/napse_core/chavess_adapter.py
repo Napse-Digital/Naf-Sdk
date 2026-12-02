@@ -28,6 +28,9 @@ _ALLOWED_COMMANDS: frozenset[tuple[str, ...]] = frozenset(
         ("memory", "sync"),
     }
 )
+_MIN_TIMEOUT_SECONDS = 1
+_MAX_TIMEOUT_SECONDS = 3600
+
 _BLOCKED_OPTIONS = frozenset(
     {
         "--ai",
@@ -88,7 +91,7 @@ class ChavessAdapter:
             )
         if not self.executable or any(not item.strip() for item in self.executable):
             raise ChavessAdapterError("A non-empty Chavess executable is required.")
-        if timeout_seconds < 1 or timeout_seconds > 3600:
+        if timeout_seconds < _MIN_TIMEOUT_SECONDS or timeout_seconds > _MAX_TIMEOUT_SECONDS:
             raise ChavessAdapterError("timeout_seconds must be between 1 and 3600.")
 
     def is_available(self) -> bool:
@@ -117,7 +120,7 @@ class ChavessAdapter:
             )
 
         timeout = timeout_seconds if timeout_seconds is not None else self.timeout_seconds
-        if timeout < 1 or timeout > 3600:
+        if timeout < _MIN_TIMEOUT_SECONDS or timeout > _MAX_TIMEOUT_SECONDS:
             raise ChavessAdapterError("timeout_seconds must be between 1 and 3600.")
 
         command = (
