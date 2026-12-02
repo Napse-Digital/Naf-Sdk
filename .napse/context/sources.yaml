@@ -1262,3 +1262,16 @@ execution_log:
         unattended_write_safety: "NOT READY — OS/network isolation absent"
         worker_streaming_cancellation_and_desktop_ipc: "NOT IMPLEMENTED"
       overall: "IN_PROGRESS — no percentage assigned until acceptance criteria are reconciled and every criterion has evidence."
+
+  - date: "2026-12-02"
+    branch: "feat/napse-local-platform-consolidation"
+    commit: "e3a5d702e5215b7ca2780c28cf86531acf12f4b8"
+    run: 46938909712
+    checks:
+      skill_choreography: "PASS"
+      chavess_harness: "PASS"
+      napse_desktop: "PASS"
+      naf_ruff_format: "FAIL — tests/unit/test_chavess_adapter.py"
+      naf_ruff_lint_pyright_pytest: "SKIPPED — format gate failed"
+    diagnostic: "Temporarily enable Ruff --diff in CI to retrieve the exact formatting patch; revert the diagnostic workflow change immediately after the fix."
+    sprint_status: "IN_PROGRESS"

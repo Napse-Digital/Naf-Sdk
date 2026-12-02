@@ -2008,3 +2008,15 @@ next_agent:
 - Estado do PR #2: aberto, draft, sem merge.
 - Próximo passo: aguardar e inspecionar todos os checks do novo HEAD; corrigir
   somente falhas objetivas dentro do escopo autorizado e repetir a medição.
+
+## 2026-12-02 — Ruff formatter diff diagnosis
+
+- New HEAD `e3a5d702e5215b7ca2780c28cf86531acf12f4b8` was validated:
+  - skill choreography: PASS;
+  - Chavess Harness CI: PASS;
+  - Napse Desktop CI: PASS;
+  - NAF Ruff format: FAIL on `tests/unit/test_chavess_adapter.py`;
+  - Ruff lint, Pyright and Pytest: skipped because format gate failed.
+- Run: `46938909712`; exact failure: Ruff 0.15.16 reports that the test file would be reformatted. The previous comma-only adjustment did not resolve it.
+- Next diagnostic: temporarily add Ruff's `--diff` output to the existing format check so CI exposes the exact formatter patch. This is diagnostic only and must be reverted after applying the formatter's output.
+- Sprint remains IN_PROGRESS; no percentage claimed. Do not treat skipped tests as passed.
