@@ -3,13 +3,17 @@ set -eu
 
 ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
 HARNESS="$ROOT/tooling/chavess"
+DB="$ROOT/.chavess/state.sqlite"
 
-if [ ! -f "$HARNESS/package.json" ]; then
-  echo "Chavess submodule missing. Run: git submodule update --init --recursive"
+if [ ! -f "$HARNESS/package.json" ] || [ ! -f "$HARNESS/cli/src/index.ts" ]; then
+  echo "Vendored Chavess harness is missing from tooling/chavess."
   exit 1
 fi
 
 cd "$HARNESS"
-pnpm install
-pnpm chavess init --cwd "$ROOT" --name "Napse Platform" --description "Local-first agent platform and desktop control plane"
-pnpm chavess audit --cwd "$ROOT" --json
+corepack pnpm install --frozen-lockfile
+corepack pnpm chavess --db "$DB" init \
+  --cwd "$ROOT" \
+  --name "Napse Platform" \
+  --description "Local-first agent framework and desktop control plane"
+corepack pnpm chavess --db "$DB" audit --cwd "$ROOT" --json

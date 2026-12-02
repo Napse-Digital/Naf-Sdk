@@ -1,3 +1,1 @@
-[submodule "tooling/chavess"]
-	path = tooling/chavess
-	url = https://github.com/gabriel-slchaves/chavess.git
+# Chavess is vendored under tooling/chavess; no Git submodules are required.

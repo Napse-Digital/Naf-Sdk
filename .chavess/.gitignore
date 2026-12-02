@@ -1,0 +1,10 @@
+# Local Chavess database and ephemeral state
+state.sqlite
+state.sqlite-*
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+node_modules/
+logs/
+tmp/
