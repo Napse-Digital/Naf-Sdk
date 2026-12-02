@@ -68,11 +68,6 @@ jobs:
       - name: ruff format check
         run: uv run ruff format --check .
 
-      - name: Diagnose automatic Ruff import fixes
-        run: |
-          uv run ruff check --fix packages/napse-core/src/napse_core/chavess_adapter.py tests/unit/test_chavess_adapter.py || true
-          git diff -- packages/napse-core/src/napse_core/chavess_adapter.py tests/unit/test_chavess_adapter.py
-
       - name: ruff lint
         run: uv run ruff check .
 

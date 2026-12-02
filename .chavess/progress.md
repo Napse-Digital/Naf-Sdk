@@ -17,8 +17,9 @@
 - [x] TASK-001: Import Desktop snapshot and initialize the harness.
 - [x] TASK-002: Add NAF-facing Chavess adapter and initial safety tests.
 - [x] TASK-003: Document local-only runtime with opt-in external API egress.
-- [ ] TASK-004: Run all consolidated Python and Electron checks; fix failures.
-- [x] Ruff formatting diff was inspected from CI and applied exactly; a clean CI rerun is pending.
+- [x] TASK-004: Python static/unit gates passed in CI; Desktop typecheck, unit tests and build passed in CI.
+- [ ] TASK-005: Continue runtime/provider/GitHub integration in vertical slices.
+- [x] Ruff format and lint passed after the exact Ruff autofix was inspected and committed as import whitespace cleanup.
 - [ ] TASK-005: Continue runtime/provider/GitHub integration in vertical slices.
 
 ## Evidence

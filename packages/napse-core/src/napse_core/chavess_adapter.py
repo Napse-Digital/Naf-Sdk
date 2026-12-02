@@ -12,7 +12,6 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 from pathlib import Path
 
-
 _ALLOWED_COMMANDS: frozenset[tuple[str, ...]] = frozenset(
     {
         ("init",),

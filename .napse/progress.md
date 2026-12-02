@@ -1891,3 +1891,8 @@ next_agent:
 - Root CI confirmed the initial adapter needed a Ruff-specific formatting adjustment. The exact formatter diff was retrieved from the CI job and applied to the tracked adapter.
 - Temporary diagnostic CI step removed; only the normal formatting gate remains.
 - Latest CI run is pending for the corrected adapter revision.
+
+## 2026-12-01 — Consolidated CI results
+
+- Desktop CI: PASS — package installation, typecheck, unit tests and Electron build.
+- NAF CI candidate: Ruff format PASS, Ruff lint PASS, Pyright PASS (0 errors/warnings), Pytest PASS (86 selected tests, including 4 Chavess adapter tests). Ruff's import autofix was captured and the whitespace-only result is now written into source; final no-diagnostic CI rerun is pending.

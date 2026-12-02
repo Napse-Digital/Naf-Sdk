@@ -5,7 +5,6 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-
 from napse_core.chavess_adapter import ChavessAdapter, ChavessAdapterError
 
 
