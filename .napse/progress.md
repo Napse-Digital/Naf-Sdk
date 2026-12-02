@@ -2040,3 +2040,14 @@ next_agent:
 - A alteração foi feita diretamente na branch remota via GitHub API; não depende de clone local do usuário.
 - [ ] Aguardar novo CI no commit desta correção. Só declarar integração PASS após Compose iniciar todos os serviços e o smoke `/health` da API passar.
 - Sprint continua IN_PROGRESS; não atribuir percentual até reconciliar todos os critérios de aceitação da missão.
+
+## 2026-12-02 — Ruff exact formatting and temporary workflow cleanup
+
+- [x] Executed Ruff 0.15.16 in GitHub Actions against `packages/core/src/naf_sdk/coding_agent/runtimes.py`; formatter workflow run `46963887302` completed successfully.
+- [x] Formatter output was committed as `fa456f32119770caa19b7810ef1bb5bf9eb400cc`.
+- [x] Removed the one-time workflow `.github/workflows/ruff-format-once.yml` in cleanup commit `ea9f63a0ad4ea006610f01e21e9c8324c13e5725`; the diagnostic workflow is not intended to remain in the repository.
+- [x] Confirmed NAF push run `46964035719` stopped at skill choreography because the cleanup commit changed a relevant workflow path without co-committing both checkpoint files.
+- Ruff format, Ruff lint, Pyright and unit tests were **not executed** in run `46964035719`; they are not marked PASS.
+- [ ] Rerun the NAF push and pull-request gates after this checkpoint pair is committed.
+- [ ] Confirm Chavess Harness CI and Napse Desktop CI on the updated PR head.
+- Sprint remains **IN_PROGRESS**. PR #2 remains open and draft; no merge is authorized by this checkpoint.

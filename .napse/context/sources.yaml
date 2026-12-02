@@ -1311,3 +1311,20 @@ execution_log:
       repository_map: ".napse/context/repository-map.md updated."
     validation: "Pending new CI run on correction commit."
     sprint_status: "IN_PROGRESS"
+
+  - date: "2026-12-02"
+    branch: "feat/napse-local-platform-consolidation"
+    formatter_workflow_run: 46963887302
+    formatter_commit: "fa456f32119770caa19b7810ef1bb5bf9eb400cc"
+    cleanup_commit: "ea9f63a0ad4ea006610f01e21e9c8324c13e5725"
+    formatter:
+      tool: "Ruff 0.15.16"
+      target: "packages/core/src/naf_sdk/coding_agent/runtimes.py"
+      result: "PASS — exact formatter output applied by an ephemeral GitHub Actions workflow."
+      diagnostic_workflow: "Removed .github/workflows/ruff-format-once.yml after the formatter commit; it is not part of the permanent CI surface."
+    naf_push_ci:
+      run: 46964035719
+      result: "FAIL at skill choreography before Ruff format; Ruff lint, Pyright and unit tests were SKIPPED."
+      cause: "The cleanup push changed a relevant workflow path, while the push choreography gate inspects only the latest commit and requires both operational checkpoint files in that same commit."
+    next_validation: "Both operational checkpoints are co-committed below; rerun push and pull_request validation. Do not infer any downstream gate as passed."
+    sprint_status: "IN_PROGRESS"
