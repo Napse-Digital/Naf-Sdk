@@ -2020,3 +2020,11 @@ next_agent:
 - Run: `46938909712`; exact failure: Ruff 0.15.16 reports that the test file would be reformatted. The previous comma-only adjustment did not resolve it.
 - Next diagnostic: temporarily add Ruff's `--diff` output to the existing format check so CI exposes the exact formatter patch. This is diagnostic only and must be reverted after applying the formatter's output.
 - Sprint remains IN_PROGRESS; no percentage claimed. Do not treat skipped tests as passed.
+
+## 2026-12-02 — Ruff formatter correction and diagnostic cleanup
+
+- The diagnostic-only CI change adding `--diff` was not triggered for the workflow-only commit; no formatter output was claimed from it.
+- Applied the Black/Ruff multiline layout to the timeout mock signature: one parameter per line with a trailing comma, retaining the explicit keyword-only timeout and unchanged test behavior.
+- Reverted the temporary CI diagnostic flag; the canonical format gate is restored to `ruff format --check .`.
+- Awaiting CI on this code-changing commit. If Ruff still rejects the file, stop and obtain a formatter-produced diff rather than guessing again.
+- Sprint remains IN_PROGRESS; lint, Pyright and Pytest must be evidenced on the current HEAD.

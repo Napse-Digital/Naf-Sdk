@@ -1275,3 +1275,13 @@ execution_log:
       naf_ruff_lint_pyright_pytest: "SKIPPED — format gate failed"
     diagnostic: "Temporarily enable Ruff --diff in CI to retrieve the exact formatting patch; revert the diagnostic workflow change immediately after the fix."
     sprint_status: "IN_PROGRESS"
+
+  - date: "2026-12-02"
+    diagnostic_commit: "f84e5b96bcfbe71008bf63417ef61fb38fb50ae2"
+    diagnostic_workflow_dispatch: "No check suite was created for this workflow/checkpoint-only commit; no --diff output was obtained."
+    correction:
+      file: "tests/unit/test_chavess_adapter.py"
+      change: "Format timeout mock signature as one argument per line with trailing commas; preserve timeout typing and behavior."
+      ci_workflow: "Restore canonical Ruff format --check command; temporary --diff diagnostic flag removed."
+    validation: "Pending CI on corrected code commit."
+    sprint_status: "IN_PROGRESS"
