@@ -267,3 +267,115 @@
 | `tests/unit/test_runtime_patterns.py` | tests | Testes unitários do bootstrap e runtime. | implementado | gates |
 | `tools/ci/check_skill_choreography.py` | ci | Gate CI que aplica coreografia de skills, checkpoint e handoff no fluxo git. | implementado | CI/CD |
 | `uv.lock` | repo-config | Documento ou arquivo de suporte do repositório. | configuração/asset | base |
+
+
+## Adições — Consolidação Napse Digital local-only (2026-12-01)
+
+| Caminho | Camada | Função | Status | Relação |
+|---|---|---|---|---|
+| `apps/desktop/.env.example` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/.gitignore` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/AGENTS.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/CONTRIBUTING.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/README.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/SPEC.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/INDEX.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/adr/ADR-0001-electron-desktop.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/adr/ADR-0002-git-as-source-of-truth.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/adr/ADR-0003-provider-mcp-separation.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/adr/ADR-0004-governance-action-grants.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/adr/ADR-0005-existing-products-as-design-references.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/architecture/REFERENCES.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/architecture/git-and-github.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/architecture/providers-and-mcp.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/architecture/security-governance.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/architecture/system-architecture.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/implementation/ACCEPTANCE-MATRIX.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/implementation/GITHUB-REPO-SETUP.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/implementation/ROADMAP.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/implementation/STATUS.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/reference/NAPSE-DIGITAL-MASTER-IMPLEMENTATION-BLUEPRINT-v0.1.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/01-app-shell.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/02-overview.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/03-todo.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/04-task-detail.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/05-projects.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/06-operations.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/07-agent-registry.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/08-agent-sessions.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/09-agent-chat.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/10-repositories.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/11-branches-worktrees.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/12-review-center.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/13-organization-map.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/14-customers-commercial.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/15-knowledge-context.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/16-decisions.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/17-approvals.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/18-model-providers.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/19-mcp-tools.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/20-governance.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/21-quality-incidents.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/22-finance.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/23-assets.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/24-integrations-github.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/25-settings.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/docs/screens/README.md` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/electron.vite.config.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/package.json` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/pnpm-lock.yaml` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/pnpm-workspace.yaml` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/main/domain/task-rules.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/main/index.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/main/ipc.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/main/services/git.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/main/services/providers.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/main/services/settings.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/main/services/tasks.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/main/services/vault.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/main/services/workspace.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/preload/index.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/renderer/index.html` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/renderer/src/App.tsx` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/renderer/src/env.d.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/renderer/src/main.tsx` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/renderer/src/styles.css` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/shared/contracts.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/shared/ipc-channels.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/src/shared/task-rules.test.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/tsconfig.json` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `apps/desktop/vitest.config.ts` | app:desktop | Import preservado do snapshot Desktop; consultar docs e status do módulo. | snapshot importado | control plane local |
+| `tooling/chavess` | tooling | Submodule upstream Chavess Engineering, pinado por commit. | versionado | harness obrigatório |
+| `.gitmodules` | repo-config | Origem e caminho do submodule Chavess. | configuração | harness |
+| `.chavess/AGENTS.md` | harness | Contrato obrigatório de engenharia. | implementado | Chavess |
+| `.chavess/config.json` | harness | Quality gates e configuração local do projeto. | implementado | Chavess |
+| `.chavess/context/product.md` | harness | Contexto de produto local-only e API egress opt-in. | documentação | Chavess |
+| `.chavess/context/architecture.md` | harness | Topologia local, providers e limites de runtime. | documentação | Chavess |
+| `.chavess/progress.md` | harness | Estado e evidências da missão de consolidação. | em andamento | Chavess |
+| `.chavess/init.sh` | harness | Inicializa o submodule e contrato Chavess local. | implementado | Chavess |
+| `.chavess/memory/LEARNINGS.md` | harness | Aprendizados duráveis do projeto. | documentação | Chavess |
+| `.chavess/tasks/MISSION-001-local-platform-consolidation.md` | harness | Missão de consolidação. | em andamento | Chavess |
+| `.chavess/tasks/TASK-001-import-desktop-and-harness.md` | harness | Task de importação e bootstrap. | em andamento | Chavess |
+| `.chavess/tasks/TASK-002-chavess-adapter.md` | harness | Task do adapter NAF→Chavess. | em andamento | Chavess |
+| `.chavess/tasks/TASK-003-local-external-api-policy.md` | harness | Task de fronteira local e egress externo. | em andamento | Chavess |
+| `packages/napse-core/src/napse_core/chavess_adapter.py` | package:napse-core | Adapter local allowlisted para CLI Chavess. | implementado inicial | NAF↔Chavess |
+| `packages/napse-core/src/napse_core/__init__.py` | package:napse-core | Exporta o adapter Chavess e contratos de build agents. | implementado | NAF↔Chavess |
+| `packages/napse-core/README.md` | package:napse-core | Documenta fronteiras e adapter Chavess. | documentação | NAF↔Chavess |
+| `tests/unit/test_chavess_adapter.py` | tests | Testa allowlist, ausência de shell e erro sem submodule. | implementado inicial | gates |
+| `docs/architecture/local-first-platform.md` | docs | Arquitetura local-only e APIs externas opt-in. | documentação | produto |
+| `docs/implementation/LOCAL-PLATFORM-MIGRATION.md` | docs | Registro de origem, migração e validação pendente. | documentação | migração |
+| `.github/workflows/desktop-ci.yml` | ci | Typecheck, testes e build Desktop no subdiretório. | configuração | CI |
+| `.github/workflows/desktop-release.yml` | ci | Empacotamento cross-platform do Desktop. | configuração | release |
+| `.napse/context/product.md` | harness/cache | Atualiza produto NAF e fronteira local do Napse Digital. | documentação | checkpoint |
+| `.napse/context/architecture.md` | harness/cache | Atualiza camadas locais e separação provider/runtime. | documentação | checkpoint |
+| `.napse/progress.md` | harness/cache | Checkpoint de sessão e próximo agente. | atualizado | checkpoint |
+| `.napse/context/sources.yaml` | harness/cache | Origem dos snapshots e decisão local-only. | atualizado | checkpoint |
+| `.napse/context/repository-map.md` | harness/cache | Mapa do repositório atualizado com os novos caminhos. | atualizado | checkpoint |
+| `AGENTS.md` | agent-contract | Torna Chavess obrigatório e descreve fronteira local. | atualizado | governança |
+| `CLAUDE.md` | agent-contract | Torna Chavess obrigatório e descreve fronteira local. | atualizado | governança |
+| `README.md` | docs | Estrutura monorepo, local-only e setup Chavess. | atualizado | entrada |
+| `apps/desktop/docs/architecture/local-runtime.md` | app:desktop | Documenta runtime local e API egress. | documentação | Desktop |
+| `apps/desktop/docs/architecture/providers-and-mcp.md` | app:desktop | Separa model providers, coding runtimes e MCP. | documentação | Desktop |
+| `apps/desktop/docs/architecture/system-architecture.md` | app:desktop | Descreve processos locais e fronteiras. | documentação | Desktop |
+| `apps/desktop/docs/implementation/STATUS.md` | app:desktop | Status honesto do snapshot importado e lacunas. | atualizado | Desktop |
+| `apps/desktop/README.md` | app:desktop | Setup e limites do Desktop consolidado. | atualizado | Desktop |

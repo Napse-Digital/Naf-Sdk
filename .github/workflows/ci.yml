@@ -2,9 +2,9 @@ name: ci
 
 on:
   push:
-    branches: [main]
+    branches: [main, architecture/naf-general-agent-framework-chavess-toolkit]
   pull_request:
-    branches: [main]
+    branches: [main, architecture/naf-general-agent-framework-chavess-toolkit]
 
 concurrency:
   group: ci-${{ github.ref }}

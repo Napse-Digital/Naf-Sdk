@@ -1840,3 +1840,41 @@ next_agent:
     - "Cada agente atualiza sua própria task no Notion e no Linear quando as tools estiverem callable."
     - "Não criar branches paralelas extras sem necessidade."
 ```
+
+
+## 2026-12-01 — Local Platform Consolidation / MISSION-001
+
+- [x] Branch isolada criada: `feat/napse-local-platform-consolidation`.
+- [x] Importados 72 arquivos do snapshot Desktop `589358edc82bd53215b51d5a0b3411083d0f20f1` para `apps/desktop`, preservando SPEC, lockfile, serviços, UI, testes e documentação das telas.
+- [x] Chavess pinado em `tooling/chavess` no commit `955bd03810764b572409bf86f80f49c11842c87a`.
+- [x] Contrato Napse limpo inicializado em `.chavess/`; histórico de demo do repositório upstream não foi copiado.
+- [x] Adapter Python NAF→Chavess criado com allowlist, timeout e `shell=False`; testes unitários adicionados.
+- [x] Arquitetura local-only registrada: processos Napse locais; GitHub/OpenRouter/Anthropic/OpenAI como egress externo opt-in; Ollama local; Codex/Claude Code como coding runtimes locais.
+- [x] CI e release do Desktop adaptados para execução a partir de `apps/desktop`.
+- [ ] Executar e avaliar os gates Python e Desktop após checkout local com submodule disponível.
+- [ ] Implementar as integrações ainda pendentes do Desktop e workers reais Codex/Claude Code.
+
+```yaml
+next_agent:
+  owner: "Próximo agente de implementação"
+  branch: "feat/napse-local-platform-consolidation"
+  mission: "MISSION-001-local-platform-consolidation"
+  scope: "Validar os gates do bootstrap, corrigir falhas e seguir para a integração vertical do runtime local."
+  files_or_areas:
+    - "packages/napse-core"
+    - "apps/desktop"
+    - "apps/api"
+    - "apps/worker"
+    - ".chavess"
+  required_gates:
+    - "uv run ruff format --check ."
+    - "uv run ruff check ."
+    - "uv run pyright"
+    - "uv run pytest -m \"unit or not integration and not e2e and not contract and not evals\""
+    - "pnpm run typecheck (apps/desktop)"
+    - "pnpm run test (apps/desktop)"
+    - "pnpm run build (apps/desktop)"
+  blockers:
+    - "Validar submodule privado Chavess no ambiente de checkout/CI."
+    - "Aguardar resultados reais dos gates; não assumir PASS pelo commit."
+```

@@ -1166,3 +1166,14 @@ coding_agent_delivery:
       - claude/frontend-coding-agent-console
       - codex/backend-cli-mcp-ci-memory
     remote_blocker: "`codex/backend-cli-mcp-ci-memory` ainda é default branch no GitHub; foi alinhada ao commit de main, mas só pode ser excluída após mudar default para main."
+
+
+local_platform_consolidation:
+  updated_at: "2026-12-01"
+  naf_base_commit: "627bca9da7c0893a3faaf5adb8a0d0bc0c3092c7"
+  desktop_source_commit: "589358edc82bd53215b51d5a0b3411083d0f20f1"
+  chavess_source_commit: "955bd03810764b572409bf86f80f49c11842c87a"
+  working_branch: "feat/napse-local-platform-consolidation"
+  pull_request: 2
+  validation: "Pending actual local and GitHub Actions gate results"
+  execution_boundary: "Local-only Napse runtime; opt-in outbound provider APIs"
