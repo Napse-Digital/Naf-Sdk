@@ -226,7 +226,10 @@ merge_validation_follow_up:
   correction: "Apply Ruff multiline formatting to the Qdrant search call; no behavior change."
   previous_integrated_head: "7bbe02a56f1b8688cb0520c588abb683e2ec147b"
 
-ruff_format_diagnostic:
-  status: temporary_diagnostic_enabled
-  target: tests/integration/test_memory_stores.py
-  purpose: "Capture exact Ruff formatter diff before applying format-only change."
+merge_validation_follow_up:
+  updated_at: "2026-12-02"
+  status: final_gates_revalidation_pending
+  reason: "Ruff --diff identified two calls in tests/integration/test_memory_stores.py that should be collapsed to single lines."
+  file: tests/integration/test_memory_stores.py
+  correction: "Applied the exact Ruff diff; reverted the temporary diagnostic command in the CI workflow."
+  validation_head_pending: true

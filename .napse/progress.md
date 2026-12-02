@@ -164,7 +164,9 @@ next_agent:
 - [x] Correção limitada à quebra de linha do call de busca Qdrant; sem alteração de comportamento.
 - [ ] Reexecutar todos os gates no novo HEAD integrado.
 
-## 2026-12-02 — Diagnóstico de formatação Ruff
+## 2026-12-02 — Correção Ruff aplicada
 
-- [x] O teste permaneceu fora do formato após a primeira quebra manual; habilitado diagnóstico temporário `ruff format --diff` para capturar o patch exato.
-- [ ] Remover o diagnóstico temporário e aplicar a saída oficial do formatador.
+- [x] Capturado o diff exato: duas chamadas estavam quebradas desnecessariamente; Ruff as mantém em uma única linha.
+- [x] Aplicado o diff oficial em `tests/integration/test_memory_stores.py`.
+- [x] Removida a instrumentação temporária do workflow; restaurado `ruff format --check .`.
+- [ ] Reexecutar todos os gates no HEAD corrigido.
