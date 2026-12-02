@@ -2,9 +2,9 @@ name: ci
 
 on:
   push:
-    branches: [main, architecture/naf-general-agent-framework-chavess-toolkit]
+    branches: [main, architecture/naf-general-agent-framework-chavess-toolkit, codex/backend-cli-mcp-ci-memory, feat/napse-local-platform-consolidation]
   pull_request:
-    branches: [main, architecture/naf-general-agent-framework-chavess-toolkit]
+    branches: [main, architecture/naf-general-agent-framework-chavess-toolkit, codex/backend-cli-mcp-ci-memory, feat/napse-local-platform-consolidation]
 
 concurrency:
   group: ci-${{ github.ref }}
