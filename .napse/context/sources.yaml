@@ -165,7 +165,7 @@ agent_completion:
 
 local_platform_consolidation:
   integration_pr: 2
-  status: implemented_local_integration_gate_passed_pre_merge
+  status: merged_main
   product_boundary:
     execution_mode: local_only
     hosted_execution: false
@@ -201,38 +201,32 @@ local_platform_consolidation:
     bootstrap_service: minio-init
     langfuse_wait_condition: service_completed_successfully
     naf_memory_datastore: false
-  validation_before_merge:
-    head: "87eaea4a8708d8cd73d58a9669e087a8dac0ff69"
-    github_actions_run: 46992754179
-    naf_ci: pass
-    ruff_format_lint_pyright_unit: pass
+  validation:
+    pre_merge_head: "943b6de615bd28ff8bde7c2ad54fd893414806c0"
+    merge_commit: "6f32b0f9c9df77bdb1a018762991a86993e6691c"
+    pr_number: 2
+    pr_naf_ci_push_run: 46995238572
+    pr_naf_ci_pull_request_run: 46995248526
+    pr_chavess_harness_run: 46995248449
+    pr_desktop_run: 46995248450
+    main_naf_ci_post_merge_run: 46995758994
+    main_chavess_post_merge_run: 46995759002
+    main_desktop_post_merge_run: 46995759176
+    naf_lint_format_typecheck_unit: pass
     rest_mcp_contract: pass
     docker_compose_start_services: pass
     all_nine_long_running_services: healthy
     minio_bootstrap: completed_successfully_before_langfuse_start
-    api_health_smoke: pass
+    naf_api_http_healthcheck: pass
+    host_api_health_smoke: pass
+    chavess_harness_typecheck_test_build_audit: pass
+    desktop_typecheck_unit_electron_build: pass
   known_limitations:
     - "Coding runtime adapters are synchronous; streaming, cancellation and persistent worker/session wiring remain incomplete."
     - "Approval identifiers are preconditions, not yet backed by a persistent Approval Center/Policy Engine."
     - "OS/network isolation for arbitrary child-agent tools is not implemented; unattended writable execution is not ready."
     - "Runtime adapters are not yet exposed through local API, worker contract and Desktop IPC."
     - "Desktop GitHub OAuth/PR operations, MCP runtime, full chat/mission/workflow UI and approval/review modules remain incomplete."
-
-merge_validation_follow_up:
-  updated_at: "2026-12-02"
-  status: final_gates_revalidation_pending
-  reason: "Ruff identified one overlong call in the main-side F3 integration test after the merge tree assembled both branches."
-  file: tests/integration/test_memory_stores.py
-  correction: "Apply Ruff multiline formatting to the Qdrant search call; no behavior change."
-  previous_integrated_head: "7bbe02a56f1b8688cb0520c588abb683e2ec147b"
-
-merge_validation_follow_up:
-  updated_at: "2026-12-02"
-  status: final_gates_revalidation_pending
-  reason: "Ruff --diff identified two calls in tests/integration/test_memory_stores.py that should be collapsed to single lines."
-  file: tests/integration/test_memory_stores.py
-  correction: "Applied the exact Ruff diff; reverted the temporary diagnostic command in the CI workflow."
-  validation_head_pending: true
 
 api_readiness_gate:
   updated_at: "2026-12-02"
@@ -243,5 +237,11 @@ api_readiness_gate:
   retries: 12
   start_period: 10s
   ci_host_smoke: "curl retries up to 5 times on transient errors"
-  reason: "A push-event run had one connection reset at the host smoke despite the container being running; the PR-event smoke passed. Compose now waits for the HTTP endpoint itself."
-  final_validation_pending: true
+  status: verified
+  final_validation_pending: false
+  evidence:
+    pr_head: "943b6de615bd28ff8bde7c2ad54fd893414806c0"
+    merge_commit: "6f32b0f9c9df77bdb1a018762991a86993e6691c"
+    pr_naf_ci: 46995248526
+    push_naf_ci: 46995238572
+    main_naf_ci: 46995758994

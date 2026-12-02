@@ -162,18 +162,31 @@ next_agent:
 
 - [x] CI do merge commit apontou uma única linha a reformatar em `tests/integration/test_memory_stores.py` (gate Ruff format; nenhum outro gate foi executado depois desse bloqueio).
 - [x] Correção limitada à quebra de linha do call de busca Qdrant; sem alteração de comportamento.
-- [ ] Reexecutar todos os gates no novo HEAD integrado.
+- [x] Reexecutar todos os gates no novo HEAD integrado.
 
 ## 2026-12-02 — Correção Ruff aplicada
 
 - [x] Capturado o diff exato: duas chamadas estavam quebradas desnecessariamente; Ruff as mantém em uma única linha.
 - [x] Aplicado o diff oficial em `tests/integration/test_memory_stores.py`.
 - [x] Removida a instrumentação temporária do workflow; restaurado `ruff format --check .`.
-- [ ] Reexecutar todos os gates no HEAD corrigido.
+- [x] Reexecutar todos os gates no HEAD corrigido.
 
 ## 2026-12-02 — Healthcheck HTTP explícito da NAF API
 
 - [x] Observado: todos os serviços persistentes chegaram a estado saudável e `minio-init` terminou com sucesso; em um evento push isolado, o host smoke recebeu reset TCP (curl 56), enquanto o PR-event smoke passou.
 - [x] Identificada a lacuna: `naf-api` não tinha healthcheck Compose que verificasse o endpoint HTTP; `--wait` podia aguardar apenas o container em execução.
 - [x] Adicionado healthcheck interno real em `http://127.0.0.1:8000/health` e retries limitados no smoke externo.
-- [ ] Reexecutar gates finais no novo HEAD antes do merge.
+- [x] Reexecutar gates finais no novo HEAD antes do merge.
+
+
+## 2026-12-02 — PR #2 integrada em main
+
+- [x] PR #2 `Consolidate Napse Digital as a local platform and adopt Chavess` saiu de draft e foi mesclada em `main`.
+- Merge commit: `6f32b0f9c9df77bdb1a018762991a86993e6691c` (HEAD de main após o merge).
+- HEAD validado antes do merge: `943b6de615bd28ff8bde7c2ad54fd893414806c0`.
+- [x] NAF CI push e pull request passaram: Ruff format/lint, Pyright, unit, REST↔MCP, Compose e API health smoke.
+- [x] Compose confirmou os nove serviços persistentes saudáveis; `minio-init` terminou com sucesso antes de Langfuse Web/Worker; healthcheck HTTP interno e smoke externo de `/health` passaram.
+- [x] Chavess Harness CI passou typecheck, testes, build e inicialização/auditoria do fixture descartável.
+- [x] Napse Desktop CI passou TypeScript, testes unitários e build Electron.
+- [x] Os workflows pós-merge em `main` também passaram: NAF CI, Chavess Harness CI e Napse Desktop CI.
+- O checkpoint completo e os SHAs/runs de evidência estão em `.napse/context/sources.yaml`.
