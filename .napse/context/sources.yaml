@@ -1328,3 +1328,17 @@ execution_log:
       cause: "The cleanup push changed a relevant workflow path, while the push choreography gate inspects only the latest commit and requires both operational checkpoint files in that same commit."
     next_validation: "Both operational checkpoints are co-committed below; rerun push and pull_request validation. Do not infer any downstream gate as passed."
     sprint_status: "IN_PROGRESS"
+
+compose_object_storage_bootstrap:
+  updated_at: "2026-12-02"
+  status: ci_validation_pending
+  purpose: "S3-compatible object storage for Langfuse event and media uploads; not an NAF memory datastore."
+  bucket: langfuse
+  server_service: minio
+  bootstrap_service: minio-init
+  bootstrap_contract: "Langfuse web and worker wait for minio-init with service_completed_successfully."
+  ci_wait_strategy: "Start the full Compose graph, then --wait --no-deps only on long-running services; minio-init is a successful one-shot job."
+  implementation_files:
+    - infra/compose/docker-compose.yml
+    - .github/workflows/ci.yml
+  commit: 218e3840b0bf186d2d9d2ba3c6dd474ed13f3c1e

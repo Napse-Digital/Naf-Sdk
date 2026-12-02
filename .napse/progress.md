@@ -2051,3 +2051,12 @@ next_agent:
 - [ ] Rerun the NAF push and pull-request gates after this checkpoint pair is committed.
 - [ ] Confirm Chavess Harness CI and Napse Desktop CI on the updated PR head.
 - Sprint remains **IN_PROGRESS**. PR #2 remains open and draft; no merge is authorized by this checkpoint.
+
+## 2026-12-02 — Corrigir bootstrap de object storage no Compose
+
+- [x] Confirmado o papel do MinIO/SILO: armazenamento de objetos S3 compatível usado pelo Langfuse para uploads de eventos e mídia; não é datastore de memória do NAF.
+- [x] Mantido o servidor `minio` e o inicializador `minio-init` com bucket `langfuse`.
+- [x] Adicionada dependência `service_completed_successfully` para Langfuse Web e Worker.
+- [x] Ajustado o CI para iniciar o grafo completo e aguardar separadamente os nove serviços persistentes, sem tratar `minio-init` (one-shot) como daemon.
+- [ ] Confirmar bring-up completo e healthchecks no CI.
+- Commit do código: `218e3840b0bf186d2d9d2ba3c6dd474ed13f3c1e`.
