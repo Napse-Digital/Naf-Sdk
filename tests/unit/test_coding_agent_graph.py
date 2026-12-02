@@ -4,7 +4,6 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-
 from naf_sdk.coding_agent.runtimes import CodingRuntime, WorkspacePermission
 from naf_sdk.runtime.coding_agent import create_coding_agent_graph
 

@@ -14,7 +14,6 @@ from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
 
-
 _MIN_TIMEOUT_SECONDS = 1
 _MAX_TIMEOUT_SECONDS = 3600
 _MAX_PROMPT_CHARS = 200_000
@@ -202,7 +201,7 @@ def prepare_coding_worktree(
 def _is_loopback_url(value: str) -> bool:
     parsed = urlsplit(value)
     try:
-        parsed.port
+        _ = parsed.port
     except ValueError:
         return False
     return parsed.scheme == "http" and parsed.hostname in {
@@ -210,6 +209,57 @@ def _is_loopback_url(value: str) -> bool:
         "127.0.0.1",
         "::1",
     }
+
+
+def _validate_workspace_permission(
+    request: CodingRuntimeRequest,
+    repository_root: Path,
+    workspace_path: Path,
+) -> None:
+    if request.permission != WorkspacePermission.WORKSPACE_WRITE:
+        return
+
+    worktrees_root = (repository_root / ".napse" / "worktrees").resolve()
+    if not workspace_path.is_relative_to(worktrees_root) or workspace_path == worktrees_root:
+        raise CodingRuntimePolicyError(
+            "Writable coding missions must use an isolated "
+            ".napse/worktrees/<mission> directory."
+        )
+    if not request.approved_write or not request.write_approval_id:
+        raise CodingRuntimePolicyError(
+            "Writable coding execution requires an explicit approval identifier."
+        )
+
+
+def _validate_model_configuration(request: CodingRuntimeRequest) -> None:
+    if request.allow_external_egress:
+        if not request.external_egress_approval_id:
+            raise CodingRuntimePolicyError(
+                "External model/API egress requires a recorded approval identifier."
+            )
+        return
+
+    if request.runtime == CodingRuntime.CODEX:
+        if request.local_model_provider not in {"ollama", "lmstudio"}:
+            raise CodingRuntimePolicyError(
+                "Local-only Codex execution supports Ollama or LM Studio."
+            )
+    elif not request.local_model_base_url or not _is_loopback_url(request.local_model_base_url):
+        raise CodingRuntimePolicyError(
+            "Claude Code local-only execution requires a loopback model endpoint."
+        )
+
+
+def _validate_credentials(request: CodingRuntimeRequest) -> None:
+    invalid_env = set(request.credential_env) - _ALLOWED_CREDENTIAL_ENV
+    if invalid_env:
+        raise CodingRuntimePolicyError(
+            f"Credential environment variables are not allowlisted: {sorted(invalid_env)}"
+        )
+    if request.credential_env and not request.allow_external_egress:
+        raise CodingRuntimePolicyError(
+            "External provider credentials cannot be passed in local-only mode."
+        )
 
 
 def _validate_request(request: CodingRuntimeRequest) -> tuple[Path, Path]:
@@ -221,45 +271,13 @@ def _validate_request(request: CodingRuntimeRequest) -> tuple[Path, Path]:
     if not workspace_path.is_relative_to(repository_root):
         raise CodingRuntimePolicyError("Workspace must remain inside the selected repository.")
     if not request.prompt.strip() or len(request.prompt) > _MAX_PROMPT_CHARS:
-        raise CodingRuntimePolicyError("Prompt must contain 1–200000 characters.")
+        raise CodingRuntimePolicyError("Prompt must contain between 1 and 200000 characters.")
     if not _MIN_TIMEOUT_SECONDS <= request.timeout_seconds <= _MAX_TIMEOUT_SECONDS:
         raise CodingRuntimePolicyError("Runtime timeout must be between 1 and 3600 seconds.")
 
-    if request.permission == WorkspacePermission.WORKSPACE_WRITE:
-        worktrees_root = (repository_root / ".napse" / "worktrees").resolve()
-        if not workspace_path.is_relative_to(worktrees_root) or workspace_path == worktrees_root:
-            raise CodingRuntimePolicyError(
-                "Writable coding missions must use an isolated .napse/worktrees/<mission> directory."
-            )
-        if not request.approved_write or not request.write_approval_id:
-            raise CodingRuntimePolicyError(
-                "Writable coding execution requires an explicit approval identifier."
-            )
-
-    if request.allow_external_egress and not request.external_egress_approval_id:
-        raise CodingRuntimePolicyError(
-            "External model/API egress requires a recorded approval identifier."
-        )
-    if not request.allow_external_egress:
-        if request.runtime == CodingRuntime.CODEX:
-            if request.local_model_provider not in {"ollama", "lmstudio"}:
-                raise CodingRuntimePolicyError(
-                    "Local-only Codex execution supports Ollama or LM Studio."
-                )
-        elif not request.local_model_base_url or not _is_loopback_url(request.local_model_base_url):
-            raise CodingRuntimePolicyError(
-                "Claude Code local-only execution requires a loopback model endpoint."
-            )
-
-    invalid_env = set(request.credential_env) - _ALLOWED_CREDENTIAL_ENV
-    if invalid_env:
-        raise CodingRuntimePolicyError(
-            f"Credential environment variables are not allowlisted: {sorted(invalid_env)}"
-        )
-    if request.credential_env and not request.allow_external_egress:
-        raise CodingRuntimePolicyError(
-            "External provider credentials cannot be passed in local-only mode."
-        )
+    _validate_workspace_permission(request, repository_root, workspace_path)
+    _validate_model_configuration(request)
+    _validate_credentials(request)
 
     return repository_root, workspace_path
 

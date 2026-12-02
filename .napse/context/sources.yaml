@@ -1197,11 +1197,15 @@ local_platform_consolidation:
   working_branch: "feat/napse-local-platform-consolidation"
   pull_request: 2
   validation:
+    last_lint_review:
+      run: 46911635589
+      result: "Ruff format PASS; Ruff lint reported 7 findings in coding runtime source and unit-test import spacing."
+      correction: "Refactor validation helpers, preserve local execution policy, correct lint findings, and rerun all gates on the current PR head."
     chavess_harness_ci: "PASS — typecheck, tests, build and disposable fixture init/audit (run 46900327700; commit 69dbeb25c5876dc3e9cb660340ae01580ac13460)"
-    naf_ci_after_checkpoint_update: pending
+    naf_ci_after_checkpoint_update: "pending — checkpoint updated for the next full PR validation run"
     desktop_ci_on_current_head: pending
     full_local_validation: pending
-    note: "The first NAF CI attempt stopped at the skill choreography checkpoint because sources.yaml had not yet been updated. This commit records the canonical sources; rerun the full workflow before claiming NAF gates passed."
+    note: "The previous pull_request run passed choreography and Ruff format, then exposed seven Ruff lint findings in the newly added coding-runtime layer. The corrections and current checkpoint are recorded in progress.md; rerun the full workflow before claiming NAF gates passed."
   execution_boundary: "Local-only Napse runtime; opt-in outbound provider APIs"
   chavess_boundary: "Optional software-engineering harness; no dependency for NAF agent identity, construction, runtime or normal product development."
   canonical_chavess_docs:

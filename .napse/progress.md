@@ -1923,3 +1923,38 @@ next_agent:
   explícita por PR; não há atualização automática de código.
 - Status de validação: arquivos e workflows adicionados ao branch; execução
   real dos gates e confirmação dos checks do GitHub Actions ainda pendentes.
+
+
+## 2026-12-02 — Ruff lint corrections for coding runtimes
+
+- [x] Retrieved the exact Ruff auto-fix diff from CI and applied the three import-spacing corrections in the affected runtime/test modules.
+- [x] Replaced the unused `parsed.port` expression with an explicit discard assignment while preserving invalid-port rejection.
+- [x] Reduced _validate_request branching by extracting workspace permission, model/egress, and credential validation helpers without changing the policy checks.
+- [x] Reworded the prompt-length validation message to avoid an ambiguous en dash; retained the 1–200000 character boundary.
+- [x] Split the writable-workspace error message into adjacent string literals to satisfy the configured line length without changing its text.
+- [ ] Re-run NAF Ruff format, Ruff lint, Pyright and unit tests on the resulting commit.
+- [ ] Re-run/confirm Chavess Harness CI and Napse Desktop CI against the resulting PR head.
+- [ ] Keep PR #2 in draft; do not merge until all applicable gates and the user's later security chain are complete.
+
+```yaml
+next_agent:
+  owner: "Current implementation"
+  branch: "feat/napse-local-platform-consolidation"
+  mission: "MISSION-001-local-platform-consolidation"
+  scope: "Validate the refactored local coding-runtime policy helpers and complete NAF, Chavess and Desktop CI gates."
+  files_or_areas:
+    - "packages/core/src/naf_sdk/coding_agent/runtimes.py"
+    - "tests/unit/test_coding_agent_graph.py"
+    - "tests/unit/test_coding_agent_runtimes.py"
+    - ".napse/context/sources.yaml"
+    - ".napse/progress.md"
+  required_gates:
+    - "uv run ruff format --check ."
+    - "uv run ruff check ."
+    - "uv run pyright"
+    - "uv run pytest -m \"unit or not integration and not e2e and not contract and not evals\""
+    - "Chavess Harness CI"
+    - "Napse Desktop CI"
+  blockers:
+    - "Await the result of the new CI runs; do not infer PASS from a commit."
+```

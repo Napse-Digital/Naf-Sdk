@@ -6,7 +6,6 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import pytest
-
 from naf_sdk.coding_agent.runtimes import (
     CodingRuntime,
     CodingRuntimePolicyError,
