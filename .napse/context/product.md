@@ -48,11 +48,13 @@ Construir o **núcleo do NAF SDK**. CortexOS + verticais ficam fora deste reposi
 
 CortexOS/verticais só após F8.
 
-## 4. Coreografia das skills (Napse Core)
+## 4. Identidade, construção e ciclo de vida dos agentes
 
-O trabalho deve usar o harness Chavess do início ao fechamento: missão, tarefas
-atômicas, avaliação independente, quality gates, memória de aprendizados e
-checkpoint. Use skills Napse Core quando materializadas; não invente skills.
+O NAF SDK é a autoridade para identidade, definição, construção, configuração,
+capacidades, runtime, governança e memória persistente dos agentes. Nenhuma
+identidade ou capacidade de agente depende de Chavess, de um diretório local de
+harness ou de um banco operacional temporário. Use skills Napse Core quando
+materializadas; não invente skills.
 
 ## 5. Princípio do dogfooding
 
@@ -72,19 +74,21 @@ Validar o conceito antes de construir; organizar a casa antes de vender.
 
 ## 7. Continuidade entre sessões
 
-Toda sessão termina com checkpoint obrigatório em `.napse/`, preservando
-progresso, fontes, decisões e aprendizados. O processo de engenharia também
-atualiza `.chavess/`; os dois contratos têm responsabilidades distintas.
+Toda sessão de trabalho deve preservar o estado durável em `.napse/`, incluindo
+progresso, fontes, decisões e aprendizados. Contexto temporário de ferramentas
+de engenharia pode ser reconstruído ou descartado sem perda do estado canônico.
 
 ## 8. Relação com Chavess
 
-O NAF SDK é um framework geral de agentes: cria, compõe, executa e avalia agentes
-para diferentes domínios.
+O NAF SDK é o framework geral responsável por identidade, construção, composição,
+execução, avaliação e governança de agentes para diferentes domínios.
 
-Chavess é uma toolkit especializada de engenharia de software, consumida pelo
-coding agent como ferramentas/capacidades através de um adapter do NAF. Ela
-oferece operações de projeto, missão, tarefa, execução, gates e avaliação de
-código. Não substitui o runtime geral do NAF nem é o control plane do Napse Digital.
+Chavess é uma ferramenta opcional e especializada de engenharia de software.
+Agentes de engenharia podem utilizá-la para organizar projetos, missões, tarefas,
+execuções, quality gates e avaliações de código. Ela não cria nem define agentes,
+não é requisito para desenvolver ou executar o NAF, não substitui o runtime geral
+e não é o control plane do Napse Digital. Se Chavess for removido, o NAF e seus
+agentes continuam íntegros e operacionais.
 
 ## 9. Modelo de execução do Napse Digital
 

@@ -70,9 +70,20 @@ localmente. Git contém os arquivos canônicos versionáveis; banco local pode
 manter índices e estado operacional. Segredos e preferências de máquina ficam
 no armazenamento protegido pelo SO sempre que suportado.
 
-## 6. Harness Chavess
+## 6. Ferramenta opcional de engenharia — Chavess
 
-`tooling/chavess` contém o submodule upstream pinado. `.chavess/` contém o
-contrato de engenharia local. `packages/napse-core` oferece o adapter
-Python-facing para operações allowlisted do CLI. `.napse/` não é substituído:
-ele continua sendo o contrato operacional do NAF.
+`tooling/chavess/` contém uma cópia vendorizada e pinada da ferramenta upstream.
+Chavess é opcional: auxilia agentes de engenharia de software com planejamento,
+execução de tarefas, quality gates e avaliação, mas não participa do runtime
+normal do NAF nem é pré-requisito para construir, testar ou executar o produto.
+
+`.chavess/` é diretório local gerado, ignorado pelo Git e descartável. Pode conter
+banco SQLite, índices, checkpoints e contexto operacional de sessão. Nenhuma
+identidade, definição, capacidade, memória persistente ou decisão canônica pode
+existir exclusivamente ali.
+
+`packages/napse-core` oferece um adapter opcional e allowlisted para a CLI. Se a
+ferramenta não estiver instalada, o adapter informa a indisponibilidade sem
+bloquear as demais capacidades do NAF. Identidade, construção e ciclo de vida
+dos agentes pertencem ao NAF. `.napse/` continua sendo o contrato operacional
+durável do NAF.

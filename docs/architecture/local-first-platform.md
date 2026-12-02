@@ -49,9 +49,9 @@ Model Provider Registry and Coding Agent Runtime Registry are separate abstracti
 - `apps/desktop`: local Electron app imported from the Desktop source repository.
 - `apps/web`: local Web alternative already in the NAF repository.
 - `packages/core`: general agent runtime and framework.
-- `packages/napse-core`: Napse-specific build-time integration and Chavess adapter.
-- `tooling/chavess`: pinned upstream engineering harness/toolkit.
-- `.chavess/`: engineering process contract.
-- `.napse/`: NAF's own product/runtime operational context.
+- `packages/napse-core`: Napse-specific build-time integration, including an optional Chavess adapter.
+- `tooling/chavess`: pinned vendored source of an optional engineering harness.
+- `.chavess/`: ignored, generated, disposable local engineering context; not required by product runtime or development workflows.
+- `.napse/`: NAF's canonical operational context, durable decisions, missions, evaluations and memory.
 
 The separate pnpm package at `apps/desktop` remains independently lockfile-managed in this migration slice. A future shared UI package must be introduced without changing the local-only execution boundary.

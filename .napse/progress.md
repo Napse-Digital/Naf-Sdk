@@ -1896,3 +1896,30 @@ next_agent:
 
 - Desktop CI: PASS — package installation, typecheck, unit tests and Electron build.
 - NAF CI candidate: Ruff format PASS, Ruff lint PASS, Pyright PASS (0 errors/warnings), Pytest PASS (86 selected tests, including 4 Chavess adapter tests). Ruff's import autofix was captured and the whitespace-only result is now written into source; final no-diagnostic CI rerun is pending.
+
+
+## 2026-12-02 — Correção de fronteira NAF / Chavess
+
+- Decisão consolidada: NAF é a autoridade para identidade, construção,
+  capacidades, configuração, runtime, governança e memória persistente dos
+  agentes.
+- Chavess é uma ferramenta opcional de engenharia de software. Não é agent
+  factory, não é runtime NAF e não é requisito para desenvolver, testar ou
+  executar o produto.
+- O diretório local .chavess/ é descartável e reconstruível. Não pode ser a
+  única fonte de requisitos, decisões, identidade, capacidades ou conhecimento
+  durável.
+- O antigo conteúdo versionado de .chavess/ foi retirado do caminho operacional.
+  Os arquivos originais continuam recuperáveis no histórico Git, commit
+  3bc0a5bb9495c080fd855f48c5b6f49b3a4f6bd4. Índice: docs/engineering/archive/
+  chavess-context-2026-12-02/README.md.
+- Contexto canônico e histórico durável permanecem em docs/, .napse/, código,
+  PRs e histórico Git.
+- O adapter opcional foi corrigido para usar explicitamente
+  .chavess/state.sqlite, converter timeout/falha de processo e não pressupor
+  git submodule.
+- Criados workflows independentes para validar o vendor e detectar mensalmente
+  novos commits upstream. A atualização do vendor continua sendo revisão
+  explícita por PR; não há atualização automática de código.
+- Status de validação: arquivos e workflows adicionados ao branch; execução
+  real dos gates e confirmação dos checks do GitHub Actions ainda pendentes.

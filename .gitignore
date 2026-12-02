@@ -39,7 +39,6 @@ ENV/
 env.bak/
 venv.bak/
 .python-version
-# keep uv.lock tracked
 
 # --- type checkers ---
 .mypy_cache/
@@ -77,11 +76,10 @@ neo4j-data/
 # --- logs ---
 *.log
 logs/
-# exceção: a rota /logs e seus componentes no frontend não são "logs" de runtime
 !apps/web/src/app/(app)/logs/
 !apps/web/src/components/logs/
 
-# --- node (apenas se algum app frontend entrar) ---
+# --- node ---
 node_modules/
 .next/
 
@@ -89,8 +87,12 @@ node_modules/
 .claude/settings.local.json
 .claude/.history/
 
-# --- napse contrato: locks e caches efêmeros ---
+# --- NAF operational caches ---
 .napse/locks/
 .napse/cache/
+
+# --- Optional Chavess engineering workspace ---
+# Recreated locally when the optional harness is used; never a product dependency.
+.chavess/
 
 .temp/

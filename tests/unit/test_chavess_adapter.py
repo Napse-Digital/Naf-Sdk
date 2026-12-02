@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import subprocess
 from collections.abc import Sequence
 from pathlib import Path
 from types import SimpleNamespace
@@ -16,7 +17,7 @@ def make_harness(root: Path) -> ChavessAdapter:
     return ChavessAdapter(root)
 
 
-def test_adapter_executes_allowlisted_command_without_a_shell(
+def test_adapter_executes_allowlisted_command_with_project_database(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     adapter = make_harness(tmp_path)
@@ -36,7 +37,15 @@ def test_adapter_executes_allowlisted_command_without_a_shell(
     assert observed["cwd"] == adapter.harness_root
     actual_command = observed["command"]
     assert isinstance(actual_command, tuple)
+    assert actual_command[:4] == (
+        "pnpm",
+        "chavess",
+        "--db",
+        str(adapter.database_path),
+    )
+    assert actual_command[4] == "audit"
     assert "--cwd" in actual_command
+    assert adapter.database_path.parent.is_dir()
 
 
 def test_adapter_rejects_shell_command_override(tmp_path: Path) -> None:
@@ -53,8 +62,22 @@ def test_adapter_rejects_unknown_command(tmp_path: Path) -> None:
         adapter.invoke(["daemon", "start"])
 
 
-def test_adapter_reports_missing_submodule(tmp_path: Path) -> None:
+def test_adapter_reports_missing_optional_vendor(tmp_path: Path) -> None:
     adapter = ChavessAdapter(tmp_path)
 
-    with pytest.raises(ChavessAdapterError, match="submodule"):
+    with pytest.raises(ChavessAdapterError, match="Optional Chavess source"):
+        adapter.audit()
+
+
+def test_adapter_converts_process_timeout_to_domain_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    adapter = make_harness(tmp_path)
+
+    def fake_run(command: Sequence[str], **kwargs: object) -> SimpleNamespace:
+        raise subprocess.TimeoutExpired(command, timeout=kwargs["timeout"])
+
+    monkeypatch.setattr("napse_core.chavess_adapter.subprocess.run", fake_run)
+
+    with pytest.raises(ChavessAdapterError, match="timed out"):
         adapter.audit()

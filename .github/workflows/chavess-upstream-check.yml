@@ -1,0 +1,49 @@
+name: Chavess Upstream Check
+
+on:
+  schedule:
+    - cron: "17 8 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compare-pin:
+    name: Compare upstream default branch with vendored pin
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compare upstream commit
+        id: compare
+        shell: bash
+        run: |
+          set -euo pipefail
+          pinned="$(sed -n 's/^- Source commit: //p' tooling/chavess/UPSTREAM.md | head -n 1)"
+          latest="$(git ls-remote https://github.com/gabriel-slchaves/chavess.git refs/heads/main | awk '{print $1}')"
+          if [ -z "$pinned" ] || [ -z "$latest" ]; then
+            echo "Could not resolve the pinned or upstream commit."
+            exit 1
+          fi
+          echo "pinned=$pinned" >> "$GITHUB_OUTPUT"
+          echo "latest=$latest" >> "$GITHUB_OUTPUT"
+          if [ "$pinned" = "$latest" ]; then
+            echo "update_available=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "update_available=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Publish comparison result
+        shell: bash
+        run: |
+          {
+            echo "## Chavess upstream check"
+            echo "- Vendored pin: ${{ steps.compare.outputs.pinned }}"
+            echo "- Upstream main: ${{ steps.compare.outputs.latest }}"
+            if [ "${{ steps.compare.outputs.update_available }}" = "true" ]; then
+              echo "- Result: UPDATE CANDIDATE AVAILABLE. Review the diff and open a dedicated vendor-update PR; no source was copied automatically."
+            else
+              echo "- Result: Up to date. No update required."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

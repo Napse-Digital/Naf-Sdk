@@ -1,12 +1,13 @@
 #!/bin/sh
 set -eu
 
-ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)"
+ROOT="$(CDPATH= cd -- "$(dirname -- "$0")/../.." && pwd)"
 HARNESS="$ROOT/tooling/chavess"
 DB="$ROOT/.chavess/state.sqlite"
 
 if [ ! -f "$HARNESS/package.json" ] || [ ! -f "$HARNESS/cli/src/index.ts" ]; then
-  echo "Vendored Chavess harness is missing from tooling/chavess."
+  echo "Optional Chavess source is missing from tooling/chavess."
+  echo "Continue development without Chavess, or restore the vendored source."
   exit 1
 fi
 

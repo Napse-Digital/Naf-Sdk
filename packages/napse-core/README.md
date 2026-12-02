@@ -1,4 +1,4 @@
-# `napse-core`
+# napse-core
 
 Capacidades internas de engenharia e operação construídas sobre o NAF SDK.
 
@@ -6,27 +6,28 @@ Capacidades internas de engenharia e operação construídas sobre o NAF SDK.
 
 - Contratos e papéis de agentes build-time (Planner, Generator, Evaluator, Fixer).
 - Missões, tasks, gates, evals e checkpoints.
-- Adapter NAF-facing para o Chavess Engineering CLI em `chavess_adapter.py`.
+- Adapter NAF-facing opcional para o Chavess Engineering CLI.
 - Tradução de operações de harness para chamadas locais allowlisted; sem shell e
   sem autoridade implícita para habilitar modo autônomo.
 
-## Chavess
+## Chavess opcional
 
-O código upstream pinado vive em `tooling/chavess`; o contrato deste projeto
-vive em `.chavess/`. O adapter verifica o submodule e executa o CLI com o
-workspace local como `--cwd`. As operações disponíveis incluem inicialização,
-auditoria, criação/listagem de missões e tasks, planejamento, gates e avaliação.
+O código upstream vendorizado vive em tooling/chavess. O adapter pode invocá-lo
+quando estiver instalado, mas sua ausência não bloqueia NAF, Desktop, Web,
+construção de agentes ou os fluxos normais de desenvolvimento.
 
-O adapter bloqueia `--command`, `--ai`, `--mode`, flags de daemon/servidor e
-opções de override reservadas. A camada de política do NAF continua responsável
-por conceder permissões e exigir aprovação antes de execuções sensíveis.
+O estado operacional do harness é gerado localmente em .chavess/ e pode ser
+descartado. O adapter usa explicitamente .chavess/state.sqlite, allowlist,
+argumentos separados, shell=False e timeouts limitados. Ele não cria agentes
+nem mantém identidade, capacidades ou memória persistente.
 
 ## Separação de contratos
 
-- `.chavess/`: harness de engenharia, tasks, gates, memória de build e progresso.
-- `.napse/`: contexto operacional e checkpoints do NAF.
-- `packages/napse-core`: adaptação e contratos internos Napse.
-- `packages/core`: framework geral de agentes; não depende de Chavess para
+- NAF SDK: identidade, construção, runtime, governança e memória persistente
+  dos agentes.
+- .napse/: contexto operacional durável, decisões, missões e memória do NAF.
+- .chavess/: estado temporário local e reconstruível do harness opcional.
+- packages/core: framework geral de agentes; não depende de Chavess para
   agentes de pesquisa, mídia ou operações.
 
 ## Evals

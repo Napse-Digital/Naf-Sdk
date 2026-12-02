@@ -1,27 +1,36 @@
-# NAPSE-30 — napse-core: Harness, missões, tasks, gates e state-sync
+# NAPSE-30 — napse-core: capacidades de engenharia e integração opcional
 
-**Status local**: planejada
+**Status local**: planejada; escopo sujeito à reconciliação com os contratos atuais
 **Linear**: NAPSE-30
 
-## Decisão
+## Decisão vigente
 
-Napse Core é o Harness próprio da Napse e encapsula o Chavess como engine/control
-plane upstream. `.napse/` é a única nomenclatura e contrato portátil exposto.
+NAF SDK é responsável pela identidade, construção, capacidades, configuração,
+runtime, governança e memória persistente dos agentes. Chavess é uma ferramenta
+opcional especializada em engenharia de software. Não é agent factory, não é
+runtime NAF e não é requisito para desenvolver, testar ou executar o produto.
 
-## Upstream Chavess verificado em 2026-06-04
+O código vendorizado fica em tooling/chavess. O diretório .chavess/ é gerado,
+ignorado pelo Git e descartável. O adapter em napse-core é uma integração
+opcional e allowlisted. O contrato durável do NAF permanece em .napse/, docs/,
+código e histórico Git.
 
-- Chavess passa typecheck e 16 testes.
-- Engine possui papéis separados, missões, tasks, gates, memória e MCP.
-- O audit atual ainda não reconhece nativamente Python/uv/`pyproject.toml` ou
-  o contrato `.napse/`.
+## Evidência histórica
 
-## Critérios de aceite
+- O upstream Chavess foi validado em 2026-06-04 com typecheck e 16 testes.
+- O audit original não reconhecia nativamente Python/uv/pyproject.toml nem o
+  contrato .napse/.
+- A implementação atual do adapter não equivale a expor uma ferramenta ativa
+  para agentes; isso requer integração explícita e avaliação separada.
 
-- [ ] Adapter Napse Core encapsula a engine Chavess.
+## Critérios de aceite — se a integração opcional for mantida
+
 - [ ] Adapter detecta Python 3.12, uv, pyproject, testes e GitHub Actions.
-- [ ] Adapter traduz toda persistência e operação para `.napse/`.
-- [ ] Nenhuma nomenclatura ou contrato interno do upstream é exposto.
-- [ ] `naf-mcp:interna` expõe audit, missions, tasks, gates, evals e checkpoint.
-- [ ] Todo agente exige manifesto, casos, baseline e PASS.
-- [ ] Checkpoint de fim de sessão atualiza cache e memória aplicável.
-- [ ] Testes de contrato provam que CLI/frontend/MCP usam os mesmos contratos.
+- [ ] Adapter mantém allowlist, timeout, shell=False e banco local explícito.
+- [ ] Ausência de Chavess não bloqueia import, testes, runtime ou desenvolvimento NAF.
+- [ ] Operações internas de engenharia são expostas somente por contratos NAF
+  autorizados, sem vazar contratos upstream.
+- [ ] Todo agente NAF continua exigindo manifesto, casos, baseline e PASS.
+- [ ] Checkpoints e memória durável pertencem ao NAF; estado Chavess é descartável.
+- [ ] Testes provam que a integração é opcional e que a ausência do vendor é
+  tratada sem falha do produto.

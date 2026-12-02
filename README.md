@@ -9,7 +9,7 @@
 1. **`docs/prompts/NAF_SDK_MASTER_PROMPT.md`** — fonte canônica de instruções para Claude Code e Codex.
 2. **`.napse/context/product.md`** — síntese de produto.
 3. **`.napse/context/architecture.md`** — síntese de arquitetura.
-4. **`.chavess/AGENTS.md`** — contrato obrigatório de engenharia Chavess.
+4. **`docs/engineering/chavess.md`** — contrato da ferramenta opcional de engenharia.
 5. **Notion** — `NAF SDK — PRD`, `NAF SDK — Especificação Técnica`, `Arquitetura Técnica`.
 6. **Linear** — time `Napse`, projeto `Fundação — Decisões de arquitetura`.
 
@@ -31,10 +31,9 @@ apps/
 └── desktop/          # control plane Electron local (React/TypeScript)
 
 tooling/
-└── chavess/          # upstream Chavess Engineering pinned git submodule
+└── chavess/          # código upstream vendorizado do harness opcional
 
-.chavess/              # harness de engenharia obrigatório do projeto
-.napse/                # contrato operacional/runtime portátil do NAF
+.napse/                # contrato operacional/runtime portátil e durável do NAF
 tests/{unit, integration, contract, e2e, evals}
 infra/{compose, docker, migrations, ci}
 docs/{adr, architecture, prompts, runbooks}
@@ -54,29 +53,29 @@ providers. Não existe fallback silencioso de modelo local para cloud.
 
 Detalhes: [Local-First Platform Architecture](docs/architecture/local-first-platform.md).
 
-## Harness obrigatório
+## Harness opcional de engenharia
 
-Chavess é incorporado em `tooling/chavess` como submodule upstream versionado.
-O contrato limpo do projeto vive em `.chavess/`. Todo trabalho de engenharia,
-tarefas, avaliação e documentação deve seguir esse harness. `.chavess/` não
-substitui `.napse/`: o primeiro governa o processo de construção; o segundo
-permanece como contrato de contexto operacional do NAF.
+Chavess é uma ferramenta opcional para agentes e fluxos de engenharia de
+software. NAF é responsável por identidade, construção, capacidades, runtime,
+governança e memória persistente dos agentes. O produto e o desenvolvimento
+continuam possíveis sem Chavess.
 
-Após clonar:
+O código upstream fica vendorizado em tooling/chavess. O diretório local
+.chavess/ é gerado, ignorado pelo Git e descartável; não contém fontes de
+verdade do produto. Para instalar e inicializar a ferramenta opcional:
 
 ```bash
-git submodule update --init --recursive
-cd tooling/chavess
-pnpm install
-cd ../..
+bash scripts/dev/init-chavess.sh
 ```
+
+Detalhes e política de atualização: docs/engineering/chavess.md.
 
 ## Pré-requisitos
 
 - Python 3.12 (gerenciado por uv).
 - uv 0.11+.
 - Node.js 24 e pnpm 12.24.0 para `apps/desktop`.
-- Node.js 24 e pnpm compatível com o Chavess pinado em `tooling/chavess`.
+- Node.js 24 e pnpm 10.33.0 somente se optar por usar o Chavess opcional.
 - Git.
 
 ## Setup
@@ -120,7 +119,7 @@ Ver detalhes em `docs/prompts/NAF_SDK_MASTER_PROMPT.md` §6.
 ## Status
 
 🚧 **Consolidação local-first em andamento.** Consulte
-`docs/implementation/LOCAL-PLATFORM-MIGRATION.md` e `.chavess/progress.md`.
+`docs/implementation/LOCAL-PLATFORM-MIGRATION.md` e `.napse/progress.md`.
 
 O NAF SDK é o framework geral para criar e orquestrar agentes em diferentes
 domínios. Chavess é uma toolkit especializada que coding agents construídos com

@@ -1,8 +1,8 @@
-"""Safe local adapter from NAF build tooling to the Chavess Engineering CLI.
+"""Optional local adapter from NAF engineering tools to the Chavess CLI.
 
-Chavess remains an independent, pinned toolkit. This adapter invokes only
-explicitly supported CLI commands, runs from the local submodule and never
-uses a shell to interpolate user input.
+Chavess is an optional development harness, not a NAF runtime dependency.
+This adapter invokes only explicitly supported CLI commands and never uses a
+shell to interpolate user input.
 """
 
 from __future__ import annotations
@@ -61,11 +61,11 @@ class ChavessResult:
 
 
 class ChavessAdapterError(RuntimeError):
-    """Raised when the Chavess CLI cannot be safely invoked."""
+    """Raised when the optional Chavess CLI cannot be safely invoked."""
 
 
 class ChavessAdapter:
-    """Invoke the pinned Chavess CLI for one local project workspace."""
+    """Invoke the vendored optional Chavess CLI for one local project."""
 
     def __init__(
         self,
@@ -81,6 +81,7 @@ class ChavessAdapter:
             if harness_root is not None
             else (self.workspace_root / "tooling" / "chavess").resolve()
         )
+        self.database_path = self.workspace_root / ".chavess" / "state.sqlite"
         self.executable = tuple(executable)
         self.timeout_seconds = timeout_seconds
 
@@ -94,7 +95,7 @@ class ChavessAdapter:
             raise ChavessAdapterError("timeout_seconds must be between 1 and 3600.")
 
     def is_available(self) -> bool:
-        """Return whether the Chavess submodule has been initialized locally."""
+        """Return whether the vendored Chavess source is present locally."""
 
         return (self.harness_root / "package.json").is_file() and (
             self.harness_root / "cli" / "src" / "index.ts"
@@ -106,38 +107,50 @@ class ChavessAdapter:
         *,
         timeout_seconds: int | None = None,
     ) -> ChavessResult:
-        """Run an allowlisted Chavess command against the configured workspace."""
+        """Run an allowlisted Chavess command against this project workspace."""
 
         argv = tuple(str(argument) for argument in arguments)
         self._validate_arguments(argv)
 
         if not self.is_available():
             raise ChavessAdapterError(
-                "Chavess is not initialized. Run "
-                "'git submodule update --init --recursive' and install its pnpm "
-                "dependencies."
+                "Optional Chavess source is unavailable. Continue development without "
+                "the harness, or restore tooling/chavess and install its pnpm dependencies."
             )
 
         timeout = timeout_seconds if timeout_seconds is not None else self.timeout_seconds
         if timeout < _MIN_TIMEOUT_SECONDS or timeout > _MAX_TIMEOUT_SECONDS:
             raise ChavessAdapterError("timeout_seconds must be between 1 and 3600.")
 
+        self.database_path.parent.mkdir(parents=True, exist_ok=True)
         command = (
             *self.executable,
             "chavess",
+            "--db",
+            str(self.database_path),
             *argv,
             "--cwd",
             str(self.workspace_root),
         )
-        completed = subprocess.run(
-            command,
-            cwd=self.harness_root,
-            capture_output=True,
-            check=False,
-            text=True,
-            timeout=timeout,
-            shell=False,
-        )
+        try:
+            completed = subprocess.run(
+                command,
+                cwd=self.harness_root,
+                capture_output=True,
+                check=False,
+                text=True,
+                timeout=timeout,
+                shell=False,
+            )
+        except subprocess.TimeoutExpired as exc:
+            raise ChavessAdapterError(
+                f"Chavess command timed out after {timeout} seconds."
+            ) from exc
+        except OSError as exc:
+            raise ChavessAdapterError(
+                f"Could not start optional Chavess CLI: {exc}"
+            ) from exc
+
         return ChavessResult(
             command=command,
             return_code=completed.returncode,
@@ -194,6 +207,12 @@ class ChavessAdapter:
                 "The requested option is reserved or requires a separate approval path."
             )
 
-        command = arguments[:2] if arguments[0] in {"mission", "task", "memory"} else arguments[:1]
+        command = (
+            arguments[:2]
+            if arguments[0] in {"mission", "task", "memory"}
+            else arguments[:1]
+        )
         if command not in _ALLOWED_COMMANDS:
-            raise ChavessAdapterError(f"Chavess command is not allowlisted: {' '.join(command)}")
+            raise ChavessAdapterError(
+                f"Chavess command is not allowlisted: {' '.join(command)}"
+            )
