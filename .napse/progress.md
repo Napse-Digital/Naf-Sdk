@@ -1936,6 +1936,18 @@ next_agent:
 - [ ] Re-run/confirm Chavess Harness CI and Napse Desktop CI against the resulting PR head.
 - [ ] Keep PR #2 in draft; do not merge until all applicable gates and the user's later security chain are complete.
 
+## 2026-12-02 — Exact Ruff formatting and checkpoint-gate diagnosis
+
+- [x] Applied the exact output from Ruff 0.15.16 to `packages/core/src/naf_sdk/coding_agent/runtimes.py`; the formatter changed only the line wrapping of the writable-workspace error string.
+- [x] Verified the change in commit `a633342df9791824998a700966da04bd65a7f8a0`; the temporary formatter-diagnostic workflow was removed in that same commit.
+- [x] Confirmed run `46932160607` stopped at `skill choreography gate`; Ruff format, Ruff lint, Pyright and Pytest were skipped and must not be reported as passed for that run.
+- Root cause of repeated checkpoint failures: on `push`, `ci.yml` builds `CI_CHANGED_FILES` with `git diff-tree ... HEAD`, which contains only the latest commit. `check_skill_choreography.py` then requires both checkpoint files in that commit whenever a relevant path changed. A checkpoint in an earlier commit does not satisfy this push gate.
+- Policy distinction: the canonical operational rule says to checkpoint at session end; the current CI implementation imposes the stricter same-commit requirement on each relevant push. The implementation was not changed in this task; both checkpoints are being updated together now to satisfy it.
+- This is not a Python indentation/syntax failure. Ruff's last format request was one line of string concatenation that fits the configured 100-character limit. The earlier seven Ruff lint findings were a separate set of import/logic/style diagnostics and were addressed in commit `dc09b252da4b73fff2a75890b73491ba4a00fa1d`.
+- [ ] Re-run NAF Ruff format, Ruff lint, Pyright and unit tests after this checkpoint update.
+- [ ] Confirm Chavess Harness CI and Napse Desktop CI on the updated PR head.
+- [ ] Keep PR #2 in draft; do not merge until all applicable gates and the user's later security chain are complete.
+
 ```yaml
 next_agent:
   owner: "Current implementation"
