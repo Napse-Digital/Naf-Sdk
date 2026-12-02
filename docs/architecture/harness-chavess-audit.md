@@ -1,38 +1,47 @@
-# Auditoria — Harness Napse Core sobre upstream Chavess
+# Auditoria — Fronteira NAF / Chavess
 
-Data: 2026-06-04
+Data de reconciliação: 2026-12-02
 
 ## Veredicto
 
-**Upstream saudável; adapter Napse Core ainda precisa ser materializado.**
+Chavess é uma ferramenta opcional de engenharia de software, não uma camada do
+runtime NAF, um agent factory ou um requisito para desenvolver/operar o produto.
+NAF é a fonte de verdade para identidade, construção, capacidades, configuração,
+runtime, governança e memória persistente dos agentes.
 
-O Chavess fornece a engine/control plane upstream do Harness Engineering. O
-Napse Core deve encapsular essa engine por um adapter e expor exclusivamente
-contratos Napse. `.napse/` é a única nomenclatura portátil visível no NAF SDK;
-detalhes internos do upstream não podem vazar.
+## Delimitação
 
-## Evidências executadas
+- NAF SDK: identidade, construção, lifecycle, capacidades, runtime, políticas e
+  memória durável dos agentes.
+- Chavess: ferramenta auxiliar para planejamento, execução, gates e avaliação
+  de tarefas de engenharia de software.
+- tooling/chavess/: código upstream vendorizado e pinado.
+- .chavess/: contexto operacional local gerado, ignorado pelo Git e descartável.
+- .napse/ e docs/: contexto canônico e durável do NAF/produto.
+- GitHub Actions: executor de CI/CD; Chavess pode orquestrar ou registrar o ciclo,
+  mas não substitui os runners.
 
-| Comando | Resultado |
-|---|---|
-| `pnpm typecheck` no Chavess | PASS |
-| `pnpm test` no Chavess | PASS — 7 arquivos, 16 testes |
-| `pnpm chavess audit --cwd "<naf-sdk>"` | stack `unknown`; adapter ainda ausente |
-| `pnpm chavess mission list --cwd "<naf-sdk>"` | projeto ainda não registrado pelo adapter |
-| `pnpm chavess task list --cwd "<naf-sdk>"` | projeto ainda não registrado pelo adapter |
+## Correções implementadas nesta revisão
 
-## Decisão arquitetural
+- O adapter passa explicitamente o caminho de .chavess/state.sqlite ao CLI,
+  alinhado com o bootstrap local.
+- O adapter trata timeout e falha de inicialização do processo como erros de
+  domínio e mantém allowlist, argumentos separados e shell=False.
+- O adapter reporta Chavess como integração opcional e não menciona submodules.
+- O diretório .chavess/ deixou de ser versionado como requisito; seus documentos
+  históricos permanecem recuperáveis no commit anterior e seu contexto canônico
+  foi consolidado em docs/ e .napse/.
+- Criado workflow independente para typecheck, testes, build e init/audit de
+  fixture descartável do vendor.
+- Criado workflow mensal para detectar novo commit upstream. Atualização exige
+  revisão humana e PR dedicado; não há sincronização automática de código.
 
-- Chavess é upstream técnico da engine/control plane do Harness.
-- Napse Core possui o adapter e as políticas específicas da Napse.
-- `.napse/` é a única nomenclatura e contrato portátil exposto.
-- Contratos e nomes internos do upstream ficam encapsulados.
-- Expor o Harness pela superfície interna de `apps/mcp`.
+## Limites que continuam explícitos
 
-## Lacunas do adapter
-
-1. Adaptar auditoria para Python, uv, `pyproject.toml` e gates do NAF SDK.
-2. Traduzir operações e persistência para `.napse/{missions,tasks,progress,memory,evals}`.
-3. Tornar eval por agente e checkpoint de sessão operações de primeira classe.
-4. Expor audit, missions, tasks, gates, evals e checkpoint por MCP.
-5. Preservar separação Planner → Generator → Evaluator → Fixer.
+- A existência do adapter não prova que o NAF o exponha como ferramenta ativa
+  a um agente; a integração de produto deve ser validada separadamente.
+- O harness não é um sandbox de segurança para executar código não confiável.
+- Approval Center, isolamento de processo/rede, streaming/cancelamento e demais
+  capacidades de execução continuam sujeitos às suas próprias implementações
+  e avaliações.
+- Não considerar a ferramenta pronta para execução autônoma irrestrita.

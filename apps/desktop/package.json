@@ -1,0 +1,86 @@
+{
+  "name": "napse-digital-desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Napse Digital — desktop control plane and digital twin of Napse",
+  "author": "Napse Digital",
+  "license": "UNLICENSED",
+  "type": "module",
+  "main": "out/main/index.js",
+  "engines": {
+    "node": ">=22.13.0",
+    "pnpm": ">=12.0.0"
+  },
+  "scripts": {
+    "dev": "electron-vite dev",
+    "build": "electron-vite build",
+    "preview": "electron-vite preview",
+    "typecheck": "tsc --noEmit",
+    "dist": "pnpm run typecheck && electron-vite build && electron-builder",
+    "dist:win": "pnpm run typecheck && electron-vite build && electron-builder --win nsis portable",
+    "dist:mac": "pnpm run typecheck && electron-vite build && electron-builder --mac dmg zip",
+    "dist:linux": "pnpm run typecheck && electron-vite build && electron-builder --linux AppImage deb",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "yaml": "^2.8.2",
+    "zod": "^4.1.12",
+    "@modelcontextprotocol/client": "^2.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/react": "^19.2.7",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.2",
+    "electron": "45.5.0",
+    "electron-builder": "^26.8.1",
+    "electron-vite": "6.0.0",
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "typescript": "^6.0.3",
+    "vite": "^8.0.16",
+    "vitest": "^4.1.8"
+  },
+  "build": {
+    "appId": "com.napse.digital",
+    "productName": "Napse Digital",
+    "asar": true,
+    "directories": {
+      "output": "release"
+    },
+    "files": [
+      "out/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "Napse-Digital-${version}-${arch}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.productivity"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb"
+      ],
+      "category": "Office",
+      "artifactName": "Napse-Digital-${version}-${arch}.${ext}"
+    }
+  },
+  "packageManager": "pnpm@12.24.0"
+}

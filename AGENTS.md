@@ -1,3 +1,5 @@
+Fim de sessão cruza Codex/Claude: registrar a entrega para o par e handoff do próximo agente.
+
 # AGENTS.md
 
 > Entrada fina para Codex.

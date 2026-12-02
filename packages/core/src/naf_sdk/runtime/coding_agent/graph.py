@@ -11,6 +11,14 @@ from langgraph.graph import END, StateGraph
 from langgraph.graph.state import CompiledStateGraph
 
 from naf_sdk.coding_agent import TargetAgent, classify_scope
+from naf_sdk.coding_agent.runtimes import (
+    CodingRuntime,
+    CodingRuntimePolicyError,
+    CodingRuntimeRequest,
+    WorkspacePermission,
+    prepare_coding_worktree,
+    run_coding_runtime,
+)
 from naf_sdk.contracts import (
     AgentScope,
     MemoryItem,
@@ -49,6 +57,7 @@ class CodingAgentState(TypedDict):
     claudeResult: NotRequired[dict[str, Any]]
     evalResult: NotRequired[dict[str, Any]]
     policyResult: NotRequired[dict[str, Any]]
+    execution: NotRequired[dict[str, Any]]
     episode: NotRequired[dict[str, Any]]
     lockOwner: NotRequired[str]
     lockAcquired: NotRequired[bool]
@@ -139,6 +148,7 @@ def create_coding_agent_graph(  # noqa: PLR0915
         return {
             "mission": mission,
             "task": dict(state.get("task", {})),
+            "execution": dict(state.get("execution", mission.get("execution", {})) or {}),
             "lockOwner": owner,
             "lockAcquired": acquired,
             "errors": errors,
@@ -245,8 +255,106 @@ def create_coding_agent_graph(  # noqa: PLR0915
             return "claude_worker"
         return "codex_worker"
 
+    def runtime_prompt(state: CodingAgentState) -> str:
+        """Build a bounded prompt from mission, task and the NAF context pack."""
+
+        mission = state.get("mission", {})
+        task = state.get("task", {})
+        context_pack = state.get("contextPack", {})
+        return "\n".join(
+            (
+                "You are a local coding agent managed by the NAF SDK.",
+                "Follow the repository's AGENTS.md and Chavess .chavess/ contract.",
+                "Do not bypass repository policy, approvals, or quality gates.",
+                f"Mission: {_mission_id(state)}",
+                f"Objective: {_objective(state)}",
+                "Task:",
+                json.dumps(task, ensure_ascii=False, default=str),
+                "Mission metadata:",
+                json.dumps(mission, ensure_ascii=False, default=str),
+                "Approved scope and context pack:",
+                json.dumps(context_pack, ensure_ascii=False, default=str),
+            )
+        )
+
+    def execute_local_runtime(
+        state: CodingAgentState,
+        runtime: CodingRuntime,
+    ) -> dict[str, Any]:
+        """Run an explicitly enabled local coding runtime in its approved scope."""
+
+        config = dict(state.get("execution", {}) or {})
+        permission = WorkspacePermission(
+            str(config.get("permission", WorkspacePermission.READ_ONLY.value))
+        )
+        if permission == WorkspacePermission.WORKSPACE_WRITE and (
+            not config.get("approved_write") or not config.get("write_approval_id")
+        ):
+            raise CodingRuntimePolicyError(
+                "Writable coding execution requires an explicit approval identifier."
+            )
+        if config.get("allow_external_egress") and not config.get("external_egress_approval_id"):
+            raise CodingRuntimePolicyError(
+                "External model/API egress requires a recorded approval identifier."
+            )
+
+        workspace_value = config.get("workspace_path")
+        if workspace_value:
+            workspace_path = Path(str(workspace_value)).expanduser().resolve()
+        elif permission == WorkspacePermission.WORKSPACE_WRITE:
+            worktree = prepare_coding_worktree(
+                root_path,
+                _mission_id(state),
+                branch=str(config["branch"]) if config.get("branch") else None,
+            )
+            workspace_path = worktree.path
+        else:
+            workspace_path = root_path
+
+        credentials = config.get("credential_env", ())
+        if not isinstance(credentials, (list, tuple)):
+            raise CodingRuntimePolicyError(
+                "credential_env must be a list of allowed environment names."
+            )
+
+        request = CodingRuntimeRequest(
+            runtime=runtime,
+            repository_root=root_path,
+            workspace_path=workspace_path,
+            prompt=runtime_prompt(state),
+            permission=permission,
+            approved_write=bool(config.get("approved_write", False)),
+            write_approval_id=str(config["write_approval_id"])
+            if config.get("write_approval_id")
+            else None,
+            allow_external_egress=bool(config.get("allow_external_egress", False)),
+            external_egress_approval_id=(
+                str(config["external_egress_approval_id"])
+                if config.get("external_egress_approval_id")
+                else None
+            ),
+            local_model_provider=str(config.get("local_model_provider", "ollama")),
+            local_model_base_url=str(config["local_model_base_url"])
+            if config.get("local_model_base_url")
+            else None,
+            credential_env=tuple(str(item) for item in credentials),
+            timeout_seconds=int(config.get("timeout_seconds", 1800)),
+        )
+        return run_coding_runtime(request).to_dict()
+
     def codex_worker(state: CodingAgentState) -> dict[str, Any]:
         pack = state.get("contextPack", {})
+        if (state.get("execution") or {}).get("enabled") is True:
+            try:
+                return {"codexResult": execute_local_runtime(state, CodingRuntime.CODEX)}
+            except (ValueError, TypeError) as error:
+                return {
+                    "codexResult": {
+                        "status": "blocked",
+                        "runtime": CodingRuntime.CODEX.value,
+                        "error": str(error),
+                    }
+                }
         plan = [
             "Validate scope and memory cache before edits.",
             "Implement backend/kernel changes inside Codex-owned paths.",
@@ -283,6 +391,20 @@ def create_coding_agent_graph(  # noqa: PLR0915
         }
         path = root_path / f".napse/missions/handoffs/{pack_mission_id}-claude.yaml"
         _write_text(path, "\n".join(f"{key}: {value}" for key, value in handoff.items()) + "\n")
+        if (state.get("execution") or {}).get("enabled") is True:
+            try:
+                result = execute_local_runtime(state, CodingRuntime.CLAUDE_CODE)
+                result["handoff_path"] = str(path.relative_to(root_path).as_posix())
+                return {"claudeResult": result}
+            except (ValueError, TypeError) as error:
+                return {
+                    "claudeResult": {
+                        "status": "blocked",
+                        "runtime": CodingRuntime.CLAUDE_CODE.value,
+                        "handoff_path": str(path.relative_to(root_path).as_posix()),
+                        "error": str(error),
+                    }
+                }
         return {
             "claudeResult": {
                 "status": "handoff_created",
@@ -302,6 +424,9 @@ def create_coding_agent_graph(  # noqa: PLR0915
             "stale_decision_warning": True,
             "routing": bool(state.get("codexResult") or state.get("claudeResult")),
         }
+        if (state.get("execution") or {}).get("enabled") is True:
+            runtime_result = state.get("codexResult") or state.get("claudeResult") or {}
+            checks["runtime_completed"] = runtime_result.get("status") == "succeeded"
         return {"evalResult": {"passed": all(checks.values()), "checks": checks}}
 
     def write_episode_memory(state: CodingAgentState) -> dict[str, Any]:

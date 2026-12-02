@@ -1,12 +1,12 @@
 schema: napse-sources/v0
-last_read_at: "2026-06-08"
-last_write_at: "2026-06-08"
+last_read_at: "2026-12-02"
+last_write_at: "2026-12-02"
 
 git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
-  current_known_commit: "906d169"
+  baseline_commit_before_local_platform_merge: "50c24af5d5eb359111179e9dc016358bb42536e1"
   worktrees:
     - path: "C:/Users/Usuário/Desktop/naf sdk"
       branch: main
@@ -155,3 +155,65 @@ next_agent:
     - "Prioridade 5 — frontend read-only do Coding Coordinator em apps/web (clients reais de /v1/memory/*)."
     - "Habilitar jobs rls-tenant-isolation/e2e/evals/deploy no CI (NAPSE-32)."
     - "NAPSE-9: mover projeto + Done (decisão do dono)."
+
+
+agent_completion:
+  next_agent_required: true
+  done_requires_main_merge: true
+  peer_handoff_output_required: true
+  rule: "Ao encerrar uma missão, registrar owner, branch, escopo, gates, bloqueios e handoff do próximo agente. Done exige integração em main."
+
+local_platform_consolidation:
+  integration_pr: 2
+  status: implemented_local_integration_gate_passed_pre_merge
+  product_boundary:
+    execution_mode: local_only
+    hosted_execution: false
+    outbound_api_calls: explicit_opt_in
+    silent_local_to_cloud_fallback: false
+  desktop:
+    path: apps/desktop
+    source_repository: https://github.com/Napse-Digital/napse-digital-desktop
+    source_commit: "589358edc82bd53215b51d5a0b3411083d0f20f1"
+    role: local_electron_control_plane
+  chavess:
+    repository: https://github.com/gabriel-slchaves/chavess
+    vendored_path: tooling/chavess/
+    source_commit: "955bd03810764b572409bf86f80f49c11842c87a"
+    role: optional_software_engineering_harness
+    required_for_all_naf_agents: false
+    agent_factory: false
+    naf_runtime: false
+    local_workspace: .chavess/
+  coding_runtimes:
+    implementation: packages/core/src/naf_sdk/coding_agent/runtimes.py
+    graph_integration: packages/core/src/naf_sdk/runtime/coding_agent/graph.py
+    adapters: [codex_cli, claude_code]
+    execution_opt_in: execution.enabled
+    default_mode: read_only_plan
+    writable_execution_requires_approval_id: true
+    external_egress_requires_approval_id: true
+  object_storage:
+    compose_service: minio
+    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
+    consumer: langfuse_event_and_media_uploads
+    bucket: langfuse
+    bootstrap_service: minio-init
+    langfuse_wait_condition: service_completed_successfully
+    naf_memory_datastore: false
+  validation_before_merge:
+    head: "87eaea4a8708d8cd73d58a9669e087a8dac0ff69"
+    github_actions_run: 46992754179
+    naf_ci: pass
+    ruff_format_lint_pyright_unit: pass
+    rest_mcp_contract: pass
+    docker_compose_start_services: pass
+    all_nine_long_running_services: healthy
+    minio_bootstrap: completed_successfully_before_langfuse_start
+    api_health_smoke: pass
+  known_limitations:
+    - "Coding runtime adapters are synchronous; streaming, cancellation and persistent worker/session wiring remain incomplete."
+    - "Approval identifiers are preconditions, not yet backed by a persistent Approval Center/Policy Engine."
+    - "OS/network isolation for arbitrary child-agent tools is not implemented; unattended writable execution is not ready."
+    - "Runtime adapters are not yet exposed through local API, worker contract and Desktop IPC."
+    - "Desktop GitHub OAuth/PR operations, MCP runtime, full chat/mission/workflow UI and approval/review modules remain incomplete."

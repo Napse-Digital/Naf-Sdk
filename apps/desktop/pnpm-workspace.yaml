@@ -1,0 +1,7 @@
+packages:
+  - .
+
+# pnpm 12 blocks dependency lifecycle scripts by default. Only allow the
+# reviewed hook required by electron-builder's Windows installer toolchain.
+allowBuilds:
+  electron-winstaller: true

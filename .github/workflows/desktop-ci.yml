@@ -1,0 +1,58 @@
+name: Napse Desktop CI
+
+on:
+  push:
+    branches:
+      - main
+      - architecture/naf-general-agent-framework-chavess-toolkit
+      - feat/napse-local-platform-consolidation
+    paths:
+      - "apps/desktop/**"
+      - ".github/workflows/desktop-ci.yml"
+  pull_request:
+    branches:
+      - main
+      - architecture/naf-general-agent-framework-chavess-toolkit
+      - codex/backend-cli-mcp-ci-memory
+    paths:
+      - "apps/desktop/**"
+      - ".github/workflows/desktop-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  desktop:
+    name: Desktop quality
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 12.24.0
+          run_install: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          cache-dependency-path: apps/desktop/pnpm-lock.yaml
+
+      - name: Install dependencies
+        working-directory: apps/desktop
+        run: pnpm install --frozen-lockfile
+
+      - name: Typecheck
+        working-directory: apps/desktop
+        run: pnpm run typecheck
+
+      - name: Unit tests
+        working-directory: apps/desktop
+        run: pnpm run test
+
+      - name: Build Electron bundles
+        working-directory: apps/desktop
+        run: pnpm run build
