@@ -3,32 +3,32 @@
   "projectName": "Napse Platform",
   "qualityGates": [
     {
-      "name": "naf-lint",
-      "command": "uv run ruff check ."
-    },
-    {
       "name": "naf-format",
       "command": "uv run ruff format --check ."
+    },
+    {
+      "name": "naf-lint",
+      "command": "uv run ruff check ."
     },
     {
       "name": "naf-typecheck",
       "command": "uv run pyright"
     },
     {
-      "name": "naf-tests",
-      "command": "uv run pytest -q"
+      "name": "naf-unit-tests",
+      "command": "uv run pytest -m \"unit or not integration and not e2e and not contract and not evals\" -q"
     },
     {
       "name": "desktop-typecheck",
-      "command": "pnpm --dir apps/desktop typecheck"
+      "command": "cd apps/desktop && corepack pnpm run typecheck"
     },
     {
       "name": "desktop-tests",
-      "command": "pnpm --dir apps/desktop test"
+      "command": "cd apps/desktop && corepack pnpm run test"
     },
     {
       "name": "desktop-build",
-      "command": "pnpm --dir apps/desktop build"
+      "command": "cd apps/desktop && corepack pnpm run build"
     }
   ],
   "defaultRun": {

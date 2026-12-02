@@ -51,3 +51,11 @@ next_agent:
   blockers:
     - "Chavess is a private submodule; local initialization requires user GitHub access."
 ```
+
+
+## MISSION-002 — Local Coding-Agent Runtimes
+
+- [x] TASK-004 — Runtime adapters, worktree preparation and opt-in graph execution added to the branch.
+- [ ] Chavess audit and gates must run from a clean checkout after the vendored harness is installed.
+- [ ] Independent review of the approval ID boundary and OS/network isolation gap.
+- [ ] Connect the trusted Approval Center, worker streaming/cancellation and Desktop IPC before writable missions are exposed.
