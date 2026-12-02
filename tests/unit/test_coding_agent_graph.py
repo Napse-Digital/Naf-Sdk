@@ -59,15 +59,12 @@ def test_coding_agent_graph_frontend_task_generates_claude_handoff(tmp_path: Pat
     assert (tmp_path / ".napse/missions/handoffs/mission-frontend-claude.yaml").exists()
 
 
-
 def test_coding_agent_graph_executes_codex_only_when_explicitly_enabled(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ):
     (tmp_path / "packages/core/src/naf_sdk/runtime").mkdir(parents=True)
-    (tmp_path / "packages/core/src/naf_sdk/runtime/graph.py").write_text(
-        "def graph(): pass\\n"
-    )
+    (tmp_path / "packages/core/src/naf_sdk/runtime/graph.py").write_text("def graph(): pass\\n")
     observed: dict[str, object] = {}
 
     def fake_run(request):

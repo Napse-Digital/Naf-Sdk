@@ -227,10 +227,7 @@ def _validate_request(request: CodingRuntimeRequest) -> tuple[Path, Path]:
 
     if request.permission == WorkspacePermission.WORKSPACE_WRITE:
         worktrees_root = (repository_root / ".napse" / "worktrees").resolve()
-        if (
-            not workspace_path.is_relative_to(worktrees_root)
-            or workspace_path == worktrees_root
-        ):
+        if not workspace_path.is_relative_to(worktrees_root) or workspace_path == worktrees_root:
             raise CodingRuntimePolicyError(
                 "Writable coding missions must use an isolated .napse/worktrees/<mission> directory."
             )
@@ -249,9 +246,7 @@ def _validate_request(request: CodingRuntimeRequest) -> tuple[Path, Path]:
                 raise CodingRuntimePolicyError(
                     "Local-only Codex execution supports Ollama or LM Studio."
                 )
-        elif not request.local_model_base_url or not _is_loopback_url(
-            request.local_model_base_url
-        ):
+        elif not request.local_model_base_url or not _is_loopback_url(request.local_model_base_url):
             raise CodingRuntimePolicyError(
                 "Claude Code local-only execution requires a loopback model endpoint."
             )
@@ -296,11 +291,7 @@ def build_runtime_command(
         command.append("-")
         return tuple(command)
 
-    permission_mode = (
-        "acceptEdits"
-        if request.permission == WorkspacePermission.WORKSPACE_WRITE
-        else "plan"
-    )
+    permission_mode = "acceptEdits" if request.permission == WorkspacePermission.WORKSPACE_WRITE else "plan"
     return (
         executable,
         "-p",
@@ -313,9 +304,7 @@ def build_runtime_command(
 
 
 def _child_environment(request: CodingRuntimeRequest) -> dict[str, str]:
-    environment = {
-        key: value for key, value in os.environ.items() if key in _BASE_ENV
-    }
+    environment = {key: value for key, value in os.environ.items() if key in _BASE_ENV}
     for key in request.credential_env:
         value = os.environ.get(key)
         if value:
