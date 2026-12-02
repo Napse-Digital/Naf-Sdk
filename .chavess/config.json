@@ -12,11 +12,11 @@
     },
     {
       "name": "naf-typecheck",
-      "command": "uv run python -m pyright"
+      "command": "uv run pyright"
     },
     {
       "name": "naf-tests",
-      "command": "uv run python -m pytest -q"
+      "command": "uv run pytest -q"
     },
     {
       "name": "desktop-typecheck",

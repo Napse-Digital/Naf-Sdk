@@ -113,14 +113,23 @@ class ChavessAdapter:
         if not self.is_available():
             raise ChavessAdapterError(
                 "Chavess is not initialized. Run "
-                "'git submodule update --init --recursive' and install its pnpm dependencies."
+                "'git submodule update --init --recursive' and install its pnpm "
+                "dependencies."
             )
 
-        timeout = timeout_seconds if timeout_seconds is not None else self.timeout_seconds
+        timeout = (
+            timeout_seconds if timeout_seconds is not None else self.timeout_seconds
+        )
         if timeout < 1 or timeout > 3600:
             raise ChavessAdapterError("timeout_seconds must be between 1 and 3600.")
 
-        command = (*self.executable, "chavess", *argv, "--cwd", str(self.workspace_root))
+        command = (
+            *self.executable,
+            "chavess",
+            *argv,
+            "--cwd",
+            str(self.workspace_root),
+        )
         completed = subprocess.run(
             command,
             cwd=self.harness_root,
@@ -137,7 +146,12 @@ class ChavessAdapter:
             stderr=completed.stderr,
         )
 
-    def initialize(self, *, name: str = "Napse Platform", description: str = "") -> ChavessResult:
+    def initialize(
+        self,
+        *,
+        name: str = "Napse Platform",
+        description: str = "",
+    ) -> ChavessResult:
         args = ["init", "--name", name]
         if description:
             args.extend(["--description", description])
@@ -172,10 +186,24 @@ class ChavessAdapter:
         if not arguments:
             raise ChavessAdapterError("A Chavess command is required.")
         if any("\x00" in item or "\n" in item or "\r" in item for item in arguments):
-            raise ChavessAdapterError("Command arguments cannot contain control characters.")
-        if any(item in _BLOCKED_OPTIONS or item.split("=", 1)[0] in _BLOCKED_OPTIONS for item in arguments):
-            raise ChavessAdapterError("The requested option is reserved or requires a separate approval path.")
+            raise ChavessAdapterError(
+                "Command arguments cannot contain control characters."
+            )
+        if any(
+            item in _BLOCKED_OPTIONS
+            or item.split("=", 1)[0] in _BLOCKED_OPTIONS
+            for item in arguments
+        ):
+            raise ChavessAdapterError(
+                "The requested option is reserved or requires a separate approval path."
+            )
 
-        command = arguments[:2] if arguments[0] in {"mission", "task", "memory"} else arguments[:1]
+        command = (
+            arguments[:2]
+            if arguments[0] in {"mission", "task", "memory"}
+            else arguments[:1]
+        )
         if command not in _ALLOWED_COMMANDS:
-            raise ChavessAdapterError(f"Chavess command is not allowlisted: {' '.join(command)}")
+            raise ChavessAdapterError(
+                f"Chavess command is not allowlisted: {' '.join(command)}"
+            )

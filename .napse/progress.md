@@ -1878,3 +1878,10 @@ next_agent:
     - "Validar submodule privado Chavess no ambiente de checkout/CI."
     - "Aguardar resultados reais dos gates; não assumir PASS pelo commit."
 ```
+
+## 2026-12-01 — CI feedback for local platform consolidation
+
+- Desktop CI: PASS (dependency installation, typecheck, unit tests and Electron build).
+- Root NAF CI: branch gate, repository-map gate, workspace sync and Chavess skill gate passed; Ruff formatting check found a formatting issue in the newly added adapter.
+- Adapter formatting was corrected in the next commit; full Python lint/typecheck/test result pending CI rerun.
+- PR #2 remains draft; no merge or repository archival performed.
