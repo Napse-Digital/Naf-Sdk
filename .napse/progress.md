@@ -353,6 +353,16 @@ ingeridos sem o worker.
 
 ### Próximo agente
 
+
+## 2026-12-02 — Pyright timeout mock correction
+
+- [x] Corrected only `tests/unit/test_chavess_adapter.py`: the subprocess mock now declares `timeout: float` explicitly as a keyword-only argument and passes it directly to `subprocess.TimeoutExpired`.
+- The test still verifies the same behavior: a subprocess timeout is converted into `ChavessAdapterError`; no production code or runtime behavior changed.
+- Previous current-head result: choreography PASS, Ruff format PASS, Ruff lint PASS, Pyright FAIL at the timeout mock; Pytest was skipped by workflow ordering.
+- [ ] Re-run NAF choreography, Ruff format, Ruff lint, Pyright and unit tests after this focused correction.
+- [ ] Confirm Chavess Harness CI and Napse Desktop CI on the resulting PR head.
+- [ ] Keep PR #2 in draft; do not merge until all applicable gates and the user's later security chain are complete.
+
 ```yaml
 next_agent:
   owner: "Claude Code"

@@ -74,8 +74,10 @@ def test_adapter_converts_process_timeout_to_domain_error(
 ) -> None:
     adapter = make_harness(tmp_path)
 
-    def fake_run(command: Sequence[str], **kwargs: object) -> SimpleNamespace:
-        raise subprocess.TimeoutExpired(command, timeout=kwargs["timeout"])
+    def fake_run(
+        command: Sequence[str], *, timeout: float, **kwargs: object
+    ) -> SimpleNamespace:
+        raise subprocess.TimeoutExpired(command, timeout=timeout)
 
     monkeypatch.setattr("napse_core.chavess_adapter.subprocess.run", fake_run)
 
