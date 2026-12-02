@@ -1210,10 +1210,14 @@ local_platform_consolidation:
       run: 46932160607
       commit: "a633342df9791824998a700966da04bd65a7f8a0"
       result: "Stopped at skill choreography before Ruff format, Ruff lint, Pyright or Pytest. The push gate examined only the last commit and required both checkpoint files in that same commit."
-    chavess_harness_ci: "PASS — typecheck, tests, build and disposable fixture init/audit (run 46913688795; validated commit dc09b252da4b73fff2a75890b73491ba4a00fa1d)"
+    chavess_harness_ci: "PASS — typecheck, tests, build and disposable fixture init/audit (run 46934170564; validated commit 616e52c9b3a2f3a4eb2244f747bb42675d99d23c)"
     desktop_ci_on_last_validated_commit: "PASS — dependency install, typecheck, unit tests and Electron build (run 46913688652; validated commit dc09b252da4b73fff2a75890b73491ba4a00fa1d)"
-    naf_ci_after_checkpoint_update: "Ruff format PASS; Ruff lint PASS; Pyright FAIL — tests/unit/test_chavess_adapter.py:78:58, object passed as subprocess.TimeoutExpired.timeout; Pytest skipped."
+    naf_ci_after_checkpoint_update: "Run 46934170609 on commit 616e52c9b3a2f3a4eb2244f747bb42675d99d23c: choreography PASS; Ruff format FAIL only on tests/unit/test_chavess_adapter.py; Ruff lint, Pyright and Pytest skipped."
     timeout_mock_correction: "Use an explicit keyword-only timeout: float in fake_run and pass timeout directly to TimeoutExpired; behavior unchanged."
+    ruff_format_correction:
+      file: "tests/unit/test_chavess_adapter.py"
+      change: "Add trailing comma to the multiline fake_run signature after the Ruff format check identified this file as the only unformatted path."
+      validation: "Pending CI on the corrected branch head."
     full_local_validation: pending
     policy_observation: "Canonical policy requires .napse/progress.md and .napse/context/sources.yaml as an end-of-session checkpoint. The CI implementation is stricter on push: it inspects only the latest pushed commit and requires both files in every relevant commit. The rule was not changed; this code fix and checkpoint pair are co-committed."
     note: "Ruff format, Ruff lint and choreography passed on fdb904b. Pyright identified a typing defect in the timeout test mock; Pytest was skipped. Rerun all gates after the focused correction."

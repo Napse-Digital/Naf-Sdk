@@ -75,7 +75,7 @@ def test_adapter_converts_process_timeout_to_domain_error(
     adapter = make_harness(tmp_path)
 
     def fake_run(
-        command: Sequence[str], *, timeout: float, **kwargs: object
+        command: Sequence[str], *, timeout: float, **kwargs: object,
     ) -> SimpleNamespace:
         raise subprocess.TimeoutExpired(command, timeout=timeout)
 

@@ -1980,3 +1980,10 @@ next_agent:
   blockers:
     - "Await the result of the new CI runs; do not infer PASS from a commit."
 ```
+
+## 2026-12-02 — Ruff formatting for the Chavess timeout mock
+
+- [x] Applied the required trailing-comma formatting to the multiline `fake_run` signature in `tests/unit/test_chavess_adapter.py`; the typed timeout correction and test behavior remain unchanged.
+- [x] Updated both operational checkpoints in the same commit to satisfy the current push choreography gate.
+- [ ] Re-run NAF Ruff format, Ruff lint, Pyright and unit tests on this commit.
+- [ ] Confirm Chavess Harness CI and Napse Desktop CI on this commit.
