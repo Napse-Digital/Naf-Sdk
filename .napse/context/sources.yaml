@@ -233,3 +233,15 @@ merge_validation_follow_up:
   file: tests/integration/test_memory_stores.py
   correction: "Applied the exact Ruff diff; reverted the temporary diagnostic command in the CI workflow."
   validation_head_pending: true
+
+api_readiness_gate:
+  updated_at: "2026-12-02"
+  service: naf-api
+  healthcheck: "HTTP GET /health on 127.0.0.1:8000 inside the container"
+  interval: 5s
+  timeout: 3s
+  retries: 12
+  start_period: 10s
+  ci_host_smoke: "curl retries up to 5 times on transient errors"
+  reason: "A push-event run had one connection reset at the host smoke despite the container being running; the PR-event smoke passed. Compose now waits for the HTTP endpoint itself."
+  final_validation_pending: true

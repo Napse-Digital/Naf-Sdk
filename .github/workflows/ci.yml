@@ -136,7 +136,7 @@ jobs:
             naf-api postgres redis qdrant neo4j clickhouse minio langfuse-worker langfuse-web
 
       - name: API health smoke
-        run: curl --fail --show-error --silent http://localhost:8000/health
+        run: curl --fail --show-error --silent --retry 5 --retry-all-errors --retry-delay 2 --max-time 10 http://localhost:8000/health
 
       - name: stop services
         if: always()

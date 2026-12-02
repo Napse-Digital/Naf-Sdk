@@ -170,3 +170,10 @@ next_agent:
 - [x] Aplicado o diff oficial em `tests/integration/test_memory_stores.py`.
 - [x] Removida a instrumentação temporária do workflow; restaurado `ruff format --check .`.
 - [ ] Reexecutar todos os gates no HEAD corrigido.
+
+## 2026-12-02 — Healthcheck HTTP explícito da NAF API
+
+- [x] Observado: todos os serviços persistentes chegaram a estado saudável e `minio-init` terminou com sucesso; em um evento push isolado, o host smoke recebeu reset TCP (curl 56), enquanto o PR-event smoke passou.
+- [x] Identificada a lacuna: `naf-api` não tinha healthcheck Compose que verificasse o endpoint HTTP; `--wait` podia aguardar apenas o container em execução.
+- [x] Adicionado healthcheck interno real em `http://127.0.0.1:8000/health` e retries limitados no smoke externo.
+- [ ] Reexecutar gates finais no novo HEAD antes do merge.
