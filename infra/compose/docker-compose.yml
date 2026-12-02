@@ -118,7 +118,7 @@ services:
     restart: unless-stopped
 
   minio:
-    image: minio/minio
+    image: pgsty/silo:RELEASE.2026-11-12T00-00-00Z
     ports:
       - "${MINIO_API_PORT:-9090}:9000"
       - "${MINIO_CONSOLE_PORT:-9091}:9001"
@@ -129,14 +129,14 @@ services:
       - miniodata:/data
     command: server /data --console-address ':9001'
     healthcheck:
-      test: ["CMD", "mc", "ready", "local"]
+      test: ["CMD-SHELL", "curl -fsS http://localhost:9000/minio/health/live || exit 1"]
       interval: 5s
       timeout: 5s
       retries: 10
       start_period: 10s
 
   minio-init:
-    image: minio/mc
+    image: pgsty/mc:RELEASE.2026-11-12T00-00-00Z
     depends_on:
       minio:
         condition: service_healthy

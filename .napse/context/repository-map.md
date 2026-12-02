@@ -379,3 +379,11 @@
 | `apps/desktop/docs/architecture/system-architecture.md` | app:desktop | Descreve processos locais e fronteiras. | documentação | Desktop |
 | `apps/desktop/docs/implementation/STATUS.md` | app:desktop | Status honesto do snapshot importado e lacunas. | atualizado | Desktop |
 | `apps/desktop/README.md` | app:desktop | Setup e limites do Desktop consolidado. | atualizado | Desktop |
+
+
+## Atualização — stack de integração Docker Compose (2026-12-02)
+
+| Caminho | Camada | Função | Status | Relação |
+|---|---|---|---|---|
+| `infra/compose/docker-compose.yml` | infra | Stack local/CI com armazenamento S3 compatível via PGSTY SILO e cliente PGSTY MC em versões fixadas; healthcheck HTTP do serviço. | atualizado | integração / Langfuse |
+| `infra/compose/README.md` | docs | Documenta os serviços atuais e a substituição das imagens MinIO Community removidas do Docker Hub. | atualizado | infra / operação |

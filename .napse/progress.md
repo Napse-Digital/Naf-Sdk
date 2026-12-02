@@ -2028,3 +2028,15 @@ next_agent:
 - Reverted the temporary CI diagnostic flag; the canonical format gate is restored to `ruff format --check .`.
 - Awaiting CI on this code-changing commit. If Ruff still rejects the file, stop and obtain a formatter-produced diff rather than guessing again.
 - Sprint remains IN_PROGRESS; lint, Pyright and Pytest must be evidenced on the current HEAD.
+
+
+## 2026-12-02 — CI NAF no HEAD f1ad285 e correção do stack S3
+
+- Execução real no HEAD `f1ad285013222721ed072a55ec7b74197b25fec0`: NAF CI run `46949127256`.
+- Gates concluídos com PASS: branch gate, repository-map gate, skill choreography, Ruff format, Ruff lint, Pyright, testes unitários e contrato REST ↔ MCP.
+- Chavess Harness CI run `46949127159`: PASS em typecheck, testes, build e inicialização/auditoria da fixture.
+- Único bloqueio no run NAF: `integration (docker compose)`, durante o pull da imagem `minio/mc`; Docker Hub responde `pull access denied`. O smoke de API foi skipped porque a stack não iniciou.
+- Diagnóstico confirmado: as imagens Community `minio/minio` e `minio/mc` não estão mais disponíveis no Docker Hub. Substituição aplicada na stack por PGSTY SILO + PGSTY MC, versões fixadas em `RELEASE.2026-11-12T00-00-00Z`. O serviço mantém o alias de rede `minio` para não alterar os endpoints S3 consumidores; healthcheck passa a usar endpoint HTTP.
+- A alteração foi feita diretamente na branch remota via GitHub API; não depende de clone local do usuário.
+- [ ] Aguardar novo CI no commit desta correção. Só declarar integração PASS após Compose iniciar todos os serviços e o smoke `/health` da API passar.
+- Sprint continua IN_PROGRESS; não atribuir percentual até reconciliar todos os critérios de aceitação da missão.

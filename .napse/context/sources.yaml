@@ -1285,3 +1285,29 @@ execution_log:
       ci_workflow: "Restore canonical Ruff format --check command; temporary --diff diagnostic flag removed."
     validation: "Pending CI on corrected code commit."
     sprint_status: "IN_PROGRESS"
+
+
+  - date: "2026-12-02"
+    branch: "feat/napse-local-platform-consolidation"
+    validated_head: "f1ad285013222721ed072a55ec7b74197b25fec0"
+    naf_ci_run: 46949127256
+    chavess_harness_run: 46949127159
+    checks:
+      branch_gate: "PASS"
+      repository_map_gate: "PASS"
+      skill_choreography: "PASS"
+      ruff_format: "PASS"
+      ruff_lint: "PASS"
+      pyright: "PASS"
+      unit_tests: "PASS"
+      contract_rest_mcp: "PASS"
+      integration_docker_compose: "FAIL — Docker pull access denied for minio/mc; API smoke skipped"
+      chavess_harness: "PASS — typecheck, tests, build, disposable fixture init/audit"
+    root_cause: "MinIO Community container repositories minio/minio and minio/mc are no longer available from Docker Hub; CI runner cannot pull minio/mc."
+    correction:
+      file: "infra/compose/docker-compose.yml"
+      change: "Replace minio/minio and minio/mc with pinned PGSTY SILO and MC images RELEASE.2026-11-12T00-00-00Z; use HTTP liveness healthcheck and retain minio network alias for existing S3 endpoints."
+      docs: "infra/compose/README.md updated."
+      repository_map: ".napse/context/repository-map.md updated."
+    validation: "Pending new CI run on correction commit."
+    sprint_status: "IN_PROGRESS"
