@@ -66,7 +66,9 @@ jobs:
           CI_CHANGED_FILES="$changed_files" uv run python tools/ci/check_skill_choreography.py
 
       - name: ruff format check
-        run: uv run ruff format --check .
+        run: |
+          uv run ruff format --diff tests/integration/test_memory_stores.py
+          uv run ruff format --check .
 
       - name: ruff lint
         run: uv run ruff check .

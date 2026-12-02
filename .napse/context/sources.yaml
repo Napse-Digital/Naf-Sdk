@@ -225,3 +225,8 @@ merge_validation_follow_up:
   file: tests/integration/test_memory_stores.py
   correction: "Apply Ruff multiline formatting to the Qdrant search call; no behavior change."
   previous_integrated_head: "7bbe02a56f1b8688cb0520c588abb683e2ec147b"
+
+ruff_format_diagnostic:
+  status: temporary_diagnostic_enabled
+  target: tests/integration/test_memory_stores.py
+  purpose: "Capture exact Ruff formatter diff before applying format-only change."

@@ -163,3 +163,8 @@ next_agent:
 - [x] CI do merge commit apontou uma única linha a reformatar em `tests/integration/test_memory_stores.py` (gate Ruff format; nenhum outro gate foi executado depois desse bloqueio).
 - [x] Correção limitada à quebra de linha do call de busca Qdrant; sem alteração de comportamento.
 - [ ] Reexecutar todos os gates no novo HEAD integrado.
+
+## 2026-12-02 — Diagnóstico de formatação Ruff
+
+- [x] O teste permaneceu fora do formato após a primeira quebra manual; habilitado diagnóstico temporário `ruff format --diff` para capturar o patch exato.
+- [ ] Remover o diagnóstico temporário e aplicar a saída oficial do formatador.
