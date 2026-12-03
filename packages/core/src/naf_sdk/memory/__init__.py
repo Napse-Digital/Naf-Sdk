@@ -17,8 +17,13 @@ from naf_sdk.memory.factory import (
     seed_memory_items,
 )
 from naf_sdk.memory.search import (
+    RetrievalBindingUnavailableError,
+    RetrievalReranker,
+    RetrievalRuntimeResolver,
+    ResolvedRetrievalBindings,
     SemanticMemorySearch,
     hybrid_search,
+    resolve_retrieval_bindings,
 )
 from naf_sdk.memory.services import (
     InMemoryGraphMemoryAdapter,
@@ -65,6 +70,10 @@ __all__ = [
     "MemoryStore",
     "MemoryValidationReport",
     "PostgresMemoryStore",
+    "RetrievalBindingUnavailableError",
+    "RetrievalReranker",
+    "RetrievalRuntimeResolver",
+    "ResolvedRetrievalBindings",
     "SemanticMemorySearch",
     "SessionCache",
     "VectorMemoryAdapter",
@@ -73,6 +82,7 @@ __all__ = [
     "create_default_memory_service",
     "hybrid_search",
     "planned_memory_backends",
+    "resolve_retrieval_bindings",
     "seed_memory_items",
     "validate_active_memory_cache",
 ]
