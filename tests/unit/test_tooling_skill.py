@@ -6,6 +6,7 @@ import asyncio
 from dataclasses import dataclass
 
 import pytest
+
 from naf_sdk.contracts import ToolConnector, ToolConnectorStatus
 from naf_sdk.skills import (
     LocalToolRegistry,
