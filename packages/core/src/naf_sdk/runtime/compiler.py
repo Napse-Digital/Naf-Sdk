@@ -214,7 +214,8 @@ class WorkflowCompiler:
             raise self._error(
                 definition,
                 "invalid_step_cardinality",
-                f"{definition.pattern.value} requires exactly one {role} step; found {len(matches)}.",
+                f"{definition.pattern.value} requires exactly one {role} step; "
+                f"found {len(matches)}.",
                 step_id=matches[1].id if len(matches) > 1 else None,
             )
         return matches[0]
@@ -249,7 +250,8 @@ class WorkflowCompiler:
             raise self._error(
                 definition,
                 "unsupported_step_kind",
-                f"Step kind {step.kind.value!r} is not supported by pattern {definition.pattern.value!r}.",
+                f"Step kind {step.kind.value!r} is not supported by "
+                f"pattern {definition.pattern.value!r}.",
                 step_id=step.id,
             )
 
