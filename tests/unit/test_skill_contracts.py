@@ -1,5 +1,5 @@
-from collections.abc import Mapping
 import traceback
+from collections.abc import Mapping
 
 import pytest
 from naf_sdk.skills import (
