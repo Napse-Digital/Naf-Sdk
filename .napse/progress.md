@@ -8,8 +8,8 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 
 - Repositório canônico: `Napse-Digital/Naf-Sdk`.
 - Branch canônica: `main`.
-- HEAD remoto confirmado em `main`: `ac7d7ca85f02ba075454279785d24c9404b19b60` (PR #6 integrado).
-- Branch de implementação atual: `feat/f4.2-context-skill` (Task 2.1).
+- HEAD remoto confirmado em `main`: `e7c434b8442df8ba8d8b1627a02637ad906f0fcc` (PR #7 integrado).
+- Branch de implementação atual: `feat/f4.2-memory-skill` (Task 2.2).
 - O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
 - Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
 - `.napse/` é o contrato durável de missões, decisões, progresso e fontes do NAF.
@@ -60,17 +60,17 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 
 | Missão | Escopo | Tasks | Status |
 |---|---|---:|---|
-| [F4.1 Skill Contract e Registry](F4.1-skill-contract-and-registry.md) | Interfaces, schemas, registry, contexto e erros | 4 | IN_PROGRESS |
-| [F4.2 Seis SDK Skills](F4.2-six-core-skills.md) | Context, Memory, Search, Policy, Audit, Tooling | 6 | PLANNED |
+| [F4.1 Skill Contract e Registry](F4.1-skill-contract-and-registry.md) | Interfaces, schemas, registry, contexto e erros | 4 | COMPLETED |
+| [F4.2 Seis SDK Skills](F4.2-six-core-skills.md) | Context, Memory, Search, Policy, Audit, Tooling | 6 | IN_PROGRESS |
 | [F4.3 Workflow Compiler e Runner](F4.3-workflow-compiler-runner.md) | RAG tipado, compilation, lifecycle, DI | 4 | PLANNED |
 | [F4.4 Persistência e Superfícies](F4.4-persistence-and-surfaces.md) | Postgres, API, consulta, MCP, CLI | 5 | PLANNED |
 | [F4.5 Integração e Validação](F4.5-integration-and-validation.md) | Worker, matriz 6×6, resiliência, frontend, gates | 5 | PLANNED |
 
-**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4 tasks) está concluída e integrada em `main`; F4.2 / Task 2.1 ContextSkill está integrada em `main` via PR #7 (`e7c434b`); Task 2.2 MemorySkill está em implementação na branch `feat/f4.2-memory-skill`; Tasks 2.3–2.6 e F4.3–F4.5 permanecem pendentes.
+**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) está concluída; F4.2 Task 2.1 ContextSkill está integrada via PR #7 (`e7c434b`); Task 2.2 MemorySkill está em implementação na branch `feat/f4.2-memory-skill`; Tasks 2.3–2.6 e F4.3–F4.5 permanecem pendentes.
 
 ### Próximo passo
 
-F4.2 / Task 2.2 — implementar MemorySkill com NAF Memory existente para memória longa e checkpointer LangGraph injetado para estado curto. ContextSkill (2.1) e F4.1 estão concluídas. O preflight local de worktrees/dirty tree permanece pendente; execução atual usa branch remota isolada e não alterou worktrees locais.
+F4.2 / Task 2.2 — concluir MemorySkill sobre MemoryStore/hybrid_search e checkpointer LangGraph injetado, com PostgreSQL obrigatório na composição de produção. ContextSkill (2.1) e F4.1 estão concluídas. O preflight local de worktrees/dirty tree permanece pendente; execução atual usa branch remota isolada e não alterou worktrees locais.
 
 ## Fronteiras de skills e memórias
 
@@ -94,10 +94,10 @@ F4.2 / Task 2.2 — implementar MemorySkill com NAF Memory existente para memór
 ```yaml
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
-  branch: "feat/f4.2-context-skill"
+  branch: "feat/f4.2-memory-skill"
   worktree: "pending local preflight; choose an unused path after git worktree list"
   mission: "F4.2-six-core-skills"
-  scope: "Implement only Task 2.1 ContextSkill, reusing memory/context_pack.py and MemoryStore, with injected authorized workflow-state/environment providers. F4.1 is complete. Do not begin Tasks 2.2–2.6 or F4.3."
+  scope: "F4.1 and F4.2 Task 2.1 ContextSkill are complete. Implement only Task 2.2 MemorySkill using existing NAF Memory and an injected PostgreSQL-backed LangGraph checkpointer. Do not begin Tasks 2.3–2.6 or F4.3."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
