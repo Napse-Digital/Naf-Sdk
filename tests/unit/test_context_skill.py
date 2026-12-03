@@ -227,7 +227,7 @@ async def test_context_skill_redacts_secret_fields_and_token_patterns() -> None:
         ]
     )
     state_provider = FakeWorkflowStateProvider(
-        {("tenant-a", "run-a"): {"phase": "draft", "password": "do-not-leak"}}
+        {("tenant-a", "run-a"): {"phase": "Bearer super-secret-token"}}
     )
     skill = ContextSkill(store, state_provider)
     output = await skill.execute(make_context("tenant-a", "run-a"), make_input())
@@ -235,7 +235,7 @@ async def test_context_skill_redacts_secret_fields_and_token_patterns() -> None:
     retrieved = cast(Any, output.context_pack)["retrieved_chunks"][0]
     assert "[REDACTED]" in retrieved["content"]
     assert retrieved["metadata"]["api_key"] == "[REDACTED]"
-    assert cast(Any, output.workflow_state)["password"] == "[REDACTED]"
+    assert cast(Any, output.workflow_state)["phase"] == "[REDACTED]"
 
 
 @pytest.mark.asyncio
