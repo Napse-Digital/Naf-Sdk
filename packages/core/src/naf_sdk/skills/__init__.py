@@ -53,7 +53,6 @@ from naf_sdk.skills.search_skill import (
     SearchSkillInput,
     SearchSkillOutput,
 )
-
 from naf_sdk.skills.tooling_skill import (
     LocalToolRegistry,
     ToolSpec,
