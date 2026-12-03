@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import re
 from collections.abc import Iterable
 from typing import Any, Protocol, cast
 
@@ -84,7 +85,7 @@ class PostgresEventStore:
     ) -> None:
         if not dsn.strip() or not tenant_id.strip():
             raise ValueError("PostgresEventStore requires a DSN and tenant_id.")
-        if not table_name.isidentifier():
+        if not re.fullmatch(r"[a-z_][a-z0-9_]*", table_name):
             raise ValueError("table_name must be a simple SQL identifier.")
         self.dsn = dsn
         self.tenant_id = tenant_id

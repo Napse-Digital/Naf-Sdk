@@ -171,10 +171,14 @@ class AuditSkill(Skill[AuditSkillInput, AuditSkillOutput]):
             id=f"evt_{uuid4().hex}",
             tenant_id=context.tenant_id,
             event_type=payload.event_type,
-            subject_id=payload.subject_id,
+            subject_id=_redact_string(payload.subject_id),
             message=safe_message,
             payload=event_payload,
-            correlation_id=payload.correlation_id or context.correlation_id,
+            correlation_id=(
+                _redact_string(payload.correlation_id)
+                if payload.correlation_id is not None
+                else context.correlation_id
+            ),
             created_at=datetime.now(UTC),
         )
         self._event_store.append(event)
@@ -187,7 +191,7 @@ class AuditSkill(Skill[AuditSkillInput, AuditSkillOutput]):
                     "event_id": event.id,
                     "tenant_id": event.tenant_id,
                     "event_type": event.event_type.value,
-                    "subject_id": event.subject_id,
+                    "subject_id": _redact_string(event.subject_id),
                     "correlation_id": event.correlation_id or "",
                     "payload_keys": sorted(sanitized_payload),
                     "metrics": metrics,
