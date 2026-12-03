@@ -114,7 +114,6 @@ class PolicySkillInput(SkillInput):
     memory_item: MemoryItem | None = None
     estimated_cost_usd: float = Field(default=0.0, ge=0.0, allow_inf_nan=False)
     estimated_usage_units: int = Field(default=0, ge=0)
-    requested_at: datetime | None = None
 
     @model_validator(mode="after")
     def validate_operation_fields(self) -> PolicySkillInput:
@@ -177,7 +176,9 @@ class PolicySkill(Skill[PolicySkillInput, PolicySkillOutput]):
                 id="policy",
                 version="1.0.0",
                 name="Policy",
-                description="Authorizes memory, capabilities, filesystem scope, budgets and egress.",
+                description=(
+                    "Authorizes memory, capabilities, filesystem scope, budgets and egress."
+                ),
                 capabilities=("policy.evaluate", "policy.authorize"),
             )
         )
@@ -202,7 +203,7 @@ class PolicySkill(Skill[PolicySkillInput, PolicySkillOutput]):
             policy_version=configuration.version,
             rules_applied=tuple(rules),
             warnings=tuple(warnings),
-            evaluated_at=payload.requested_at or datetime.now(UTC),
+            evaluated_at=datetime.now(UTC),
         )
 
     @staticmethod
@@ -264,16 +265,31 @@ class PolicySkill(Skill[PolicySkillInput, PolicySkillOutput]):
         if item is None:
             raise ValueError("Memory policy evaluation requires a MemoryItem.")
         rules.extend(("memory_tenant_scope", "memory_trust", "prompt_injection", "freshness"))
+        self._validate_memory_scope(context, item, configuration)
+        self._validate_memory_trust(item, payload)
+        self._validate_memory_freshness(item, payload, warnings)
+
+    @staticmethod
+    def _validate_memory_scope(
+        context: SkillExecutionContext,
+        item: MemoryItem,
+        configuration: PolicyConfiguration,
+    ) -> None:
         if item.tenant_id != context.tenant_id:
-            self._deny("memory_scope", "tenant_mismatch")
+            PolicySkill._deny("memory_scope", "tenant_mismatch")
         if item.scope == MemoryScope.SYSTEM and not configuration.allow_system_memory:
-            self._deny("memory_scope", "system_scope_not_authorized")
+            PolicySkill._deny("memory_scope", "system_scope_not_authorized")
+
+    def _validate_memory_trust(
+        self,
+        item: MemoryItem,
+        payload: PolicySkillInput,
+    ) -> None:
         if item.status == MemoryStatus.QUARANTINED:
             self._deny("memory_trust", "quarantined_memory")
         checked = self._injection_detector.apply(item)
         if checked.status == MemoryStatus.QUARANTINED:
             self._deny("prompt_injection", "untrusted_content_quarantined")
-
         if payload.purpose == "codegen" and not item.allowed_for_codegen:
             self._deny("memory_trust", "memory_not_allowed_for_codegen")
         if payload.purpose == "decision" and not item.allowed_for_decision:
@@ -284,12 +300,18 @@ class PolicySkill(Skill[PolicySkillInput, PolicySkillOutput]):
             self._deny("memory_trust", "generated_memory_not_promoted")
         if item.trust_level == TrustLevel.DEPRECATED or item.status == MemoryStatus.DEPRECATED:
             self._deny("memory_trust", "deprecated_memory")
-        if item.status == MemoryStatus.STALE or self._freshness_policy.is_stale(item):
-            if payload.purpose in {"codegen", "decision"}:
-                self._deny("freshness", "stale_memory_for_sensitive_purpose")
-            warnings.append("memory_stale_use_as_warning_only")
-        if item.trust_level == TrustLevel.UNTRUSTED_EXTERNAL:
-            warnings.append("untrusted_external_reference_only")
+
+    def _validate_memory_freshness(
+        self,
+        item: MemoryItem,
+        payload: PolicySkillInput,
+        warnings: list[str],
+    ) -> None:
+        if item.status != MemoryStatus.STALE and not self._freshness_policy.is_stale(item):
+            return
+        if payload.purpose in {"codegen", "decision"}:
+            self._deny("freshness", "stale_memory_for_sensitive_purpose")
+        warnings.append("memory_stale_use_as_warning_only")
 
     @staticmethod
     def _evaluate_path_scope(
@@ -302,7 +324,7 @@ class PolicySkill(Skill[PolicySkillInput, PolicySkillOutput]):
         if source_path is None:
             raise ValueError("Filesystem policy evaluation requires source_path.")
         normalized = posixpath.normpath(source_path.replace("\\", "/"))
-        if normalized.startswith("/") or normalized == ".." or normalized.startswith("../"):
+        if normalized.startswith(("/", "../")) or normalized == "..":
             PolicySkill._deny("scope", "path_outside_workspace")
         scope_rules = configuration.scope_by_agent.get(payload.agent_scope)
         if scope_rules is None:
