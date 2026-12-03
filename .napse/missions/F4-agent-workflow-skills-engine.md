@@ -5,7 +5,7 @@
 - **Rebaseline remoto:** 2026-12-02
 - **Baseline `main`:** `652fb6f80262ab4d81500e629b0d69f8ca41fa56`
 - **F4.0:** desenho, fronteiras e decomposição concluídos; ver pendências locais/externas abaixo
-- **Próxima entrega:** F4.3 / Task 3.2 — Compiler pattern-driven para LangGraph
+- **Próxima entrega:** F4.3 / Task 3.2 — Compiler pattern-driven para LangGraph (em validação)
 - **Fonte canônica:** este conjunto de arquivos em `.napse/missions/`
 
 ## Objetivo
