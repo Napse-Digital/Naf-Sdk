@@ -89,7 +89,7 @@ F4.1 / Task 1.1 — definir SkillMetadata, interface genérica e contrato unifor
 
 ```yaml
 next_agent:
-  owner: "Claude Code"
+  owner: "unassigned — executor selected explicitly by the user"
   branch: "create-after-F4-plan-PR-merge; recommended feat/f4.1-skill-contract-registry"
   worktree: "pending local preflight; choose an unused path after git worktree list"
   mission: "F4.1-skill-contract-and-registry"
