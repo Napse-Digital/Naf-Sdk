@@ -180,7 +180,9 @@ class Skill[InputModelT: SkillInput, OutputModelT: SkillOutput](ABC):
         input_schema = getattr(cls, "input_schema", None)
         output_schema = getattr(cls, "output_schema", None)
         if not isinstance(input_schema, type) or not issubclass(input_schema, SkillInput):
-            raise TypeError("Skill subclasses must declare input_schema inheriting from SkillInput.")
+            raise TypeError(
+                "Skill subclasses must declare input_schema inheriting from SkillInput."
+            )
         if not isinstance(output_schema, type) or not issubclass(output_schema, SkillOutput):
             raise TypeError(
                 "Skill subclasses must declare output_schema inheriting from SkillOutput."
