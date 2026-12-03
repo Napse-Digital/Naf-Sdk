@@ -266,7 +266,7 @@ class PolicySkill(Skill[PolicySkillInput, PolicySkillOutput]):
             raise ValueError("Memory policy evaluation requires a MemoryItem.")
         rules.extend(("memory_tenant_scope", "memory_trust", "prompt_injection", "freshness"))
         self._validate_memory_scope(context, item, configuration)
-        self._validate_memory_trust(item, payload)
+        self._validate_memory_trust(item, payload, warnings)
         self._validate_memory_freshness(item, payload, warnings)
 
     @staticmethod
@@ -284,6 +284,7 @@ class PolicySkill(Skill[PolicySkillInput, PolicySkillOutput]):
         self,
         item: MemoryItem,
         payload: PolicySkillInput,
+        warnings: list[str],
     ) -> None:
         if item.status == MemoryStatus.QUARANTINED:
             self._deny("memory_trust", "quarantined_memory")
@@ -300,6 +301,8 @@ class PolicySkill(Skill[PolicySkillInput, PolicySkillOutput]):
             self._deny("memory_trust", "generated_memory_not_promoted")
         if item.trust_level == TrustLevel.DEPRECATED or item.status == MemoryStatus.DEPRECATED:
             self._deny("memory_trust", "deprecated_memory")
+        if item.trust_level == TrustLevel.UNTRUSTED_EXTERNAL:
+            warnings.append("untrusted_external_reference_only")
 
     def _validate_memory_freshness(
         self,
