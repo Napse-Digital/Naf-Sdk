@@ -8,6 +8,7 @@ from collections.abc import Mapping
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+
 class SkillMetadata(BaseModel):
     """Immutable, versioned identity and declared capabilities."""
 
