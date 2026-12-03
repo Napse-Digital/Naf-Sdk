@@ -269,7 +269,6 @@ class MemorySkill(Skill[MemorySkillInput, MemorySkillOutput]):
         metadata: CheckpointMetadata = {
             "source": "update",
             "step": 0,
-            "writes": {"naf_memory_skill": "checkpoint"},
             "parents": {},
         }
         saved_config = await self._checkpointer.aput(
