@@ -5,13 +5,8 @@ from __future__ import annotations
 import re
 from abc import ABC, abstractmethod
 from collections.abc import Mapping
-from typing import Generic, TypeVar
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
-
-InputModelT = TypeVar("InputModelT", bound=BaseModel)
-OutputModelT = TypeVar("OutputModelT", bound=BaseModel)
-
 
 class SkillMetadata(BaseModel):
     """Immutable, versioned identity and declared capabilities."""
@@ -50,7 +45,7 @@ class SkillMetadata(BaseModel):
         return normalized
 
 
-class Skill(ABC, Generic[InputModelT, OutputModelT]):
+class Skill[InputModelT: BaseModel, OutputModelT: BaseModel](ABC):
     """Common asynchronous skill interface.
 
     The runner contract is async-only. Synchronous implementations require an
