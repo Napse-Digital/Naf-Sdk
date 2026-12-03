@@ -132,11 +132,7 @@ class ContextSkillInput(SkillInput):
         normalized = tuple(field.strip() for field in value)
         if any(not field for field in normalized) or len(set(normalized)) != len(normalized):
             raise ValueError("allowed_state_fields must be non-empty and unique.")
-        if any(
-            part in field.casefold()
-            for field in normalized
-            for part in _SENSITIVE_KEY_PARTS
-        ):
+        if any(part in field.casefold() for field in normalized for part in _SENSITIVE_KEY_PARTS):
             raise ValueError("allowed_state_fields cannot request sensitive fields.")
         return normalized
 

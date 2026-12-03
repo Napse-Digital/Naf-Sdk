@@ -181,8 +181,12 @@ async def test_context_skill_reuses_trust_and_freshness_classification() -> None
 async def test_context_skill_enforces_codegen_and_decision_permissions() -> None:
     store = InMemoryMemoryStore(
         [
-            make_item("allowed-code", "tenant-a", "workflow context code", allowed_for_codegen=True),
-            make_item("denied-code", "tenant-a", "workflow context code", allowed_for_codegen=False),
+            make_item(
+                "allowed-code", "tenant-a", "workflow context code", allowed_for_codegen=True
+            ),
+            make_item(
+                "denied-code", "tenant-a", "workflow context code", allowed_for_codegen=False
+            ),
             make_item(
                 "denied-decision",
                 "tenant-a",
@@ -202,9 +206,7 @@ async def test_context_skill_enforces_codegen_and_decision_permissions() -> None
         make_input(purpose="decision", allowed_state_fields=()),
     )
 
-    code_ids = {
-        item["id"] for item in cast(Any, code_output.context_pack)["retrieved_chunks"]
-    }
+    code_ids = {item["id"] for item in cast(Any, code_output.context_pack)["retrieved_chunks"]}
     decision_ids = {
         item["id"] for item in cast(Any, decision_output.context_pack)["retrieved_chunks"]
     }
