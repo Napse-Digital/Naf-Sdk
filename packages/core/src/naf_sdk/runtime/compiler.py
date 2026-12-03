@@ -108,6 +108,7 @@ class WorkflowCompiler:
             definition,
             {classifier.id, *(step.id for step in handlers)},
         )
+        classifier_fn = cast(Callable[[str], str], self._resolve(definition, classifier))
         routes: dict[str, Callable[[str], str]] = {}
         for step in handlers:
             route = step.config.get("route")
@@ -126,7 +127,6 @@ class WorkflowCompiler:
                     step_id=step.id,
                 )
             routes[route] = cast(Callable[[str], str], self._resolve(definition, step))
-        classifier_fn = cast(Callable[[str], str], self._resolve(definition, classifier))
         return create_classify_and_act_graph(classifier_fn, routes)
 
     def _compile_fanout_and_synthesize(self, definition: WorkflowDefinition) -> CompiledStateGraph:
