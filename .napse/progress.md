@@ -37,6 +37,7 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 - F4.2 / Task 2.2 MemorySkill integrada em `main` via PR #8 (`2575c128`); CI PR run `47107958669` e pós-merge `47108574155` passaram em todos os gates.
 - F4.2 / Task 2.3 SearchSkill integrada em `main` via PR #9 (`6a23260`); PR run `47111682320` e pós-merge `47112228887` passaram em todos os gates.
 - F4.2 / Task 2.4 PolicySkill integrada em `main` via PR #10 (`a098cf7`); PR run `47120948773` e pós-merge `47121563766` passaram em todos os gates.
+- F4.2 / Task 2.5 AuditSkill está em PR #11 (`feat/f4.2-audit-skill`); run `47126344455` passou em Ruff, Pyright, unit, REST↔MCP, Docker Compose, API health e Postgres EventStore/RLS; aguardando merge.
 - Chavess vendorizado em `tooling/chavess/` no commit de upstream registrado em `.napse/context/sources.yaml`; uso opcional e especializado em engenharia.
 - Desktop importado em `apps/desktop` como control plane Electron local.
 - Fronteira local-first: sem execução hospedada Napse e sem fallback silencioso local→cloud.
@@ -70,11 +71,11 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 | [F4.4 Persistência e Superfícies](F4.4-persistence-and-surfaces.md) | Postgres, API, consulta, MCP, CLI | 5 | PLANNED |
 | [F4.5 Integração e Validação](F4.5-integration-and-validation.md) | Worker, matriz 6×6, resiliência, frontend, gates | 5 | PLANNED |
 
-**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) está concluída; F4.2 Tasks 2.1–2.4 estão integradas em `main` via PRs #7–#10; Task 2.5 AuditSkill está em implementação na branch `feat/f4.2-audit-skill`; Task 2.6 e F4.3–F4.5 permanecem pendentes.
+**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) está concluída; F4.2 Tasks 2.1–2.4 estão integradas em `main` via PRs #7–#10; Task 2.5 AuditSkill tem implementação completa em PR #11, CI verde e aguarda merge; Task 2.6 e F4.3–F4.5 permanecem pendentes.
 
 ### Próximo passo
 
-F4.2 / Task 2.5 — concluir AuditSkill com EventStore relacional tenant-scoped, RLS, redaction e LangSmith opt-in/best-effort. Tasks 2.1–2.4 e F4.1 estão integradas. O preflight local de worktrees/dirty tree permanece pendente; execução usa branch remota isolada e não altera worktrees locais.
+F4.2 / Task 2.5 — mergear PR #11 após todos os gates verdes; em seguida iniciar Task 2.6 ToolingSkill. Tasks 2.1–2.4 e F4.1 estão integradas. O preflight local de worktrees/dirty tree permanece pendente; execução usa branch remota isolada e não altera worktrees locais.
 
 ## Fronteiras de skills e memórias
 
@@ -101,7 +102,7 @@ next_agent:
   branch: "feat/f4.2-audit-skill"
   worktree: "pending local preflight; choose an unused path after git worktree list"
   mission: "F4.2-six-core-skills"
-  scope: "F4.1 and F4.2 Tasks 2.1–2.4 are integrated. Complete only Task 2.5 AuditSkill with tenant-scoped relational EventStore, redacted opt-in LangSmith tracing and explicit metric semantics. Do not begin Task 2.6 or workflow compilation."
+  scope: "F4.1 and F4.2 Tasks 2.1–2.4 are integrated. Task 2.5 AuditSkill is implemented and CI-green in PR #11; merge it, then implement only Task 2.6 ToolingSkill using local connector registry/specs and policy hooks. Do not begin workflow compilation."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
