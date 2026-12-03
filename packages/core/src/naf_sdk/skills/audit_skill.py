@@ -175,6 +175,10 @@ class AuditSkill(Skill[AuditSkillInput, AuditSkillOutput]):
         if metrics:
             event_payload["metrics"] = metrics
 
+        correlation_id = payload.correlation_id or context.correlation_id
+        if correlation_id is not None:
+            correlation_id = _redact_string(correlation_id)
+
         event = Event(
             id=f"evt_{uuid4().hex}",
             tenant_id=context.tenant_id,
@@ -182,11 +186,7 @@ class AuditSkill(Skill[AuditSkillInput, AuditSkillOutput]):
             subject_id=_redact_string(payload.subject_id),
             message=safe_message,
             payload=event_payload,
-            correlation_id=(
-                _redact_string(payload.correlation_id)
-                if payload.correlation_id is not None
-                else context.correlation_id
-            ),
+            correlation_id=correlation_id,
             created_at=datetime.now(UTC),
         )
         self._event_store.append(event)

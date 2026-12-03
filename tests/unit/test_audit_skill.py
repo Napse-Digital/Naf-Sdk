@@ -46,13 +46,15 @@ class FakeLangSmithClient:
         self.updated.append((run_id, kwargs))
 
 
-def _context(tenant_id: str = "tenant-a") -> SkillExecutionContext:
+def _context(
+    tenant_id: str = "tenant-a", correlation_id: str = "corr-a"
+) -> SkillExecutionContext:
     return SkillExecutionContext(
         tenant_id=tenant_id,
         workflow_id="workflow-a",
         run_id="run-a",
         step_id="audit",
-        trace_metadata={"correlation_id": "corr-a"},
+        trace_metadata={"correlation_id": correlation_id},
     )
 
 
@@ -84,6 +86,7 @@ async def test_audit_skill_persists_redacted_tenant_event_before_returning() -> 
     assert saved[0].message.endswith("[REDACTED]")
     assert saved[0].payload["authorization"] == "[REDACTED]"
     assert saved[0].payload["nested"] == {"password": "[REDACTED]"}
+    assert saved[0].correlation_id == "corr-a"
     assert saved[0].payload["metrics"] == {
         "latency_ms": 12.5,
         "input_tokens": 100,
@@ -130,6 +133,7 @@ async def test_langsmith_failure_does_not_undo_durable_event() -> None:
     assert result.persisted is True
     assert result.trace_status == "failed"
     assert result.warnings == ("langsmith_trace_failed",)
+    assert "metrics" not in store.list("tenant-a")[0].payload
 
 
 def test_event_store_is_tenant_filtered_and_rejects_duplicate_ids() -> None:
@@ -159,6 +163,29 @@ def test_langsmith_provider_uses_configured_project_and_never_mutates_payload() 
     assert UUID(span_id) == client.updated[0][0]
     assert client.updated[0][1]["outputs"] == {"persisted": True}
     assert attributes == {"tenant_id": "tenant-a", "payload_keys": ["safe"]}
+
+
+
+@pytest.mark.asyncio
+async def test_context_correlation_id_is_redacted_before_persistence() -> None:
+    store = InMemoryEventStore()
+    skill = AuditSkill(store, trace_provider=NoopTraceProvider())
+    await skill.execute(
+        _context(correlation_id="api_key=secret-correlation"),
+        AuditSkillInput(
+            event_type=EventType.AUDIT,
+            subject_id="workflow-a",
+            message="Completed.",
+        ),
+    )
+    assert store.list("tenant-a")[0].correlation_id == "[REDACTED]"
+
+
+def test_langsmith_from_environment_is_disabled_without_explicit_opt_in(monkeypatch) -> None:
+    monkeypatch.delenv("LANGSMITH_TRACING", raising=False)
+    monkeypatch.delenv("LANGCHAIN_TRACING_V2", raising=False)
+    monkeypatch.delenv("LANGSMITH_API_KEY", raising=False)
+    assert LangSmithTraceProvider.from_environment().enabled is False
 
 
 def test_noop_trace_provider_is_explicitly_disabled() -> None:
