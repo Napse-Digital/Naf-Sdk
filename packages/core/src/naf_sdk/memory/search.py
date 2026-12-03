@@ -53,6 +53,9 @@ def hybrid_search(
     graph: GraphMemoryAdapter | None = None,
     filters: MemorySearchFilters | None = None,
     options: MemorySearchOptions | None = None,
+    include_relational: bool = True,
+    include_vector: bool = True,
+    include_graph: bool = True,
 ) -> tuple[MemoryItem, ...]:
     """Merge relational, semantic and graph-expanded hits, deduped and capped.
 
@@ -71,16 +74,17 @@ def hybrid_search(
                 seen.add(item.id)
                 ordered.append(item)
 
-    _add(store.search(query, filters=filters, options=options))
+    if include_relational:
+        _add(store.search(query, filters=filters, options=options))
 
-    if vector is not None and embedder is not None:
+    if include_vector and vector is not None and embedder is not None:
         try:
             query_vector = embedder.embed([query])[0]
             _add(vector.search(query, filters=filters, options=options, vector=query_vector))
         except Exception as exc:
             logger.warning("vector search failed (%s); skipping semantic hits", exc)
 
-    if graph is not None:
+    if include_graph and graph is not None:
         try:
             neighbor_ids = [
                 neighbor for item in list(ordered) for neighbor in graph.neighbors(item.id)

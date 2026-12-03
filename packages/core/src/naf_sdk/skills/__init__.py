@@ -37,6 +37,13 @@ from naf_sdk.skills.registry import (
     SkillRegistryError,
     SkillVersionNotFoundError,
 )
+from naf_sdk.skills.search_skill import (
+    ExternalSearchAuthorizer,
+    ExternalSearchProvider,
+    SearchSkill,
+    SearchSkillInput,
+    SearchSkillOutput,
+)
 
 __all__ = [
     "AmbiguousSkillVersionError",
@@ -44,9 +51,14 @@ __all__ = [
     "ContextSkillInput",
     "ContextSkillOutput",
     "EnvironmentMetadataProvider",
+    "ExternalSearchAuthorizer",
+    "ExternalSearchProvider",
     "MemorySkill",
     "MemorySkillInput",
     "MemorySkillOutput",
+    "SearchSkill",
+    "SearchSkillInput",
+    "SearchSkillOutput",
     "Skill",
     "SkillAlreadyRegisteredError",
     "SkillDependencyUnavailableError",

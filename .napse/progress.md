@@ -8,8 +8,8 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 
 - Repositório canônico: `Napse-Digital/Naf-Sdk`.
 - Branch canônica: `main`.
-- HEAD remoto confirmado em `main`: `e7c434b8442df8ba8d8b1627a02637ad906f0fcc` (PR #7 integrado).
-- Branch de implementação atual: `feat/f4.2-memory-skill` (Task 2.2).
+- HEAD remoto confirmado em `main`: `2575c128b98e8e5a2b48f8bea0b30e76fe6b883e` (PR #8 integrado).
+- Branch de implementação atual: `feat/f4.2-search-skill` (Task 2.3).
 - O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
 - Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
 - `.napse/` é o contrato durável de missões, decisões, progresso e fontes do NAF.
@@ -33,6 +33,8 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 - F4.1 / Task 1.2 integrada em `main` via PR #4 (squash `8ef9374bee40dfa8884b245105c01499a24cd5c6`); CI completo, contract REST↔MCP e Docker Compose passaram.
 - F4.1 / Task 1.3 integrada em `main` via PR #5 (squash `f8dc35df42defd528a6bd2ef19a7a2cb2416dad8`); CI completo, contract REST↔MCP e Docker Compose passaram.
 - F4.1 / Task 1.4 integrada em `main` via PR #6 (squash `ac7d7ca85f02ba075454279785d24c9404b19b60`); CI completo, contract REST↔MCP e Docker Compose passaram; F4.1 concluída.
+- F4.2 / Task 2.1 ContextSkill integrada em `main` via PR #7 (`e7c434b`); tenant/scope/trust, state allowlist e sanitização cobertos.
+- F4.2 / Task 2.2 MemorySkill integrada em `main` via PR #8 (`2575c128`); CI PR run `47107958669` e pós-merge `47108574155` passaram em lint/format/Pyright/unit, REST↔MCP e Docker Compose.
 - Chavess vendorizado em `tooling/chavess/` no commit de upstream registrado em `.napse/context/sources.yaml`; uso opcional e especializado em engenharia.
 - Desktop importado em `apps/desktop` como control plane Electron local.
 - Fronteira local-first: sem execução hospedada Napse e sem fallback silencioso local→cloud.
@@ -66,11 +68,11 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 | [F4.4 Persistência e Superfícies](F4.4-persistence-and-surfaces.md) | Postgres, API, consulta, MCP, CLI | 5 | PLANNED |
 | [F4.5 Integração e Validação](F4.5-integration-and-validation.md) | Worker, matriz 6×6, resiliência, frontend, gates | 5 | PLANNED |
 
-**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) está concluída; F4.2 Task 2.1 ContextSkill está integrada via PR #7 (`e7c434b`); Task 2.2 MemorySkill está em implementação na branch `feat/f4.2-memory-skill`; Tasks 2.3–2.6 e F4.3–F4.5 permanecem pendentes.
+**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) está concluída; F4.2 Tasks 2.1–2.2 estão integradas em `main` via PRs #7–#8; Task 2.3 SearchSkill está em implementação na branch `feat/f4.2-search-skill`; Tasks 2.4–2.6 e F4.3–F4.5 permanecem pendentes.
 
 ### Próximo passo
 
-F4.2 / Task 2.2 — concluir MemorySkill sobre MemoryStore/hybrid_search e checkpointer LangGraph injetado, com PostgreSQL obrigatório na composição de produção. ContextSkill (2.1) e F4.1 estão concluídas. O preflight local de worktrees/dirty tree permanece pendente; execução atual usa branch remota isolada e não alterou worktrees locais.
+F4.2 / Task 2.3 — implementar SearchSkill sobre `hybrid_search()` com seleção tipada de fontes, filtros/proveniência e egress externo explicitamente autorizado. Tasks 2.1–2.2 e F4.1 estão concluídas. O preflight local de worktrees/dirty tree permanece pendente; execução atual usa branch remota isolada e não alterou worktrees locais.
 
 ## Fronteiras de skills e memórias
 
@@ -94,10 +96,10 @@ F4.2 / Task 2.2 — concluir MemorySkill sobre MemoryStore/hybrid_search e check
 ```yaml
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
-  branch: "feat/f4.2-memory-skill"
+  branch: "feat/f4.2-search-skill"
   worktree: "pending local preflight; choose an unused path after git worktree list"
   mission: "F4.2-six-core-skills"
-  scope: "F4.1 and F4.2 Task 2.1 ContextSkill are complete. Implement only Task 2.2 MemorySkill using existing NAF Memory and an injected PostgreSQL-backed LangGraph checkpointer. Do not begin Tasks 2.3–2.6 or F4.3."
+  scope: "F4.1 and F4.2 Tasks 2.1 ContextSkill and 2.2 MemorySkill are complete. Implement only Task 2.3 SearchSkill over hybrid_search(), with typed source selection and explicit external egress authorization. Do not begin Tasks 2.4–2.6 or F4.3."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
