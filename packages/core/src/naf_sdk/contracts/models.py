@@ -295,7 +295,9 @@ class RetrievalConfig(ContractModel):
         if vector_strategy and self.embedding_model_id is None:
             raise ValueError("Vector retrieval strategies require an embedding_model_id.")
         if not vector_strategy and (self.vector_source_ids or self.embedding_model_id is not None):
-            raise ValueError("Relational retrieval cannot declare vector sources or an embedding model.")
+            raise ValueError(
+                "Relational retrieval cannot declare vector sources or an embedding model."
+            )
         if self.strategy == RetrievalStrategy.HYBRID_GRAPH and not self.graph.enabled:
             raise ValueError("Hybrid graph retrieval requires graph expansion to be enabled.")
         if self.strategy != RetrievalStrategy.HYBRID_GRAPH and self.graph.enabled:
