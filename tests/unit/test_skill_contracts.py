@@ -1,9 +1,8 @@
 from collections.abc import Mapping
 
 import pytest
-from pydantic import BaseModel, ValidationError
-
 from naf_sdk.skills import Skill, SkillMetadata
+from pydantic import BaseModel, ValidationError
 
 
 class EchoInput(BaseModel):
