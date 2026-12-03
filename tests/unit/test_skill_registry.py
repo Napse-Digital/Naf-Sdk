@@ -1,7 +1,7 @@
 from collections.abc import Mapping
+from importlib import import_module
 
 import pytest
-import naf_sdk.skills.registry as registry_module
 from naf_sdk.skills import (
     AmbiguousSkillVersionError,
     Skill,
@@ -135,4 +135,5 @@ def test_capability_query_rejects_empty_names() -> None:
 
 
 def test_registry_has_no_process_global_instance() -> None:
+    registry_module = import_module("naf_sdk.skills.registry")
     assert not hasattr(registry_module, "skill_registry")
