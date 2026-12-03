@@ -5,11 +5,12 @@ from __future__ import annotations
 import json
 import re
 from abc import ABC, abstractmethod
-from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
+
+from naf_sdk.skills.context import SkillExecutionContext
 
 
 class SkillInput(BaseModel):
@@ -204,7 +205,7 @@ class Skill[InputModelT: SkillInput, OutputModelT: SkillOutput](ABC):
     @abstractmethod
     async def execute(
         self,
-        context: Mapping[str, object],
+        context: SkillExecutionContext,
         payload: InputModelT,
     ) -> OutputModelT:
         """Execute one operation using already validated input."""

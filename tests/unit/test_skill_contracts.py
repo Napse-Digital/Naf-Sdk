@@ -1,9 +1,9 @@
 import traceback
-from collections.abc import Mapping
 
 import pytest
 from naf_sdk.skills import (
     Skill,
+    SkillExecutionContext,
     SkillInput,
     SkillMetadata,
     SkillOutput,
@@ -27,7 +27,7 @@ class EchoSkill(Skill[EchoInput, EchoOutput]):
     input_schema = EchoInput
     output_schema = EchoOutput
 
-    async def execute(self, context: Mapping[str, object], payload: EchoInput) -> EchoOutput:
+    async def execute(self, context: SkillExecutionContext, payload: EchoInput) -> EchoOutput:
         assert context["tenant_id"] == "tenant-a"
         return EchoOutput(value=payload.value)
 
@@ -83,7 +83,13 @@ async def test_skill_exposes_one_async_execution_contract() -> None:
         )
     )
     validated = skill.validate_input({"value": "hello"})
-    result = await skill.execute({"tenant_id": "tenant-a"}, validated)
+    context = SkillExecutionContext(
+        tenant_id="tenant-a",
+        workflow_id="workflow-a",
+        run_id="run-a",
+        step_id="step-a",
+    )
+    result = await skill.execute(context, validated)
     assert skill.validate_output(result) == EchoOutput(value="hello")
 
 
