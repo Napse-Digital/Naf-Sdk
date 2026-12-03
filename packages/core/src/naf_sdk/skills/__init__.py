@@ -53,6 +53,13 @@ from naf_sdk.skills.search_skill import (
     SearchSkillInput,
     SearchSkillOutput,
 )
+from naf_sdk.skills.tooling_skill import (
+    LocalToolRegistry,
+    ToolingSkill,
+    ToolingSkillInput,
+    ToolingSkillOutput,
+    ToolSpec,
+)
 
 __all__ = [
     "AmbiguousSkillVersionError",
@@ -65,6 +72,7 @@ __all__ = [
     "EnvironmentMetadataProvider",
     "ExternalSearchAuthorizer",
     "ExternalSearchProvider",
+    "LocalToolRegistry",
     "MemorySkill",
     "MemorySkillInput",
     "MemorySkillOutput",
@@ -96,6 +104,10 @@ __all__ = [
     "SkillValidationError",
     "SkillValidationIssue",
     "SkillVersionNotFoundError",
+    "ToolSpec",
+    "ToolingSkill",
+    "ToolingSkillInput",
+    "ToolingSkillOutput",
     "WorkflowStateProvider",
     "serialize_skill_payload",
     "validate_skill_input",

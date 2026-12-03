@@ -45,7 +45,7 @@ Cache gerado e ignorado:
 
 ## Packages
 
-- `packages/core`: contratos, runtime LangGraph, control plane read models, memória F2/F3, Graphify, Coding Coordinator, adapters de execução local Codex CLI/Claude Code e contratos base/validação estrita, registry injetável, contexto de execução, resultados/erros, invoker com policy hooks e `skills/context_skill.py` (ContextSkill sobre ContextPack/MemoryStore com providers injetados) e `skills/memory_skill.py` (MemorySkill sobre MemoryStore/hybrid_search e BaseCheckpointSaver injetado) e `skills/search_skill.py` (SearchSkill sobre hybrid_search e egress externo autorizado) e `skills/policy_skill.py` (PolicySkill sobre policies NAF e configuração injetada) e `skills/audit_skill.py` (AuditSkill sobre EventStore relacional e LangSmith opt-in) em `naf_sdk.skills`; `observability/events.py` fornece EventStore/PostgresEventStore.
+- `packages/core`: contratos, runtime LangGraph, control plane read models, memória F2/F3, Graphify, Coding Coordinator, adapters de execução local Codex CLI/Claude Code e contratos base/validação estrita, registry injetável, contexto de execução, resultados/erros, invoker com policy hooks e `skills/context_skill.py` (ContextSkill sobre ContextPack/MemoryStore com providers injetados) e `skills/memory_skill.py` (MemorySkill sobre MemoryStore/hybrid_search e BaseCheckpointSaver injetado) e `skills/search_skill.py` (SearchSkill sobre hybrid_search e egress externo autorizado) e `skills/policy_skill.py` (PolicySkill sobre policies NAF e configuração injetada) e `skills/audit_skill.py` (AuditSkill sobre EventStore relacional e LangSmith opt-in) e `skills/tooling_skill.py` (ToolingSkill sobre specs JSON locais, connector catalog e adapters in-process) em `naf_sdk.skills`; `observability/events.py` fornece EventStore/PostgresEventStore.
 - `packages/cli`: CLI operacional `naf`.
 - `packages/connectors`: registry e adapters concretos, incluindo Qdrant.
 - `packages/napse-core`: harness build-time e adapter opcional para Chavess; não é runtime NAF nem dependência universal dos agentes.
@@ -74,6 +74,6 @@ Cache gerado e ignorado:
 
 ## Tests
 
-- `tests/unit`: testes de contratos, API, CLI, memória e skills (incluindo `test_memory_skill.py`, `test_search_skill.py`, `test_policy_skill.py` e `test_audit_skill.py`), Graphify, runtime e worker.
+- `tests/unit`: testes de contratos, API, CLI, memória e skills (incluindo `test_memory_skill.py`, `test_search_skill.py`, `test_policy_skill.py`, `test_audit_skill.py` e `test_tooling_skill.py`), Graphify, runtime e worker.
 - `tests/contract`: gates de contrato REST/MCP/core.
 - `tests/integration`, `tests/e2e`, `tests/evals`: scaffolds para próximos gates.

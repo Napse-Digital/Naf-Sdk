@@ -8,8 +8,8 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 
 - Repositório canônico: `Napse-Digital/Naf-Sdk`.
 - Branch canônica: `main`.
-- HEAD remoto confirmado em `main`: `a098cf77098a781aa175d43607906c03131e16d1` (PR #10 integrado).
-- Branch de implementação atual: `feat/f4.2-audit-skill` (Task 2.5).
+- HEAD remoto confirmado em `main`: `66ccd1f6f85de88e7af81acb3e79acfb6717938e` (PR #11 integrado).
+- Branch de implementação atual: `feat/f4.2-tooling-skill` (Task 2.6).
 - O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
 - Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
 - `.napse/` é o contrato durável de missões, decisões, progresso e fontes do NAF.
@@ -37,7 +37,7 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 - F4.2 / Task 2.2 MemorySkill integrada em `main` via PR #8 (`2575c128`); CI PR run `47107958669` e pós-merge `47108574155` passaram em todos os gates.
 - F4.2 / Task 2.3 SearchSkill integrada em `main` via PR #9 (`6a23260`); PR run `47111682320` e pós-merge `47112228887` passaram em todos os gates.
 - F4.2 / Task 2.4 PolicySkill integrada em `main` via PR #10 (`a098cf7`); PR run `47120948773` e pós-merge `47121563766` passaram em todos os gates.
-- F4.2 / Task 2.5 AuditSkill está em PR #11 (`feat/f4.2-audit-skill`); run `47126344455` passou em Ruff, Pyright, unit, REST↔MCP, Docker Compose, API health e Postgres EventStore/RLS; aguardando merge.
+- F4.2 / Task 2.5 AuditSkill integrada em `main` via PR #11 (`66ccd1f`); run `47127349502` passou em Ruff, Pyright, unit, REST↔MCP, Docker Compose, API health e Postgres EventStore/RLS.
 - Chavess vendorizado em `tooling/chavess/` no commit de upstream registrado em `.napse/context/sources.yaml`; uso opcional e especializado em engenharia.
 - Desktop importado em `apps/desktop` como control plane Electron local.
 - Fronteira local-first: sem execução hospedada Napse e sem fallback silencioso local→cloud.
@@ -71,11 +71,11 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 | [F4.4 Persistência e Superfícies](F4.4-persistence-and-surfaces.md) | Postgres, API, consulta, MCP, CLI | 5 | PLANNED |
 | [F4.5 Integração e Validação](F4.5-integration-and-validation.md) | Worker, matriz 6×6, resiliência, frontend, gates | 5 | PLANNED |
 
-**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) está concluída; F4.2 Tasks 2.1–2.4 estão integradas em `main` via PRs #7–#10; Task 2.5 AuditSkill tem implementação completa em PR #11, CI verde e aguarda merge; Task 2.6 e F4.3–F4.5 permanecem pendentes.
+**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) está concluída; F4.2 Tasks 2.1–2.5 estão integradas em `main` via PRs #7–#11; Task 2.6 ToolingSkill está em implementação na branch `feat/f4.2-tooling-skill`; F4.3–F4.5 permanecem pendentes.
 
 ### Próximo passo
 
-F4.2 / Task 2.5 — mergear PR #11 após todos os gates verdes; em seguida iniciar Task 2.6 ToolingSkill. Tasks 2.1–2.4 e F4.1 estão integradas. O preflight local de worktrees/dirty tree permanece pendente; execução usa branch remota isolada e não altera worktrees locais.
+F4.2 / Task 2.6 — concluir ToolingSkill com ToolSpec JSON versionado, LocalToolRegistry sobre connector catalog, validação input/output, idempotency, timeout e PolicySkill obrigatório para side effects/egress. Tasks 2.1–2.5 e F4.1 estão integradas. O preflight local de worktrees/dirty tree permanece pendente; execução usa branch remota isolada e não altera worktrees locais.
 
 ## Fronteiras de skills e memórias
 
@@ -102,7 +102,7 @@ next_agent:
   branch: "feat/f4.2-audit-skill"
   worktree: "pending local preflight; choose an unused path after git worktree list"
   mission: "F4.2-six-core-skills"
-  scope: "F4.1 and F4.2 Tasks 2.1–2.4 are integrated. Task 2.5 AuditSkill is implemented and CI-green in PR #11; merge it, then implement only Task 2.6 ToolingSkill using local connector registry/specs and policy hooks. Do not begin workflow compilation."
+  scope: "F4.1 and F4.2 Tasks 2.1–2.5 are integrated. Implement only Task 2.6 ToolingSkill using versioned local JSON specs, connector catalog, in-process adapters, shared timeout/idempotency/error contracts and PolicySkill authorization. Do not begin workflow compilation."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
