@@ -9,7 +9,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from types import MappingProxyType
-from typing import Literal, Protocol
+from typing import Literal, NoReturn, Protocol
 
 from pydantic import Field, model_validator
 
@@ -207,7 +207,7 @@ class PolicySkill(Skill[PolicySkillInput, PolicySkillOutput]):
         )
 
     @staticmethod
-    def _deny(policy_id: str, rule_id: str) -> None:
+    def _deny(policy_id: str, rule_id: str) -> NoReturn:
         raise SkillPolicyViolationError(policy_id, rule_id)
 
     def _evaluate_budget(
