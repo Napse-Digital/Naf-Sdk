@@ -13,7 +13,6 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from naf_sdk.skills.context import SkillExecutionContext
 
 
-
 class SkillInput(BaseModel):
     """Strict, immutable base class for skill input schemas."""
 
