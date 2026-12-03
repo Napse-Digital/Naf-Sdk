@@ -138,6 +138,9 @@ jobs:
       - name: API health smoke
         run: curl --fail --show-error --silent --retry 5 --retry-all-errors --retry-delay 2 --max-time 10 http://localhost:8000/health
 
+      - name: Postgres event store RLS integration
+        run: uv run pytest tests/integration/test_event_store.py -q
+
       - name: stop services
         if: always()
         working-directory: infra/compose

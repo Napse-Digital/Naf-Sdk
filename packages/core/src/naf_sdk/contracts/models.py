@@ -288,6 +288,7 @@ class MemoryItem(ContractModel):
 
 class Event(ContractModel):
     id: str
+    tenant_id: str = "default"
     event_type: EventType
     subject_id: str
     message: str
