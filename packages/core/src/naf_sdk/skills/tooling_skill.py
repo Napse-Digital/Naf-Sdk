@@ -7,7 +7,7 @@ import re
 import time
 from collections.abc import Mapping
 from dataclasses import dataclass
-from typing import Any, Literal, Protocol
+from typing import Any, Literal, Protocol, cast
 
 from pydantic import (
     BaseModel,
@@ -65,11 +65,13 @@ def _schema_annotation(schema: Mapping[str, object], model_name: str) -> Any:
             raise ValueError("JSON Schema enum must be a non-empty array.")
         if any(isinstance(value, (dict, list)) for value in enum_values):
             raise ValueError("Object and array enum values are not supported.")
-        return Literal.__getitem__(tuple(enum_values))
+        literal_factory = cast(Any, Literal)
+        return literal_factory[tuple(enum_values)]
     if "const" in schema:
         if isinstance(schema["const"], (dict, list)):
             raise ValueError("Object and array const values are not supported.")
-        return Literal.__getitem__((schema["const"],))
+        literal_factory = cast(Any, Literal)
+        return literal_factory[(schema["const"],)]
 
     json_type = schema.get("type")
     if json_type == "object":
@@ -85,13 +87,13 @@ def _schema_annotation(schema: Mapping[str, object], model_name: str) -> Any:
         "number": float,
         "boolean": bool,
     }
-    if json_type not in type_map:
+    if not isinstance(json_type, str) or json_type not in type_map:
         raise ValueError(f"Unsupported JSON Schema type: {json_type!r}.")
     return type_map[json_type]
 
 
-def _field_constraints(schema: Mapping[str, object]) -> dict[str, object]:
-    constraints: dict[str, object] = {}
+def _field_constraints(schema: Mapping[str, object]) -> dict[str, Any]:
+    constraints: dict[str, Any] = {}
     for source, target in (
         ("minLength", "min_length"),
         ("maxLength", "max_length"),
@@ -120,13 +122,15 @@ def _schema_model(schema: Mapping[str, object], model_name: str) -> type[BaseMod
     if any(not isinstance(key, str) or key not in properties for key in required):
         raise ValueError("Tool schema required fields must exist in properties.")
 
-    fields: dict[str, tuple[Any, object]] = {}
-    required_names = set(required)
+    fields: dict[str, Any] = {}
+    required_names = {key for key in required if isinstance(key, str)}
     for name, child_schema in properties.items():
+        if not isinstance(name, str):
+            raise ValueError("Tool schema property names must be strings.")
         if not isinstance(child_schema, Mapping):
             raise ValueError(f"Schema for property {name!r} must be an object.")
         annotation = _schema_annotation(child_schema, f"{model_name}{name.title()}")
-        default: object = ... if name in required_names else None
+        default: Any = ... if name in required_names else None
         if name not in required_names:
             annotation = annotation | None
         fields[name] = (annotation, Field(default=default, **_field_constraints(child_schema)))
