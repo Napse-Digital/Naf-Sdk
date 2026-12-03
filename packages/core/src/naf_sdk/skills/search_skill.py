@@ -215,9 +215,7 @@ class SearchSkill(Skill[SearchSkillInput, SearchSkillOutput]):
             payload.query,
         )
         if not authorized:
-            raise SkillPolicyViolationError(
-                "external_egress", "search_connector_not_authorized"
-            )
+            raise SkillPolicyViolationError("external_egress", "search_connector_not_authorized")
         items = await self._external_provider.search(
             context,
             connector_id,
@@ -225,9 +223,7 @@ class SearchSkill(Skill[SearchSkillInput, SearchSkillOutput]):
             filters,
             options,
         )
-        return tuple(
-            item for item in items if _matches_external_filters(item, context, payload)
-        )
+        return tuple(item for item in items if _matches_external_filters(item, context, payload))
 
     async def execute(
         self,
