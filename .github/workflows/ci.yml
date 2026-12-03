@@ -65,6 +65,9 @@ jobs:
           fi
           CI_CHANGED_FILES="$changed_files" uv run python tools/ci/check_skill_choreography.py
 
+      - name: temporary registry format diagnostic
+        run: uv run ruff format --diff packages/core/src/naf_sdk/skills/registry.py
+
       - name: ruff format check
         run: uv run ruff format --check .
 
