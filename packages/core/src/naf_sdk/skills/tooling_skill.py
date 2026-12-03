@@ -12,11 +12,11 @@ from typing import Any, Literal, Protocol
 from pydantic import (
     BaseModel,
     ConfigDict,
-    Field,
-    ValidationError,
     create_model,
+    Field,
     field_validator,
     model_validator,
+    ValidationError,
 )
 
 from naf_sdk.contracts import AgentScope, ToolConnector
