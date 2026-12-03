@@ -72,8 +72,7 @@ def _validate_payload[PayloadT: BaseModel](
         issues = tuple(
             SkillValidationIssue(
                 location=tuple(
-                    part if isinstance(part, (str, int)) else str(part)
-                    for part in error["loc"]
+                    part if isinstance(part, (str, int)) else str(part) for part in error["loc"]
                 ),
                 code=str(error["type"]),
             )
@@ -115,9 +114,7 @@ def serialize_skill_payload(payload: SkillInput | SkillOutput) -> str:
     numbers are rejected by the strict payload model configuration.
     """
 
-    direction: Literal["input", "output"] = (
-        "input" if isinstance(payload, SkillInput) else "output"
-    )
+    direction: Literal["input", "output"] = "input" if isinstance(payload, SkillInput) else "output"
     validated = _validate_payload(type(payload), payload, direction=direction)
     return json.dumps(
         validated.model_dump(mode="json", by_alias=True, exclude_none=False),
