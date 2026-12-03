@@ -231,7 +231,7 @@ class RetrievalRerankConfig(ContractModel):
 class RetrievalConfig(ContractModel):
     """Versioned retrieval intent; credentials and runtime adapters are never serialized."""
 
-    version: str = Field(default="1.0.0", pattern=r"^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$")
+    version: str = Field(default="1.0.0", pattern=r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)$")
     strategy: RetrievalStrategy = RetrievalStrategy.RELATIONAL
     vector_source_ids: tuple[str, ...] = ()
     embedding_model_id: str | None = None
