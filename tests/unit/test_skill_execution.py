@@ -7,7 +7,6 @@ import pytest
 from naf_sdk.contracts.models import WorkflowRunStatus
 from naf_sdk.skills import (
     Skill,
-    SkillInput,
     SkillDependencyUnavailableError,
     SkillErrorCode,
     SkillExecutionContext,
@@ -93,7 +92,7 @@ class RecordingPolicy:
     async def before_execute(
         self,
         context: SkillExecutionContext,
-        skill: Skill[InvokeInput, InvokeOutput],
+        skill: Skill[Any, Any],
         payload: SkillInput,
     ) -> None:
         self.events.append("before")
