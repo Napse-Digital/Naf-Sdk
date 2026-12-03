@@ -68,9 +68,6 @@ jobs:
       - name: ruff format check
         run: uv run ruff format --check .
 
-      - name: inspect Ruff export import order (temporary)
-        run: uv run ruff check --select I --fix --diff packages/core/src/naf_sdk/skills/__init__.py || true
-
       - name: ruff lint
         run: uv run ruff check .
 
