@@ -82,7 +82,7 @@ def _validate_payload[PayloadT: BaseModel](
                 include_input=False,
             )
         )
-        raise SkillValidationError(direction=direction, issues=issues) from exc
+        raise SkillValidationError(direction=direction, issues=issues) from None
 
 
 def validate_skill_input[InputModelT: SkillInput](
@@ -177,16 +177,14 @@ class Skill[InputModelT: SkillInput, OutputModelT: SkillOutput](ABC):
 
     def __init_subclass__(cls, **kwargs: object) -> None:
         super().__init_subclass__(**kwargs)
-        input_schema = cls.__dict__.get("input_schema")
-        output_schema = cls.__dict__.get("output_schema")
-        if input_schema is not None and (
-            not isinstance(input_schema, type) or not issubclass(input_schema, SkillInput)
-        ):
-            raise TypeError("Skill input_schema must inherit from SkillInput.")
-        if output_schema is not None and (
-            not isinstance(output_schema, type) or not issubclass(output_schema, SkillOutput)
-        ):
-            raise TypeError("Skill output_schema must inherit from SkillOutput.")
+        input_schema = getattr(cls, "input_schema", None)
+        output_schema = getattr(cls, "output_schema", None)
+        if not isinstance(input_schema, type) or not issubclass(input_schema, SkillInput):
+            raise TypeError("Skill subclasses must declare input_schema inheriting from SkillInput.")
+        if not isinstance(output_schema, type) or not issubclass(output_schema, SkillOutput):
+            raise TypeError(
+                "Skill subclasses must declare output_schema inheriting from SkillOutput."
+            )
 
     def __init__(self, metadata: SkillMetadata) -> None:
         self.metadata = metadata

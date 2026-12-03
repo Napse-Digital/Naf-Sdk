@@ -1,4 +1,5 @@
 from collections.abc import Mapping
+import traceback
 
 import pytest
 from naf_sdk.skills import (
@@ -110,6 +111,7 @@ def test_validation_error_is_structured_without_rejected_values() -> None:
     assert all(issue.location for issue in error.issues)
     assert secret not in str(error)
     assert secret not in repr(error.issues)
+    assert secret not in "".join(traceback.format_exception(error))
 
 
 def test_constructed_model_instances_are_revalidated() -> None:
@@ -153,3 +155,15 @@ def test_skill_input_and_output_are_immutable_and_reject_extra_fields() -> None:
 def test_skill_rejects_schemas_that_skip_the_explicit_bases() -> None:
     with pytest.raises(TypeError, match="input_schema must inherit from SkillInput"):
         type("InvalidSkill", (Skill,), {"input_schema": object})
+
+
+def test_skill_requires_both_explicit_schema_base_classes() -> None:
+    with pytest.raises(TypeError, match="output_schema inheriting from SkillOutput"):
+        type("MissingOutputSkill", (Skill,), {"input_schema": EchoInput})
+
+    with pytest.raises(TypeError, match="output_schema inheriting from SkillOutput"):
+        type(
+            "InvalidOutputSkill",
+            (Skill,),
+            {"input_schema": EchoInput, "output_schema": object},
+        )
