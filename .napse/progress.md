@@ -74,6 +74,8 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 
 **Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) e F4.2 (6/6) estão concluídas e integradas em `main` via PRs #3–#12; F4.3 / Task 3.1 está ativa na branch `feat/f4.3-workflow-definition-rag`; F4.4–F4.5 permanecem planejadas.
 
+- F4.3 / Task 3.1 — Retrieval/RAG tipado em `WorkflowDefinition` está em implementação na PR #13 (`feat/f4.3-workflow-definition-rag`): configuração versionada, filtros governados, limites, referências lógicas e resolução por adapters injetados. CI ainda em validação; não marcar aceite antes de todos os gates.
+
 ### Próximo passo
 
 F4.3 / Task 3.1 — adicionar configuração Retrieval/RAG tipada e versionável a `WorkflowDefinition`, mantendo compatibilidade quando ausente, resolvendo IDs lógicos por adapters injetados e preservando tenant/trust/freshness. F4.1 e F4.2 estão integradas. O preflight local de worktrees/dirty tree permanece pendente; execução usa branch remota isolada e não altera worktrees locais.

@@ -153,6 +153,13 @@ f4_sprint:
     F4.3: {status: in_progress, tasks: 4, active_task: "3.1"}
     F4.4: {status: planned, tasks: 5}
     F4.5: {status: planned, tasks: 5}
+  current_delivery:
+    phase: F4.3
+    task: "3.1"
+    branch: "feat/f4.3-workflow-definition-rag"
+    pull_request: 13
+    status: in_validation
+    acceptance: pending_all_ci_gates
   boundary:
     canonical_missions: ".napse/missions/"
     canonical_task_mirror: ".napse/tasks/<real-linear-id>.md"
