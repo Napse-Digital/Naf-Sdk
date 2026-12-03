@@ -135,9 +135,10 @@ This repository follows the mandatory direct-to-trunk policy. Work and commits g
 Install the repository hooks once per clone:
 
 ```bash
+chmod +x .githooks/pre-commit .githooks/pre-push
 git config core.hooksPath .githooks
 ```
 
-The `pre-commit` hook enforces `main` and runs Ruff format/lint, Pyright, and unit tests. The `pre-push` hook runs REST↔MCP contract tests, Docker Compose integration, EventStore/RLS integration, and the API health smoke test. CI repeats the full validation on every push to `main`.
+The `chmod` step is required because GitHub file-content commits do not preserve executable mode. The `pre-commit` hook enforces `main` and runs Ruff format/lint, Pyright, and unit tests. The `pre-push` hook runs REST↔MCP contract tests, Docker Compose integration, EventStore/RLS integration, and the API health smoke test. CI repeats the full validation on every push to `main`.
 
 Before starting, sync `main`; after a successful local gate, commit with Conventional Commits and push fast-forward only. Never force-push trunk. If a pushed commit breaks CI, stop unrelated work and fix or revert immediately.
