@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT="$(git rev-parse --show-toplevel)"
+cd "$ROOT"
+
+branch="$(git symbolic-ref --quiet --short HEAD || true)"
+if [[ "$branch" != "main" ]]; then
+  echo "Napse trunk-only policy: commits must be made directly on main (current: ${branch:-detached HEAD})." >&2
+  exit 1
+fi
+
+if ! command -v uv >/dev/null 2>&1; then
+  echo "uv is required. Install uv before committing to NAF SDK trunk." >&2
+  exit 1
+fi
+
+git diff --cached --check
+echo "[trunk gate] Ruff format"
+uv run ruff format --check .
+echo "[trunk gate] Ruff lint"
+uv run ruff check .
+echo "[trunk gate] Pyright"
+uv run pyright
+echo "[trunk gate] unit tests"
+uv run pytest -m "unit or not integration and not e2e and not contract and not evals"
+
+echo "Pre-commit gates passed."
