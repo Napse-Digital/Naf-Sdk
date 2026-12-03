@@ -12,11 +12,11 @@ from typing import Any, Literal, Protocol
 from pydantic import (
     BaseModel,
     ConfigDict,
-    create_model,
     Field,
+    ValidationError,
+    create_model,
     field_validator,
     model_validator,
-    ValidationError,
 )
 
 from naf_sdk.contracts import AgentScope, ToolConnector
@@ -31,7 +31,6 @@ from naf_sdk.skills.contracts import (
 )
 from naf_sdk.skills.execution import SkillDependencyUnavailableError, SkillPolicyViolationError
 from naf_sdk.skills.policy_skill import PolicySkill, PolicySkillInput
-
 
 _ALLOWED_SCHEMA_KEYS = {
     "type",
