@@ -169,19 +169,25 @@ async def test_search_skill_requires_selected_vector_and_graph_dependencies() ->
     with pytest.raises(SkillDependencyUnavailableError):
         await skill.execute(_context(), SearchSkillInput(query="query", sources=("vector",)))
     with pytest.raises(SkillDependencyUnavailableError):
-        await skill.execute(_context(), SearchSkillInput(query="query", sources=("relational", "graph")))
+        await skill.execute(
+            _context(), SearchSkillInput(query="query", sources=("relational", "graph"))
+        )
 
 
 @pytest.mark.asyncio
 async def test_external_search_requires_explicit_authorization_before_provider_call() -> None:
     authorizer = AllowExternal(allowed=False)
-    provider = StubExternal((_item(
-        "external",
-        "tenant-a",
-        "external result",
-        trust=TrustLevel.UNTRUSTED_EXTERNAL,
-        source="external",
-    ),))
+    provider = StubExternal(
+        (
+            _item(
+                "external",
+                "tenant-a",
+                "external result",
+                trust=TrustLevel.UNTRUSTED_EXTERNAL,
+                source="external",
+            ),
+        )
+    )
     skill = SearchSkill(
         InMemoryMemoryStore(),
         external_provider=provider,

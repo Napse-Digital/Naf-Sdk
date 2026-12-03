@@ -239,7 +239,9 @@ class SearchSkill(Skill[SearchSkillInput, SearchSkillOutput]):
                 payload.query,
             )
             if not authorized:
-                raise SkillPolicyViolationError("external_egress", "search_connector_not_authorized")
+                raise SkillPolicyViolationError(
+                    "external_egress", "search_connector_not_authorized"
+                )
             external_items = await self._external_provider.search(
                 context,
                 connector_id,
