@@ -8,7 +8,7 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 
 - Repositório canônico: `Napse-Digital/Naf-Sdk`.
 - Branch canônica: `main`.
-- HEAD remoto confirmado em `main`: `4a9d3ff98d4703069fcd8fed5a11c4b08d64f526` (PR #12 e checkpoint F4 integrados).
+- HEAD remoto confirmado em `main`: `36423550468d11cd5efa0b123ba7d2bf2087a70a` (PR #12 integrada; checkpoint F4.2/F4.3 registrado).
 - Branch de implementação atual: `feat/f4.3-workflow-definition-rag` (F4.3 / Task 3.1).
 - O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
 - Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
