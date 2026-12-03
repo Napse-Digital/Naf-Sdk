@@ -61,6 +61,7 @@ __all__ = [
     "SkillResult",
     "SkillValidationError",
     "SkillValidationIssue",
+    "WorkflowStateProvider",
     "SkillVersionNotFoundError",
     "serialize_skill_payload",
     "validate_skill_input",

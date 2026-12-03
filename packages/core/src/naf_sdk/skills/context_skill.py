@@ -43,48 +43,60 @@ def _redact_text(value: str) -> str:
     return redacted
 
 
+def _sanitize_mapping_values(
+    value: Mapping[str, object],
+    active_ids: set[int],
+) -> dict[str, object]:
+    identity = id(value)
+    if identity in active_ids:
+        raise ValueError("Context output cannot contain cyclic references.")
+    active_ids.add(identity)
+    try:
+        sanitized: dict[str, object] = {}
+        for key, nested_value in value.items():
+            if not isinstance(key, str):
+                raise TypeError("Context output mapping keys must be strings.")
+            lowered_key = key.casefold()
+            if any(part in lowered_key for part in _SENSITIVE_KEY_PARTS):
+                sanitized[key] = "[REDACTED]"
+            else:
+                sanitized[key] = _sanitize_json(nested_value, active_ids)
+        return sanitized
+    finally:
+        active_ids.remove(identity)
+
+
+def _sanitize_sequence(
+    value: list[object] | tuple[object, ...],
+    active_ids: set[int],
+) -> list[object]:
+    identity = id(value)
+    if identity in active_ids:
+        raise ValueError("Context output cannot contain cyclic references.")
+    active_ids.add(identity)
+    try:
+        return [_sanitize_json(item, active_ids) for item in value]
+    finally:
+        active_ids.remove(identity)
+
+
 def _sanitize_json(value: object, active: set[int] | None = None) -> object:
     """Detach JSON data, redact common secrets, and reject clients/callbacks."""
 
-    if value is None or isinstance(value, bool | int):
+    if value is None or isinstance(value, (bool, int)):
         return value
+    if isinstance(value, str):
+        return _redact_text(value)
     if isinstance(value, float):
         if not math.isfinite(value):
             raise ValueError("Context output cannot contain non-finite numbers.")
         return value
-    if isinstance(value, str):
-        return _redact_text(value)
 
     active_ids = active if active is not None else set()
     if isinstance(value, Mapping):
-        identity = id(value)
-        if identity in active_ids:
-            raise ValueError("Context output cannot contain cyclic references.")
-        active_ids.add(identity)
-        try:
-            sanitized: dict[str, object] = {}
-            for key, nested_value in value.items():
-                if not isinstance(key, str):
-                    raise TypeError("Context output mapping keys must be strings.")
-                lowered_key = key.casefold()
-                if any(part in lowered_key for part in _SENSITIVE_KEY_PARTS):
-                    sanitized[key] = "[REDACTED]"
-                else:
-                    sanitized[key] = _sanitize_json(nested_value, active_ids)
-            return sanitized
-        finally:
-            active_ids.remove(identity)
-
+        return _sanitize_mapping_values(value, active_ids)
     if isinstance(value, (list, tuple)):
-        identity = id(value)
-        if identity in active_ids:
-            raise ValueError("Context output cannot contain cyclic references.")
-        active_ids.add(identity)
-        try:
-            return [_sanitize_json(item, active_ids) for item in value]
-        finally:
-            active_ids.remove(identity)
-
+        return _sanitize_sequence(value, active_ids)
     raise TypeError("Context output may contain only JSON-compatible data.")
 
 

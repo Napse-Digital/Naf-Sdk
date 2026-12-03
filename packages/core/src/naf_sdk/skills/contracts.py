@@ -12,7 +12,6 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 
 from naf_sdk.skills.context import SkillExecutionContext
 
-from naf_sdk.skills.context import SkillExecutionContext
 
 
 class SkillInput(BaseModel):
