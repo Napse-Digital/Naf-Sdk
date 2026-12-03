@@ -11,7 +11,7 @@ from naf_sdk.skills import (
     validate_skill_input,
     validate_skill_output,
 )
-from pydantic import BaseModel, ValidationError
+from pydantic import ValidationError
 
 
 class EchoInput(SkillInput):
@@ -150,22 +150,8 @@ def test_skill_input_and_output_are_immutable_and_reject_extra_fields() -> None:
         validate_skill_output(EchoOutput, {"value": "hello", "extra": True})
 
 
-def test_skill_schema_must_use_the_explicit_input_and_output_bases() -> None:
-    class LegacyInput(BaseModel):
-        value: str
 
-    class LegacyOutput(BaseModel):
-        value: str
 
-    class InvalidSkill(Skill[SkillInput, SkillOutput]):
-        input_schema = LegacyInput
-        output_schema = LegacyOutput
-
-        async def execute(
-            self,
-            context: Mapping[str, object],
-            payload: SkillInput,
-        ) -> SkillOutput:
-            return SkillOutput()
-
-    assert InvalidSkill
+def test_skill_rejects_schemas_that_skip_the_explicit_bases() -> None:
+    with pytest.raises(TypeError, match="input_schema must inherit from SkillInput"):
+        type("InvalidSkill", (Skill,), {"input_schema": object})

@@ -86,10 +86,10 @@ def _validate_payload[PayloadT: BaseModel](
         raise SkillValidationError(direction=direction, issues=issues) from exc
 
 
-def validate_skill_input(
-    schema: type[SkillInput],
+def validate_skill_input[InputModelT: SkillInput](
+    schema: type[InputModelT],
     payload: object,
-) -> SkillInput:
+) -> InputModelT:
     """Validate input before typed policy checks and before skill side effects.
 
     A caller may inspect a separately sanitized raw envelope before this step.
@@ -99,10 +99,10 @@ def validate_skill_input(
     return _validate_payload(schema, payload, direction="input")
 
 
-def validate_skill_output(
-    schema: type[SkillOutput],
+def validate_skill_output[OutputModelT: SkillOutput](
+    schema: type[OutputModelT],
     payload: object,
-) -> SkillOutput:
+) -> OutputModelT:
     """Validate output before post-execution policy checks or publication."""
 
     return _validate_payload(schema, payload, direction="output")
@@ -115,7 +115,10 @@ def serialize_skill_payload(payload: SkillInput | SkillOutput) -> str:
     numbers are rejected by the strict payload model configuration.
     """
 
-    validated = _validate_payload(type(payload), payload, direction="input")
+    direction: Literal["input", "output"] = (
+        "input" if isinstance(payload, SkillInput) else "output"
+    )
+    validated = _validate_payload(type(payload), payload, direction=direction)
     return json.dumps(
         validated.model_dump(mode="json", by_alias=True, exclude_none=False),
         ensure_ascii=False,
@@ -175,18 +178,31 @@ class Skill[InputModelT: SkillInput, OutputModelT: SkillOutput](ABC):
     input_schema: type[InputModelT]
     output_schema: type[OutputModelT]
 
+    def __init_subclass__(cls, **kwargs: object) -> None:
+        super().__init_subclass__(**kwargs)
+        input_schema = cls.__dict__.get("input_schema")
+        output_schema = cls.__dict__.get("output_schema")
+        if input_schema is not None and (
+            not isinstance(input_schema, type) or not issubclass(input_schema, SkillInput)
+        ):
+            raise TypeError("Skill input_schema must inherit from SkillInput.")
+        if output_schema is not None and (
+            not isinstance(output_schema, type) or not issubclass(output_schema, SkillOutput)
+        ):
+            raise TypeError("Skill output_schema must inherit from SkillOutput.")
+
     def __init__(self, metadata: SkillMetadata) -> None:
         self.metadata = metadata
 
     def validate_input(self, payload: object) -> InputModelT:
         """Return the validated input model for policy evaluation and execution."""
 
-        return validate_skill_input(self.input_schema, payload)  # type: ignore[return-value]
+        return validate_skill_input(self.input_schema, payload)
 
     def validate_output(self, payload: object) -> OutputModelT:
         """Return the validated output model before it leaves the skill boundary."""
 
-        return validate_skill_output(self.output_schema, payload)  # type: ignore[return-value]
+        return validate_skill_output(self.output_schema, payload)
 
     @abstractmethod
     async def execute(
