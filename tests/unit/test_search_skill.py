@@ -68,6 +68,12 @@ class StubVector:
         self.calls += 1
         return self.items
 
+    def upsert(self, items, embeddings=None) -> None:
+        return None
+
+    def ensure_collection(self, dimension=None, distance="Cosine") -> None:
+        return None
+
 
 class AllowExternal:
     def __init__(self, allowed: bool = True) -> None:
