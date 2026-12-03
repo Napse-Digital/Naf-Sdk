@@ -4,8 +4,9 @@ from __future__ import annotations
 
 from datetime import UTC, datetime
 from enum import StrEnum
+import re
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 
 class ContractModel(BaseModel):
@@ -29,6 +30,13 @@ class WorkflowPattern(StrEnum):
     GENERATE_AND_FILTER = "generate_and_filter"
     TOURNAMENT = "tournament"
     LOOP_UNTIL_DONE = "loop_until_done"
+
+
+class RetrievalStrategy(StrEnum):
+    RELATIONAL = "relational"
+    VECTOR = "vector"
+    HYBRID = "hybrid"
+    HYBRID_GRAPH = "hybrid_graph"
 
 
 class WorkflowStepKind(StrEnum):
@@ -176,12 +184,108 @@ class WorkflowStep(ContractModel):
     config: dict[str, object] = Field(default_factory=dict)
 
 
+class RetrievalFilters(ContractModel):
+    """Workflow-selectable filters; tenant, trust and freshness stay runtime-owned."""
+
+    repo_id: str | None = None
+    kind: MemoryItemKind | None = None
+    agent_scope: AgentScope | None = None
+    module: str | None = None
+    source_path: str | None = None
+
+
+class GraphExpansionConfig(ContractModel):
+    enabled: bool = False
+    source_id: str | None = None
+    max_depth: int = Field(default=1, ge=1, le=3)
+    max_neighbors: int = Field(default=20, ge=1, le=100)
+
+    @field_validator("source_id")
+    @classmethod
+    def validate_source_id(cls, value: str | None) -> str | None:
+        if value is not None and not re.fullmatch(r"[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*", value):
+            raise ValueError("Graph source id must be a stable lowercase logical identifier.")
+        return value
+
+    @model_validator(mode="after")
+    def validate_enabled_source(self) -> GraphExpansionConfig:
+        if self.enabled and self.source_id is None:
+            raise ValueError("Enabled graph expansion requires a logical source_id.")
+        if not self.enabled and self.source_id is not None:
+            raise ValueError("Graph source_id is only valid when graph expansion is enabled.")
+        return self
+
+
+class RetrievalRerankConfig(ContractModel):
+    reranker_id: str = Field(min_length=1, max_length=120)
+    candidate_limit: int = Field(default=30, ge=1, le=200)
+
+    @field_validator("reranker_id")
+    @classmethod
+    def validate_reranker_id(cls, value: str) -> str:
+        if not re.fullmatch(r"[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*", value):
+            raise ValueError("Reranker id must be a stable lowercase logical identifier.")
+        return value
+
+
+class RetrievalConfig(ContractModel):
+    """Versioned retrieval intent; credentials and runtime adapters are never serialized."""
+
+    version: str = Field(default="1.0.0", pattern=r"^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)$")
+    strategy: RetrievalStrategy = RetrievalStrategy.RELATIONAL
+    vector_source_ids: tuple[str, ...] = ()
+    embedding_model_id: str | None = None
+    top_k: int = Field(default=10, ge=1, le=100)
+    min_relevance: float | None = Field(default=None, ge=0.0, le=1.0)
+    filters: RetrievalFilters = Field(default_factory=RetrievalFilters)
+    graph: GraphExpansionConfig = Field(default_factory=GraphExpansionConfig)
+    rerank: RetrievalRerankConfig | None = None
+
+    @field_validator("vector_source_ids")
+    @classmethod
+    def validate_vector_source_ids(cls, values: tuple[str, ...]) -> tuple[str, ...]:
+        if len(set(values)) != len(values):
+            raise ValueError("Vector source ids must be unique.")
+        if any(not re.fullmatch(r"[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*", value) for value in values):
+            raise ValueError("Vector source ids must be stable lowercase logical identifiers.")
+        return values
+
+    @field_validator("embedding_model_id")
+    @classmethod
+    def validate_embedding_model_id(cls, value: str | None) -> str | None:
+        if value is not None and not re.fullmatch(r"[a-z][a-z0-9]*(?:[._-][a-z0-9]+)*", value):
+            raise ValueError("Embedding model id must be a stable lowercase logical identifier.")
+        return value
+
+    @model_validator(mode="after")
+    def validate_strategy_bindings(self) -> RetrievalConfig:
+        vector_strategy = self.strategy in {
+            RetrievalStrategy.VECTOR,
+            RetrievalStrategy.HYBRID,
+            RetrievalStrategy.HYBRID_GRAPH,
+        }
+        if vector_strategy and not self.vector_source_ids:
+            raise ValueError("Vector retrieval strategies require at least one vector_source_id.")
+        if vector_strategy and self.embedding_model_id is None:
+            raise ValueError("Vector retrieval strategies require an embedding_model_id.")
+        if not vector_strategy and (self.vector_source_ids or self.embedding_model_id is not None):
+            raise ValueError("Relational retrieval cannot declare vector sources or an embedding model.")
+        if self.strategy == RetrievalStrategy.HYBRID_GRAPH and not self.graph.enabled:
+            raise ValueError("Hybrid graph retrieval requires graph expansion to be enabled.")
+        if self.strategy != RetrievalStrategy.HYBRID_GRAPH and self.graph.enabled:
+            raise ValueError("Graph expansion is only valid with hybrid_graph strategy.")
+        if self.rerank is not None and self.rerank.candidate_limit < self.top_k:
+            raise ValueError("Rerank candidate_limit must be greater than or equal to top_k.")
+        return self
+
+
 class WorkflowDefinition(ContractModel):
     id: str
     name: str
     pattern: WorkflowPattern
     version: str = "0.1.0"
     steps: tuple[WorkflowStep, ...] = ()
+    retrieval: RetrievalConfig | None = None
 
 
 class WorkflowRun(ContractModel):
