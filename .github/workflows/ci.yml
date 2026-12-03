@@ -64,6 +64,9 @@ jobs:
           fi
           CI_CHANGED_FILES="$changed_files" uv run python tools/ci/check_skill_choreography.py
 
+      - name: ruff formatter diff (diagnostic)
+        run: uv run ruff format --diff tools/ci/check_skill_choreography.py
+
       - name: ruff format check
         run: uv run ruff format --check .
 
