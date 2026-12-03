@@ -84,3 +84,28 @@ F4.1 / Task 1.1 — definir SkillMetadata, interface genérica e contrato unifor
 - Acessos Notion às páginas canônicas registradas no snapshot falharam com `NOT_FOUND` nesta sessão.
 - Nenhuma integração Linear foi disponibilizada; status de issues permanece não verificado.
 - O GitHub remoto foi usado para inspeção e preparação da documentação, não para inspecionar worktrees locais.
+
+## Next agent
+
+```yaml
+next_agent:
+  owner: "Claude Code"
+  branch: "create-after-F4-plan-PR-merge; recommended feat/f4.1-skill-contract-registry"
+  worktree: "pending local preflight; choose an unused path after git worktree list"
+  mission: "F4.1-skill-contract-and-registry"
+  scope: "Implement only Tasks 1.1–1.4: Skill metadata/interface, strict Pydantic schemas, injected SkillRegistry, deeply immutable execution context, typed result/errors and mandatory policy hooks. Do not implement the six skills or workflow runner in this slice."
+  required_gates:
+    - "git worktree list"
+    - "git status --short --branch"
+    - "git log --left-right --oneline main...<local-branch>"
+    - "uv sync --all-packages"
+    - "uv run ruff check ."
+    - "uv run ruff format --check ."
+    - "uv run python -m pyright"
+    - "uv run python -m pytest -q"
+    - "coverage >= 80% for changed code"
+  blockers:
+    - "Do not reuse claude/frontend-coding-agent-console without local diff/worktree inspection."
+    - "Notion/Linear status sync requires working connector access; do not fabricate external success."
+    - "Chavess operational registration requires local .chavess/state.sqlite."
+```
