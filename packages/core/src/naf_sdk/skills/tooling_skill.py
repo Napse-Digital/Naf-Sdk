@@ -12,11 +12,11 @@ from typing import Any, Literal, Protocol
 from pydantic import (
     BaseModel,
     ConfigDict,
-    create_model,
     Field,
+    ValidationError,
+    create_model,
     field_validator,
     model_validator,
-    ValidationError,
 )
 
 from naf_sdk.contracts import AgentScope, ToolConnector
@@ -188,7 +188,7 @@ class ToolSpec(BaseModel):
     @classmethod
     def validate_version(cls, value: str) -> str:
         if not re.fullmatch(
-            r"^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$", value
+            r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?$", value
         ):
             raise ValueError("Tool spec version must follow semantic versioning.")
         return value
