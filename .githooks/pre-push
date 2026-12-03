@@ -21,6 +21,10 @@ uv lock --check
 echo "[trunk gate] synchronize locked workspace"
 uv sync --all-packages --locked
 
+echo "[trunk gate] assisted-production checkpoint"
+changed_files="$(git diff --name-only origin/main...HEAD)"
+CI_CHANGED_FILES="$changed_files" uv run python tools/ci/check_skill_choreography.py
+
 echo "[trunk gate] REST ↔ MCP contract tests"
 uv run pytest -m contract
 
