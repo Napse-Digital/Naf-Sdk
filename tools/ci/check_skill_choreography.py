@@ -1,8 +1,4 @@
-"""CI gate for Napse Core skill choreography in git workflows.
-
-Responsibility: ensure every branch/PR keeps the mandatory skill choreography,
-checkpoint, handoff and next-agent rules visible to Codex and Claude Code.
-"""
+"""CI gate for Napse Core skill choreography and assisted-production checkpoints."""
 
 from __future__ import annotations
 
@@ -30,21 +26,19 @@ REQUIRED_SKILL_MARKERS = (
     "/eval-suite",
 )
 
-CHECKPOINT_FILES = {
-    ".napse/progress.md",
-    ".napse/context/sources.yaml",
-}
-
-RELEVANT_PREFIXES = (
+# A production/code change must leave an operational checkpoint. Editorial-only
+# documentation and CI maintenance do not force unrelated progress-file churn.
+PRODUCTION_PREFIXES = (
     "apps/",
     "packages/",
     "agents/",
     "tests/",
     "infra/",
-    "docs/",
-    ".github/",
-    ".napse/",
 )
+CHECKPOINT_FILES = {
+    ".napse/progress.md",
+    ".napse/context/sources.yaml",
+}
 
 
 def _read(path: Path) -> str:
@@ -80,21 +74,21 @@ def _failures() -> list[str]:
         failures.append("sources.yaml must record the agent completion rule.")
 
     changed = _changed_files()
-    relevant_changes = {
-        path
-        for path in changed
-        if path.startswith(RELEVANT_PREFIXES) and path not in {".napse/locks/", ".napse/cache/"}
+    production_changes = {
+        path for path in changed if path.startswith(PRODUCTION_PREFIXES)
     }
-    if relevant_changes and not CHECKPOINT_FILES.issubset(changed):
+    if production_changes and not CHECKPOINT_FILES.issubset(changed):
         missing = sorted(CHECKPOINT_FILES - changed)
-        failures.append("Relevant repo changes must update checkpoint files: " + ", ".join(missing))
+        failures.append(
+            "Production changes must update the operational checkpoint files: "
+            + ", ".join(missing)
+        )
 
     return failures
 
 
 def main() -> int:
     """Run the choreography gate and print actionable failures."""
-
     failures = _failures()
     if failures:
         for failure in failures:
