@@ -8,8 +8,8 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 
 - Repositório canônico: `Napse-Digital/Naf-Sdk`.
 - Branch canônica: `main`.
-- HEAD remoto confirmado em `main`: `66ccd1f6f85de88e7af81acb3e79acfb6717938e` (PR #11 integrado).
-- Branch de implementação atual: `feat/f4.2-tooling-skill` (Task 2.6).
+- HEAD remoto confirmado em `main`: `4a9d3ff98d4703069fcd8fed5a11c4b08d64f526` (PR #12 e checkpoint F4 integrados).
+- Branch de implementação atual: `feat/f4.3-workflow-definition-rag` (F4.3 / Task 3.1).
 - O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
 - Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
 - `.napse/` é o contrato durável de missões, decisões, progresso e fontes do NAF.
@@ -38,6 +38,7 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 - F4.2 / Task 2.3 SearchSkill integrada em `main` via PR #9 (`6a23260`); PR run `47111682320` e pós-merge `47112228887` passaram em todos os gates.
 - F4.2 / Task 2.4 PolicySkill integrada em `main` via PR #10 (`a098cf7`); PR run `47120948773` e pós-merge `47121563766` passaram em todos os gates.
 - F4.2 / Task 2.5 AuditSkill integrada em `main` via PR #11 (`66ccd1f`); run `47127349502` passou em Ruff, Pyright, unit, REST↔MCP, Docker Compose, API health e Postgres EventStore/RLS.
+- F4.2 / Task 2.6 ToolingSkill integrada em `main` via PR #12 (squash `652fb6f`); CI run `47174444068` passou em Ruff format/lint, Pyright, unit, REST↔MCP, Docker Compose, API health e Postgres EventStore/RLS. F4.2 concluída (6/6).
 - Chavess vendorizado em `tooling/chavess/` no commit de upstream registrado em `.napse/context/sources.yaml`; uso opcional e especializado em engenharia.
 - Desktop importado em `apps/desktop` como control plane Electron local.
 - Fronteira local-first: sem execução hospedada Napse e sem fallback silencioso local→cloud.
@@ -66,16 +67,16 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 | Missão | Escopo | Tasks | Status |
 |---|---|---:|---|
 | [F4.1 Skill Contract e Registry](F4.1-skill-contract-and-registry.md) | Interfaces, schemas, registry, contexto e erros | 4 | COMPLETED |
-| [F4.2 Seis SDK Skills](F4.2-six-core-skills.md) | Context, Memory, Search, Policy, Audit, Tooling | 6 | IN_PROGRESS |
-| [F4.3 Workflow Compiler e Runner](F4.3-workflow-compiler-runner.md) | RAG tipado, compilation, lifecycle, DI | 4 | PLANNED |
+| [F4.2 Seis SDK Skills](F4.2-six-core-skills.md) | Context, Memory, Search, Policy, Audit, Tooling | 6 | COMPLETED |
+| [F4.3 Workflow Compiler e Runner](F4.3-workflow-compiler-runner.md) | RAG tipado, compilation, lifecycle, DI | 4 | IN_PROGRESS |
 | [F4.4 Persistência e Superfícies](F4.4-persistence-and-surfaces.md) | Postgres, API, consulta, MCP, CLI | 5 | PLANNED |
 | [F4.5 Integração e Validação](F4.5-integration-and-validation.md) | Worker, matriz 6×6, resiliência, frontend, gates | 5 | PLANNED |
 
-**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) está concluída; F4.2 Tasks 2.1–2.5 estão integradas em `main` via PRs #7–#11; Task 2.6 ToolingSkill está em implementação na branch `feat/f4.2-tooling-skill`; F4.3–F4.5 permanecem pendentes.
+**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) e F4.2 (6/6) estão concluídas e integradas em `main` via PRs #3–#12; F4.3 / Task 3.1 está ativa na branch `feat/f4.3-workflow-definition-rag`; F4.4–F4.5 permanecem planejadas.
 
 ### Próximo passo
 
-F4.2 / Task 2.6 — concluir ToolingSkill com ToolSpec JSON versionado, LocalToolRegistry sobre connector catalog, validação input/output, idempotency, timeout e PolicySkill obrigatório para side effects/egress. Tasks 2.1–2.5 e F4.1 estão integradas. O preflight local de worktrees/dirty tree permanece pendente; execução usa branch remota isolada e não altera worktrees locais.
+F4.3 / Task 3.1 — adicionar configuração Retrieval/RAG tipada e versionável a `WorkflowDefinition`, mantendo compatibilidade quando ausente, resolvendo IDs lógicos por adapters injetados e preservando tenant/trust/freshness. F4.1 e F4.2 estão integradas. O preflight local de worktrees/dirty tree permanece pendente; execução usa branch remota isolada e não altera worktrees locais.
 
 ## Fronteiras de skills e memórias
 
@@ -99,10 +100,10 @@ F4.2 / Task 2.6 — concluir ToolingSkill com ToolSpec JSON versionado, LocalToo
 ```yaml
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
-  branch: "feat/f4.2-audit-skill"
+  branch: "feat/f4.3-workflow-definition-rag"
   worktree: "pending local preflight; choose an unused path after git worktree list"
   mission: "F4.2-six-core-skills"
-  scope: "F4.1 and F4.2 Tasks 2.1–2.5 are integrated. Implement only Task 2.6 ToolingSkill using versioned local JSON specs, connector catalog, in-process adapters, shared timeout/idempotency/error contracts and PolicySkill authorization. Do not begin workflow compilation."
+  scope: "F4.1 (4/4) and F4.2 (6/6) are integrated in main. Implement only F4.3 Task 3.1: typed/versioned retrieval configuration on WorkflowDefinition, logical source IDs resolved through injected runtime adapters, backward compatibility when unset, and non-overridable tenant/trust/freshness invariants. Do not begin compiler/runner tasks 3.2–3.4."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
