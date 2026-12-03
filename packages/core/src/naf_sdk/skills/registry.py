@@ -98,7 +98,7 @@ class SkillRegistry:
             if version is None:
                 if len(available_versions) > 1:
                     raise AmbiguousSkillVersionError(skill_id, available_versions)
-                version = available_versions[0]
+                version = next(iter(available_versions))
             skill = self._skills.get((skill_id, version))
             if skill is None:
                 raise SkillVersionNotFoundError(skill_id, version, available_versions)
