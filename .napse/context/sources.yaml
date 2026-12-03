@@ -6,8 +6,8 @@ git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
-  confirmed_main_head: "6a23260471fe5e008865f0ad33e465cd17196868"
-  active_branch: "feat/f4.2-policy-skill-implementation"
+  confirmed_main_head: "a098cf77098a781aa175d43607906c03131e16d1"
+  active_branch: "feat/f4.2-audit-skill"
   baseline_commit_before_local_platform_merge: "50c24af5d5eb359111179e9dc016358bb42536e1"
   worktrees:
     - path: "C:/Users/Usuário/Desktop/naf sdk"
@@ -137,7 +137,7 @@ local_context:
 f4_sprint:
   mission: "F4-agent-workflow-skills-engine"
   status: "in_progress"
-  baseline_main: "6a23260471fe5e008865f0ad33e465cd17196868"
+  baseline_main: "a098cf77098a781aa175d43607906c03131e16d1"
   canonical_documents:
     - ".napse/missions/F4-agent-workflow-skills-engine.md"
     - ".napse/missions/F4.1-skill-contract-and-registry.md"
@@ -149,7 +149,7 @@ f4_sprint:
   task_count: 24
   phases:
     F4.1: {status: completed, tasks: 4, completed_tasks: 4}
-    F4.2: {status: in_progress, tasks: 6, completed_tasks: 3, active_task: "2.4"}
+    F4.2: {status: in_progress, tasks: 6, completed_tasks: 4, active_task: "2.5"}
     F4.3: {status: planned, tasks: 4}
     F4.4: {status: planned, tasks: 5}
     F4.5: {status: planned, tasks: 5}
@@ -180,10 +180,10 @@ f4_sprint:
     linear: "not_completed; no Linear connector/tool available"
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
-  branch: "feat/f4.2-policy-skill-implementation"
+  branch: "feat/f4.2-audit-skill"
   worktree: "pending local preflight; choose an unused path after git worktree list"
   mission: "F4.2-six-core-skills"
-  scope: "F4.1 and F4.2 Tasks 2.1–2.3 are complete. Implement only Task 2.4 PolicySkill as a façade over NAF Memory policies and the injected versioned policy snapshot. Do not begin Tasks 2.5–2.6 or workflow compilation."
+  scope: "F4.1 and F4.2 Tasks 2.1–2.4 are complete. Implement only Task 2.5 AuditSkill with tenant-scoped relational EventStore, redacted opt-in LangSmith tracing and explicit metric semantics. Do not begin Task 2.6 or workflow compilation."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
