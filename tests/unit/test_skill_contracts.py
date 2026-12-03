@@ -1,15 +1,24 @@
 from collections.abc import Mapping
 
 import pytest
-from naf_sdk.skills import Skill, SkillMetadata
+from naf_sdk.skills import (
+    Skill,
+    SkillInput,
+    SkillMetadata,
+    SkillOutput,
+    SkillValidationError,
+    serialize_skill_payload,
+    validate_skill_input,
+    validate_skill_output,
+)
 from pydantic import BaseModel, ValidationError
 
 
-class EchoInput(BaseModel):
+class EchoInput(SkillInput):
     value: str
 
 
-class EchoOutput(BaseModel):
+class EchoOutput(SkillOutput):
     value: str
 
 
@@ -20,6 +29,15 @@ class EchoSkill(Skill[EchoInput, EchoOutput]):
     async def execute(self, context: Mapping[str, object], payload: EchoInput) -> EchoOutput:
         assert context["tenant_id"] == "tenant-a"
         return EchoOutput(value=payload.value)
+
+
+class StructuredInput(SkillInput):
+    label: str
+    payload: dict[str, str]
+
+
+class InvalidConstructedInput(SkillInput):
+    count: int
 
 
 def test_metadata_is_versioned_immutable_and_strict() -> None:
@@ -63,5 +81,91 @@ async def test_skill_exposes_one_async_execution_contract() -> None:
             description="Returns its input.",
         )
     )
-    result = await skill.execute({"tenant_id": "tenant-a"}, EchoInput(value="hello"))
-    assert result == EchoOutput(value="hello")
+    validated = skill.validate_input({"value": "hello"})
+    result = await skill.execute({"tenant_id": "tenant-a"}, validated)
+    assert skill.validate_output(result) == EchoOutput(value="hello")
+
+
+def test_input_schema_rejects_coercion_and_undeclared_fields() -> None:
+    with pytest.raises(SkillValidationError) as coercion:
+        validate_skill_input(EchoInput, {"value": 123})
+    assert coercion.value.direction == "input"
+    assert coercion.value.issues[0].location == ("value",)
+    assert coercion.value.issues[0].code == "string_type"
+
+    with pytest.raises(SkillValidationError) as extra:
+        validate_skill_input(EchoInput, {"value": "ok", "unexpected": "secret"})
+    assert extra.value.issues[0].code == "extra_forbidden"
+    assert "secret" not in str(extra.value)
+
+
+def test_validation_error_is_structured_without_rejected_values() -> None:
+    secret = "do-not-leak-this-value"
+    with pytest.raises(SkillValidationError) as captured:
+        validate_skill_input(EchoInput, {"value": secret, "token": secret})
+
+    error = captured.value
+    assert error.direction == "input"
+    assert error.issues
+    assert all(issue.location for issue in error.issues)
+    assert secret not in str(error)
+    assert secret not in repr(error.issues)
+
+
+def test_constructed_model_instances_are_revalidated() -> None:
+    invalid = InvalidConstructedInput.model_construct(count="not-an-integer")
+    with pytest.raises(SkillValidationError) as captured:
+        validate_skill_input(InvalidConstructedInput, invalid)
+    assert captured.value.issues[0].code == "int_type"
+
+
+def test_output_schema_is_validated_before_publication() -> None:
+    with pytest.raises(SkillValidationError) as captured:
+        validate_skill_output(EchoOutput, {"value": 7})
+    assert captured.value.direction == "output"
+    assert captured.value.issues[0].location == ("value",)
+
+
+def test_canonical_serialization_is_stable_and_unicode_safe() -> None:
+    first = validate_skill_input(
+        StructuredInput,
+        {"label": "ação", "payload": {"z": "último", "a": "primeiro"}},
+    )
+    second = validate_skill_input(
+        StructuredInput,
+        {"payload": {"a": "primeiro", "z": "último"}, "label": "ação"},
+    )
+    expected = '{"label":"ação","payload":{"a":"primeiro","z":"último"}}'
+    assert serialize_skill_payload(first) == expected
+    assert serialize_skill_payload(first) == serialize_skill_payload(second)
+
+
+def test_skill_input_and_output_are_immutable_and_reject_extra_fields() -> None:
+    payload = EchoInput(value="hello")
+    with pytest.raises(ValidationError):
+        payload.value = "changed"
+    with pytest.raises(SkillValidationError):
+        validate_skill_input(EchoInput, {"value": "hello", "extra": True})
+    with pytest.raises(SkillValidationError):
+        validate_skill_output(EchoOutput, {"value": "hello", "extra": True})
+
+
+def test_skill_schema_must_use_the_explicit_input_and_output_bases() -> None:
+    class LegacyInput(BaseModel):
+        value: str
+
+    class LegacyOutput(BaseModel):
+        value: str
+
+    class InvalidSkill(Skill[SkillInput, SkillOutput]):
+        input_schema = LegacyInput
+        output_schema = LegacyOutput
+
+        async def execute(
+            self,
+            context: Mapping[str, object],
+            payload: SkillInput,
+        ) -> SkillOutput:
+            return SkillOutput()
+
+    assert InvalidSkill
