@@ -18,9 +18,7 @@ class EchoSkill(Skill[EchoInput, EchoOutput]):
     input_schema = EchoInput
     output_schema = EchoOutput
 
-    async def execute(
-        self, context: Mapping[str, object], payload: EchoInput
-    ) -> EchoOutput:
+    async def execute(self, context: Mapping[str, object], payload: EchoInput) -> EchoOutput:
         assert context["tenant_id"] == "tenant-a"
         return EchoOutput(value=payload.value)
 
@@ -64,7 +62,5 @@ async def test_skill_exposes_one_async_execution_contract() -> None:
             description="Returns its input.",
         )
     )
-    result = await skill.execute(
-        {"tenant_id": "tenant-a"}, EchoInput(value="hello")
-    )
+    result = await skill.execute({"tenant_id": "tenant-a"}, EchoInput(value="hello"))
     assert result == EchoOutput(value="hello")

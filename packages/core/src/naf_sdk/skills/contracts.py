@@ -1,4 +1,5 @@
 """Shared declarative contracts for NAF SDK skills."""
+
 from __future__ import annotations
 
 import re
@@ -33,7 +34,9 @@ class SkillMetadata(BaseModel):
     @field_validator("version")
     @classmethod
     def validate_version(cls, value: str) -> str:
-        pattern = r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$"
+        pattern = (
+            r"^(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$"
+        )
         if not re.fullmatch(pattern, value):
             raise ValueError("Skill version must follow semantic versioning.")
         return value
@@ -62,7 +65,5 @@ class Skill(ABC, Generic[InputModelT, OutputModelT]):
         self.metadata = metadata
 
     @abstractmethod
-    async def execute(
-        self, context: Mapping[str, object], payload: InputModelT
-    ) -> OutputModelT:
+    async def execute(self, context: Mapping[str, object], payload: InputModelT) -> OutputModelT:
         """Execute one operation and return its typed output."""
