@@ -1,6 +1,6 @@
 # NAF SDK — Repository Map
 
-Atualizado em 2026-12-02, após a consolidação da plataforma local. Este mapa e um índice operacional resumido, não uma
+Atualizado em 2026-12-03, após a consolidação da plataforma local. Este mapa e um índice operacional resumido, não uma
 listagem completa de arquivos. Para inventário exato, use `git ls-files`.
 
 ## Raiz
@@ -45,7 +45,7 @@ Cache gerado e ignorado:
 
 ## Packages
 
-- `packages/core`: contratos, runtime LangGraph, control plane read models, memória F2/F3, Graphify, Coding Coordinator e adapters de execução local Codex CLI/Claude Code.
+- `packages/core`: contratos, runtime LangGraph, control plane read models, memória F2/F3, Graphify, Coding Coordinator, adapters de execução local Codex CLI/Claude Code e contratos base/validação estrita das SDK Skills em `naf_sdk.skills`.
 - `packages/cli`: CLI operacional `naf`.
 - `packages/connectors`: registry e adapters concretos, incluindo Qdrant.
 - `packages/napse-core`: harness build-time e adapter opcional para Chavess; não é runtime NAF nem dependência universal dos agentes.

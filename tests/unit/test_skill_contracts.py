@@ -1,6 +1,8 @@
 from collections.abc import Mapping
 
 import pytest
+from pydantic import ValidationError
+
 from naf_sdk.skills import (
     Skill,
     SkillInput,
@@ -11,7 +13,6 @@ from naf_sdk.skills import (
     validate_skill_input,
     validate_skill_output,
 )
-from pydantic import ValidationError
 
 
 class EchoInput(SkillInput):
