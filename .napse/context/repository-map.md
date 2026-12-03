@@ -45,7 +45,7 @@ Cache gerado e ignorado:
 
 ## Packages
 
-- `packages/core`: contratos, runtime LangGraph, control plane read models, memória F2/F3, Graphify, Coding Coordinator, adapters de execução local Codex CLI/Claude Code e contratos base/validação estrita, registry injetável, contexto de execução, resultados/erros e invoker com policy hooks em `naf_sdk.skills`.
+- `packages/core`: contratos, runtime LangGraph, control plane read models, memória F2/F3, Graphify, Coding Coordinator, adapters de execução local Codex CLI/Claude Code e contratos base/validação estrita, registry injetável, contexto de execução, resultados/erros, invoker com policy hooks e `skills/context_skill.py` (ContextSkill sobre ContextPack/MemoryStore com providers injetados) em `naf_sdk.skills`.
 - `packages/cli`: CLI operacional `naf`.
 - `packages/connectors`: registry e adapters concretos, incluindo Qdrant.
 - `packages/napse-core`: harness build-time e adapter opcional para Chavess; não é runtime NAF nem dependência universal dos agentes.
