@@ -157,7 +157,9 @@ class MemorySkill(Skill[MemorySkillInput, MemorySkillOutput]):
         graph_store: GraphMemoryAdapter | None = None,
     ) -> None:
         if memory_store is None or checkpointer is None:
-            raise TypeError("MemorySkill requires an existing MemoryStore and an explicit checkpointer.")
+            raise TypeError(
+                "MemorySkill requires an existing MemoryStore and an explicit checkpointer."
+            )
         if (embedder is None) != (vector_store is None):
             raise ValueError("embedder and vector_store must be injected together.")
         super().__init__(
