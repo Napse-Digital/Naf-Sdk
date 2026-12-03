@@ -141,7 +141,7 @@ git config core.hooksPath .githooks
 The `chmod` step is required because GitHub file-content commits do not preserve executable mode.
 
 - `pre-commit`: enforces `main`, verifies the lockfile, installs the locked workspace, then runs Ruff format/lint, Pyright, and unit tests.
-- `pre-push`: enforces `main`, verifies the lockfile, installs the locked workspace, and runs REST↔MCP contract tests.
+- `pre-push`: enforces `main`, verifies the lockfile, installs the locked workspace, checks the assisted-production checkpoint, and runs REST↔MCP contract tests.
 - GitHub Actions: runs on every push to `main` and performs the complete pipeline: static checks, unit tests with coverage, REST↔MCP contracts, isolated Docker Compose integration, API health, and EventStore/RLS integration.
 
 Docker integration is intentionally CI-owned. The pre-push hook no longer starts or tears down a developer's Compose stack or removes local volumes.
