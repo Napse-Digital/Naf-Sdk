@@ -8,8 +8,8 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 
 - Repositório canônico: `Napse-Digital/Naf-Sdk`.
 - Branch canônica: `main`.
-- HEAD remoto confirmado em `main`: `36423550468d11cd5efa0b123ba7d2bf2087a70a` (PR #12 integrada; checkpoint F4.2/F4.3 registrado).
-- Branch de implementação atual: `feat/f4.3-workflow-definition-rag` (F4.3 / Task 3.1).
+- HEAD remoto confirmado em `main`: `f3b6f4c253b399e5c5bcfe127b183d61d0a4d423` (PR #13 integrada; F4.3 Task 3.1 concluída).
+- Branch de implementação atual: `feat/f4.3-workflow-compiler` (F4.3 / Task 3.2).
 - O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
 - Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
 - `.napse/` é o contrato durável de missões, decisões, progresso e fontes do NAF.
@@ -72,13 +72,13 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 | [F4.4 Persistência e Superfícies](F4.4-persistence-and-surfaces.md) | Postgres, API, consulta, MCP, CLI | 5 | PLANNED |
 | [F4.5 Integração e Validação](F4.5-integration-and-validation.md) | Worker, matriz 6×6, resiliência, frontend, gates | 5 | PLANNED |
 
-**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) e F4.2 (6/6) estão concluídas e integradas em `main` via PRs #3–#12; F4.3 / Task 3.1 está ativa na branch `feat/f4.3-workflow-definition-rag`; F4.4–F4.5 permanecem planejadas.
+**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) e F4.2 (6/6) estão concluídas e integradas em `main` via PRs #3–#12; F4.3 / Task 3.1 foi integrada pela PR #13 (`f3b6f4c`), com CI completo; Task 3.2 está ativa na branch `feat/f4.3-workflow-compiler`; F4.4–F4.5 permanecem planejadas.
 
-- F4.3 / Task 3.1 — Retrieval/RAG tipado em `WorkflowDefinition` está em implementação na PR #13 (`feat/f4.3-workflow-definition-rag`): configuração versionada, filtros governados, limites, referências lógicas e resolução por adapters injetados. CI ainda em validação; não marcar aceite antes de todos os gates.
+- F4.3 / Task 3.1 — Retrieval/RAG tipado em `WorkflowDefinition` concluído e integrado pela PR #13 (squash `f3b6f4c253b399e5c5bcfe127b183d61d0a4d423`). CI `47177455488` passou em todos os gates, incluindo Docker Compose, API health e Postgres EventStore/RLS.
 
 ### Próximo passo
 
-F4.3 / Task 3.1 — adicionar configuração Retrieval/RAG tipada e versionável a `WorkflowDefinition`, mantendo compatibilidade quando ausente, resolvendo IDs lógicos por adapters injetados e preservando tenant/trust/freshness. F4.1 e F4.2 estão integradas. O preflight local de worktrees/dirty tree permanece pendente; execução usa branch remota isolada e não altera worktrees locais.
+F4.3 / Task 3.2 — implementar compiler pattern-driven que reutiliza os seis builders LangGraph existentes, deriva topologia de `WorkflowPattern`, resolve `WorkflowStepKind` para skills/adapters injetados e rejeita combinações não suportadas. Task 3.1 está integrada. O preflight local de worktrees/dirty tree permanece pendente; execução usa branch remota isolada e não altera worktrees locais.
 
 ## Fronteiras de skills e memórias
 
@@ -102,10 +102,10 @@ F4.3 / Task 3.1 — adicionar configuração Retrieval/RAG tipada e versionável
 ```yaml
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
-  branch: "feat/f4.3-workflow-definition-rag"
+  branch: "feat/f4.3-workflow-compiler"
   worktree: "pending local preflight; choose an unused path after git worktree list"
-  mission: "F4.2-six-core-skills"
-  scope: "F4.1 (4/4) and F4.2 (6/6) are integrated in main. Implement only F4.3 Task 3.1: typed/versioned retrieval configuration on WorkflowDefinition, logical source IDs resolved through injected runtime adapters, backward compatibility when unset, and non-overridable tenant/trust/freshness invariants. Do not begin compiler/runner tasks 3.2–3.4."
+  mission: "F4.3-workflow-compiler-runner"
+  scope: "F4.1, F4.2 and F4.3 Task 3.1 are integrated in main. Implement only F4.3 Task 3.2: pattern-driven compiler reusing the six existing LangGraph builders, injected skill/adapter mapping for WorkflowStepKind, validation of unsupported combinations, and topology derived from WorkflowPattern. Do not implement parallel builders or editable persisted DAG edges."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
