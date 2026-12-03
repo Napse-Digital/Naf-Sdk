@@ -12,6 +12,7 @@ git:
       branch: main
     - path: "C:/Users/Usuário/Desktop/napse/napse agents/naf-sdk-web"
       branch: "claude/frontend-coding-agent-console"
+  local_preflight_status: "not_verified_in_remote_session; inspect git worktree list and git status locally before cleanup or branch reuse"
   remote_blockers:
     - "`codex/backend-cli-mcp-ci-memory` ainda era branch default remota; precisa mudar default para `main` antes de excluir."
 
@@ -131,31 +132,70 @@ local_context:
   progress_snapshot: ".napse/progress.md"
   learnings: ".napse/memory/LEARNINGS.md"
 
+f4_sprint:
+  mission: "F4-agent-workflow-skills-engine"
+  status: "ready_for_implementation"
+  baseline_main: "df0b144a7854a66de45ef21a932091366f6db4a9"
+  canonical_documents:
+    - ".napse/missions/F4-agent-workflow-skills-engine.md"
+    - ".napse/missions/F4.1-skill-contract-and-registry.md"
+    - ".napse/missions/F4.2-six-core-skills.md"
+    - ".napse/missions/F4.3-workflow-compiler-runner.md"
+    - ".napse/missions/F4.4-persistence-and-surfaces.md"
+    - ".napse/missions/F4.5-integration-and-validation.md"
+    - ".napse/decisions/0003-f4-skills-workflow-boundaries.md"
+  task_count: 24
+  phases:
+    F4.1: {status: planned, tasks: 4}
+    F4.2: {status: planned, tasks: 6}
+    F4.3: {status: planned, tasks: 4}
+    F4.4: {status: planned, tasks: 5}
+    F4.5: {status: planned, tasks: 5}
+  boundary:
+    canonical_missions: ".napse/missions/"
+    canonical_task_mirror: ".napse/tasks/<real-linear-id>.md"
+    operational_harness: ".chavess/ (ignored, disposable)"
+    chavess_vendor: "tooling/chavess/ (pinned optional engineering harness)"
+    sdk_skill_owner: "packages/core"
+    napse_core_owner: "build-time skills and optional Chavess adapter only"
+  f4_0:
+    remote_rebaseline: completed
+    local_worktree_inventory: pending_local_access
+    untracked_file_cleanup: pending_local_access_and_classification
+    chavess_sqlite_registration: pending_local_access
+    notion_sync: blocked_not_found
+    linear_sync: blocked_no_connector
+  technical_invariants:
+    - "SkillRegistry is injected per runtime; no mutable global singleton."
+    - "Pydantic frozen context must be deeply immutable for nested containers."
+    - "NAF Memory services and hybrid_search are reused; no parallel memory pipeline."
+    - "LangGraph checkpoints use existing PostgreSQL (PostgresSaver/equivalent), distinct from long-term MemoryItems."
+    - "LangSmith tracing is opt-in; local Event/audit persistence remains authoritative."
+    - "Workflow topology remains pattern-driven using the six existing builders."
+    - "REST, MCP, CLI and Worker remain thin adapters over packages/core."
+  external_sync:
+    notion: "not_completed; canonical page fetches returned NOT_FOUND"
+    linear: "not_completed; no Linear connector/tool available"
 next_agent:
   owner: "Claude Code"
-  branch: "claude/frontend-coding-agent-console"
-  worktree: "C:/Users/Usuário/Desktop/napse/napse agents/naf-sdk-web"
-  mission: "F4-skills-and-workflow-runner"
-  scope: "Materializar as 6 SDK skills (Context/Memory/Search/Tooling/Audit/Policy) em packages/core/.../skills/ reusando memory/search.py, context_pack, policies e adapters; engine Workflow/Step + runner LangGraph + endpoints /v1/workflows e /v1/workflows/{id}/run (NAPSE-26). ToolingSkill outbound MCP = NAPSE-31."
+  branch: "create-after-F4-plan-PR-merge; recommended feat/f4.1-skill-contract-registry"
+  worktree: "pending local preflight; choose an unused path after git worktree list"
+  mission: "F4.1-skill-contract-and-registry"
+  scope: "Implement only Tasks 1.1–1.4: Skill metadata/interface, strict Pydantic schemas, injected SkillRegistry, deeply immutable execution context, typed result/errors and mandatory policy hooks. Do not implement the six skills or workflow runner in this slice."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
+    - "git log --left-right --oneline main...<local-branch>"
     - "uv sync --all-packages"
     - "uv run ruff check ."
     - "uv run ruff format --check ."
     - "uv run python -m pyright"
     - "uv run python -m pytest -q"
-    - "uv run naf policy check --root ."
-    - "uv run naf mission run .napse/missions/mission-001-coding-agent.yaml --root . se tocar worker/grafo/memoria"
-    - "smoke integration via compose quando tocar stores"
-  notas_operacionais:
-    - "Postgres local ocupa a 5432: republicar container em 5433 (POSTGRES_PORT=5433) para smoke ao vivo; apontar NAF_DATABASE_URL/alembic para 5433."
-    - "RLS bypassa superuser: validar isolamento sob role não-superusuário (PostgresMemoryStore role=...)."
-  pendencias_abertas:
-    - "Prioridade 5 — frontend read-only do Coding Coordinator em apps/web (clients reais de /v1/memory/*)."
-    - "Habilitar jobs rls-tenant-isolation/e2e/evals/deploy no CI (NAPSE-32)."
-    - "NAPSE-9: mover projeto + Done (decisão do dono)."
-
+    - "coverage >= 80% for changed code"
+  blockers:
+    - "Do not reuse claude/frontend-coding-agent-console without local diff/worktree inspection."
+    - "Notion/Linear status sync requires working connector access; do not fabricate external success."
+    - "Chavess operational registration requires local .chavess/state.sqlite."
 
 agent_completion:
   next_agent_required: true
