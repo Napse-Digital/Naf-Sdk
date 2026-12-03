@@ -1,7 +1,13 @@
 """Injected runtime resolution tests for logical retrieval ids."""
 
 import pytest
-from naf_sdk.contracts import GraphExpansionConfig, RetrievalConfig, RetrievalRerankConfig, RetrievalStrategy
+from naf_sdk.contracts import (
+    GraphExpansionConfig,
+    MemoryItem,
+    RetrievalConfig,
+    RetrievalRerankConfig,
+    RetrievalStrategy,
+)
 from naf_sdk.memory.embeddings import DeterministicEmbeddingProvider
 from naf_sdk.memory.search import (
     RetrievalBindingUnavailableError,
@@ -11,7 +17,6 @@ from naf_sdk.memory.search import (
 )
 from naf_sdk.memory.services import GraphMemoryAdapter, InMemoryGraphMemoryAdapter
 from naf_sdk.memory.store import MemorySearchFilters, MemorySearchOptions
-from naf_sdk.contracts import MemoryItem
 
 pytestmark = pytest.mark.unit
 
