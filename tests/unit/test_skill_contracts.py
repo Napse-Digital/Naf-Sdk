@@ -64,7 +64,5 @@ async def test_skill_exposes_one_async_execution_contract() -> None:
             description="Returns its input.",
         )
     )
-    result = await skill.execute(
-        {"tenant_id": "tenant-a"}, EchoInput(value="hello")
-    )
+    result = await skill.execute({"tenant_id": "tenant-a"}, EchoInput(value="hello"))
     assert result == EchoOutput(value="hello")

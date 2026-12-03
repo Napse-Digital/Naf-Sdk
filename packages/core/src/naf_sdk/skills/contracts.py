@@ -62,7 +62,5 @@ class Skill(ABC, Generic[InputModelT, OutputModelT]):
         self.metadata = metadata
 
     @abstractmethod
-    async def execute(
-        self, context: Mapping[str, object], payload: InputModelT
-    ) -> OutputModelT:
+    async def execute(self, context: Mapping[str, object], payload: InputModelT) -> OutputModelT:
         """Execute one operation and return its typed output."""
