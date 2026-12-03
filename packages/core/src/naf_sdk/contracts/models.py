@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import re
 from datetime import UTC, datetime
 from enum import StrEnum
-import re
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
@@ -184,6 +184,31 @@ class WorkflowStep(ContractModel):
     config: dict[str, object] = Field(default_factory=dict)
 
 
+class RetrievalMetadataFilter(ContractModel):
+    """One metadata equality predicate with protected governance keys excluded."""
+
+    key: str = Field(min_length=1, max_length=100)
+    value: str | int | float | bool
+
+    @field_validator("key")
+    @classmethod
+    def reject_governance_keys(cls, value: str) -> str:
+        protected = {
+            "tenant_id",
+            "trust_level",
+            "status",
+            "freshness",
+            "valid_from",
+            "valid_until",
+            "last_verified_at",
+            "allowed_for_codegen",
+            "allowed_for_decision",
+        }
+        if value.casefold() in protected:
+            raise ValueError("Tenant, trust, freshness and governance metadata are runtime-owned.")
+        return value
+
+
 class RetrievalFilters(ContractModel):
     """Workflow-selectable filters; tenant, trust and freshness stay runtime-owned."""
 
@@ -192,6 +217,7 @@ class RetrievalFilters(ContractModel):
     agent_scope: AgentScope | None = None
     module: str | None = None
     source_path: str | None = None
+    metadata: tuple[RetrievalMetadataFilter, ...] = ()
 
 
 class GraphExpansionConfig(ContractModel):
