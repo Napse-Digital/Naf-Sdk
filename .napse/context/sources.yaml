@@ -6,8 +6,8 @@ git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
-  confirmed_main_head: "f8dc35df42defd528a6bd2ef19a7a2cb2416dad8"
-  active_branch: "feat/f4.1-skill-execution"
+  confirmed_main_head: "ac7d7ca85f02ba075454279785d24c9404b19b60"
+  active_branch: "feat/f4.2-context-skill"
   baseline_commit_before_local_platform_merge: "50c24af5d5eb359111179e9dc016358bb42536e1"
   worktrees:
     - path: "C:/Users/Usuário/Desktop/naf sdk"
@@ -137,7 +137,7 @@ local_context:
 f4_sprint:
   mission: "F4-agent-workflow-skills-engine"
   status: "in_progress"
-  baseline_main: "f8dc35df42defd528a6bd2ef19a7a2cb2416dad8"
+  baseline_main: "ac7d7ca85f02ba075454279785d24c9404b19b60"
   canonical_documents:
     - ".napse/missions/F4-agent-workflow-skills-engine.md"
     - ".napse/missions/F4.1-skill-contract-and-registry.md"
@@ -148,8 +148,8 @@ f4_sprint:
     - ".napse/decisions/0003-f4-skills-workflow-boundaries.md"
   task_count: 24
   phases:
-    F4.1: {status: in_progress, tasks: 4, completed_tasks: 3, active_task: "1.4"}
-    F4.2: {status: planned, tasks: 6}
+    F4.1: {status: completed, tasks: 4, completed_tasks: 4}
+    F4.2: {status: in_progress, tasks: 6, completed_tasks: 0, active_task: "2.1"}
     F4.3: {status: planned, tasks: 4}
     F4.4: {status: planned, tasks: 5}
     F4.5: {status: planned, tasks: 5}
@@ -180,10 +180,10 @@ f4_sprint:
     linear: "not_completed; no Linear connector/tool available"
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
-  branch: "feat/f4.1-skill-execution"
+  branch: "feat/f4.2-context-skill"
   worktree: "pending local preflight; choose an unused path after git worktree list"
-  mission: "F4.1-skill-contract-and-registry"
-  scope: "Tasks 1.1–1.3 are merged in main. Implement only Task 1.4: immutable execution context, result/error contracts, mandatory pre/post policy hooks and minimal invoker. Do not implement F4.2 or workflow compilation."
+  mission: "F4.2-six-core-skills"
+  scope: "F4.1 is complete. Implement only Task 2.1 ContextSkill using existing NAF Memory/context pack and injected authorized workflow state. Do not begin other F4.2 skills or workflow compilation."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
