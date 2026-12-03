@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import pytest
 from pydantic import ValidationError
+import pytest
 from naf_sdk.contracts import (
     AgentScope,
     MemoryItem,
