@@ -190,9 +190,7 @@ class SkillResult[OutputModelT: SkillOutput]:
 
     def to_dict(self) -> dict[str, object]:
         output = (
-            json.loads(serialize_skill_payload(self.output))
-            if self.output is not None
-            else None
+            json.loads(serialize_skill_payload(self.output)) if self.output is not None else None
         )
         return {
             "status": self.status.value,
