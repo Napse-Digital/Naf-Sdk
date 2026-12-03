@@ -42,12 +42,14 @@ def test_metadata_is_versioned_immutable_and_strict() -> None:
             description="Invalid metadata.",
         )
     with pytest.raises(ValidationError):
-        SkillMetadata(
-            id="context",
-            version="1.0.0",
-            name="Context",
-            description="Invalid metadata.",
-            undocumented=True,
+        SkillMetadata.model_validate(
+            {
+                "id": "context",
+                "version": "1.0.0",
+                "name": "Context",
+                "description": "Invalid metadata.",
+                "undocumented": True,
+            }
         )
 
 
