@@ -58,6 +58,7 @@ def test_registries_are_isolated_per_runtime_instance() -> None:
     first.register(skill)
 
     assert first.resolve("search", "1.0.0") is skill
+    assert first.resolve("search") is skill
     assert first.list_skills() == (skill,)
     assert second.list_skills() == ()
     with pytest.raises(SkillNotFoundError):
