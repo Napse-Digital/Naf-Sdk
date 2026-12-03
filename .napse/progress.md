@@ -8,8 +8,8 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 
 - Repositório canônico: `Napse-Digital/Naf-Sdk`.
 - Branch canônica: `main`.
-- HEAD remoto confirmado no rebaseline F4: `df0b144a7854a66de45ef21a932091366f6db4a9`.
-- Branch desta documentação: `docs/f4-agent-workflow-skills-sprint` (não integrada ainda).
+- HEAD remoto confirmado em `main`: `b857c938acb69fcc5111b9de9fa9d59ef17d7c9e` (PR #3 integrado).
+- Branch de implementação atual: `feat/f4.1-skill-schemas` (PR #4 aberto).
 - O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
 - Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
 - `.napse/` é o contrato durável de missões, decisões, progresso e fontes do NAF.
@@ -29,6 +29,7 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 ## Entregas fechadas
 
 - Consolidação da plataforma local (PR #2) integrada em `main`.
+- F4.1 / Task 1.1 integrada em `main` via PR #3 (squash `b857c938acb69fcc5111b9de9fa9d59ef17d7c9e`); CI completo, contract REST↔MCP, Docker Compose e Chavess Harness passaram.
 - Chavess vendorizado em `tooling/chavess/` no commit de upstream registrado em `.napse/context/sources.yaml`; uso opcional e especializado em engenharia.
 - Desktop importado em `apps/desktop` como control plane Electron local.
 - Fronteira local-first: sem execução hospedada Napse e sem fallback silencioso local→cloud.
@@ -62,11 +63,11 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 | [F4.4 Persistência e Superfícies](F4.4-persistence-and-surfaces.md) | Postgres, API, consulta, MCP, CLI | 5 | PLANNED |
 | [F4.5 Integração e Validação](F4.5-integration-and-validation.md) | Worker, matriz 6×6, resiliência, frontend, gates | 5 | PLANNED |
 
-**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 / Task 1.1 está implementada na branch desta PR; Tasks 1.2–1.4 e F4.2–F4.5 permanecem pendentes.
+**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 / Task 1.1 está integrada em `main`; Task 1.2 está em implementação na PR #4; Tasks 1.3–1.4 e F4.2–F4.5 permanecem pendentes.
 
 ### Próximo passo
 
-F4.1 / Task 1.2 — implementar schemas estritos de input/output e validação Pydantic v2. Task 1.1 foi implementada remotamente na branch `docs/f4-agent-workflow-skills-sprint`; Ruff, Pyright, unit tests, contract REST↔MCP e Chavess Harness CI passaram no run registrado no GitHub. O smoke de integração Docker Compose ainda estava em execução no momento deste snapshot. O preflight local de worktrees/dirty tree permanece pendente; não foi possível inspecionar o PC nesta sessão.
+F4.1 / Task 1.2 — PR #4 (`feat/f4.1-skill-schemas`) implementa schemas base estritos, validação tipada de input/output, erros estruturados redigidos e serialização canônica. A primeira execução CI falhou apenas no gate de coreografia porque `.napse/progress.md` e `.napse/context/sources.yaml` ainda não estavam atualizados; ambos foram atualizados para o próximo run. Gates de código ainda aguardam resultado. O preflight local de worktrees/dirty tree permanece pendente; execução atual usa branch remota isolada e não alterou worktrees locais.
 
 ## Fronteiras de skills e memórias
 
@@ -90,10 +91,10 @@ F4.1 / Task 1.2 — implementar schemas estritos de input/output e validação P
 ```yaml
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
-  branch: "create-after-F4-plan-PR-merge; recommended feat/f4.1-skill-contract-registry"
+  branch: "feat/f4.1-skill-schemas"
   worktree: "pending local preflight; choose an unused path after git worktree list"
   mission: "F4.1-skill-contract-and-registry"
-  scope: "Implement only Task 1.2: strict Pydantic v2 input/output schemas, canonical serialization and validation errors. Task 1.1 is implemented on docs/f4-agent-workflow-skills-sprint; do not begin Tasks 1.3–1.4 or F4.2 until explicitly sequenced."
+  scope: "Task 1.2 implementation is in PR #4. After its gates pass and it is merged, proceed to Task 1.3 only; do not skip Task 1.4 or begin F4.2."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"

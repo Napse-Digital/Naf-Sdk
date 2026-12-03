@@ -1,11 +1,15 @@
 schema: napse-sources/v0
-last_read_at: "2026-12-02"
-last_write_at: "2026-12-02"
+last_read_at: "2026-12-03"
+last_write_at: "2026-12-03"
 
 git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
+  confirmed_main_head: "b857c938acb69fcc5111b9de9fa9d59ef17d7c9e"
+  active_branch: "feat/f4.1-skill-schemas"
+  active_pull_request: 4
+  active_pull_request_url: "https://github.com/Napse-Digital/Naf-Sdk/pull/4"
   baseline_commit_before_local_platform_merge: "50c24af5d5eb359111179e9dc016358bb42536e1"
   worktrees:
     - path: "C:/Users/Usuário/Desktop/naf sdk"
@@ -134,8 +138,8 @@ local_context:
 
 f4_sprint:
   mission: "F4-agent-workflow-skills-engine"
-  status: "ready_for_implementation"
-  baseline_main: "df0b144a7854a66de45ef21a932091366f6db4a9"
+  status: "in_progress"
+  baseline_main: "b857c938acb69fcc5111b9de9fa9d59ef17d7c9e"
   canonical_documents:
     - ".napse/missions/F4-agent-workflow-skills-engine.md"
     - ".napse/missions/F4.1-skill-contract-and-registry.md"
@@ -146,7 +150,7 @@ f4_sprint:
     - ".napse/decisions/0003-f4-skills-workflow-boundaries.md"
   task_count: 24
   phases:
-    F4.1: {status: planned, tasks: 4}
+    F4.1: {status: in_progress, tasks: 4, completed_tasks: 1, active_task: "1.2", pull_request: 4}
     F4.2: {status: planned, tasks: 6}
     F4.3: {status: planned, tasks: 4}
     F4.4: {status: planned, tasks: 5}
@@ -177,11 +181,11 @@ f4_sprint:
     notion: "not_completed; canonical page fetches returned NOT_FOUND"
     linear: "not_completed; no Linear connector/tool available"
 next_agent:
-  owner: "Claude Code"
-  branch: "create-after-F4-plan-PR-merge; recommended feat/f4.1-skill-contract-registry"
+  owner: "unassigned — executor selected explicitly by the user"
+  branch: "feat/f4.1-skill-schemas"
   worktree: "pending local preflight; choose an unused path after git worktree list"
   mission: "F4.1-skill-contract-and-registry"
-  scope: "Implement only Tasks 1.1–1.4: Skill metadata/interface, strict Pydantic schemas, injected SkillRegistry, deeply immutable execution context, typed result/errors and mandatory policy hooks. Do not implement the six skills or workflow runner in this slice."
+  scope: "Task 1.1 is merged in PR #3. Task 1.2 is active in PR #4; after merge, continue with Task 1.3 SkillRegistry, then Task 1.4. Do not implement F4.2 or the workflow runner early."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
