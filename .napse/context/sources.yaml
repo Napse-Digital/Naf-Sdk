@@ -157,8 +157,9 @@ f4_sprint:
     phase: F4.3
     task: "3.2"
     branch: "feat/f4.3-workflow-compiler"
-    status: implementing
-    acceptance: pending_ci
+    status: in_validation
+    pull_request: pending
+    acceptance: pending_all_ci_gates
   boundary:
     canonical_missions: ".napse/missions/"
     canonical_task_mirror: ".napse/tasks/<real-linear-id>.md"
