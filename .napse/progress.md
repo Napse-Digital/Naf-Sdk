@@ -75,10 +75,11 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 **Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) e F4.2 (6/6) estão concluídas e integradas em `main` via PRs #3–#12; F4.3 / Task 3.1 foi integrada pela PR #13 (`f3b6f4c`), com CI completo; Task 3.2 está ativa na branch `feat/f4.3-workflow-compiler`; F4.4–F4.5 permanecem planejadas.
 
 - F4.3 / Task 3.1 — Retrieval/RAG tipado em `WorkflowDefinition` concluído e integrado pela PR #13 (squash `f3b6f4c253b399e5c5bcfe127b183d61d0a4d423`). CI `47177455488` passou em todos os gates, incluindo Docker Compose, API health e Postgres EventStore/RLS.
+- F4.3 / Task 3.2 — `WorkflowCompiler` implementado em `runtime/compiler.py`, reutilizando os seis builders existentes e adapters injetados; testes dos seis patterns e erros de validação adicionados. Validação CI pendente.
 
 ### Próximo passo
 
-F4.3 / Task 3.2 — implementar compiler pattern-driven que reutiliza os seis builders LangGraph existentes, deriva topologia de `WorkflowPattern`, resolve `WorkflowStepKind` para skills/adapters injetados e rejeita combinações não suportadas. Task 3.1 está integrada. O preflight local de worktrees/dirty tree permanece pendente; execução usa branch remota isolada e não altera worktrees locais.
+F4.3 / Task 3.2 — validar o compiler pattern-driven implementado na branch `feat/f4.3-workflow-compiler`; corrigir gates se necessário e só então integrar. Task 3.1 está integrada. O preflight local de worktrees/dirty tree permanece pendente; execução usa branch remota isolada e não altera worktrees locais.
 
 ## Fronteiras de skills e memórias
 
