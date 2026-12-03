@@ -1,5 +1,6 @@
 """NAF SDK skill contracts, validation, execution and runtime registry."""
 
+from naf_sdk.skills.audit_skill import AuditSkill, AuditSkillInput, AuditSkillOutput
 from naf_sdk.skills.context import SkillExecutionContext
 from naf_sdk.skills.context_skill import (
     ContextSkill,
