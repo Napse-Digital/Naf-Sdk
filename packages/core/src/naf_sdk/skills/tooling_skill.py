@@ -231,8 +231,11 @@ class ToolAdapter(Protocol):
 
 
 class ConnectorDescriptor(Protocol):
-    connector: ToolConnector
-    implementation_status: str
+    @property
+    def connector(self) -> ToolConnector: ...
+
+    @property
+    def implementation_status(self) -> str: ...
 
 
 class ConnectorCatalog(Protocol):
