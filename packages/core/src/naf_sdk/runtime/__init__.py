@@ -1,5 +1,11 @@
 """LangGraph runtime primitives and dynamic workflow builders."""
 
+from naf_sdk.runtime.compiler import (
+    CompiledWorkflow,
+    WorkflowCompilationError,
+    WorkflowCompiler,
+    WorkflowStepAdapterResolver,
+)
 from naf_sdk.runtime.graph import EchoState, create_echo_graph
 from naf_sdk.runtime.patterns import (
     AdversarialVerificationState,
@@ -19,11 +25,15 @@ from naf_sdk.runtime.patterns import (
 __all__ = [
     "AdversarialVerificationState",
     "ClassifyAndActState",
+    "CompiledWorkflow",
     "EchoState",
     "FanoutAndSynthesizeState",
     "GenerateAndFilterState",
     "LoopUntilDoneState",
     "TournamentState",
+    "WorkflowCompilationError",
+    "WorkflowCompiler",
+    "WorkflowStepAdapterResolver",
     "create_adversarial_verification_graph",
     "create_classify_and_act_graph",
     "create_echo_graph",
