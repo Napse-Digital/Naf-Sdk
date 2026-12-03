@@ -62,6 +62,8 @@ def _schema_annotation(schema: Mapping[str, object], model_name: str) -> Any:
 
         return Literal.__getitem__(tuple(enum_values))
     if "const" in schema:
+        if isinstance(schema["const"], (dict, list)):
+            raise ValueError("Object and array const values are not supported.")
         from typing import Literal
 
         return Literal.__getitem__((schema["const"],))
@@ -165,6 +167,7 @@ class ToolSpec(BaseModel):
     model_config = ConfigDict(extra="forbid", frozen=True, strict=True)
 
     id: str
+    version: str = "1.0.0"
     connector_id: str
     name: str = Field(min_length=1)
     description: str = Field(min_length=1)
@@ -176,6 +179,13 @@ class ToolSpec(BaseModel):
     idempotent: bool = False
     requires_idempotency_key: bool = False
     timeout_seconds: float = Field(default=30.0, gt=0.0, le=300.0)
+
+    @field_validator("version")
+    @classmethod
+    def validate_version(cls, value: str) -> str:
+        if not re.fullmatch(r"^(0|[1-9]\\d*)\\.(0|[1-9]\\d*)\\.(0|[1-9]\\d*)(?:-[0-9A-Za-z.-]+)?$", value):
+            raise ValueError("Tool spec version must follow semantic versioning.")
+        return value
 
     @field_validator("id", "connector_id")
     @classmethod
