@@ -66,11 +66,11 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 | [F4.4 Persistência e Superfícies](F4.4-persistence-and-surfaces.md) | Postgres, API, consulta, MCP, CLI | 5 | PLANNED |
 | [F4.5 Integração e Validação](F4.5-integration-and-validation.md) | Worker, matriz 6×6, resiliência, frontend, gates | 5 | PLANNED |
 
-**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4 tasks) está concluída e integrada em `main`; F4.2 / Task 2.1 ContextSkill está em implementação; F4.2 Tasks 2.2–2.6 e F4.3–F4.5 permanecem pendentes.
+**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4 tasks) está concluída e integrada em `main`; F4.2 / Task 2.1 ContextSkill está integrada em `main` via PR #7 (`e7c434b`); Task 2.2 MemorySkill está em implementação na branch `feat/f4.2-memory-skill`; Tasks 2.3–2.6 e F4.3–F4.5 permanecem pendentes.
 
 ### Próximo passo
 
-F4.2 / Task 2.1 — implementar ContextSkill sobre `memory/context_pack.py`, MemoryStore e provider injetado de estado autorizado; garantir isolamento tenant/run, trust/scope, metadados sanitizados e serialização sem clients/secrets/callbacks. F4.1 está concluída. O preflight local de worktrees/dirty tree permanece pendente; execução atual usa branch remota isolada e não alterou worktrees locais.
+F4.2 / Task 2.2 — implementar MemorySkill com NAF Memory existente para memória longa e checkpointer LangGraph injetado para estado curto. ContextSkill (2.1) e F4.1 estão concluídas. O preflight local de worktrees/dirty tree permanece pendente; execução atual usa branch remota isolada e não alterou worktrees locais.
 
 ## Fronteiras de skills e memórias
 
