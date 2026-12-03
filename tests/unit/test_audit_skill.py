@@ -47,7 +47,8 @@ class FakeLangSmithClient:
 
 
 def _context(
-    tenant_id: str = "tenant-a", correlation_id: str = "corr-a"
+    tenant_id: str = "tenant-a",
+    correlation_id: str = "corr-a",
 ) -> SkillExecutionContext:
     return SkillExecutionContext(
         tenant_id=tenant_id,
@@ -165,7 +166,6 @@ def test_langsmith_provider_uses_configured_project_and_never_mutates_payload() 
     assert attributes == {"tenant_id": "tenant-a", "payload_keys": ["safe"]}
 
 
-
 @pytest.mark.asyncio
 async def test_context_correlation_id_is_redacted_before_persistence() -> None:
     store = InMemoryEventStore()
@@ -181,7 +181,9 @@ async def test_context_correlation_id_is_redacted_before_persistence() -> None:
     assert store.list("tenant-a")[0].correlation_id == "[REDACTED]"
 
 
-def test_langsmith_from_environment_is_disabled_without_explicit_opt_in(monkeypatch) -> None:
+def test_langsmith_from_environment_is_disabled_without_explicit_opt_in(
+    monkeypatch,
+) -> None:
     monkeypatch.delenv("LANGSMITH_TRACING", raising=False)
     monkeypatch.delenv("LANGCHAIN_TRACING_V2", raising=False)
     monkeypatch.delenv("LANGSMITH_API_KEY", raising=False)
