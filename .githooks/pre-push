@@ -15,23 +15,13 @@ if ! command -v uv >/dev/null 2>&1; then
   exit 1
 fi
 
-uv sync --all-packages
+echo "[trunk gate] lockfile consistency"
+uv lock --check
+
+echo "[trunk gate] synchronize locked workspace"
+uv sync --all-packages --locked
 
 echo "[trunk gate] REST ↔ MCP contract tests"
 uv run pytest -m contract
 
-echo "[trunk gate] Docker Compose integration"
-compose_dir="infra/compose"
-cleanup() {
-  (cd "$compose_dir" && docker compose down -v) || true
-}
-trap cleanup EXIT
-
-(cd "$compose_dir" && docker compose up -d --build)
-(cd "$compose_dir" && docker compose up -d --wait --no-deps \
-  naf-api postgres redis qdrant neo4j clickhouse minio langfuse-worker langfuse-web)
-
-curl --fail --show-error --silent --retry 5 --retry-all-errors --retry-delay 2 --max-time 10 http://localhost:8000/health
-uv run pytest tests/integration/test_event_store.py -q
-
-echo "Pre-push gates passed. CI will run again on the pushed trunk commit."
+echo "Pre-push gates passed. Docker integration and full CI run on the pushed trunk SHA."
