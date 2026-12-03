@@ -15,7 +15,6 @@ from naf_sdk.skills import (
     SkillOutput,
     SkillPolicyViolationError,
     SkillResult,
-    SkillValidationError,
 )
 
 

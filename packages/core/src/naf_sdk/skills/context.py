@@ -105,6 +105,13 @@ class SkillExecutionContext(Mapping[str, object]):
     _mapping: Mapping[str, object] = field(init=False, repr=False, compare=False)
 
     def __post_init__(self) -> None:
+        self._validate_identity()
+        self._validate_deadline()
+        frozen_metadata = self._validated_trace_metadata()
+        object.__setattr__(self, "trace_metadata", frozen_metadata)
+        object.__setattr__(self, "_mapping", self._build_mapping(frozen_metadata))
+
+    def _validate_identity(self) -> None:
         for field_name in ("tenant_id", "workflow_id", "run_id", "step_id"):
             value = getattr(self, field_name)
             if not isinstance(value, str) or not value.strip():
@@ -115,17 +122,21 @@ class SkillExecutionContext(Mapping[str, object]):
                 raise ValueError(f"{field_name} must be None or a non-empty string.")
         if type(self.attempt) is not int or self.attempt < 1:
             raise ValueError("attempt must be a positive integer.")
-        if self.deadline_at is not None:
-            if not isinstance(self.deadline_at, datetime):
-                raise TypeError("deadline_at must be a datetime or None.")
-            if self.deadline_at.tzinfo is None or self.deadline_at.utcoffset() is None:
-                raise ValueError("deadline_at must be timezone-aware.")
+
+    def _validate_deadline(self) -> None:
+        if self.deadline_at is None:
+            return
+        if not isinstance(self.deadline_at, datetime):
+            raise TypeError("deadline_at must be a datetime or None.")
+        if self.deadline_at.tzinfo is None or self.deadline_at.utcoffset() is None:
+            raise ValueError("deadline_at must be timezone-aware.")
+
+    def _validated_trace_metadata(self) -> Mapping[str, object]:
         if not isinstance(self.trace_metadata, Mapping):
             raise TypeError("trace_metadata must be a mapping.")
         unknown_keys = set(self.trace_metadata) - _ALLOWED_TRACE_KEYS
         if unknown_keys:
             raise ValueError("trace_metadata contains unsupported fields.")
-
         frozen_metadata = _freeze_json_value(self.trace_metadata)
         if not isinstance(frozen_metadata, Mapping):
             raise TypeError("trace_metadata must be a mapping.")
@@ -133,9 +144,10 @@ class SkillExecutionContext(Mapping[str, object]):
             value = frozen_metadata.get(key)
             if value is not None and (not isinstance(value, str) or not value.strip()):
                 raise ValueError(f"trace_metadata.{key} must be a non-empty string.")
+        return frozen_metadata
 
-        object.__setattr__(self, "trace_metadata", frozen_metadata)
-        mapping = MappingProxyType(
+    def _build_mapping(self, frozen_metadata: Mapping[str, object]) -> Mapping[str, object]:
+        return MappingProxyType(
             {
                 "tenant_id": self.tenant_id,
                 "workflow_id": self.workflow_id,
@@ -148,7 +160,6 @@ class SkillExecutionContext(Mapping[str, object]):
                 "trace_metadata": frozen_metadata,
             }
         )
-        object.__setattr__(self, "_mapping", mapping)
 
     def __getitem__(self, key: str) -> object:
         return self._mapping[key]

@@ -4,8 +4,8 @@ import pytest
 from naf_sdk.skills import (
     AmbiguousSkillVersionError,
     Skill,
-    SkillExecutionContext,
     SkillAlreadyRegisteredError,
+    SkillExecutionContext,
     SkillInput,
     SkillMetadata,
     SkillNotFoundError,
