@@ -1,7 +1,8 @@
 from collections.abc import Mapping
+from importlib import import_module
+from typing import Any, Literal, cast
 
 import pytest
-from naf_sdk.coding_agent import TargetAgent
 from naf_sdk.contracts import (
     AgentScope,
     MemoryItem,
@@ -15,8 +16,6 @@ from naf_sdk.skills import SkillExecutionContext
 from naf_sdk.skills.context_skill import (
     ContextSkill,
     ContextSkillInput,
-    EnvironmentMetadataProvider,
-    WorkflowStateProvider,
 )
 
 
@@ -81,8 +80,8 @@ class FakeEnvironmentProvider:
 
 def make_input(
     *,
-    purpose: str = "context",
-    target_agent: str = "codex",
+    purpose: Literal["context", "codegen", "decision"] = "context",
+    target_agent: Literal["codex", "claude", "shared"] = "codex",
     allowed_state_fields: tuple[str, ...] = ("phase",),
 ) -> ContextSkillInput:
     return ContextSkillInput(
@@ -125,8 +124,10 @@ async def test_context_skill_isolates_tenants_and_runs() -> None:
     output_a = await skill.execute(make_context("tenant-a", "run-a"), make_input())
     output_b = await skill.execute(make_context("tenant-b", "run-b"), make_input())
 
-    ids_a = {item["id"] for item in output_a.context_pack["retrieved_chunks"]}
-    ids_b = {item["id"] for item in output_b.context_pack["retrieved_chunks"]}
+    pack_a = cast(Any, output_a.context_pack)
+    pack_b = cast(Any, output_b.context_pack)
+    ids_a = {item["id"] for item in pack_a["retrieved_chunks"]}
+    ids_b = {item["id"] for item in pack_b["retrieved_chunks"]}
     assert ids_a == {"tenant-a-item"}
     assert ids_b == {"tenant-b-item"}
     assert output_a.workflow_state == {"phase": "draft"}
@@ -169,7 +170,7 @@ async def test_context_skill_reuses_trust_and_freshness_classification() -> None
     skill = ContextSkill(store, FakeWorkflowStateProvider({}))
     output = await skill.execute(make_context("tenant-a", "run-a"), make_input())
 
-    pack = output.context_pack
+    pack = cast(Any, output.context_pack)
     assert {item["id"] for item in pack["trusted_context"]} == {"trusted"}
     assert {item["id"] for item in pack["external_references"]} == {"external"}
     assert pack["stale_context_warnings"] == ["stale"]
@@ -201,8 +202,12 @@ async def test_context_skill_enforces_codegen_and_decision_permissions() -> None
         make_input(purpose="decision", allowed_state_fields=()),
     )
 
-    code_ids = {item["id"] for item in code_output.context_pack["retrieved_chunks"]}
-    decision_ids = {item["id"] for item in decision_output.context_pack["retrieved_chunks"]}
+    code_ids = {
+        item["id"] for item in cast(Any, code_output.context_pack)["retrieved_chunks"]
+    }
+    decision_ids = {
+        item["id"] for item in cast(Any, decision_output.context_pack)["retrieved_chunks"]
+    }
     assert code_ids == {"allowed-code", "denied-decision"}
     assert decision_ids == {"allowed-code", "denied-code"}
 
@@ -225,10 +230,10 @@ async def test_context_skill_redacts_secret_fields_and_token_patterns() -> None:
     skill = ContextSkill(store, state_provider)
     output = await skill.execute(make_context("tenant-a", "run-a"), make_input())
 
-    retrieved = output.context_pack["retrieved_chunks"][0]
+    retrieved = cast(Any, output.context_pack)["retrieved_chunks"][0]
     assert "[REDACTED]" in retrieved["content"]
     assert retrieved["metadata"]["api_key"] == "[REDACTED]"
-    assert output.workflow_state["password"] == "[REDACTED]"
+    assert cast(Any, output.workflow_state)["password"] == "[REDACTED]"
 
 
 @pytest.mark.asyncio
@@ -277,7 +282,5 @@ def test_context_skill_requires_valid_allowlist_fields() -> None:
 
 
 def test_context_skill_has_no_global_instance() -> None:
-    import importlib
-
-    module = importlib.import_module("naf_sdk.skills.context_skill")
+    module = import_module("naf_sdk.skills.context_skill")
     assert not hasattr(module, "context_skill")

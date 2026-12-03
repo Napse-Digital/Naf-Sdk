@@ -10,7 +10,7 @@ from typing import Literal, Protocol
 from pydantic import Field, field_validator
 
 from naf_sdk.coding_agent import TargetAgent
-from naf_sdk.contracts import AgentScope, MemoryScope, MemoryStatus, MemoryItem
+from naf_sdk.contracts import AgentScope, MemoryScope
 from naf_sdk.memory.context_pack import build_context_pack
 from naf_sdk.memory.store import MemorySearchFilters, MemorySearchOptions, MemoryStore
 from naf_sdk.skills.context import SkillExecutionContext
