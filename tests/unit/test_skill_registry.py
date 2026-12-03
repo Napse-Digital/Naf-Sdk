@@ -1,10 +1,10 @@
-from collections.abc import Mapping
 from importlib import import_module
 
 import pytest
 from naf_sdk.skills import (
     AmbiguousSkillVersionError,
     Skill,
+    SkillExecutionContext,
     SkillAlreadyRegisteredError,
     SkillInput,
     SkillMetadata,
@@ -29,7 +29,7 @@ class RegistryTestSkill(Skill[RegistryInput, RegistryOutput]):
 
     async def execute(
         self,
-        context: Mapping[str, object],
+        context: SkillExecutionContext,
         payload: RegistryInput,
     ) -> RegistryOutput:
         return RegistryOutput(result=payload.query)

@@ -1,9 +1,9 @@
 import traceback
-from collections.abc import Mapping
 
 import pytest
 from naf_sdk.skills import (
     Skill,
+    SkillExecutionContext,
     SkillInput,
     SkillMetadata,
     SkillOutput,
@@ -27,7 +27,7 @@ class EchoSkill(Skill[EchoInput, EchoOutput]):
     input_schema = EchoInput
     output_schema = EchoOutput
 
-    async def execute(self, context: Mapping[str, object], payload: EchoInput) -> EchoOutput:
+    async def execute(self, context: SkillExecutionContext, payload: EchoInput) -> EchoOutput:
         assert context["tenant_id"] == "tenant-a"
         return EchoOutput(value=payload.value)
 
