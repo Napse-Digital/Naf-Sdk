@@ -55,12 +55,11 @@ from naf_sdk.skills.search_skill import (
 )
 from naf_sdk.skills.tooling_skill import (
     LocalToolRegistry,
-    ToolSpec,
     ToolingSkill,
     ToolingSkillInput,
     ToolingSkillOutput,
+    ToolSpec,
 )
-
 
 __all__ = [
     "AmbiguousSkillVersionError",
