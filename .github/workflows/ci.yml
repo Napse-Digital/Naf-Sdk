@@ -2,45 +2,34 @@ name: ci
 
 on:
   push:
-    branches: [main, architecture/naf-general-agent-framework-chavess-toolkit, codex/backend-cli-mcp-ci-memory, feat/napse-local-platform-consolidation]
-  pull_request:
-    branches: [main, architecture/naf-general-agent-framework-chavess-toolkit, codex/backend-cli-mcp-ci-memory, feat/napse-local-platform-consolidation]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 concurrency:
-  group: ci-${{ github.ref }}
-  cancel-in-progress: true
+  group: naf-ci-${{ github.ref }}
+  # Never cancel validation of an earlier trunk commit. Every pushed SHA must
+  # receive its own complete result, even when commits arrive close together.
+  cancel-in-progress: false
 
 jobs:
   lint-typecheck-test:
     name: lint + typecheck + unit
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.sha }}
           fetch-depth: 0
+          persist-credentials: false
 
-      - name: branch gate
-        if: github.event_name == 'pull_request'
+      - name: enforce trunk execution
         run: |
-          if [ "${{ github.head_ref }}" = "main" ]; then
-            echo "Feature branches must not be named main."
-            exit 1
-          fi
-
-      - name: repository map gate
-        if: github.event_name == 'pull_request'
-        run: |
-          changed_files="$(git diff --name-only origin/${{ github.base_ref }}...HEAD)"
-          needs_map=0
-          map_changed=0
-          if echo "$changed_files" | grep -E -q '^(apps|packages|agents|tests|infra|docs|\.napse/)'; then
-            needs_map=1
-          fi
-          if echo "$changed_files" | grep -q '^\.napse/context/repository-map.md$'; then
-            map_changed=1
-          fi
-          if [ "$needs_map" -eq 1 ] && [ "$map_changed" -eq 0 ]; then
-            echo "Repository map must change when repository files change."
+          if [ "${GITHUB_REF}" != "refs/heads/main" ]; then
+            echo "NAF CI is trunk-only; workflow must run against main."
             exit 1
           fi
 
@@ -49,19 +38,29 @@ jobs:
         with:
           version: "0.11.19"
           enable-cache: true
+          cache-dependency-glob: |
+            **/pyproject.toml
+            uv.lock
 
-      - name: install python 3.12
+      - name: install Python 3.12
         run: uv python install 3.12
 
+      - name: verify lockfile
+        run: uv lock --check
+
       - name: sync workspace
-        run: uv sync --all-packages
+        run: uv sync --all-packages --locked
 
       - name: skill choreography gate
+        env:
+          BEFORE_SHA: ${{ github.event.before }}
+          EVENT_NAME: ${{ github.event_name }}
+          CI_SHA: ${{ github.sha }}
         run: |
-          if [ "${{ github.event_name }}" = "pull_request" ]; then
-            changed_files="$(git diff --name-only origin/${{ github.base_ref }}...HEAD)"
+          if [ "$EVENT_NAME" = "push" ] && [ -n "$BEFORE_SHA" ] &&              [ "$BEFORE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            changed_files="$(git diff --name-only "$BEFORE_SHA" "$CI_SHA")"
           else
-            changed_files="$(git diff-tree --no-commit-id --name-only -r HEAD)"
+            changed_files=""
           fi
           CI_CHANGED_FILES="$changed_files" uv run python tools/ci/check_skill_choreography.py
 
@@ -89,69 +88,78 @@ jobs:
     name: contract REST ↔ MCP
     needs: lint-typecheck-test
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: install uv
         uses: astral-sh/setup-uv@v3
         with:
           version: "0.11.19"
           enable-cache: true
+          cache-dependency-glob: |
+            **/pyproject.toml
+            uv.lock
 
-      - name: install python 3.12
+      - name: install Python 3.12
         run: uv python install 3.12
 
       - name: sync workspace
-        run: uv sync --all-packages
+        run: uv sync --all-packages --locked
 
       - name: pytest contract
         run: uv run pytest -m contract
 
   integration:
-    name: integration (docker compose)
+    name: integration (isolated Docker Compose)
     needs: contract-rest-mcp
     runs-on: ubuntu-latest
+    timeout-minutes: 35
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
 
       - name: install uv
         uses: astral-sh/setup-uv@v3
         with:
           version: "0.11.19"
           enable-cache: true
+          cache-dependency-glob: |
+            **/pyproject.toml
+            uv.lock
 
-      - name: install python 3.12
+      - name: install Python 3.12
         run: uv python install 3.12
 
       - name: sync workspace
-        run: uv sync --all-packages
+        run: uv sync --all-packages --locked
 
-      - name: start services
+      - name: validate Compose configuration
         working-directory: infra/compose
+        run: docker compose config --quiet
+
+      - name: start isolated services
+        working-directory: infra/compose
+        env:
+          COMPOSE_PROJECT_NAME: naf-ci-${{ github.run_id }}
         run: |
-          # Start the full stack; Compose gates Langfuse on successful bucket initialization.
-          docker compose up -d --build
-          # Wait only on long-running services. minio-init is intentionally one-shot.
-          docker compose up -d --wait --no-deps \
-            naf-api postgres redis qdrant neo4j clickhouse minio langfuse-worker langfuse-web
+          docker compose --project-name "$COMPOSE_PROJECT_NAME" up -d --build
+          docker compose --project-name "$COMPOSE_PROJECT_NAME" up -d --wait --no-deps             naf-api postgres redis qdrant neo4j clickhouse minio langfuse-worker langfuse-web
 
       - name: API health smoke
-        run: curl --fail --show-error --silent --retry 5 --retry-all-errors --retry-delay 2 --max-time 10 http://localhost:8000/health
+        run: curl --fail --show-error --silent --retry 10 --retry-all-errors --retry-delay 2 --max-time 10 http://localhost:8000/health
 
       - name: Postgres event store RLS integration
         run: uv run pytest tests/integration/test_event_store.py -q
 
-      - name: stop services
+      - name: stop isolated services
         if: always()
         working-directory: infra/compose
-        run: docker compose down -v
-
-  # Habilitados a partir da F1/F2 quando as suítes existirem.
-  # e2e-agent:
-  #   needs: [integration, contract-rest-mcp]
-  #   runs-on: ubuntu-latest
-  #   ...
-  # evals:
-  #   needs: e2e-agent
-  #   runs-on: ubuntu-latest
-  #   ...
+        env:
+          COMPOSE_PROJECT_NAME: naf-ci-${{ github.run_id }}
+        run: docker compose --project-name "$COMPOSE_PROJECT_NAME" down --volumes --remove-orphans
