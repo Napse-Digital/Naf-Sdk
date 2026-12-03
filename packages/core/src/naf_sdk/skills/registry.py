@@ -110,9 +110,7 @@ class SkillRegistry:
         with self._lock:
             versions = tuple(
                 sorted(
-                    version
-                    for registered_id, version in self._skills
-                    if registered_id == skill_id
+                    version for registered_id, version in self._skills if registered_id == skill_id
                 )
             )
         if not versions:
