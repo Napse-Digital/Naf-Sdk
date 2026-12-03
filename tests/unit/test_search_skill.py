@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import pytest
+from pydantic import ValidationError
 from naf_sdk.contracts import (
     AgentScope,
     MemoryItem,
@@ -21,7 +22,6 @@ from naf_sdk.skills import (
     SkillExecutionContext,
     SkillPolicyViolationError,
 )
-from pydantic import ValidationError
 
 
 def _context(tenant_id: str = "tenant-a") -> SkillExecutionContext:
