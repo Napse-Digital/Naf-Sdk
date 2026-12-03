@@ -58,7 +58,13 @@ class EchoAdapter:
 
 
 class SlowAdapter:
-    async def invoke(self, context, arguments, *, idempotency_key):
+    async def invoke(
+        self,
+        context: SkillExecutionContext,
+        arguments: dict[str, object],
+        *,
+        idempotency_key: str | None,
+    ) -> dict[str, object]:
         await asyncio.sleep(0.1)
         return {"result": "late"}
 
