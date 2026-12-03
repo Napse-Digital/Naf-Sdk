@@ -126,3 +126,18 @@ domínios. Chavess é uma toolkit especializada que coding agents construídos c
 NAF podem utilizar. Napse Digital é a superfície local de comando, supervisão e
 governança. A API, CLI e MCP do NAF continuam utilizáveis independentemente do
 Electron.
+
+
+## Napse trunk-only workflow
+
+This repository follows the mandatory direct-to-trunk policy. Work and commits go directly to `main`; do not create task branches or open PRs for routine work.
+
+Install the repository hooks once per clone:
+
+```bash
+git config core.hooksPath .githooks
+```
+
+The `pre-commit` hook enforces `main` and runs Ruff format/lint, Pyright, and unit tests. The `pre-push` hook runs REST↔MCP contract tests, Docker Compose integration, EventStore/RLS integration, and the API health smoke test. CI repeats the full validation on every push to `main`.
+
+Before starting, sync `main`; after a successful local gate, commit with Conventional Commits and push fast-forward only. Never force-push trunk. If a pushed commit breaks CI, stop unrelated work and fix or revert immediately.
