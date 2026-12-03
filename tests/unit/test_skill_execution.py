@@ -1,11 +1,13 @@
 import asyncio
 from collections.abc import Mapping
 from datetime import UTC, datetime, timedelta
+from typing import Any, cast
 
 import pytest
 from naf_sdk.contracts.models import WorkflowRunStatus
 from naf_sdk.skills import (
     Skill,
+    SkillInput,
     SkillDependencyUnavailableError,
     SkillErrorCode,
     SkillExecutionContext,
@@ -81,7 +83,7 @@ class RecordingPolicy:
     async def inspect_request(
         self,
         context: SkillExecutionContext,
-        skill: Skill[InvokeInput, InvokeOutput],
+        skill: Skill[Any, Any],
         raw_payload: object,
     ) -> None:
         self.events.append("inspect")
@@ -92,7 +94,7 @@ class RecordingPolicy:
         self,
         context: SkillExecutionContext,
         skill: Skill[InvokeInput, InvokeOutput],
-        payload: InvokeInput,
+        payload: SkillInput,
     ) -> None:
         self.events.append("before")
         if self.deny_before:
@@ -102,7 +104,7 @@ class RecordingPolicy:
         self,
         context: SkillExecutionContext,
         skill: Skill[InvokeInput, InvokeOutput],
-        output: InvokeOutput,
+        output: SkillOutput,
     ) -> None:
         self.events.append("after")
         if self.deny_after:
@@ -114,15 +116,16 @@ def test_execution_context_is_deeply_immutable_and_detached() -> None:
     context = make_context(trace_metadata={"correlation_id": "corr-a", **source})
 
     source["attributes"]["labels"].append("mutated")
-    assert context.trace_metadata["attributes"]["labels"] == ("safe", "internal")
+    metadata = cast(Any, context.trace_metadata)
+    assert metadata["attributes"]["labels"] == ("safe", "internal")
     with pytest.raises(TypeError):
-        context.trace_metadata["attributes"]["sampling"]["rate"] = 1.0
+        metadata["attributes"]["sampling"]["rate"] = 1.0
     with pytest.raises(AttributeError):
-        context.trace_metadata["attributes"]["labels"].append("mutated")
+        metadata["attributes"]["labels"].append("mutated")
     with pytest.raises(TypeError):
-        context["tenant_id"] = "tenant-b"
+        cast(Any, context)["tenant_id"] = "tenant-b"
 
-    serialized = context.to_dict()
+    serialized = cast(Any, context.to_dict())
     assert serialized["trace_metadata"]["attributes"]["labels"] == ["safe", "internal"]
     assert context["tenant_id"] == "tenant-a"
     assert context.correlation_id == "corr-a"
