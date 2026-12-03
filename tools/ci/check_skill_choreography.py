@@ -47,11 +47,7 @@ def _read(path: Path) -> str:
 
 def _changed_files() -> set[str]:
     raw = os.environ.get("CI_CHANGED_FILES", "")
-    return {
-        line.strip().replace("\\", "/")
-        for line in raw.splitlines()
-        if line.strip()
-    }
+    return {line.strip().replace("\\", "/") for line in raw.splitlines() if line.strip()}
 
 
 def _failures() -> list[str]:
@@ -78,14 +74,10 @@ def _failures() -> list[str]:
         failures.append("sources.yaml must record the agent completion rule.")
 
     changed = _changed_files()
-    production_changes = {
-        path for path in changed if path.startswith(PRODUCTION_PREFIXES)
-    }
+    production_changes = {path for path in changed if path.startswith(PRODUCTION_PREFIXES)}
     if production_changes and not CHECKPOINT_FILES.issubset(changed):
         missing = sorted(CHECKPOINT_FILES - changed)
-        failures.append(
-            "Production changes must update checkpoint files: " + ", ".join(missing)
-        )
+        failures.append("Production changes must update checkpoint files: " + ", ".join(missing))
 
     return failures
 
