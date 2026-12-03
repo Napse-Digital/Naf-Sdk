@@ -132,7 +132,10 @@ class PolicySkillInput(SkillInput):
             raise ValueError("connector_id is only valid for egress requests.")
         if self.operation in {"filesystem.read", "filesystem.write"} and self.source_path is None:
             raise ValueError("Filesystem operations require source_path.")
-        if self.operation not in {"filesystem.read", "filesystem.write"} and self.source_path is not None:
+        if (
+            self.operation not in {"filesystem.read", "filesystem.write"}
+            and self.source_path is not None
+        ):
             raise ValueError("source_path is only valid for filesystem operations.")
         return self
 

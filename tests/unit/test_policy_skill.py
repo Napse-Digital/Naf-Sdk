@@ -210,7 +210,9 @@ async def test_policy_enforces_cost_and_usage_limits() -> None:
 
 @pytest.mark.asyncio
 async def test_policy_fails_closed_when_budget_limits_are_not_configured() -> None:
-    configuration = PolicyConfiguration(version="test-v1", allowed_capabilities=frozenset({"agent.invoke"}))
+    configuration = PolicyConfiguration(
+        version="test-v1", allowed_capabilities=frozenset({"agent.invoke"})
+    )
     skill = PolicySkill(StaticPolicyProvider(configuration))
     with pytest.raises(SkillPolicyViolationError) as error:
         await skill.execute(
