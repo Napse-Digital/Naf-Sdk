@@ -8,6 +8,9 @@ from naf_sdk.runtime import WorkflowCompilationError, WorkflowCompiler
 
 pytestmark = pytest.mark.unit
 
+EXPECTED_VERIFIER_COUNT = 2
+EXPECTED_LOOP_ITERATIONS = 2
+
 
 class FakeStepAdapters:
     def __init__(self, adapters: dict[str, Callable[..., object]]) -> None:
@@ -76,7 +79,7 @@ def test_compiler_reuses_fanout_and_synthesis_builder() -> None:
     )
     compiled, _ = compile_workflow(
         definition,
-        {"worker": str.upper, "synthesis": lambda values: ",".join(values)},
+        {"worker": str.upper, "synthesis": ",".join},
     )
 
     result = compiled.graph.invoke({"items": ["a", "b"], "results": [], "summary": "", "trace": []})
@@ -106,7 +109,7 @@ def test_compiler_reuses_adversarial_verification_builder() -> None:
     )
 
     assert result["passed"] is True
-    assert len(result["verdicts"]) == 2
+    assert len(result["verdicts"]) == EXPECTED_VERIFIER_COUNT
 
 
 def test_compiler_reuses_generate_and_filter_builder() -> None:
@@ -175,7 +178,7 @@ def test_compiler_reuses_loop_until_done_builder() -> None:
     )
 
     assert result["value"] == "12"
-    assert result["iterations"] == 2
+    assert result["iterations"] == EXPECTED_LOOP_ITERATIONS
 
 
 def test_compiler_rejects_unsupported_step_kind_before_graph_creation() -> None:
