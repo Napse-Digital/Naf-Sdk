@@ -46,8 +46,13 @@ from naf_sdk.skills.registry import (
     SkillRegistryError,
     SkillVersionNotFoundError,
 )
-from naf_sdk.skills.tooling_skill import LocalToolRegistry, ToolSpec, ToolingSkill, ToolingSkillInput, ToolingSkillOutput
-
+from naf_sdk.skills.tooling_skill import (
+    LocalToolRegistry,
+    ToolSpec,
+    ToolingSkill,
+    ToolingSkillInput,
+    ToolingSkillOutput,
+)
 from naf_sdk.skills.search_skill import (
     ExternalSearchAuthorizer,
     ExternalSearchProvider,
