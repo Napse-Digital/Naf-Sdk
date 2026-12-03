@@ -153,7 +153,7 @@ def test_skill_input_and_output_are_immutable_and_reject_extra_fields() -> None:
 
 
 def test_skill_rejects_schemas_that_skip_the_explicit_bases() -> None:
-    with pytest.raises(TypeError, match="input_schema must inherit from SkillInput"):
+    with pytest.raises(TypeError, match="input_schema inheriting from SkillInput"):
         type("InvalidSkill", (Skill,), {"input_schema": object})
 
 
