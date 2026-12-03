@@ -9,6 +9,8 @@ from datetime import UTC, datetime
 from typing import Protocol, cast
 from uuid import UUID, uuid4
 
+from langsmith import Client
+
 logger = logging.getLogger(__name__)
 
 
@@ -84,8 +86,6 @@ class LangSmithTraceProvider:
             logger.warning("LangSmith tracing enabled but LANGSMITH_API_KEY is missing.")
             return NoopTraceProvider()
         try:
-            from langsmith import Client
-
             client = Client(api_key=api_key, api_url=os.getenv("LANGSMITH_ENDPOINT"))
         except Exception:
             logger.warning("LangSmith client could not be initialized; tracing remains disabled.")

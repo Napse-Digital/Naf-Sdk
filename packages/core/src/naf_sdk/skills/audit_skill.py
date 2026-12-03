@@ -46,6 +46,36 @@ def _redact_string(value: str) -> str:
     return result
 
 
+def _sanitize_mapping(value: Mapping[object, object], active: set[int]) -> dict[str, object]:
+    identity = id(value)
+    if identity in active:
+        raise ValueError("Audit payload cannot contain cyclic references.")
+    active.add(identity)
+    try:
+        sanitized: dict[str, object] = {}
+        for key, nested in value.items():
+            if not isinstance(key, str):
+                raise TypeError("Audit payload mapping keys must be strings.")
+            if any(part in key.casefold() for part in _SECRET_KEY_PARTS):
+                sanitized[key] = "[REDACTED]"
+            else:
+                sanitized[key] = _sanitize_value(nested, active)
+        return sanitized
+    finally:
+        active.remove(identity)
+
+
+def _sanitize_sequence(value: list[object] | tuple[object, ...], active: set[int]) -> list[object]:
+    identity = id(value)
+    if identity in active:
+        raise ValueError("Audit payload cannot contain cyclic references.")
+    active.add(identity)
+    try:
+        return [_sanitize_value(item, active) for item in value]
+    finally:
+        active.remove(identity)
+
+
 def _sanitize_value(value: object, active: set[int]) -> object:
     if value is None or isinstance(value, (bool, int)):
         return value
@@ -56,31 +86,9 @@ def _sanitize_value(value: object, active: set[int]) -> object:
             raise ValueError("Audit payload cannot contain non-finite numbers.")
         return value
     if isinstance(value, Mapping):
-        identity = id(value)
-        if identity in active:
-            raise ValueError("Audit payload cannot contain cyclic references.")
-        active.add(identity)
-        try:
-            sanitized: dict[str, object] = {}
-            for key, nested in value.items():
-                if not isinstance(key, str):
-                    raise TypeError("Audit payload mapping keys must be strings.")
-                if any(part in key.casefold() for part in _SECRET_KEY_PARTS):
-                    sanitized[key] = "[REDACTED]"
-                else:
-                    sanitized[key] = _sanitize_value(nested, active)
-            return sanitized
-        finally:
-            active.remove(identity)
+        return _sanitize_mapping(value, active)
     if isinstance(value, (list, tuple)):
-        identity = id(value)
-        if identity in active:
-            raise ValueError("Audit payload cannot contain cyclic references.")
-        active.add(identity)
-        try:
-            return [_sanitize_value(item, active) for item in value]
-        finally:
-            active.remove(identity)
+        return _sanitize_sequence(value, active)
     raise TypeError("Audit payload must contain only JSON-compatible data.")
 
 
