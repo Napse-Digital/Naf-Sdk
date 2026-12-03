@@ -19,7 +19,7 @@ listagem completa de arquivos. Para inventário exato, use `git ls-files`.
 - `.napse/context/sources.yaml`: índice vivo de fontes Notion/Linear/local.
 - `.napse/context/context-summary-claude-memory-system.md`: resumo compacto para a próxima missão Claude.
 - `.napse/missions/handoffs/F2-claude-memory-system.md`: missão detalhada para Claude implementar memória.
-- `.napse/missions/*.md`: missões históricas/contratos de execução.
+- `.napse/missions/*.md`: missões históricas e contratos canônicos de execução; F4 está decomposta em F4.1–F4.5.
 - `.napse/missions/mission-001-coding-agent.yaml`: missão smoke usada como gate local quando tocar worker/grafo/memória.
 - `.napse/policies/*.yaml`: políticas de escopo, retrieval, frescor e confiança.
 - `.napse/evals/*.yaml`: evals smoke/policy do Coding Coordinator.
@@ -68,6 +68,8 @@ Cache gerado e ignorado:
 - `docs/adr`: decisões arquiteturais, incluindo LangGraph Coding Coordinator, memória 4-stores e ownership Codex/Claude.
 - `docs/architecture`: relatórios e desenhos técnicos, incluindo `local-first-platform.md` e `coding-agent-runtimes.md`.
 - `docs/engineering/chavess.md` e `docs/implementation/LOCAL-PLATFORM-MIGRATION.md`: fronteiras, proveniência e limitações da integração.
+- `.napse/decisions/0003-f4-skills-workflow-boundaries.md`: ownership .napse/.chavess, SDK Skills, memória, policies e workflow F4.
+- `.napse/missions/F4-agent-workflow-skills-engine.md` + `F4.1`–`F4.5`: macro-sprint e cinco missões executáveis da Agent Workflow & Skills Engine.
 - `docs/runbooks`: runbooks operacionais.
 
 ## Tests
