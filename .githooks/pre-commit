@@ -16,6 +16,7 @@ if ! command -v uv >/dev/null 2>&1; then
 fi
 
 git diff --cached --check
+uv sync --all-packages
 echo "[trunk gate] Ruff format"
 uv run ruff format --check .
 echo "[trunk gate] Ruff lint"
