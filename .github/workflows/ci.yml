@@ -9,9 +9,8 @@ permissions:
   contents: read
 
 concurrency:
-  group: naf-ci-${{ github.ref }}
-  # Never cancel validation of an earlier trunk commit. Every pushed SHA must
-  # receive its own complete result, even when commits arrive close together.
+  # A unique group per SHA prevents GitHub from coalescing pending trunk runs.
+  group: naf-ci-${{ github.sha }}
   cancel-in-progress: false
 
 jobs:
