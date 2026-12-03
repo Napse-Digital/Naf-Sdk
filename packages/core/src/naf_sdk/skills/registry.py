@@ -137,7 +137,7 @@ class SkillRegistry:
         with self._lock:
             matches = tuple(
                 skill
-                for (skill_id, registered_version), skill in sorted(self._skills.items())
+                for (_, registered_version), skill in sorted(self._skills.items())
                 if normalized_capability in skill.metadata.capabilities
                 and (version is None or registered_version == version)
             )

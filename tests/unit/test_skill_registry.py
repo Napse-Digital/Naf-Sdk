@@ -12,7 +12,6 @@ from naf_sdk.skills import (
     SkillRegistry,
     SkillVersionNotFoundError,
 )
-from pydantic import BaseModel
 
 
 class RegistryInput(SkillInput):
