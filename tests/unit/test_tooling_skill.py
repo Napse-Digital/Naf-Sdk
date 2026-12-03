@@ -29,7 +29,12 @@ class FakeConnectorDefinition:
 
 
 class FakeConnectorCatalog:
-    def __init__(self, *, status: str = "implemented", capabilities: tuple[str, ...] = ("tool.read", "tool.write")):
+    def __init__(
+        self,
+        *,
+        status: str = "implemented",
+        capabilities: tuple[str, ...] = ("tool.read", "tool.write"),
+    ):
         self.definition = FakeConnectorDefinition(
             connector=ToolConnector(
                 id="local-demo",
@@ -98,7 +103,9 @@ def _spec(**overrides) -> ToolSpec:
     return ToolSpec(**values)
 
 
-def _registry(adapter=None, *, status: str = "implemented") -> tuple[LocalToolRegistry, EchoAdapter]:
+def _registry(
+    adapter=None, *, status: str = "implemented"
+) -> tuple[LocalToolRegistry, EchoAdapter]:
     registry = LocalToolRegistry(FakeConnectorCatalog(status=status))
     selected = adapter or EchoAdapter()
     registry.register(_spec(), selected)
