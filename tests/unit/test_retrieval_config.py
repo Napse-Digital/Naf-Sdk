@@ -5,6 +5,7 @@ from naf_sdk.contracts import (
     GraphExpansionConfig,
     RetrievalConfig,
     RetrievalFilters,
+    RetrievalMetadataFilter,
     RetrievalRerankConfig,
     RetrievalStrategy,
     WorkflowDefinition,
@@ -33,7 +34,11 @@ def test_workflow_retrieval_config_is_typed_versioned_and_uses_logical_ids() -> 
         embedding_model_id="embedding-default",
         top_k=12,
         min_relevance=0.72,
-        filters=RetrievalFilters(repo_id="napse-sdk", module="memory"),
+        filters=RetrievalFilters(
+            repo_id="napse-sdk",
+            module="memory",
+            metadata=(RetrievalMetadataFilter(key="visibility", value="internal"),),
+        ),
         graph=GraphExpansionConfig(
             enabled=True,
             source_id="neo4j-primary",
@@ -58,6 +63,10 @@ def test_retrieval_config_rejects_tenant_trust_and_freshness_overrides() -> None
         RetrievalFilters.model_validate({"trust_level": "trusted_internal"})
     with pytest.raises(ValidationError):
         RetrievalFilters.model_validate({"freshness": "include_stale"})
+    with pytest.raises(ValidationError):
+        RetrievalMetadataFilter(key="tenant_id", value="tenant-attacker")
+    with pytest.raises(ValidationError):
+        RetrievalMetadataFilter(key="trust_level", value="trusted_internal")
     with pytest.raises(ValidationError):
         RetrievalConfig.model_validate(
             {
