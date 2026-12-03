@@ -1,6 +1,7 @@
 from collections.abc import Mapping
 
 import pytest
+import naf_sdk.skills.registry as registry_module
 from naf_sdk.skills import (
     AmbiguousSkillVersionError,
     Skill,
@@ -11,7 +12,6 @@ from naf_sdk.skills import (
     SkillOutput,
     SkillRegistry,
     SkillVersionNotFoundError,
-    registry as registry_module,
 )
 
 
