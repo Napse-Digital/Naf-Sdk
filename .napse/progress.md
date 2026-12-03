@@ -1,6 +1,6 @@
 # NAF SDK — Progress Snapshot
 
-Atualizado em 2026-12-02.
+Atualizado em 2026-12-03.
 
 Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git, PRs e trackers externos quando acessíveis. Não usar este arquivo como diário acumulado.
 
@@ -56,17 +56,17 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 
 | Missão | Escopo | Tasks | Status |
 |---|---|---:|---|
-| [F4.1 Skill Contract e Registry](F4.1-skill-contract-and-registry.md) | Interfaces, schemas, registry, contexto e erros | 4 | PLANNED |
+| [F4.1 Skill Contract e Registry](F4.1-skill-contract-and-registry.md) | Interfaces, schemas, registry, contexto e erros | 4 | IN_PROGRESS |
 | [F4.2 Seis SDK Skills](F4.2-six-core-skills.md) | Context, Memory, Search, Policy, Audit, Tooling | 6 | PLANNED |
 | [F4.3 Workflow Compiler e Runner](F4.3-workflow-compiler-runner.md) | RAG tipado, compilation, lifecycle, DI | 4 | PLANNED |
 | [F4.4 Persistência e Superfícies](F4.4-persistence-and-surfaces.md) | Postgres, API, consulta, MCP, CLI | 5 | PLANNED |
 | [F4.5 Integração e Validação](F4.5-integration-and-validation.md) | Worker, matriz 6×6, resiliência, frontend, gates | 5 | PLANNED |
 
-**Total planejado:** 24 tasks técnicas em 5 missões. Nenhuma task técnica da F4 está marcada como implementada.
+**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 / Task 1.1 está implementada na branch desta PR; Tasks 1.2–1.4 e F4.2–F4.5 permanecem pendentes.
 
 ### Próximo passo
 
-F4.1 / Task 1.1 — definir SkillMetadata, interface genérica e contrato uniforme da Skill. Antes da primeira alteração local: inspecionar worktrees/dirty tree, escolher branch/worktree livre e abrir um lock de task. Não reutilizar automaticamente a branch antiga `claude/frontend-coding-agent-console`.
+F4.1 / Task 1.2 — implementar schemas estritos de input/output e validação Pydantic v2. Task 1.1 foi implementada remotamente na branch `docs/f4-agent-workflow-skills-sprint`; Ruff, Pyright, unit tests, contract REST↔MCP e Chavess Harness CI passaram no run registrado no GitHub. O smoke de integração Docker Compose ainda estava em execução no momento deste snapshot. O preflight local de worktrees/dirty tree permanece pendente; não foi possível inspecionar o PC nesta sessão.
 
 ## Fronteiras de skills e memórias
 
@@ -93,7 +93,7 @@ next_agent:
   branch: "create-after-F4-plan-PR-merge; recommended feat/f4.1-skill-contract-registry"
   worktree: "pending local preflight; choose an unused path after git worktree list"
   mission: "F4.1-skill-contract-and-registry"
-  scope: "Implement only Tasks 1.1–1.4: Skill metadata/interface, strict Pydantic schemas, injected SkillRegistry, deeply immutable execution context, typed result/errors and mandatory policy hooks. Do not implement the six skills or workflow runner in this slice."
+  scope: "Implement only Task 1.2: strict Pydantic v2 input/output schemas, canonical serialization and validation errors. Task 1.1 is implemented on docs/f4-agent-workflow-skills-sprint; do not begin Tasks 1.3–1.4 or F4.2 until explicitly sequenced."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
