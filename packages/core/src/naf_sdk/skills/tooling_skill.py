@@ -12,11 +12,11 @@ from typing import Any, Literal, Protocol
 from pydantic import (
     BaseModel,
     ConfigDict,
-    Field,
-    ValidationError,
     create_model,
+    Field,
     field_validator,
     model_validator,
+    ValidationError,
 )
 
 from naf_sdk.contracts import AgentScope, ToolConnector
@@ -66,14 +66,10 @@ def _schema_annotation(schema: Mapping[str, object], model_name: str) -> Any:
             raise ValueError("JSON Schema enum must be a non-empty array.")
         if any(isinstance(value, (dict, list)) for value in enum_values):
             raise ValueError("Object and array enum values are not supported.")
-        from typing import Literal
-
         return Literal.__getitem__(tuple(enum_values))
     if "const" in schema:
         if isinstance(schema["const"], (dict, list)):
             raise ValueError("Object and array const values are not supported.")
-        from typing import Literal
-
         return Literal.__getitem__((schema["const"],))
 
     json_type = schema.get("type")
@@ -315,7 +311,9 @@ class ToolingSkill(Skill[ToolingSkillInput, ToolingSkillOutput]):
                 id="tooling",
                 version="1.0.0",
                 name="Tooling",
-                description="Validates and invokes registered local tools through shared policy gates.",
+                description=(
+                    "Validates and invokes registered local tools through shared policy gates."
+                ),
                 capabilities=("tool.validate", "tool.invoke"),
             )
         )
