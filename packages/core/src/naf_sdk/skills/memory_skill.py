@@ -167,7 +167,9 @@ class MemorySkill(Skill[MemorySkillInput, MemorySkillOutput]):
                 id="memory",
                 version="1.0.0",
                 name="Memory",
-                description="Manages tenant-scoped long-term memory and resumable graph checkpoints.",
+                description=(
+                    "Manages tenant-scoped long-term memory and resumable graph checkpoints."
+                ),
                 capabilities=("memory.remember", "memory.recall", "memory.checkpoint"),
             )
         )

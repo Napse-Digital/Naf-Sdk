@@ -1,7 +1,6 @@
 """NAF SDK skill contracts, validation, execution and runtime registry."""
 
 from naf_sdk.skills.context import SkillExecutionContext
-from naf_sdk.skills.memory_skill import MemorySkill, MemorySkillInput, MemorySkillOutput
 from naf_sdk.skills.context_skill import (
     ContextSkill,
     ContextSkillInput,
@@ -29,6 +28,7 @@ from naf_sdk.skills.execution import (
     SkillPolicyViolationError,
     SkillResult,
 )
+from naf_sdk.skills.memory_skill import MemorySkill, MemorySkillInput, MemorySkillOutput
 from naf_sdk.skills.registry import (
     AmbiguousSkillVersionError,
     SkillAlreadyRegisteredError,
@@ -44,6 +44,9 @@ __all__ = [
     "ContextSkillInput",
     "ContextSkillOutput",
     "EnvironmentMetadataProvider",
+    "MemorySkill",
+    "MemorySkillInput",
+    "MemorySkillOutput",
     "Skill",
     "SkillAlreadyRegisteredError",
     "SkillDependencyUnavailableError",
@@ -52,9 +55,6 @@ __all__ = [
     "SkillExecutionContext",
     "SkillInput",
     "SkillInvoker",
-    "MemorySkill",
-    "MemorySkillInput",
-    "MemorySkillOutput",
     "SkillMetadata",
     "SkillNotFoundError",
     "SkillOutput",
