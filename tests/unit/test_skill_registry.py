@@ -11,6 +11,7 @@ from naf_sdk.skills import (
     SkillOutput,
     SkillRegistry,
     SkillVersionNotFoundError,
+    registry as registry_module,
 )
 
 
@@ -134,6 +135,4 @@ def test_capability_query_rejects_empty_names() -> None:
 
 
 def test_registry_has_no_process_global_instance() -> None:
-    from naf_sdk.skills import registry as registry_module
-
     assert not hasattr(registry_module, "skill_registry")
