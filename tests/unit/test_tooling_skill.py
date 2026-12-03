@@ -6,7 +6,6 @@ import asyncio
 from dataclasses import dataclass
 
 import pytest
-
 from naf_sdk.contracts import ToolConnector, ToolConnectorStatus
 from naf_sdk.skills import (
     LocalToolRegistry,
@@ -14,9 +13,9 @@ from naf_sdk.skills import (
     PolicySkill,
     SkillExecutionContext,
     SkillPolicyViolationError,
-    ToolSpec,
     ToolingSkill,
     ToolingSkillInput,
+    ToolSpec,
 )
 from naf_sdk.skills.contracts import SkillValidationError
 from naf_sdk.skills.execution import SkillDependencyUnavailableError
