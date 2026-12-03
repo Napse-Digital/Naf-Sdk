@@ -26,7 +26,7 @@ REQUIRED_SKILL_MARKERS = (
     "/eval-suite",
 )
 
-# A production/code change must leave an operational checkpoint. Editorial-only
+# Production changes must leave an operational checkpoint. Editorial-only
 # documentation and CI maintenance do not force unrelated progress-file churn.
 PRODUCTION_PREFIXES = (
     "apps/",
@@ -47,7 +47,11 @@ def _read(path: Path) -> str:
 
 def _changed_files() -> set[str]:
     raw = os.environ.get("CI_CHANGED_FILES", "")
-    return {line.strip().replace("\\", "/") for line in raw.splitlines() if line.strip()}
+    return {
+        line.strip().replace("\\", "/")
+        for line in raw.splitlines()
+        if line.strip()
+    }
 
 
 def _failures() -> list[str]:
@@ -59,16 +63,16 @@ def _failures() -> list[str]:
 
     for marker in REQUIRED_SKILL_MARKERS:
         if marker not in master_prompt:
-            failures.append(f"Missing skill choreography marker in master prompt: {marker}")
+            failures.append(f"Missing master-prompt marker: {marker}")
 
     if "next_agent:" not in progress:
-        failures.append("progress.md must record a next_agent block before session close.")
+        failures.append("progress.md needs a next_agent block.")
 
     if "handoff_to_peer:" not in master_prompt:
-        failures.append("master prompt must define the Codex/Claude peer handoff output.")
+        failures.append("Master prompt must define peer handoff.")
 
     if "Fim de sessão cruza Codex/Claude" not in agent_entrypoints:
-        failures.append("AGENTS.md and CLAUDE.md must expose the peer handoff rule.")
+        failures.append("AGENTS.md and CLAUDE.md must expose peer handoff.")
 
     if "agent_completion:" not in sources or "next_agent_required: true" not in sources:
         failures.append("sources.yaml must record the agent completion rule.")
@@ -80,8 +84,7 @@ def _failures() -> list[str]:
     if production_changes and not CHECKPOINT_FILES.issubset(changed):
         missing = sorted(CHECKPOINT_FILES - changed)
         failures.append(
-            "Production changes must update the operational checkpoint files: "
-            + ", ".join(missing)
+            "Production changes must update checkpoint files: " + ", ".join(missing)
         )
 
     return failures
