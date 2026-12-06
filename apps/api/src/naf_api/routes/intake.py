@@ -34,6 +34,7 @@ class IntakeCommitPort(Protocol):
         principal_id: str,
     ) -> IntakeCommitResult:
         """Verify exact-plan approval, repo access and Project #1 write authority."""
+        ...
 
 
 @router.post("/preview", response_model=IntakePreview, operation_id="preview_task_intake")

@@ -5,6 +5,7 @@ from naf_sdk.contracts.intake import (
     DeliveryProfile,
     IntakeApprovalRequirement,
     IntakePreviewRequest,
+    IntakeTaskProposal,
     IntakeQualityGate,
     IntakeRiskLevel,
     PullRequestDisposition,
@@ -15,7 +16,7 @@ from pydantic import ValidationError
 pytestmark = pytest.mark.unit
 
 
-def proposal(**overrides: object) -> dict[str, object]:
+def proposal(**overrides: object) -> IntakeTaskProposal:
     values: dict[str, object] = {
         "task_key": "api_contracts",
         "repository": "Napse-Digital/Naf-Sdk",
@@ -33,7 +34,7 @@ def proposal(**overrides: object) -> dict[str, object]:
         "quality_profile_id": "python_core",
     }
     values.update(overrides)
-    return values
+    return IntakeTaskProposal.model_validate(values)
 
 
 def test_preview_groups_independent_tasks_and_preserves_dependencies() -> None:
@@ -168,7 +169,7 @@ def test_documentation_only_rapid_task_can_choose_no_pr() -> None:
     ],
 )
 def test_invalid_dependency_graph_and_multi_repo_disposition_are_rejected(
-    tasks: tuple[dict[str, object], ...],
+    tasks: tuple[IntakeTaskProposal, ...],
 ) -> None:
     with pytest.raises(ValidationError):
         IntakePreviewRequest(
