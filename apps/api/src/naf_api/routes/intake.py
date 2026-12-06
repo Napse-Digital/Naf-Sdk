@@ -5,7 +5,6 @@ from __future__ import annotations
 from typing import Protocol
 
 from fastapi import APIRouter, HTTPException, Request
-
 from naf_sdk.contracts.intake import (
     IntakeCommitRequest,
     IntakeCommitResult,
@@ -17,11 +16,11 @@ from naf_sdk.intake import build_intake_preview, verify_intake_preview
 router = APIRouter(prefix="/v1/intake", tags=["intake"])
 
 
-class IntakeApprovalRejected(Exception):
+class IntakeApprovalRejectedError(Exception):
     """Raised when the injected commit adapter cannot verify the stored approval."""
 
 
-class IntakeIdempotencyConflict(Exception):
+class IntakeIdempotencyConflictError(Exception):
     """Raised when an idempotency key is reused with a different plan."""
 
 
@@ -71,7 +70,7 @@ async def commit_task_intake(
 
     try:
         return await committer.commit(payload, principal_id=principal_id)
-    except IntakeApprovalRejected as exc:
+    except IntakeApprovalRejectedError as exc:
         raise HTTPException(status_code=403, detail="intake_approval_rejected") from exc
-    except IntakeIdempotencyConflict as exc:
+    except IntakeIdempotencyConflictError as exc:
         raise HTTPException(status_code=409, detail="intake_idempotency_conflict") from exc

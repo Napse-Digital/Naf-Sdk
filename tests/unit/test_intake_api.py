@@ -2,10 +2,13 @@
 
 import pytest
 from fastapi.testclient import TestClient
+from http import HTTPStatus
 from naf_api.app import create_app
 
 pytestmark = pytest.mark.unit
 
+
+_SHA256_HEX_LENGTH = 64
 
 PREVIEW_BODY = {
     "mission_title": "Implement intake preview",
@@ -34,9 +37,9 @@ def test_intake_preview_returns_hash_and_no_external_access_claims() -> None:
 
     response = client.post("/v1/intake/preview", json=PREVIEW_BODY)
 
-    assert response.status_code == 200
+    assert response.status_code == HTTPStatus.OK
     body = response.json()
-    assert len(body["plan_hash"]) == 64
+    assert len(body["plan_hash"]) == _SHA256_HEX_LENGTH
     assert body["repository_access_status"] == "not_checked"
     assert body["project_access_status"] == "not_checked"
     assert body["commit_requires_approval"] is True
@@ -56,7 +59,7 @@ def test_intake_commit_fails_closed_without_commit_adapter() -> None:
         },
     )
 
-    assert response.status_code == 503
+    assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
     assert response.json()["detail"] == "intake_commit_adapter_unavailable"
 
 
@@ -74,7 +77,7 @@ def test_intake_commit_rejects_tampered_preview_before_adapter_lookup() -> None:
         },
     )
 
-    assert response.status_code == 422
+    assert response.status_code == HTTPStatus.UNPROCESSABLE_ENTITY
     assert response.json()["detail"] == "intake_preview_hash_mismatch"
 
 
@@ -101,5 +104,5 @@ def test_intake_commit_requires_authenticated_principal_when_adapter_exists() ->
         },
     )
 
-    assert response.status_code == 401
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
     assert committer.called is False

@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import re
-from datetime import UTC, datetime
+from datetime import datetime
 from enum import StrEnum
 from typing import Literal
 from uuid import uuid4
+
+_MIN_REPOSITORIES_FOR_MULTI_REPO = 2
 
 from pydantic import Field, field_validator, model_validator
 
@@ -171,7 +173,7 @@ class IntakePreviewRequest(ContractModel):
             remaining.difference_update(ready)
 
         repository_count = len({task.repository for task in self.tasks})
-        if repository_count < 2 and any(
+        if repository_count < _MIN_REPOSITORIES_FOR_MULTI_REPO and any(
             task.pr_disposition == PullRequestDisposition.MULTI_REPO for task in self.tasks
         ):
             raise ValueError("multi_repo PR disposition requires at least two repositories.")

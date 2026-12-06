@@ -5,7 +5,8 @@ from fastapi import FastAPI
 from naf_api.config import Settings
 from naf_api.routes.contracts import router as contracts_router
 from naf_api.routes.health import router as health_router
-from naf_api.routes.intake import IntakeCommitPort, router as intake_router
+from naf_api.routes.intake import IntakeCommitPort
+from naf_api.routes.intake import router as intake_router
 from naf_api.routes.memory import router as memory_router
 
 
