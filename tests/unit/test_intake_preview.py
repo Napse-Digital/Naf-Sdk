@@ -5,8 +5,8 @@ from naf_sdk.contracts.intake import (
     DeliveryProfile,
     IntakeApprovalRequirement,
     IntakePreviewRequest,
-    IntakeTaskProposal,
     IntakeQualityGate,
+    IntakeTaskProposal,
     IntakeRiskLevel,
     PullRequestDisposition,
 )
