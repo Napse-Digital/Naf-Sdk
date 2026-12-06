@@ -4,7 +4,6 @@ from http import HTTPStatus
 
 import pytest
 from fastapi.testclient import TestClient
-
 from naf_api.app import create_app
 
 pytestmark = pytest.mark.unit
