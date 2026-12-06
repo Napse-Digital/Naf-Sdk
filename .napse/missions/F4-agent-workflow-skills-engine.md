@@ -5,7 +5,7 @@
 - **Rebaseline remoto:** 2026-12-02
 - **Baseline `main`:** `652fb6f80262ab4d81500e629b0d69f8ca41fa56`
 - **F4.0:** desenho, fronteiras e decomposição concluídos; ver pendências locais/externas abaixo
-- **Próxima entrega:** F4.3 / Task 3.1 — WorkflowDefinition com Retrieval/RAG tipado
+- **Próxima entrega:** F4.3 / Task 3.2 — Compiler pattern-driven para LangGraph (em validação)
 - **Fonte canônica:** este conjunto de arquivos em `.napse/missions/`
 
 ## Objetivo
@@ -26,7 +26,7 @@ O sprint macro F4 é dividido em cinco missões executáveis, mantendo a regra C
 | F4.4 | Persistência, REST, MCP e CLI | 5 | [F4.4](F4.4-persistence-and-surfaces.md) |
 | F4.5 | Worker, matriz de testes, resiliência e homologação | 5 | [F4.5](F4.5-integration-and-validation.md) |
 
-F4.1 (4/4) e F4.2 (6/6) estão concluídas e integradas em `main`; F4.2 foi fechada pela PR #12 (`652fb6f`). A próxima fatia ativa é F4.3 / Task 3.1 — configuração de Retrieval/RAG tipada em `WorkflowDefinition`.
+F4.1 (4/4), F4.2 (6/6) e F4.3 / Task 3.1 estão concluídas e integradas em `main`; F4.2 foi fechada pela PR #12 (`652fb6f`) e Task 3.1 pela PR #13 (`f3b6f4c`). A próxima fatia ativa é F4.3 / Task 3.2 — compiler pattern-driven que reutiliza os seis builders LangGraph existentes.
 
 As tasks 0.1 e 0.2 pertencem ao rebaseline F4.0 e não entram na fila ativa de implementação. F4.0 fechou a análise remota e a decomposição; a inspeção/limpeza de worktrees locais e a atualização dos trackers externos permanecem pendentes de acesso local e de ferramentas externas.
 

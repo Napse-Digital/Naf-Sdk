@@ -6,8 +6,8 @@ git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
-  confirmed_main_head: "36423550468d11cd5efa0b123ba7d2bf2087a70a"
-  active_branch: "feat/f4.3-workflow-definition-rag"
+  confirmed_main_head: "f3b6f4c253b399e5c5bcfe127b183d61d0a4d423"
+  active_branch: "feat/f4.3-workflow-compiler"
   baseline_commit_before_local_platform_merge: "50c24af5d5eb359111179e9dc016358bb42536e1"
   worktrees:
     - path: "C:/Users/Usuário/Desktop/naf sdk"
@@ -150,15 +150,15 @@ f4_sprint:
   phases:
     F4.1: {status: completed, tasks: 4, completed_tasks: 4}
     F4.2: {status: completed, tasks: 6, completed_tasks: 6}
-    F4.3: {status: in_progress, tasks: 4, active_task: "3.1"}
+    F4.3: {status: in_progress, tasks: 4, completed_tasks: 1, active_task: "3.2"}
     F4.4: {status: planned, tasks: 5}
     F4.5: {status: planned, tasks: 5}
   current_delivery:
     phase: F4.3
-    task: "3.1"
-    branch: "feat/f4.3-workflow-definition-rag"
-    pull_request: 13
+    task: "3.2"
+    branch: "feat/f4.3-workflow-compiler"
     status: in_validation
+    pull_request: pending
     acceptance: pending_all_ci_gates
   boundary:
     canonical_missions: ".napse/missions/"
@@ -190,7 +190,7 @@ next_agent:
   branch: "feat/f4.3-workflow-definition-rag"
   worktree: "pending local preflight; choose an unused path after git worktree list"
   mission: "F4.3-workflow-compiler-runner"
-  scope: "F4.1 (4/4) and F4.2 (6/6) are integrated in main. Implement only F4.3 Task 3.1: typed/versioned retrieval configuration on WorkflowDefinition, logical source IDs resolved through injected runtime adapters, backward compatibility when unset, and non-overridable tenant/trust/freshness invariants. Do not begin compiler/runner tasks 3.2–3.4."
+  scope: "F4.1 (4/4), F4.2 (6/6) and F4.3 Task 3.1 are integrated in main. Implement F4.3 Task 3.2 only: compile WorkflowDefinition pattern-driven by reusing the six existing LangGraph builders, map WorkflowStepKind to injected skills/adapters, reject unsupported combinations, and derive topology from WorkflowPattern. Do not implement parallel builders or persist editable DAG edges."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
