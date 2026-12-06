@@ -8,11 +8,11 @@ from enum import StrEnum
 from typing import Literal
 from uuid import uuid4
 
-_MIN_REPOSITORIES_FOR_MULTI_REPO = 2
-
 from pydantic import Field, field_validator, model_validator
 
 from naf_sdk.contracts.models import ContractModel
+
+_MIN_REPOSITORIES_FOR_MULTI_REPO = 2
 
 
 class IntakeRiskLevel(StrEnum):

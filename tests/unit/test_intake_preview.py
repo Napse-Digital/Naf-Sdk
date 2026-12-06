@@ -1,6 +1,7 @@
 """Tests for multi-repository intake planning and risk-derived gates."""
 
 import pytest
+from pydantic import ValidationError
 
 from naf_sdk.contracts.intake import (
     DeliveryProfile,
@@ -11,7 +12,6 @@ from naf_sdk.contracts.intake import (
     PullRequestDisposition,
 )
 from naf_sdk.intake import build_intake_preview, verify_intake_preview
-from pydantic import ValidationError
 
 pytestmark = pytest.mark.unit
 

@@ -1,8 +1,10 @@
 """API tests for side-effect-free intake and fail-closed commit handling."""
 
+from http import HTTPStatus
+
 import pytest
 from fastapi.testclient import TestClient
-from http import HTTPStatus
+
 from naf_api.app import create_app
 
 pytestmark = pytest.mark.unit
