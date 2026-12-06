@@ -43,6 +43,9 @@ jobs:
       - name: ruff format check
         run: uv run ruff format --check .
 
+      - name: ruff auto-fix diff (diagnostic)
+        run: uv run ruff check --fix --diff . || true
+
       - name: ruff lint
         run: uv run ruff check .
 
