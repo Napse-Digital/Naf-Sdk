@@ -25,7 +25,10 @@ def proposal(**overrides: object) -> dict[str, object]:
         "title": "Add intake contracts",
         "objective": "Create validated intake preview contracts.",
         "change_kind": "code",
-        "acceptance_criteria": ["Contract rejects invalid tasks.", "Tests cover policy derivation."],
+        "acceptance_criteria": [
+            "Contract rejects invalid tasks.",
+            "Tests cover policy derivation.",
+        ],
         "risk_level": "low",
         "delivery_profile": "rapid",
         "pr_disposition": "required",
@@ -155,9 +158,7 @@ def test_documentation_only_rapid_task_can_choose_no_pr() -> None:
 @pytest.mark.parametrize(
     "tasks",
     [
-        (
-            proposal(dependencies=("missing_task",)),
-        ),
+        (proposal(dependencies=("missing_task",)),),
         (
             proposal(task_key="task_a", dependencies=("task_b",)),
             proposal(task_key="task_b", dependencies=("task_a",)),
@@ -166,9 +167,7 @@ def test_documentation_only_rapid_task_can_choose_no_pr() -> None:
             proposal(task_key="task_a"),
             proposal(task_key="task_a"),
         ),
-        (
-            proposal(pr_disposition="multi_repo"),
-        ),
+        (proposal(pr_disposition="multi_repo"),),
     ],
 )
 def test_invalid_dependency_graph_and_multi_repo_disposition_are_rejected(
@@ -203,7 +202,9 @@ def test_medium_risk_cannot_remain_on_rapid_profile() -> None:
     request = IntakePreviewRequest(
         mission_title="Medium risk",
         mission_objective="A medium-risk code change.",
-        tasks=(proposal(risk_level=IntakeRiskLevel.MEDIUM, delivery_profile=DeliveryProfile.RAPID),),
+        tasks=(
+            proposal(risk_level=IntakeRiskLevel.MEDIUM, delivery_profile=DeliveryProfile.RAPID),
+        ),
     )
 
     task = build_intake_preview(request).plan.tasks[0]

@@ -130,7 +130,8 @@ def _plan_task(proposal: IntakeTaskProposal) -> IntakePlannedTask:
     needs_human_review = (
         proposal.risk_level in {IntakeRiskLevel.HIGH, IntakeRiskLevel.CRITICAL}
         or effective_profile == DeliveryProfile.STRICT
-        or proposal.target_environment in {
+        or proposal.target_environment
+        in {
             IntakeEnvironment.STAGING,
             IntakeEnvironment.PRODUCTION,
         }
@@ -206,9 +207,7 @@ def build_intake_preview(request: IntakePreviewRequest) -> IntakePreview:
         IntakeApprovalRequirement.CREATE_WORK_ITEMS
     ]
     if len(repositories) > 1:
-        mission_approvals.append(
-            IntakeApprovalRequirement.CROSS_REPOSITORY_INTEGRATION
-        )
+        mission_approvals.append(IntakeApprovalRequirement.CROSS_REPOSITORY_INTEGRATION)
 
     plan = IntakePlan(
         mission_id=f"mission_{uuid4().hex}",
