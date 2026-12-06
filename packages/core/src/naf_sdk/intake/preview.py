@@ -18,6 +18,7 @@ from naf_sdk.contracts.intake import (
     IntakePreviewRequest,
     IntakeQualityGate,
     IntakeRiskLevel,
+    IntakeTaskProposal,
     PullRequestDisposition,
     create_intake_preview_id,
 )
@@ -73,11 +74,7 @@ def _effective_profile(
     return max((requested, minimum), key=lambda profile: _PROFILE_RANK[profile])
 
 
-def _plan_task(
-    proposal,
-    *,
-    repository_count: int,
-) -> IntakePlannedTask:
+def _plan_task(proposal: IntakeTaskProposal) -> IntakePlannedTask:
     effective_profile = _effective_profile(
         proposal.delivery_profile,
         proposal.risk_level,
@@ -180,8 +177,12 @@ def _plan_task(
 def hash_intake_plan(plan: IntakePlan) -> str:
     """Hash the canonical JSON representation used for approval binding."""
 
+    payload = plan.model_dump(mode="json")
+    # mission_id is an execution identity, not part of the proposal semantics.
+    # Excluding it makes equivalent requests produce the same approval hash.
+    payload.pop("mission_id", None)
     canonical = json.dumps(
-        plan.model_dump(mode="json"),
+        payload,
         sort_keys=True,
         separators=(",", ":"),
         ensure_ascii=False,
@@ -199,10 +200,7 @@ def build_intake_preview(request: IntakePreviewRequest) -> IntakePreview:
     """Build a side-effect-free preview and calculate derived policy gates."""
 
     repositories = tuple(sorted({task.repository for task in request.tasks}))
-    plans = tuple(
-        _plan_task(task, repository_count=len(repositories))
-        for task in request.tasks
-    )
+    plans = tuple(_plan_task(task) for task in request.tasks)
 
     mission_approvals: list[IntakeApprovalRequirement] = [
         IntakeApprovalRequirement.CREATE_WORK_ITEMS

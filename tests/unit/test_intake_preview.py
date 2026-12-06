@@ -209,3 +209,17 @@ def test_medium_risk_cannot_remain_on_rapid_profile() -> None:
     task = build_intake_preview(request).plan.tasks[0]
 
     assert task.effective_delivery_profile == DeliveryProfile.STANDARD
+
+
+def test_equivalent_requests_produce_the_same_plan_hash() -> None:
+    request = IntakePreviewRequest(
+        mission_title="Deterministic preview",
+        mission_objective="Equivalent proposals must have the same plan hash.",
+        tasks=(proposal(),),
+    )
+
+    first = build_intake_preview(request)
+    second = build_intake_preview(request)
+
+    assert first.plan.mission_id != second.plan.mission_id
+    assert first.plan_hash == second.plan_hash

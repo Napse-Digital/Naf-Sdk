@@ -7,7 +7,7 @@ Every request from chat, Napse Desktop or a future CLI enters through a side-eff
 ## API
 
 - `POST /v1/intake/preview`: accepts a structured mission proposal and returns normalized tasks, repository targets, dependency layers, delivery profile, PR disposition, quality gates, approvals and a canonical plan hash. It never writes to GitHub.
-- `POST /v1/intake/commit`: requires the complete preview, its unchanged plan hash, an approval ID and an idempotency key. It delegates to an injected `IntakeCommitPort`. No adapter is enabled by default, so the endpoint returns unavailable rather than simulating success.
+- `POST /v1/intake/commit`: requires the complete preview, its unchanged plan hash, an approval ID and an idempotency key. The plan carries the explicit `sdlc-intake-v1` policy version. It delegates to an injected `IntakeCommitPort`. No adapter is enabled by default, so the endpoint returns unavailable rather than simulating success.
 
 ## Policy normalization
 
@@ -20,7 +20,7 @@ Every request from chat, Napse Desktop or a future CLI enters through a side-eff
 
 ## Approval and commit boundary
 
-The commit adapter must validate:
+The Project #1 target is identified as `org:Napse-Digital/project:1` (organization Project ID 1), not as a repository. The plan hash excludes the random execution `mission_id`, so equivalent proposals produce the same hash while the approval still binds to the exact `preview_id` and policy version.\n\nThe commit adapter must validate:
 1. Authenticated local principal supplied by the Desktop trust boundary.
 2. Approval record bound to the exact `preview_id`, `plan_hash`, repositories, action, policy version and expiry.
 3. GitHub App access to every selected repository.

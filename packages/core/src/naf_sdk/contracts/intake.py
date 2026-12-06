@@ -215,7 +215,8 @@ class IntakePlan(ContractModel):
     parallel_groups: tuple[tuple[str, ...], ...]
     required_human_approvals: tuple[IntakeApprovalRequirement, ...]
     tasks: tuple[IntakePlannedTask, ...]
-    project_target: Literal["Napse-Digital/Project-1"] = "Napse-Digital/Project-1"
+    policy_version: str = "sdlc-intake-v1"
+    project_target: Literal["org:Napse-Digital/project:1"] = "org:Napse-Digital/project:1"
 
 
 class IntakePreview(ContractModel):
