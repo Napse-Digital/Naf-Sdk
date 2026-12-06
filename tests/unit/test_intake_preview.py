@@ -6,8 +6,8 @@ from naf_sdk.contracts.intake import (
     IntakeApprovalRequirement,
     IntakePreviewRequest,
     IntakeQualityGate,
-    IntakeTaskProposal,
     IntakeRiskLevel,
+    IntakeTaskProposal,
     PullRequestDisposition,
 )
 from naf_sdk.intake import build_intake_preview, verify_intake_preview
