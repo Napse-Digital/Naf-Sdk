@@ -40,6 +40,9 @@ jobs:
       - name: sync workspace
         run: uv sync --all-packages --locked
 
+      - name: ruff formatter diff (diagnostic)
+        run: uv run ruff format --diff packages/core/src/naf_sdk/intake/preview.py tests/unit/test_intake_preview.py
+
       - name: ruff format check
         run: uv run ruff format --check .
 
