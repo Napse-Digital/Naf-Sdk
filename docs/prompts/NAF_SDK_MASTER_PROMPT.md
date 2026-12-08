@@ -143,16 +143,16 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 ```
 
 | Fase | Entrega |
-|---|---|---|
-| F0 — Bootstrap | FastAPI + LangGraph + Docker compose + `/health` `/ready` + CI básico |  |
-| F1 — Tenancy & Auth | Workspace, GoTrue + RLS, RBAC | , 11 |
-| F2 — Núcleo de agentes | Agent/Session/Message, runtime LangGraph mínimo, 1 agente E2E. **Harness ON** antes de codar agentes. **Napse Core construído e exposto via `apps/mcp` superfície interna.** Dogfooding começa aqui. |  |
-| F3 — Memória | MemoryItem nos 4 stores + planos system/tenant |  |
-| F4 — Skills & Workflows | Context, Memory, Search, Tooling, Audit, Policy. Workflow/Step runner. Outbound MCP |  |
-| F5 — Conversation & Tools | MCP-only no MVP. Evolution/WhatsApp adiados |  ajustar |
-| F6 — Observabilidade & Governança | Langfuse, eventos, AuditSkill, GovernanceCortex base |  ajustar |
-| F7 — Endpoints & contratos | `/v1/*` completos, versionamento, contratos REST↔MCP |  |
-| F8 — Dogfooding | Agente de Gestão do Conhecimento. **Bloqueado até NOF estar materializado em documentação versionada.** |  |
+|---|---|
+| F0 — Bootstrap | FastAPI + LangGraph + Docker compose + `/health` `/ready` + CI básico |
+| F1 — Tenancy & Auth | Workspace, GoTrue + RLS, RBAC |
+| F2 — Núcleo de agentes | Agent/Session/Message, runtime LangGraph mínimo, 1 agente E2E. **Harness ON** antes de codar agentes. **Napse Core construído e exposto via `apps/mcp` superfície interna.** Dogfooding começa aqui. |
+| F3 — Memória | MemoryItem nos 4 stores + planos system/tenant |
+| F4 — Skills & Workflows | Context, Memory, Search, Tooling, Audit, Policy. Workflow/Step runner. Outbound MCP |
+| F5 — Conversation & Tools | MCP-only no MVP. Evolution/WhatsApp adiados |
+| F6 — Observabilidade & Governança | Langfuse, eventos, AuditSkill, GovernanceCortex base |
+| F7 — Endpoints & contratos | `/v1/*` completos, versionamento, contratos REST↔MCP |
+| F8 — Dogfooding | Agente de Gestão do Conhecimento. **Bloqueado até NOF estar materializado em documentação versionada.** |
 
 **Gate antes de CortexOS/MedCortex**: CI/CD completo, deploy, IaC genérico, documentação e evals aprovados. Nenhum código ou IaC específico de vertical entra neste repo.
 
