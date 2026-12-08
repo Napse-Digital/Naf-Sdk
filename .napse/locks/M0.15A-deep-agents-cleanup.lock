@@ -1,0 +1,6 @@
+task_id: M0.15A
+owner: ChatGPT
+branch: refactor/deep-agents-cleanup
+scope: Deep Agents adoption architecture cleanup and traceable migration plan
+acquired_at: 2026-12-08
+status: active
