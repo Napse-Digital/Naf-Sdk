@@ -1,25 +1,34 @@
-# `packages/core` (`naf-sdk`)
+# `packages/core` — NAF Core
 
-Motor agnóstico de transporte. Contratos, runtime LangGraph, camada operacional e SDK skills.
+Motor agnóstico de transporte: contratos, memória, execução de workflows e skills.
 
-## Conteúdo (à medida que materializar)
+## Componentes
 
-- `contracts/` — Pydantic models para Agent, Workflow, Step, ToolConnector, MemoryItem, Event e EvalManifest.
-- `memory/` — interfaces e serviço vendor-neutral para Postgres, Redis, Qdrant e Neo4j.
-- `observability/` — `TraceProvider` vendor-neutral para Langfuse/LangSmith futuros.
-- `runtime/` — graph executor sobre LangGraph, incluindo os 6 dynamic workflow patterns determinísticos.
-- `operational/` — políticas, retenção, fallback de negócio.
-- `skills/` — MemorySkill, ContextSkill, SearchSkill, ToolingSkill (inclui outbound MCP), AuditSkill, PolicySkill. SchedulerSkill **adiado**.
+- `contracts/`: modelos Pydantic para Agent, Workflow, Step, MemoryItem, Event, ToolConnector, ModelSettings e RetrievalConfig.
+- `memory/`: MemoryStore relacional, context packs, providers de embeddings e busca híbrida.
+- `skills/`: registry, contratos, invoker e Context, Memory, Search, Policy, Audit e Tooling Skills.
+- `runtime/patterns.py`: seis builders LangGraph determinísticos.
+- `runtime/compiler.py`: WorkflowCompiler pattern-driven que delega aos seis builders e recebe adapters por injeção.
+- `runtime/coding_agent/`: grafo especializado para coding agents; não equivale ao runtime genérico de agentes de negócio.
+- `observability/`: EventStore e abstração de tracing; provider padrão Noop e LangSmith opt-in.
 
-## Princípios
+## Fronteiras
 
-- Determinístico no runtime; diferenciação na camada operacional.
-- LLM trocável via OpenRouter.
-- Persistência nos 4 stores (Postgres + Redis + Qdrant + Neo4j) desde o início.
+- NAF Core não implementa regras de produto/vertical.
+- Napse Core é processo/harness build-time, fora deste pacote.
+- Chavess é toolkit opcional de engenharia, não runtime genérico.
+- Providers, conectores e MCP são adapters; credenciais não entram nos contratos.
 
-## Status
+## Estado
 
-🚧 F0 em andamento. Já existem health/ready, echo graph mínimo, contratos
-públicos iniciais, 6 builders LangGraph determinísticos, interfaces de memória
-e trace provider neutro. LLM/OpenRouter, adapters reais, tool dispatch real e
-SDK skills entram nos próximos slices.
+F4.1 e F4.2 estão integradas. Em F4.3, RetrievalConfig (Task 3.1) e WorkflowCompiler (Task 3.2) estão integrados à `main`. Tasks 3.3 (lifecycle de WorkflowRun/StepRun) e 3.4 (fixtures/DI determinístico) permanecem pendentes.
+
+## Limites conhecidos
+
+- Não há router LLM geral/OpenRouter comprovadamente implementado neste pacote.
+- A API ainda não oferece auth completa nem operações gerais de escrita/executar agentes.
+- O servidor MCP real ainda não está ligado; `apps/mcp` mantém descritores e paridade de contratos.
+- Langfuse está no Compose, mas a integração de tracing do NAF não foi comprovada; providers encontrados são Noop e LangSmith opt-in.
+- Evals têm manifests e casos iniciais, mas um runner geral que bloqueie todas as ativações ainda não está comprovado.
+
+Consulte `docs/architecture/NAF-TECHNICAL-SPEC-RECONCILED-2026-12-08.md` para estado por camada e gates pendentes.
