@@ -122,3 +122,27 @@ next_agent:
     - "Notion/Linear status sync requires working connector access; do not fabricate external success."
     - "Chavess operational registration requires local .chavess/state.sqlite."
 ```
+
+
+## M0.15 — Deep Agents Adoption (2026-12-08)
+
+- Business decision authorized: adopt Deep Agents as the standard NAF agent harness.
+- Planning method followed: verified research → blueprint → requirements → design → tasks → validation.
+- Specification: `docs/architecture/deep-agents-migration/`.
+- Mission: `.napse/missions/M0.15-deep-agents-adoption.md`.
+- ADR-0009 records adoption and supersedes the Deep Agents deferral in ADR-0006; LangGraph deterministic workflows remain.
+- GitHub Issues: #19 (cleanup/runtime boundary), #20 (Deep Agents runtime integration). Notion/Linear sync was not completed; no external sync is claimed.
+- Baseline: `main` at `fe3ae8d26c13768bf4592abfe0fd3162bd6883ea`. The remote default branch `codex/backend-cli-mcp-ci-memory` is 91 commits behind and diverged; migration branches are based explicitly on `main`.
+- Branch A: `refactor/deep-agents-cleanup` — planning artifacts, baseline inventory and runtime-boundary work.
+- Branch B: `feat/deep-agents-runtime` — dependent on Branch A merge.
+- Traceability check: 16 requirements, 34 acceptance criteria, 34 mapped to 16 implementation tasks; no missing or invalid references.
+- Current implementation status: planning and decision artifacts committed; no runtime code, dependency or Chavess source has been changed yet.
+- Local worktree preflight and full CI execution remain pending because this session has remote GitHub access only.
+
+### Next agent — Branch A
+
+- Owner: assigned backend executor.
+- Branch: `refactor/deep-agents-cleanup`.
+- Mission: complete local preflight, characterize current runtime, define minimal NAF Runtime Contract, add tests and capability inventory.
+- Gates: worktree/status preflight; uv sync; Ruff; Pyright; pytest; changed-code coverage; full CI.
+- Blockers: no local filesystem/worktree access in this session; do not remove Chavess without equivalence evidence; do not enable host shell or silent cloud fallback.
