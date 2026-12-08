@@ -70,6 +70,6 @@ The matrix is manually cross-checked against `requirements.md` and `tasks.md`. T
 
 ## 4. Final validation
 
-<badge>PLAN VALIDATED — TRACEABILITY 100%</badge>
+**SPECIFICATION TRACEABILITY: PASS (100%) — GOVERNANCE SYNC: BLOCKED**
 
-The specification is ready for staged execution. This does not mean implementation or runtime acceptance has passed. Branch A must establish the contract and baseline first; Branch B may implement Deep Agents only after Branch A is merged.
+The requirements-to-task specification passes traceability. Implementation is not yet authorized by the repository's full source hierarchy: the canonical Notion PRD/technical specification pages are not discoverable and the Linear connector is not connected. GitHub Issues #19/#20 are provisional only. After those sources are available or the user explicitly authorizes a GitHub-only exception, Branch A must establish the contract and baseline; Branch B may implement Deep Agents only after Branch A is merged.
