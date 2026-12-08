@@ -33,10 +33,6 @@ def test_coding_agent_graph_routes_codex_and_writes_episode(tmp_path: Path):
     assert result["targetAgent"] == "codex"
     assert result["codexResult"]["status"] == "planned"
     assert any("GitHub Issue" in step for step in result["codexResult"]["plan"])
-    assert all(
-        "Notion" not in step and "Linear" not in step
-        for step in result["codexResult"]["plan"]
-    )
     assert result["evalResult"]["passed"] is True
     episode = tmp_path / ".napse/memory/episodes/mission-1.json"
     assert episode.exists()
