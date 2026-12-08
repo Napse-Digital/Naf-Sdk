@@ -19,8 +19,10 @@
   - [ ] 2.1 Map every existing Chavess command/capability to retain, translate, replace or retire.
   - [ ] 2.2 Map NAF mission/workflow/execution records, memory, checkpoints, approval, events and outcomes to their current owners.
   - [ ] 2.3 Update ADR-0006's harness decision by adding ADR-0009; retain LangGraph deterministic workflow ownership.
-  - [ ] 2.4 Distinguish NAF executable skill contracts from Deep Agents instruction/skill files; map both without conflating permissions.
-  - _Requirements: 1.1, 1.2, 4.1, 5.2, 6.1, 7.1, 11.1, 15.1, 17.1, 17.2_
+  - [ ] 2.4 Distinguish NAF SDK runtime skills, Napse Core build-time skills and Deep Agents instruction/skill files; map each without conflating permissions.
+  - [ ] 2.5 Reconcile canonical Langfuse observability with the current opt-in LangSmith trace adapter; keep EventStore audit independent.
+  - [ ] 2.6 Preserve the separate Model Provider Registry and Coding Agent Runtime Registry.
+  - _Requirements: 1.1, 1.2, 4.1, 5.2, 6.1, 7.1, 11.1, 11.3, 15.1, 17.1, 17.2, 17.3, 19.1, 19.2_
 
 ## Phase 1 — Runtime boundary and cleanup (Branch A)
 
@@ -46,7 +48,8 @@
   - [ ] 6.1 Record current NAF dependency graph and characterize imports of LangChain, LangGraph and LangSmith.
   - [ ] 6.2 Create business eval fixtures for document classification and lead intake, plus coding-agent regression cases.
   - [ ] 6.3 Define baseline metrics for correctness, human intervention, recovery, latency and total cost per approved outcome.
-  - _Requirements: 10.1, 11.2, 13.1, 13.2, 14.1, 14.2, 14.3_
+  - [ ] 6.4 Create/verify the pilot agent eval manifest, executable cases and versioned baseline under the canonical NAF eval paths.
+  - _Requirements: 10.1, 11.2, 11.3, 13.1, 13.2, 14.1, 14.2, 14.3, 18.1, 18.2, 18.3_
 
 - [ ] 7. Complete cleanup and handoff.
   - [ ] 7.1 Remove only dead/duplicated code proven unused by import and test evidence.
@@ -73,13 +76,15 @@
   - [ ] 10.2 Expose only authorized NAF skills, connectors and MCP tools.
   - [ ] 10.3 Route retrieval and durable writes through NAF Memory; keep independent Deep Agents memory disabled.
   - [ ] 10.4 Load only reviewed Deep Agents instruction skills from trusted scoped sources; keep permissions and tool authorization in NAF.
-  - _Requirements: 6.1, 6.2, 7.1, 8.1, 10.1, 10.2, 16.1, 16.2, 17.1, 17.2_
+  - [ ] 10.5 Keep model-provider resolution separate from local coding-runtime process adapters.
+  - _Requirements: 6.1, 6.2, 7.1, 8.1, 10.1, 10.2, 16.1, 16.2, 17.1, 17.2, 17.3, 19.1, 19.2_
 
 - [ ] 11. Integrate checkpoints, approvals and audit.
   - [ ] 11.1 Implement tenant-scoped Postgres checkpointing and NAF execution/thread mapping.
   - [ ] 11.2 Map Deep Agents interrupts to NAF approval records and block resume without approval.
   - [ ] 11.3 Persist normalized lifecycle/tool/policy/error/outcome events in NAF EventStore.
-  - _Requirements: 5.1, 5.2, 7.1, 7.2, 8.2, 11.1, 11.2_
+  - [ ] 11.4 Connect the configured Langfuse observability path; keep LangSmith optional and audit independent.
+  - _Requirements: 5.1, 5.2, 7.1, 7.2, 8.2, 11.1, 11.2, 11.3_
 
 - [ ] 12. Implement secure execution backend.
   - [ ] 12.1 Start with filesystem-only operation; ensure host shell is not exposed.
@@ -99,7 +104,8 @@
   - [ ] 14.1 Compare correctness and accepted outcomes on document classification and lead intake fixtures.
   - [ ] 14.2 Measure intervention, recovery, latency and total cost per approved outcome.
   - [ ] 14.3 Run tenant isolation, approval, egress, checkpoint recovery and sandbox security tests.
-  - _Requirements: 7.1, 8.1, 8.2, 9.1, 9.2, 9.3, 10.2, 11.1, 11.2, 14.1, 14.2, 14.3, 16.1, 16.2_
+  - [ ] 14.4 Require the agent eval contract to PASS for the exact commit/configuration before activation.
+  - _Requirements: 7.1, 8.1, 8.2, 9.1, 9.2, 9.3, 10.2, 11.1, 11.2, 14.1, 14.2, 14.3, 16.1, 16.2, 18.1, 18.2, 18.3, 19.1, 19.2_
 
 - [ ] 15. Retire duplicated Chavess capabilities selectively.
   - [ ] 15.1 Compare every Chavess capability against the NAF/Deep Agents implementation and regression fixtures.
