@@ -1,89 +1,83 @@
-# Contexto de Arquitetura — NAF SDK
+# Contexto de Arquitetura — NAF
 
-> Contexto operacional do NAF. Complementa `docs/architecture/local-first-platform.md`.
+**Revisado em:** 2026-12-08  
+**Baseline remota:** `main` — `fe3ae8d26c13768bf4592abfe0fd3162bd6883ea`.
 
-## 1. Posição na arquitetura da Napse
+## 1. Visão por responsabilidade
 
-```
-Napse Digital (local control plane)
-  ├── Desktop (Electron/React)
-  └── Web local (Next.js/React)
-          │
-          ▼
-     Napse Local API
-          │
-          ▼
-  NAF SDK (general agent framework)
-    ├── Agent Registry / Lifecycle
-    ├── LangGraph Runtime / Orchestration
-    ├── Tools / MCP / Connectors
-    ├── Providers / Routing
-    ├── Context / Memory / Events
-    └── Local Workers
-          │
-          ├── Local Providers: Ollama
-          ├── External APIs: OpenRouter / Anthropic / OpenAI
-          ├── Coding Runtimes: Codex / Claude Code (local processes)
-          └── GitHub API / Git transport
+```text
+NOF (metodologia)
+  └─ especifica regras, processos, gates e critérios
+Coordinator / Napse Core (build time)
+  └─ planeja e coordena missões de construção sob policy
+NAF (framework/runtime)
+  ├─ contratos e schemas
+  ├─ memória governada
+  ├─ skills e conectores
+  ├─ workflows pattern-driven
+  └─ mecanismos de execução
+Napse Digital Desktop (control plane humano)
+  └─ observa, coordena, revisa e autoriza
+Chavess (opcional)
+  └─ toolkit especializada para coding agents
+CortexOS (futuro)
+  └─ só recebe componentes repetidos, estáveis e avaliados
 ```
 
-## 2. Camadas
+## 2. Implementação atual
 
-| Camada | Conteúdo | Tecnologia |
-|---|---|---|
-| Desktop | Control plane nativo e permissões OS | Electron + React + TypeScript |
-| Web | Interface alternativa local | Next.js + React + TypeScript |
-| Application | REST, autenticação local e contratos | FastAPI |
-| Adapter MCP | Tools canônicas | MCP server local |
-| Operational | Skills, policies, workflows, validação | Python / NAF |
-| Agent Runtime | Registry, lifecycle, graph execution | LangGraph / Python |
-| Coding Harness | Engenharia de software, missões e quality gates | Chavess adapter |
-| Model providers | Inferência local ou APIs externas opt-in | Ollama, OpenRouter, Anthropic, OpenAI |
-| Coding runtime | Processos locais especializados | Codex, Claude Code |
-| Source control | Git local + APIs externas autorizadas | Git / GitHub |
+- Contratos Pydantic em `packages/core/src/naf_sdk/contracts/`.
+- Skills em `packages/core/src/naf_sdk/skills/`: Context, Memory, Search, Policy, Audit e Tooling.
+- Seis builders LangGraph determinísticos em `runtime/patterns.py`.
+- `WorkflowCompiler` em `runtime/compiler.py`, integrado pela PR #14.
+- RetrievalConfig e resolução de adapters lógicos, integrados pela PR #13.
+- Memória relacional Postgres, Redis para estado curto, adapters Qdrant/Neo4j e hybrid retrieval.
+- EventStore Postgres e migrations/RLS.
+- FastAPI e CLI com superfícies parciais/read models.
+- MCP com descritores derivados de operation IDs; servidor MCP real não está comprovado como ligado.
+- Web local com telas e estados ainda em evolução; mocks permanecem em superfícies específicas.
+- Chavess vendorizado em `tooling/chavess/`, opcional e restrito à engenharia de software.
 
-## 3. Local-only invariant
+## 3. Integrações e lacunas
 
-Para o produto Napse Digital, API, workers, agentes, coding runtimes, persistência
-e estado operacional rodam localmente. Não há backend Napse hospedado para
-executar missões remotamente. Serviços externos só entram como APIs de saída
-configuradas pelo usuário.
+| Área | Estado |
+|---|---|
+| Auth / API keys / principal | Não implementado ponta a ponta |
+| Router LLM geral / OpenRouter | Não implementado no core |
+| MCP SDK server / transportes | Descritores e paridade existem; binding real pendente |
+| Evals runner geral | Parcial; não assumir gate universal |
+| Langfuse tracing | Infra no Compose; adapter/trace NAF não comprovado |
+| WorkflowRun/WorkflowStepRun lifecycle | Próxima task F4.3 Task 3.3 |
+| DI/factories determinísticos e cenários E2E dos seis patterns | F4.3 Task 3.4 pendente |
+| Persistência/superfícies e integração completa | F4.4/F4.5 planejadas |
 
-Os serviços HTTP locais devem bindar em loopback por padrão. Acesso LAN/WAN
-nunca é habilitado implicitamente.
+## 4. Memória e persistência
 
-## 4. Provider/runtime separation
+- Postgres é a fonte transacional dos MemoryItems e eventos.
+- Redis é estado efêmero: cache, sessão curta e locks.
+- Qdrant é fonte vetorial auxiliar e configurável.
+- Neo4j é store relacional de grafo auxiliar com expansão limitada.
+- Git é a autoridade de documentos, decisões, specs e procedimentos versionados.
+- A memória vetorial não substitui revisão, proveniência nem autoridade documental.
 
-Model Provider Registry descreve endpoint, autenticação, modelos, capabilities,
-streaming, tool calling, usage e custo. Coding Agent Runtime Registry descreve
-executável, autenticação, sessão, processo, eventos, diretório de trabalho,
-approval mode, cancelamento e resultado.
+## 5. Providers e segurança
 
-Codex e Claude Code pertencem ao segundo registro. Ollama, OpenRouter,
-Anthropic e OpenAI pertencem ao primeiro. Um runtime local pode usar APIs
-externas conforme credenciais e políticas do usuário.
+Providers de inferência, coding runtimes e MCP são fronteiras diferentes. Provedores/modelos são selecionados por execução; não pertencem à identidade do agente. Sem fallback silencioso para cloud.
 
-## 5. Persistência e secrets
+RLS no Postgres não prova autenticação da API. Ações externas exigem grants/approval, registro e evidência. Conteúdo de origem externa é não confiável. Secrets não entram no Git, logs ou UI.
 
-Project state, sessões, mensagens, missões, eventos e histórico persistem
-localmente. Git contém os arquivos canônicos versionáveis; banco local pode
-manter índices e estado operacional. Segredos e preferências de máquina ficam
-no armazenamento protegido pelo SO sempre que suportado.
+## 6. Infraestrutura
 
-## 6. Ferramenta opcional de engenharia — Chavess
+O Compose atual contém Postgres, Redis, Qdrant, Neo4j, ClickHouse, MinIO e Langfuse. Configurações de desenvolvimento (incluindo defaults/credenciais de exemplo) não são baseline de produção. O Compose e CI provam ambiente de desenvolvimento/integração, não deploy externo.
 
-`tooling/chavess/` contém uma cópia vendorizada e pinada da ferramenta upstream.
-Chavess é opcional: auxilia agentes de engenharia de software com planejamento,
-execução de tarefas, quality gates e avaliação, mas não participa do runtime
-normal do NAF nem é pré-requisito para construir, testar ou executar o produto.
+## 7. Fontes de verdade
 
-`.chavess/` é diretório local gerado, ignorado pelo Git e descartável. Pode conter
-banco SQLite, índices, checkpoints e contexto operacional de sessão. Nenhuma
-identidade, definição, capacidade, memória persistente ou decisão canônica pode
-existir exclusivamente ali.
+- GitHub `Napse-Digital`: specs, arquitetura, ADRs, código, migrations, testes e políticas.
+- GitHub Issues/Projects: tarefas e execução.
+- `.napse/`: contexto operacional, missões, decisões e continuidade.
+- Notion antigo: histórico/material de origem, sem autoridade sobre estado atual.
+- Linear: desativado no fluxo atual.
 
-`packages/napse-core` oferece um adapter opcional e allowlisted para a CLI. Se a
-ferramenta não estiver instalada, o adapter informa a indisponibilidade sem
-bloquear as demais capacidades do NAF. Identidade, construção e ciclo de vida
-dos agentes pertencem ao NAF. `.napse/` continua sendo o contrato operacional
-durável do NAF.
+## 8. Estruturas físicas ainda a reconciliar
+
+O NAF contém `apps/desktop`, e há também o repositório `Napse-Digital/napse-digital-desktop`. Ambos foram preservados. A autoridade, o ciclo de release e o mecanismo de sincronização entre essas cópias precisam de decisão explícita; não inferir que são equivalentes.
