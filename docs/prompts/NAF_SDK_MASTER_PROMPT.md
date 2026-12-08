@@ -148,7 +148,7 @@ Executar os gates relevantes definidos pelo repositório e pela tarefa. O baseli
 
 Uma tarefa só é concluída quando os critérios de aceite possuem evidências, os gates obrigatórios passaram, o PR foi integrado em main e o checkpoint foi atualizado. Se faltar acesso local ou um gate não puder ser executado, marcar como bloqueado/pendente — nunca presumir sucesso.
 
-## 10. Handoff obrigatório
+## 11. Handoff obrigatório
 
 Todo checkpoint final deve registrar o próximo executor, branch, Issue/missão, escopo, arquivos, gates e bloqueios. O output final deve distinguir:
 
@@ -159,7 +159,7 @@ Todo checkpoint final deve registrar o próximo executor, branch, Issue/missão,
 
 Em trabalho multiagente, registrar o que foi entregue ao par e qual missão concreta deve seguir, evitando handoffs duplicados.
 
-## 11. Anti-patterns
+## 12. Anti-patterns
 
 - Não trabalhar diretamente em main.
 - Não usar um board ou tracker paralelo ao GitHub Issues + Project #1.
@@ -171,6 +171,6 @@ Em trabalho multiagente, registrar o que foi entregue ao par e qual missão conc
 - Não enviar dados para providers externos nem iniciar gastos sem autorização.
 - Não habilitar host shell, egress cloud ou listeners de rede amplos por padrão.
 
-## 12. Dúvidas e conflitos
+## 13. Dúvidas e conflitos
 
 Quando código, testes, ADRs e especificações divergirem, identifique o comportamento comprovado e proponha a menor reconciliação necessária. Não resolva silenciosamente decisões de negócio ou segurança por suposição; escale-as ao responsável humano.
