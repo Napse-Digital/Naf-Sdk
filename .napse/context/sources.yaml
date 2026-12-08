@@ -230,10 +230,10 @@ deep_agents_adoption:
     cleanup_issue: 19
     runtime_issue: 20
     cleanup_branch: "refactor/deep-agents-cleanup"
-    cleanup_draft_pr: 21
+    cleanup_pull_request: 21
     runtime_branch: "feat/deep-agents-runtime"
-    runtime_branch_base_commit: "0f535436c8efe923c219ef724d841bdd56b5730a"
-    runtime_branch_dependency: "Fast-forwarded to the cleanup branch head before runtime implementation."
+    runtime_branch_base_commit: "6f9c87cd6608a1a391864b871dc2ac103ee705d0"
+    runtime_branch_dependency: "Cleanup branch fast-forwarded; both refs identical at 6f9c87cd6608a1a391864b871dc2ac103ee705d0."
   specification:
     root: "docs/architecture/deep-agents-migration/"
     mission: ".napse/missions/M0.15-deep-agents-adoption.md"
@@ -254,4 +254,4 @@ deep_agents_adoption:
       - "https://github.com/langchain-ai/deepagents/releases"
   blockers:
     - "Local worktree/dirty-state preflight not performed."
-    - "No runtime implementation or dependency update committed."
+    - "Deep Agents runtime implementation and compatible uv.lock update remain pending."
