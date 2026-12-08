@@ -294,3 +294,46 @@ api_readiness_gate:
     pr_naf_ci: 46995248526
     push_naf_ci: 46995238572
     main_naf_ci: 46995758994
+
+
+deep_agents_adoption:
+  last_updated: "2026-12-08"
+  baseline:
+    canonical_branch: "main"
+    commit: "fe3ae8d26c13768bf4592abfe0fd3162bd6883ea"
+    remote_default_branch_warning: "codex/backend-cli-mcp-ci-memory is 91 commits behind main and diverged; do not use as migration base."
+  decision:
+    adr: "docs/adr/ADR-0009-deep-agents-runtime-adoption.md"
+    status: "accepted; implementation pending"
+    harness: "Deep Agents Python SDK"
+    graph_runtime: "LangGraph retained"
+    business_authority: "Napse / NAF"
+  tracking:
+    cleanup_issue: 19
+    runtime_issue: 20
+    cleanup_branch: "refactor/deep-agents-cleanup"
+    runtime_branch: "feat/deep-agents-runtime"
+    runtime_branch_dependency: "Create from cleanup branch; merge cleanup into it before implementation if cleanup has advanced."
+  specification:
+    root: "docs/architecture/deep-agents-migration/"
+    mission: ".napse/missions/M0.15-deep-agents-adoption.md"
+    traceability: "16 requirements; 34 acceptance criteria; 100% mapped to 16 tasks."
+  research:
+    deepagents_version: "0.7.46"
+    maturity: "Beta"
+    required_floors:
+      langchain: ">=1.5.2,<2.0.0"
+      langchain_core: ">=1.9.2,<2.0.0"
+      langgraph: ">=1.2.25,<2.0.0"
+      langsmith: ">=0.16.9"
+    official_sources:
+      - "https://github.com/langchain-ai/deepagents/blob/main/libs/deepagents/pyproject.toml"
+      - "https://docs.langchain.com/oss/python/deepagents/overview"
+      - "https://reference.langchain.com/python/deepagents/graph/create_deep_agent"
+      - "https://github.com/langchain-ai/deepagents/blob/main/libs/ARCHITECTURE.md"
+      - "https://github.com/langchain-ai/deepagents/releases"
+  blockers:
+    - "Notion canonical pages unavailable in this session; no Notion write."
+    - "Linear connector unavailable; GitHub Issues used for tracking only."
+    - "Local worktree/dirty-state preflight not performed."
+    - "No runtime implementation or dependency update committed."
