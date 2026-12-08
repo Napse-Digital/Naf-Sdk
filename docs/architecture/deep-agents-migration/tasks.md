@@ -19,7 +19,8 @@
   - [ ] 2.1 Map every existing Chavess command/capability to retain, translate, replace or retire.
   - [ ] 2.2 Map NAF mission/workflow/execution records, memory, checkpoints, approval, events and outcomes to their current owners.
   - [ ] 2.3 Update ADR-0006's harness decision by adding ADR-0009; retain LangGraph deterministic workflow ownership.
-  - _Requirements: 1.1, 1.2, 4.1, 5.2, 6.1, 7.1, 11.1, 15.1_
+  - [ ] 2.4 Distinguish NAF executable skill contracts from Deep Agents instruction/skill files; map both without conflating permissions.
+  - _Requirements: 1.1, 1.2, 4.1, 5.2, 6.1, 7.1, 11.1, 15.1, 17.1, 17.2_
 
 ## Phase 1 — Runtime boundary and cleanup (Branch A)
 
@@ -71,7 +72,8 @@
   - [ ] 10.1 Map approved NAF ModelSettings to explicit LangChain chat model adapters.
   - [ ] 10.2 Expose only authorized NAF skills, connectors and MCP tools.
   - [ ] 10.3 Route retrieval and durable writes through NAF Memory; keep independent Deep Agents memory disabled.
-  - _Requirements: 6.1, 6.2, 7.1, 8.1, 10.1, 10.2, 16.1, 16.2_
+  - [ ] 10.4 Load only reviewed Deep Agents instruction skills from trusted scoped sources; keep permissions and tool authorization in NAF.
+  - _Requirements: 6.1, 6.2, 7.1, 8.1, 10.1, 10.2, 16.1, 16.2, 17.1, 17.2_
 
 - [ ] 11. Integrate checkpoints, approvals and audit.
   - [ ] 11.1 Implement tenant-scoped Postgres checkpointing and NAF execution/thread mapping.
