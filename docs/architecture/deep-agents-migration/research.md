@@ -24,7 +24,7 @@ The repository's remote default branch is currently `codex/backend-cli-mcp-ci-me
 
 ## 3. Verified Deep Agents facts
 
-1. The current Deep Agents Python package manifest identifies version `0.7.46`, Python `>=3.11`, and the project classifies the package as Beta. Its dependency floors include `langchain>=1.5.2,<2.0.0`, `langchain-core>=1.9.2,<2.0.0`, `langgraph>=1.2.25,<2.0.0`, and `langsmith>=0.16.9`. [cite:1]
+1. The current Deep Agents Python package manifest identifies version `0.7.46`, Python `>=3.11`, and the project classifies the package as Beta. Its dependency floors include `langchain>=1.5.2,<2.0.0`, `langchain-core>=1.9.2,<2.0.0`, `langgraph>=1.2.25,<2.0.0`, and `langsmith>=0.16.9`; it also declares `langchain-anthropic>=1.9.0,<2.0.0` and `langchain-google-genai>=4.4.3,<5.0.0` as required dependencies. [cite:1]
 2. Deep Agents is an open-source, model-agnostic harness layered on LangChain and LangGraph. It provides planning, context management, filesystem operations, subagent delegation, skills, memory and human-in-the-loop capabilities. [cite:2]
 3. The documented `create_deep_agent` API supports injected tools, backends, filesystem permissions, interrupts, checkpointers, stores and middleware. Its default tool surface includes filesystem tools, `execute` and `task`; `execute` requires a backend implementing `SandboxBackendProtocol`. [cite:3]
 4. Deep Agents' architecture describes LangGraph as the runtime for state, checkpoints, streaming and interrupts; LangChain provides the agent abstraction; Deep Agents assembles the opinionated harness and middleware. [cite:4]
