@@ -21,8 +21,7 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 - Um escritor por task; usar locks em `.napse/locks/`.
 - Codex/Claude em worktrees separados somente após inspecionar `git worktree list`.
 - Não apagar arquivos locais não rastreados sem classificar antes; nunca executar `git clean -fd` de forma indiscriminada.
-- Cada agente atualiza a própria task no Notion/Linear quando as integrações estiverem disponíveis.
-- Notion/Linear externos não são substituídos por `.chavess/`; não inventar IDs nem afirmar sincronização sem read-back.
+- Cada agente atualiza a GitHub Issue atribuída e mantém o checkpoint versionado alinhado ao estado real.
 - Missões/tarefas finalizadas saem da fila ativa do Chavess; decisões/evidências essenciais permanecem em `.napse/`, docs e Git.
 - Cache em `.napse/context/*`, `.napse/memory/*` e `.chavess/` deve ser regenerável, quando aplicável.
 
@@ -60,7 +59,6 @@ Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git,
 - [ ] Inspecionar no PC: `git worktree list`, `git status --short --branch` e divergência da branch local antes de reutilizá-la.
 - [ ] Classificar/remover somente arquivos temporários comprovadamente descartáveis; não executar limpeza global sem inspeção.
 - [ ] Registrar as cinco missões e tasks no SQLite local do Chavess. A conexão remota não expõe o filesystem ou `.chavess/state.sqlite`; nenhum registro local foi falsamente declarado.
-- [ ] Sincronizar Notion/Linear. Páginas Notion canônicas retornaram `NOT_FOUND` e a ferramenta Linear não está disponível nesta sessão; não foram feitas escritas externas.
 
 ### Missões e sequência
 
@@ -91,12 +89,11 @@ F4.3 / Task 3.2 — validar o compiler pattern-driven implementado na branch `fe
 - `AuditSkill` persiste Events localmente e integra LangSmith tracing apenas opt-in.
 - Chavess coordena trabalho de engenharia, não executa skills NAF em produção.
 
-## Fontes e estado externo
+## Fontes
 
-- Fonte local canônica: `.napse/context/sources.yaml`.
-- Acessos Notion às páginas canônicas registradas no snapshot falharam com `NOT_FOUND` nesta sessão.
-- Nenhuma integração Linear foi disponibilizada; status de issues permanece não verificado.
-- O GitHub remoto foi usado para inspeção e preparação da documentação, não para inspecionar worktrees locais.
+- O GitHub do repositório mantém as especificações, ADRs, código, testes, Issues e Pull Requests canônicos.
+- `.napse/context/sources.yaml` registra referências e estado de continuidade.
+- O estado de worktrees e alterações locais exige preflight na máquina de desenvolvimento.
 
 ## Next agent
 
@@ -119,7 +116,6 @@ next_agent:
     - "coverage >= 80% for changed code"
   blockers:
     - "Do not reuse claude/frontend-coding-agent-console without local diff/worktree inspection."
-    - "Notion/Linear status sync requires working connector access; do not fabricate external success."
     - "Chavess operational registration requires local .chavess/state.sqlite."
 ```
 
@@ -131,13 +127,13 @@ next_agent:
 - Specification: `docs/architecture/deep-agents-migration/`.
 - Mission: `.napse/missions/M0.15-deep-agents-adoption.md`.
 - ADR-0009 records adoption and supersedes the Deep Agents deferral in ADR-0006; LangGraph deterministic workflows remain.
-- GitHub Issues: #19 (cleanup/runtime boundary), #20 (Deep Agents runtime integration). Notion canonical pages were not discoverable and Linear is not connected. GitHub Issues #19/#20 are provisional tracking artifacts only; no Notion/Linear sync is claimed.
+- GitHub Issues #19 (runtime boundary) and #20 (Deep Agents integration) track the two workstreams.
 - Baseline: `main` at `fe3ae8d26c13768bf4592abfe0fd3162bd6883ea`. The remote default branch `codex/backend-cli-mcp-ci-memory` is 91 commits behind and diverged; migration branches are based explicitly on `main`.
 - Branch A: `refactor/deep-agents-cleanup` — planning artifacts, baseline inventory and runtime-boundary work.
 - Branch B: `feat/deep-agents-runtime` — created from Branch A planning commit `0f535436c8efe923c219ef724d841bdd56b5730a`; merge/rebase the completed Branch A into it before implementation.
 - Traceability check: 19 requirements, 43 acceptance criteria, 43 mapped to 16 implementation tasks; no missing or invalid references.
 - Current implementation status: planning and decision artifacts committed; no runtime code, dependency or Chavess source has been changed yet.
-- Local worktree preflight and full CI execution remain pending because this session has remote GitHub access only. Draft PR #21 has no CI run: the existing workflow triggers only on push to main or manual dispatch and has no pull_request trigger.
+- Local worktree preflight and full CI execution remain pending because this session has remote GitHub access only. PR validation is now enabled for pull requests to main; run the full CI before integration.
 
 ### Next agent — Branch A
 
