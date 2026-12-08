@@ -319,7 +319,7 @@ deep_agents_adoption:
   specification:
     root: "docs/architecture/deep-agents-migration/"
     mission: ".napse/missions/M0.15-deep-agents-adoption.md"
-    traceability: "17 requirements; 36 acceptance criteria; 100% mapped to 16 tasks."
+    traceability: "19 requirements; 43 acceptance criteria; 100% mapped to 16 tasks."
   research:
     deepagents_version: "0.7.46"
     maturity: "Beta"
@@ -335,8 +335,9 @@ deep_agents_adoption:
       - "https://github.com/langchain-ai/deepagents/blob/main/libs/ARCHITECTURE.md"
       - "https://github.com/langchain-ai/deepagents/releases"
   blockers:
-    - "Notion canonical pages unavailable in this session; no Notion write."
-    - "Linear connector unavailable; GitHub Issues used for tracking only."
+    - "Notion canonical pages unavailable in this session; no Notion write or canonical source verification."
+    - "Linear plugin is not installed/connected; GitHub Issues #19/#20 are provisional tracking only, not canonical Linear state."
     - "Local worktree/dirty-state preflight not performed."
     - "No runtime implementation or dependency update committed."
+    - "Implementation remains blocked pending Notion/Linear access or explicit user exception to the repository source hierarchy."
     - "Existing CI is trunk-only (push main / workflow_dispatch); no pull_request run was triggered for PR #21."
