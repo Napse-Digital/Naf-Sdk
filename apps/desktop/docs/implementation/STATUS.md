@@ -14,7 +14,7 @@
 | Git status | Basic implemented | Local Git service |
 | Provider settings and health checks | Basic implemented | Settings and connectivity checks; not full model routing |
 | Local secret vault | Basic implemented | Electron safeStorage when supported; fail closed if unavailable |
-| GitHub Device Flow authentication | Migrated; pending CI validation | Device Flow, refresh-token lifecycle, encrypted token storage, profile and installed-repository listing are wired through Main/Preload/Renderer. No live OAuth test was performed. |
+| GitHub Device Flow authentication | Migrated; Desktop CI passed | Device Flow, refresh-token lifecycle, encrypted token storage, profile and installed-repository listing are wired through Main/Preload/Renderer. No live OAuth test was performed. |
 | GitHub Issues / PR operations | Not implemented | Authentication does not yet create or mutate Issues, Project items, branches or PRs. |
 | Review Center | Not implemented | Spec and screen docs only |
 | MCP client runtime | Not implemented | Dependency/spec; integration still pending |
@@ -39,7 +39,7 @@ coding-agent runtimes. This is not a remote Napse execution product.
 - [x] Desktop source snapshot copied under `apps/desktop`.
 - [x] Original `SPEC.md`, 25 screen specs, docs, Electron services, pnpm lockfile and tests preserved.
 - [x] Root-level CI/release workflow definitions added for the nested app.
-- [ ] Desktop checks re-run from the consolidated checkout.
+- [x] Desktop checks re-run from the consolidated checkout (typecheck, unit tests and Electron build passed in PR #25).
 - [x] GitHub Device Flow and NAF intake preview adapter code migrated from the former Desktop repository.
 - [ ] NAF `/v1/intake/preview` endpoint implemented and contract-tested in NAF API.
 - [ ] NAF `/v1/intake/preview` endpoint implemented and contract-tested in NAF API.
