@@ -1,149 +1,96 @@
-# NAF SDK
+# NAF — Napse Agent Framework
 
-**Napse Agent Framework — fundação de criação e orquestração de agentes da Napse.**
+Fundação técnica da Napse para contratos, memória governada, skills, workflows e execução de agentes.
 
-> Infra interna agora, com contratos *public-ready* para virar o produto **Cortex** depois. Tudo que tem IA na Napse roda sobre o NAF SDK.
+> **Instruções vigentes:** `docs/prompts/NAF_SDK_MASTER_PROMPT_2026-12-08.md`  
+> **Especificação técnica reconciliada:** `docs/architecture/NAF-TECHNICAL-SPEC-RECONCILED-2026-12-08.md`  
+> **Estado de execução:** `.napse/progress.md`
 
-## Ler antes de tudo
+`docs/prompts/NAF_SDK_MASTER_PROMPT.md` permanece no repositório como histórico; não é a instrução vigente.
 
-1. **`docs/prompts/NAF_SDK_MASTER_PROMPT.md`** — fonte canônica de instruções para Claude Code e Codex.
-2. **`.napse/context/product.md`** — síntese de produto.
-3. **`.napse/context/architecture.md`** — síntese de arquitetura.
-4. **`docs/engineering/chavess.md`** — contrato da ferramenta opcional de engenharia.
-5. **Notion** — `NAF SDK — PRD`, `NAF SDK — Especificação Técnica`, `Arquitetura Técnica`.
-6. **Linear** — time `Napse`, projeto `Fundação — Decisões de arquitetura`.
+## Fronteiras
+
+| Componente | Responsabilidade |
+|---|---|
+| NOF | Metodologia operacional; especifica, não executa |
+| Coordinator | Coordena/decompõe missões segundo policy e escopo |
+| NAF | Framework genérico de agentes, skills, memória e workflows |
+| Napse Core | Processo/harness de construção e gates em build time |
+| Chavess | Toolkit opcional e especializada para engenharia de software |
+| Napse Digital Desktop | Control plane humano local; não é o runtime NAF |
+| CortexOS | Visão futura, fora do código atual do NAF |
+
+Regra: **NOF especifica · Coordinator decide · NAF Runtime executa.**
 
 ## Estrutura
 
-```
+```text
 packages/
-├── core/             # contratos + runtime LangGraph + operacional + SDK skills
-├── cli/              # CLI dev/local/CI (`naf`)
-├── connectors/       # registry/adapters genéricos de tools/conectores
-├── shared/           # utilitários leves não-domínio
-└── napse-core/       # Napse Core, gates e adapter Chavess
+├── core/             # contratos, memória, runtime, skills e workflows
+├── cli/              # CLI naf
+├── connectors/       # adapters genéricos
+├── shared/           # utilitários compartilhados
+└── napse-core/       # Napse Core e integração de harness
 
 apps/
-├── api/              # FastAPI local /v1/* — adapter REST fino sobre o SDK
-├── mcp/              # servidor MCP local — superfícies plataforma + interna
-├── worker/           # execução local assíncrona
-├── web/              # interface Web servida localmente
-└── desktop/          # control plane Electron local (React/TypeScript)
+├── api/              # FastAPI
+├── mcp/              # descritores MCP/paridade REST; binding real pendente
+├── worker/           # execução assíncrona/coding-agent em evolução
+├── web/              # interface local
+└── desktop/          # Desktop Electron vendorizado nesta árvore
 
-tooling/
-└── chavess/          # código upstream vendorizado do harness opcional
-
-.napse/                # contrato operacional/runtime portátil e durável do NAF
-tests/{unit, integration, contract, e2e, evals}
-infra/{compose, docker, migrations, ci}
-docs/{adr, architecture, prompts, runbooks}
+tooling/chavess/       # upstream opcional de engenharia
+.napse/                # missões, decisões, progresso e contexto operacional
+tests/{unit,integration,contract,e2e,evals}
+infra/{compose,docker,migrations,ci}
+docs/{adr,architecture,prompts,runbooks}
 ```
+
+Existe também o repositório separado `Napse-Digital/napse-digital-desktop`. A relação/autoridade entre ele e `apps/desktop` ainda exige decisão explícita; não remover ou sincronizar cópias por suposição.
+
+## Estado técnico conhecido — 2026-12-08
+
+- F4.1 e F4.2 integradas: registry/contratos e seis skills (Context, Memory, Search, Policy, Audit, Tooling).
+- F4.3 Task 3.1 (RetrievalConfig) integrada pela PR #13.
+- F4.3 Task 3.2 (WorkflowCompiler) integrada pela PR #14 em 2026-12-06.
+- CI do merge da PR #14 passou em lint/typecheck/unit, contrato REST↔MCP e integração Docker Compose.
+- F4.3 Tasks 3.3 e 3.4, F4.4 e F4.5 permanecem pendentes.
+- API, MCP, auth, router LLM, evals e tracing têm limitações importantes; consulte a especificação técnica reconciliada antes de fazer claims.
+- PR #17 (intake) e PR #21 (Deep Agents) são drafts; não contar como funcionalidade mergeada.
 
 ## Modelo de execução
 
-Napse Digital é um produto local-only: Desktop, Web local, NAF API, workers,
-orquestração, agentes, coding runtimes, persistência e histórico executam na
-máquina do usuário. Não há modalidade hospedada de execução do Napse Digital.
+NAF/Napse Digital é local-first/local-only para execução interna. Integrações externas podem existir quando explicitamente configuradas e autorizadas. Nenhum fallback local→cloud silencioso. O padrão de engenharia é R$0 de infraestrutura; qualquer custo externo exige aprovação e limite explícitos.
 
-Local-only não significa offline-only. Processos locais podem chamar APIs
-externas quando o usuário configurar e autorizar a conexão, incluindo GitHub,
-OpenRouter, Anthropic/Claude e OpenAI. Ollama é acessado pela API local.
-Codex e Claude Code são runtimes locais de coding agents, distintos de model
-providers. Não existe fallback silencioso de modelo local para cloud.
-
-Detalhes: [Local-First Platform Architecture](docs/architecture/local-first-platform.md).
-
-## Harness opcional de engenharia
-
-Chavess é uma ferramenta opcional para agentes e fluxos de engenharia de
-software. NAF é responsável por identidade, construção, capacidades, runtime,
-governança e memória persistente dos agentes. O produto e o desenvolvimento
-continuam possíveis sem Chavess.
-
-O código upstream fica vendorizado em tooling/chavess. O diretório local
-.chavess/ é gerado, ignorado pelo Git e descartável; não contém fontes de
-verdade do produto. Para instalar e inicializar a ferramenta opcional:
-
-```bash
-bash scripts/dev/init-chavess.sh
-```
-
-Detalhes e política de atualização: docs/engineering/chavess.md.
-
-## Pré-requisitos
-
-- Python 3.12 (gerenciado por uv).
-- uv 0.11+.
-- Node.js 24 e pnpm 12.24.0 para `apps/desktop`.
-- Node.js 24 e pnpm 10.33.0 somente se optar por usar o Chavess opcional.
-- Git.
+Provedores de coding runtime (Codex/Claude Code) são separados de model providers (Ollama ou APIs compatíveis). Chavess é opcional e não é obrigatório para usar o NAF.
 
 ## Setup
 
+Python 3.12 e uv são usados pelo monorepo. Node.js/pnpm são necessários para `apps/desktop` e `apps/web`.
+
 ```powershell
-# Windows — NAF
 ./.napse/init.ps1
 ```
 
 ```bash
-# Unix — NAF
 ./.napse/init.sh
 ```
 
-Desktop (após instalar dependências, em `apps/desktop`):
+## Qualidade
+
+O CI executa formatação/lint, Pyright, testes unitários, paridade REST↔MCP e integração Docker Compose. A evidência e a data do último CI precisam ser consultadas no GitHub; documentação e mock não substituem execução.
+
+## Governança de execução
+
+- GitHub `Napse-Digital` é a fonte de verdade para specs, decisões, políticas, código, testes e evidências.
+- GitHub Issues/Projects registram tarefas e execução.
+- **Linear não é utilizado neste fluxo.** Referências `NAPSE-*` remanescentes são históricas.
+- Notion antigo deve ser tratado como arquivo/fonte histórica; não deve sobrepor a documentação GitHub.
+
+## Workflow trunk-only
+
+Este repositório usa o fluxo trunk-only descrito nos hooks do Git. Instale os hooks uma vez por clone e siga o gate antes de criar commit/push. Nunca force-push. Trabalho de documentação/reconciliação em branch isolada deve ser revisado antes de ser incorporado à `main`.
 
 ```bash
-pnpm install --frozen-lockfile
-pnpm run dev
-```
-
-## Fases (build cut)
-
-```
-F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
-```
-
-Ver detalhes em `docs/prompts/NAF_SDK_MASTER_PROMPT.md` §6.
-
-## Não confundir
-
-| Termo | É | Não é |
-|---|---|---|
-| **NOF** | Metodologia de operação | Software |
-| **Napse Core** | Skills build-time, gates e integração | Runtime geral de agentes |
-| **NAF SDK** | Framework geral de agentes, execução e orquestração | Apenas coding agents |
-| **Chavess** | Harness/toolkit especializado de engenharia | Runtime geral do NAF |
-| **Napse Digital** | Control plane local, Desktop + Web local | SaaS ou runtime hospedado |
-| **CortexOS** | Núcleo do IAaaS, **fora deste repo** | NAF SDK |
-
-## Status
-
-🚧 **Consolidação local-first em andamento.** Consulte
-`docs/implementation/LOCAL-PLATFORM-MIGRATION.md` e `.napse/progress.md`.
-
-O NAF SDK é o framework geral para criar e orquestrar agentes em diferentes
-domínios. Chavess é uma toolkit especializada que coding agents construídos com
-NAF podem utilizar. Napse Digital é a superfície local de comando, supervisão e
-governança. A API, CLI e MCP do NAF continuam utilizáveis independentemente do
-Electron.
-
-## Napse trunk-only workflow
-
-This repository follows the mandatory direct-to-trunk policy. Work and commits go directly to `main`; do not create task branches or open PRs for routine work.
-
-Install the repository hooks once per clone:
-
-```bash
-chmod +x .githooks/pre-commit .githooks/pre-push
 git config core.hooksPath .githooks
 ```
-
-The `chmod` step is required because GitHub file-content commits do not preserve executable mode.
-
-- `pre-commit`: enforces `main`, verifies the lockfile, installs the locked workspace, then runs Ruff format/lint, Pyright, and unit tests.
-- `pre-push`: enforces `main`, verifies the lockfile, installs the locked workspace, checks the assisted-production checkpoint, and runs REST↔MCP contract tests.
-- GitHub Actions: runs on every push to `main` and performs the complete pipeline: static checks, unit tests with coverage, REST↔MCP contracts, isolated Docker Compose integration, API health, and EventStore/RLS integration.
-
-Docker integration is intentionally CI-owned. The pre-push hook no longer starts or tears down a developer's Compose stack or removes local volumes.
-
-Before starting, sync `main`; after a successful local gate, commit with Conventional Commits and push fast-forward only. Never force-push trunk. If a pushed commit breaks CI, stop unrelated work and fix or revert immediately.
