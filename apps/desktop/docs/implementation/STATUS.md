@@ -14,11 +14,13 @@
 | Git status | Basic implemented | Local Git service |
 | Provider settings and health checks | Basic implemented | Settings and connectivity checks; not full model routing |
 | Local secret vault | Basic implemented | Electron safeStorage when supported; fail closed if unavailable |
-| GitHub OAuth / Issues / PR operations | Not implemented | Spec and screen docs only |
+| GitHub Device Flow authentication | Migrated; pending CI validation | Device Flow, refresh-token lifecycle, encrypted token storage, profile and installed-repository listing are wired through Main/Preload/Renderer. No live OAuth test was performed. |
+| GitHub Issues / PR operations | Not implemented | Authentication does not yet create or mutate Issues, Project items, branches or PRs. |
 | Review Center | Not implemented | Spec and screen docs only |
 | MCP client runtime | Not implemented | Dependency/spec; integration still pending |
 | Agent runtime / CLI / PTY | Not implemented | Contracts and docs only |
 | Chat / streaming | Not implemented | Requires a real runtime and provider router |
+| NAF intake preview bridge | Desktop adapter migrated; backend pending | Typed IPC, strict request/response validation and loopback-only `POST /v1/intake/preview`; endpoint not found in current NAF main. |
 | Missions / workflows | Not implemented | Screens and product spec only |
 | Policy Engine / approvals | Not implemented | Normative docs only |
 | Knowledge / context / memory UI | Not implemented | Spec only |
@@ -38,7 +40,11 @@ coding-agent runtimes. This is not a remote Napse execution product.
 - [x] Original `SPEC.md`, 25 screen specs, docs, Electron services, pnpm lockfile and tests preserved.
 - [x] Root-level CI/release workflow definitions added for the nested app.
 - [ ] Desktop checks re-run from the consolidated checkout.
-- [ ] Local API, runtime, GitHub, MCP, chat, approval and provider routing integrations implemented.
+- [x] GitHub Device Flow and NAF intake preview adapter code migrated from the former Desktop repository.
+- [ ] NAF `/v1/intake/preview` endpoint implemented and contract-tested in NAF API.
+- [ ] NAF `/v1/intake/preview` endpoint implemented and contract-tested in NAF API.
+- [ ] Local API supervisor lifecycle and authenticated intake endpoint implemented.
+- [ ] GitHub Issue/Project write adapter, MCP, chat, approval and provider routing integrations implemented.
 - [ ] Shared UI package connected to both `apps/desktop` and `apps/web`.
 
 ## Toolchain

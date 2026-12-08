@@ -11,11 +11,13 @@ Este arquivo é o contrato operacional para modelos locais, coding agents e cont
 
 ## Fonte de verdade
 
-- Registros canônicos de tarefa e organização ficam em Git (Markdown/YAML/JSON/JSONL conforme schema).
-- Não introduza banco de dados como fonte de verdade do Todo sem uma nova decisão explícita.
-- Índices/cache local são reconstruíveis a partir de Git.
-- Não armazene API keys, OAuth tokens, segredos ou PII desnecessária em Git.
-- Não crie commit, push, merge, deploy ou release sem autorização contextual.
+- Git é canônico para código, testes, documentação, ADRs, políticas e artefatos versionáveis.
+- GitHub Issues são os work items canônicos; GitHub Project #1 é o quadro operacional único para coordenação entre os repositórios Napse-Digital.
+- Não criar um segundo board em `.napse/tasks/`. Arquivos locais antigos permanecem legíveis durante a migração, mas não recebem novas tarefas como fonte primária.
+- SQLite local pode persistir runs, checkpoints auxiliares, locks, eventos e outbox operacional; isso não substitui Issues/Project nem o histórico Git.
+- Cache local deve ser reconciliável/reconstruível a partir de GitHub e Git, conforme o domínio.
+- Não armazenar API keys, OAuth tokens, segredos ou PII desnecessária em Git, eventos ou logs.
+- Não criar commit, push, merge, deploy ou release sem grant contextual.
 
 ## Electron e segurança
 
@@ -39,7 +41,9 @@ Este arquivo é o contrato operacional para modelos locais, coding agents e cont
 - Agentes têm owner humano, contrato, versão, avaliação, ferramentas e grants explícitos.
 - Autonomia A0–A3 é definida por ação/recurso/contexto/limite/período; A4 não existe.
 - Status de processo não é evidência de resultado.
-- Para código paralelo, um agente por Git worktree/branch isolada.
+- Para código paralelo, um run escritor por Issue/worktree isolada; vários runs podem atuar em repositórios distintos ou worktrees sem sobreposição de paths, sob scheduler, leases e limites de recursos.
+- Branches, PRs e revisão seguem o perfil do projeto (`rapid`, `standard`, `strict`) e a disposição escolhida no intake de cada tarefa.
+- Todo commit segue Conventional Commits; pre-commit e CI são gates obrigatórios conforme o quality profile do repositório.
 - Resultado precisa de critérios e evidência; HITL exigido deve ser respeitado.
 
 ## Qualidade da implementação

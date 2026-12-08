@@ -1,7 +1,7 @@
 # NAPSE DIGITAL — PRODUCT & ENGINEERING SPECIFICATION
 
 **Versão:** 1.0.0  
-**Data:** 26 de novembro de 2026  
+**Data:** 8 de dezembro de 2026  
 **Status:** baseline de produto e engenharia para implementação incremental  
 **Produto:** Napse Digital Desktop  
 **Forma de distribuição:** aplicação desktop Electron  
@@ -40,8 +40,8 @@ Os requisitos deste documento possuem IDs estáveis (`BR`, `FR`, `NFR`, `UI`, `A
 | D-001 | Napse Digital é o duplo digital integral da Napse, não apenas um chatbot ou gerenciador de projetos. | Confirmada |
 | D-002 | A aplicação desktop será construída integralmente em Electron. | Confirmada |
 | D-003 | Interface operacional inspirada no Linear: compacta, navegável, orientada a tarefas, filtros, estados e detalhes. | Confirmada |
-| D-004 | Git é a fonte de verdade dos registros versionáveis, incluindo o Todo. | Confirmada |
-| D-005 | SQLite, caches e índices locais, quando usados, são projeções reconstruíveis; não substituem Git como fonte canônica. | Proposta decorrente de D-004 |
+| D-004 | Git é a fonte de verdade de código e artefatos versionáveis; GitHub Issues + Project #1 são a fonte operacional de trabalho e coordenação multi-repositório. | Confirmada |
+| D-005 | SQLite local pode persistir estado operacional de execução (runs, eventos, locks e outbox), sem substituir Git ou GitHub como fontes canônicas de seus domínios. | Confirmada |
 | D-006 | A interface deve permitir observar agentes de código em execução, conversar com eles e inspecionar sessões, terminais, alterações e resultados. | Confirmada |
 | D-007 | A interface deve reunir Todo, tarefas, missões, projetos, repositórios, branches/worktrees, diffs e Pull Requests. | Confirmada |
 | D-008 | GitHub deve ser conectável para repositórios, Issues, PRs, commits, checks e revisão. Preferir GitHub App com permissões granulares. | Confirmada |
@@ -57,12 +57,14 @@ Os requisitos deste documento possuem IDs estáveis (`BR`, `FR`, `NFR`, `UI`, `A
 
 ### 0.4 Resolução de uma tensão do blueprint
 
-O blueprint original citava PostgreSQL como candidato a fonte canônica relacional. A decisão posterior do fundador definiu **Git como fonte de verdade para a infraestrutura de trabalho e Todo**. Esta SPEC atualiza a regra:
+A arquitetura separa a autoridade por domínio:
 
-- Git é canônico para tarefas, projetos, missões, decisões, políticas, especificações, workflows versionáveis, contratos, documentação e registros organizacionais aprovados que pertençam ao workspace Git da Napse.
-- Sistemas externos continuam podendo ser donos de determinados registros especializados (por exemplo, código/PR no GitHub, dados de cobrança em um sistema financeiro). A Napse Digital referencia e reconcilia essas fontes; não sobrescreve a autoridade de domínio de forma silenciosa.
-- Estado transitório de execução (buffer de streaming, terminal em tempo real, sessão temporária, cache, índice de busca) pode ser local e efêmero. Se for relevante para auditoria, deve ser exportado como evidência/evento versionado ou artefato referenciado.
-- Adoção futura de banco relacional para leitura, indexação, concorrência ou telemetria não altera a fonte canônica Git.
+- Git é canônico para código, testes, documentação, ADRs, políticas, schemas e artefatos versionáveis.
+- GitHub Issues são os work items canônicos; o GitHub Project #1 é o quadro operacional único de todos os repositórios Napse-Digital.
+- Cada Issue pertence ao repositório responsável pelo trabalho. Missões multi-repositório agrupam Issues por relações e um identificador comum; não exigem um repositório central.
+- O Desktop conecta vários repositórios ao mesmo Project #1. `.napse/tasks/` é legado em leitura durante a migração; não recebe novas tarefas.
+- SQLite local pode persistir runs, checkpoints auxiliares, locks, eventos e outbox. É estado operacional/projeção, não fonte canônica de Issues, Project ou código.
+- Sistemas externos continuam donos de seus registros especializados; a Napse Digital referencia e reconcilia essas fontes sem sobrescrita silenciosa.
 
 ---
 
@@ -260,12 +262,12 @@ Pastas podem ser introduzidas conforme a primeira fatia de produto. O scaffold i
 
 ## 3.3 Regras de persistência Git
 
-- `BR-GIT-001`: Todo item é um arquivo Markdown com frontmatter YAML em `.napse/tasks/`.
-- `BR-GIT-002`: IDs são estáveis e não derivados de títulos editáveis.
-- `BR-GIT-003`: A edição altera o working tree; Git status deve refletir a alteração imediatamente.
+- `BR-GIT-001`: Novos work items são Issues no repositório responsável e entram no GitHub Project #1; `.napse/tasks/` é legado em leitura durante a migração.
+- `BR-GIT-002`: IDs de Issues, Projects, missões e runs são estáveis e preservados nas relações/eventos.
+- `BR-GIT-003`: Alterações de código/documentação afetam o working tree; mudanças de tarefa são refletidas pelo GitHub e reconciliadas no Desktop.
 - `BR-GIT-004`: A aplicação não faz commit automático por padrão. O controlador decide quando criar commits, a menos que uma policy explícita habilite automação para uma classe delimitada.
-- `BR-GIT-005`: Exclusão lógica/arquivamento é preferível à remoção do arquivo; o histórico Git preserva versões.
-- `BR-GIT-006`: O cache/index local pode ser apagado e reconstruído integralmente a partir dos arquivos canônicos.
+- `BR-GIT-005`: Work items devem ser fechados/arquivados logicamente no GitHub; não apagar Issues para limpar o board.
+- `BR-GIT-006`: Cache local de tarefas é reconstruível a partir de Issues/Project; estado operacional é recuperado por ledger/checkpoints locais conforme política de retenção.
 - `BR-GIT-007`: Mudanças conflitantes devem ser sinalizadas e resolvidas; nunca sobrescrever silenciosamente.
 - `BR-GIT-008`: Agentes concorrentes que escrevem código devem usar branch/worktree isolada, um escritor por worktree.
 - `BR-GIT-009`: O repositório deve ser privado por padrão durante desenvolvimento interno. Dados de clientes, PII e segredos só entram em Git quando houver política e base autorizadora.
@@ -273,52 +275,21 @@ Pastas podem ser introduzidas conforme a primeira fatia de produto. O scaffold i
 - `BR-GIT-011`: A UI deve informar branch, working tree, staged, unstaged, untracked, ahead/behind e conflitos quando disponíveis.
 - `BR-GIT-012`: Antes de sincronizar, rebasear ou aplicar alterações externas, mostrar diff e preservar a possibilidade de rollback.
 
-## 3.4 Formato base de tarefa
+## 3.4 Contrato mínimo de Issue executável
 
-```yaml
----
-id: task_01J...
-title: "Título objetivo"
-status: backlog
-priority: medium
-project_id: null
-mission_id: null
-assignee:
-  type: human
-  id: controller
-labels: []
-dependencies: []
-acceptance_criteria:
-  - "Condição verificável"
-result_contract: "result_<id>"
-autonomy:
-  action_class: A1
-source_refs: []
-created_at: "2026-11-26T00:00:00Z"
-updated_at: "2026-11-26T00:00:00Z"
-schema_version: 1
----
+Cada Issue deve conter objetivo e contexto, repositório responsável, owner, prioridade, critérios de aceite verificáveis, dependências, `mission_id` quando multi-repositório, nível de risco, perfil de entrega (`rapid|standard|strict`), disposição de PR (`none|draft|required|multi_repo`), plano de qualidade, ambientes afetados e approvals/grants necessários.
 
-## Contexto
-
-## Resultado esperado
-
-## Plano / Notas
-
-## Evidências
-
-## Revisão e aceite
-```
-
-Campos mínimos obrigatórios na criação: `id`, `title`, `status`, `priority`, `created_at`, `updated_at`, `schema_version`. Tarefas executáveis por agente também exigem contexto, critérios de aceite, owner, escopo e grant/policy.
+O intake é primeiro um rascunho sem escrita. O sistema classifica cada tarefa e apresenta o plano; só então cria Issue(s) e adiciona itens ao Project #1 após confirmação humana ou grant de intake previamente delimitado. Tarefas antigas em `.napse/tasks/` permanecem legíveis durante a migração, mas não são o destino de novas tarefas.
 
 ## 3.5 Concorrência e conflitos
 
-- Todo write é validado contra a versão/hash lida.
-- Um processo por vez pode atualizar o mesmo arquivo canônico sem lock/compare-and-swap.
-- Conflitos de merge não devem ser resolvidos por LLM sem diff, instrução explícita e aprovação quando houver risco de perda.
-- Agentes de código executam em worktrees por missão/tarefa. O Napse Digital acompanha e faz merge apenas após policy e aceite.
-- A aplicação deve detectar que o HEAD mudou externamente e recarregar/reconciliar a projeção antes de nova escrita.
+- Todo write é validado contra versão/hash lida.
+- Missões multi-repositório são decompostas em Issues por repositório e executadas como DAG de dependências.
+- Uma Issue não pode ter dois runs escritores ativos; cada run de código usa worktree isolada e lock com lease/heartbeat.
+- Vários runs podem trabalhar em paralelo no mesmo repositório somente em worktrees separadas e sem sobreposição de ownership de paths.
+- Scheduler aplica limites por provider/modelo, CPU/RAM e prioridade; saturação gera fila, não processos descontrolados.
+- Conflitos de merge não são resolvidos silenciosamente por LLM. O agente pode diagnosticar e propor resolução, mas mudanças semânticas ou risco de perda exigem aprovação.
+- A aplicação detecta mudanças externas de HEAD e reconcilia antes de escrever.
 
 ---
 
@@ -412,8 +383,8 @@ Esta seção é normativa. Qualquer UI, agente, CLI, API, worker ou conector dev
 
 ## 5.2 Todo e coordenação
 
-- **BR-020 — Todo canônico no Git:** tarefas, status, prioridade, critérios de aceite, owner e dependências são persistidos nos arquivos versionados do workspace.
-- **BR-021 — Sem fonte paralela:** banco local, memória de agente ou estado de UI não pode ser a única cópia de uma tarefa.
+- **BR-020 — Trabalho canônico no GitHub:** Issues contêm a definição da tarefa; Project #1 organiza estado, prioridade, owner e coordenação de todos os repositórios.
+- **BR-021 — Sem board paralelo:** SQLite, `.napse/tasks/`, memória de agente e estado de UI são cache, legado ou projeções; não substituem Issue e Project.
 - **BR-022 — Tarefa rastreável:** toda tarefa tem ID estável, origem, owner, projeto/missão opcional, estado e timestamps.
 - **BR-023 — Tarefa executável:** antes de delegar a agente, exigir objetivo, contexto suficiente, escopo, critérios de aceite e resultado esperado.
 - **BR-024 — Dependência bloqueia execução:** tarefa não pode avançar para `ready`/`in_progress` se dependências obrigatórias não estiverem satisfeitas, salvo override humano auditado.
@@ -427,9 +398,9 @@ Esta seção é normativa. Qualquer UI, agente, CLI, API, worker ou conector dev
 
 - **BR-030 — Git operado por comandos estruturados:** não concatenar input de usuário em comando shell.
 - **BR-031 — Um writer por worktree:** agentes concorrentes não editam simultaneamente o mesmo working tree.
-- **BR-032 — PR como proposta de integração:** Pull Request não é automaticamente aprovado porque CI passou ou o agente finalizou.
-- **BR-033 — Revisão com evidência:** análise de PR considera diff, arquivos, testes, checks, dependências, riscos, contexto e critérios de aceite.
-- **BR-034 — Merge protegido:** merge exige permissão explícita e policy; padrão inicial é A1 com confirmação humana.
+- **BR-032 — PR por tarefa:** cada Issue recebe no intake uma disposição `none`, `draft`, `required` ou `multi_repo`, segundo perfil, risco, paths, repositórios e necessidade de revisão.
+- **BR-033 — Revisão com evidência:** análise considera diff, head/base SHA, testes, checks, dependências, riscos, contexto e critérios de aceite; alteração do head invalida a revisão.
+- **BR-034 — Merge por policy:** merge exige QG2/QG3 verdes e grant. Mudança medium/high-risk, branch protegida ou produção exige aprovação humana; auto-merge só em perfil rapid com grant explícito e risco baixo.
 - **BR-035 — Branch protegida:** a aplicação respeita proteção e regras do repositório; não tenta contornar branch protection.
 - **BR-036 — Sem push involuntário:** push, force-push, delete branch e merge são ações explicitamente autorizadas, visíveis e auditáveis.
 - **BR-037 — Operação idempotente quando possível:** retries de comandos externos usam idempotency/correlation IDs quando aplicável.
@@ -504,9 +475,9 @@ Esta seção é normativa. Qualquer UI, agente, CLI, API, worker ou conector dev
 - **FR-TODO-002:** apresentar Board Kanban, List, Inbox/My Work e backlog.
 - **FR-TODO-003:** permitir prioridade, status, labels, owner humano/agente, projeto, missão, dependências, prazo e critérios de aceite.
 - **FR-TODO-004:** renderizar detalhe de tarefa com contexto, descrição, checklist, evidências, comentários/eventos, activity e relações.
-- **FR-TODO-005:** salvar registros no Git como Markdown + YAML.
-- **FR-TODO-006:** refletir working tree e estado de sincronização.
-- **FR-TODO-007:** gerar tarefas a partir de texto/conversa/PR/análise, mas salvar somente após confirmação ou grant.
+- **FR-TODO-005:** criar/ler/editar/arquivar work items por GitHub Issues e organizá-los no Project #1; manter leitura de tarefas antigas em `.napse/tasks/` durante migração.
+- **FR-TODO-006:** refletir sincronização com GitHub e estado Git dos repositórios conectados.
+- **FR-TODO-007:** gerar um intake preview a partir de texto/conversa/PR/análise; criar Issue(s) e Project items somente após confirmação ou grant de intake.
 - **FR-TODO-008:** permitir delegar a agente, criar missão, selecionar modelo/provider e escopo.
 - **FR-TODO-009:** bloquear execução quando pré-condições/dependências faltarem.
 - **FR-TODO-010:** suportar subtarefas e dependências sem criar loops inválidos.
@@ -804,17 +775,29 @@ Envelope mínimo:
   "policy_decision_id": null,
   "approval_id": null,
   "payload": { "from": "backlog", "to": "ready" },
-  "source_ref": ".napse/tasks/task_01J....md"
+  "source_ref": "https://github.com/Napse-Digital/<repository>/issues/<number>"
 }
 ```
 
 Eventos são append-only. Correções são novos eventos/versionamentos, não edição silenciosa do passado. A primeira versão usa estado em arquivos/tabelas + ledger append-only + projeções derivadas; não exige event sourcing integral.
 
-## 10.3 Claim e procedência
+## 10.3 Quality gates e SDLC
+
+- **QG0 Intake:** antes da criação de cada Issue, avaliar escopo, repo(s), dependências, critérios, risco, perfil, estratégia de PR, quality profile, ambiente e gates humanos.
+- **QG1 Pre-commit:** diff staged, formatter/linter rápido, schema checks e secret scan.
+- **QG1b Commit message:** Conventional Commits validado por hook.
+- **QG2 CI:** lint, typecheck, testes aplicáveis, build, contratos, security/dependency checks e validação de commits; executado em push/PR conforme perfil.
+- **QG3 Review:** avaliação independente por evidências e SHA fixado; revisão humana conforme risco/perfil.
+- **QG4 Merge:** checks atuais, aprovação, branch rules, ausência de conflito e grant.
+- **QG5 Pós-merge/deploy:** smoke/health checks, registro de evidência e rollback.
+
+O hook local acelera feedback, mas não é fronteira de confiança: CI repete os gates críticos. Bypass de emergência exige justificativa e auditoria. Perfis `rapid`, `standard` e `strict` podem aumentar o rigor; não podem remover controles de segurança, dados ou produção.
+
+## 10.4 Claim e procedência
 
 Cada claim com valor decisório deve incluir sujeito, predicado, objeto, tipo epistemológico, status, source refs, confiança, valid time, recorded time, principal criador, approval quando exigida e claim superseded quando aplicável.
 
-## 10.4 Result/Evidence
+## 10.5 Result/Evidence
 
 Resultado exige `result_id`, objetivo, objeto afetado, condição de sucesso, método de verificação, artefatos esperados, critérios, limites de qualidade, responsável, aprovação requerida e status. Evidence possui ID, tipo, origem, timestamp, hash quando aplicável e referência a arquivo/log/test/trace/commit/PR.
 
@@ -994,21 +977,20 @@ Roadmap orientado por dependências; não exige desenvolvimento estritamente lin
 
 ## G0 — Reality Baseline & Asset Audit (executar em paralelo ao scaffold)
 
-Antes de reaproveitar NAF, runtime, API, control plane ou componente histórico, inventariar repositórios/branches/commits, aplicações, serviços, deploys, ambientes, dependências, variáveis/segredos sem revelar valores, Notion e fontes documentais, backlog/decisões e contratos. Comparar cada ativo com esta SPEC e classificar: preservar, extrair regra, reaproveitar contrato, reaproveitar teste, reaproveitar implementação, refatorar, reescrever, arquivar ou candidato a descarte (sujeito a decisão humana). Não apagar nada antes de backup e decisão.
+Antes de reaproveitar NAF, runtime, API, control plane ou componente histórico, inventariar repositórios/branches/commits, aplicações, serviços, deploys, ambientes, dependências, variáveis/segredos sem revelar valores e fontes documentais, backlog/decisões e contratos. Comparar cada ativo com esta SPEC e classificar: preservar, extrair regra, reaproveitar contrato, reaproveitar teste, reaproveitar implementação, refatorar, reescrever, arquivar ou candidato a descarte (sujeito a decisão humana). Não apagar nada antes de backup e decisão.
 
-**Gate:** runtime e integrações só podem ser escolhidos depois do G0. O scaffold Electron e o Git Todo podem avançar em paralelo, pois não dependem de uma decisão sobre NAF.
+**Gate:** o baseline de arquitetura e inventário G0 orienta reuso de implementações e contratos; o runtime escolhido para a primeira fase é LangGraph no NAF existente. A escolha não ativa execução nem escreve nos demais repositórios.
 
-## I0 — Desktop Foundation + Git Todo (primeiro incremento)
+## I0 — Desktop Foundation + GitHub Portfolio (incremento revisado)
 
-**Entrega:** Electron empacotável, shell Linear-like, seleção/inicialização de workspace Git, `.napse/` inicial, criação/leitura/alteração de status de tarefas Markdown, status Git, catálogo inicial e health-check de Ollama/LM Studio/OpenAI/Anthropic endpoints.
+**Entrega:** Electron empacotável, registry de múltiplos repositórios, conexão GitHub, Project #1, Git status por repo, intake preview/commit, criação rastreável de Issues e read model sincronizado.
 
 **Aceite:**
-- Aplicação inicia em modo dev e gera artefato de distribuição via script.
-- Seleciona um repo Git existente ou inicializa um novo sem sobrescrever arquivos existentes.
-- Cria task file com frontmatter YAML e corpo Markdown.
-- Lê tarefa novamente do Git.
-- Alteração de status modifica working tree.
-- Git status mostra alterações locais.
+- Aplicação inicia em modo dev e gera artefato de distribuição.
+- Conecta simultaneamente os repositórios autorizados e exibe status Git por repo.
+- Lê e reconcilia Issues e Project #1 sem criar board paralelo.
+- Intake preview não altera GitHub; commit cria Issues e Project items somente após gate.
+- Tarefas antigas em `.napse/tasks/` continuam legíveis, sem receber novas tarefas.
 - UI não declara commit/push/sync automático.
 - Provider connection test mostra erro/sucesso real.
 - Nenhuma API key é retornada ao Renderer ou gravada no repo.
@@ -1054,7 +1036,7 @@ KPIs com proveniência, custo por resultado, incidentes, asset registry, promoç
 |---|---|---|
 | E0 Reality Baseline | Inventário NAF/repos/sistemas/decisões/credenciais/deploys e matriz de disposição | Relatório G0 com evidências e aprovações, sem remoções |
 | E1 Desktop | Electron, shell, packaging, IPC seguro | App empacotável e controles de segurança testados |
-| E2 Git Todo | workspace, `.napse`, tasks, status e views | Task versionada, reaberta e refletida no status Git |
+| E2 GitHub Portfolio & Intake | registry multi-repo, Issues, Project #1, intake e relações | Issues dos repositórios reconciliadas no único Project operacional |
 | E3 GitHub | auth, repos, issues, PRs, checks, reviews | PR real examinável com fonte e permissões |
 | E4 Providers | Ollama, LM Studio, OpenAI, Anthropic, router | Chat/model test real e roteamento local-first |
 | E5 MCP | server config, discovery, tools, approvals | tool call auditável e restrita por policy |

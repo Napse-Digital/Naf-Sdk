@@ -10,5 +10,12 @@ export const IPC = {
   providersList: 'providers:list',
   providersSave: 'providers:save',
   providersTest: 'providers:test',
+  githubStatus: 'github:status',
+  githubConfigure: 'github:configure',
+  githubStartDeviceFlow: 'github:start-device-flow',
+  githubPollDeviceFlow: 'github:poll-device-flow',
+  githubDisconnect: 'github:disconnect',
+  githubRepositories: 'github:repositories',
+  intakePreview: 'intake:preview',
   shellOpenExternal: 'shell:open-external'
 } as const
