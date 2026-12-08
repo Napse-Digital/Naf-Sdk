@@ -17,7 +17,7 @@ Baseline inspected: `main` at `fe3ae8d26c13768bf4592abfe0fd3162bd6883ea`.
 | `runtime/coding_agent/graph.py` | A NAF-owned coordinator handles scope, repository understanding, memory retrieval, context packs, routing, execution and evaluation. | Preserve NAF policy/context/memory ownership; replace only agent-loop/harness responsibilities where justified. |
 | `coding_agent/runtimes.py` | Local Codex/Claude CLI adapters enforce worktree, permission, egress and credential checks. | Treat these as execution adapters; do not assume Deep Agents automatically replaces every capability. |
 | `napse_core/chavess_adapter.py` and `tooling/chavess/` | Chavess is an optional, allowlisted engineering CLI integration with separately vendored source. | Inventory capability equivalence before retirement. |
-| `observability/trace.py` | LangSmith tracing is opt-in; NAF has a vendor-neutral trace contract. | Preserve opt-in tracing and local audit as authoritative. |
+| `observability/trace.py` | Current implementation has a vendor-neutral trace contract with opt-in LangSmith client; the master prompt locks Langfuse as the platform observability stack and Compose includes Langfuse services. | Reconcile the implementation with the canonical Langfuse decision; LangSmith must not silently replace it. NAF EventStore remains audit authority. |
 | `observability/events.py` | NAF EventStore supports tenant-scoped durable events. | Harness traces cannot replace NAF audit records. |
 
 The repository's remote default branch is currently `codex/backend-cli-mcp-ci-memory`, while the canonical `main` branch is 91 commits ahead and has diverged. This plan deliberately uses `main`; it does not change repository settings.
@@ -40,7 +40,7 @@ The repository's remote default branch is currently `codex/backend-cli-mcp-ci-me
 | LangGraph | Retain. | It remains the execution substrate for Deep Agents and the existing deterministic NAF workflows. [cite:4][cite:5] |
 | NAF Runtime Adapter | Build and own. | Protects NAF contracts, policy and persistence from framework-specific types. This is a NAF design requirement, not a capability supplied automatically by Deep Agents. |
 | NAF Memory and EventStore | Retain as authoritative. | Current NAF already has tenant-scoped memory and durable events; duplicate stores would fragment business truth. |
-| LangSmith | Optional, disabled by default. | NAF already has opt-in LangSmith tracing; hosted observability must not become a runtime or audit dependency. |
+| Langfuse / LangSmith | Langfuse remains the NAF platform observability standard; LangSmith remains optional and must not be enabled implicitly. | The master prompt specifies Langfuse, while current `trace.py` uses opt-in LangSmith. Cleanup must resolve this implementation/documentation gap. NAF EventStore remains the durable audit authority. |
 | Chavess | Retire only after capability mapping and evidence. | Current Chavess is optional and specialized; some of its task/gate semantics are NAF-owned and must be retained independently. |
 
 ## 5. Business and operational risks
@@ -68,6 +68,9 @@ The repository's remote default branch is currently `codex/backend-cli-mcp-ci-me
 - [11] https://github.com/Napse-Digital/Naf-Sdk/blob/fe3ae8d26c13768bf4592abfe0fd3162bd6883ea/packages/core/src/naf_sdk/coding_agent/runtimes.py — local coding CLI execution and policy controls.
 - [12] https://github.com/Napse-Digital/Naf-Sdk/blob/fe3ae8d26c13768bf4592abfe0fd3162bd6883ea/packages/napse-core/src/napse_core/chavess_adapter.py — optional Chavess adapter.
 - [13] https://github.com/Napse-Digital/Naf-Sdk/blob/fe3ae8d26c13768bf4592abfe0fd3162bd6883ea/packages/core/src/naf_sdk/observability/events.py — NAF durable EventStore.
+- [14] https://github.com/Napse-Digital/Naf-Sdk/blob/fe3ae8d26c13768bf4592abfe0fd3162bd6883ea/docs/prompts/NAF_SDK_MASTER_PROMPT.md — canonical repo policy, locked stack, Langfuse observability, provider/runtime separation and per-agent eval gates.
+- [15] https://github.com/Napse-Digital/Naf-Sdk/blob/fe3ae8d26c13768bf4592abfe0fd3162bd6883ea/.napse/evals/README.md — mandatory agent eval manifest, cases, baseline and PASS contract.
+- [16] https://github.com/Napse-Digital/Naf-Sdk/blob/fe3ae8d26c13768bf4592abfe0fd3162bd6883ea/.napse/evals/agents/knowledge-management.yaml — existing blocked agent eval manifest.
 
 ## 7. Evidence limitations
 
