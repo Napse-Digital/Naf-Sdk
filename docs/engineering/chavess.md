@@ -79,16 +79,16 @@ need it.
 
 ## NAF mission/task ownership
 
-For this repository, keep the durable definition and the active engineering projection separate:
+GitHub is the sole task-tracking and coordination surface for this repository:
 
-- `.napse/missions/*.md` owns the canonical mission objective, requirements, boundaries, acceptance criteria, dependencies and durable handoff.
-- `.napse/progress.md` and `.napse/context/sources.yaml` own the canonical progress snapshot and source/synchronization checkpoint.
-- `.napse/tasks/<LINEAR-ID>.md` is only a 1:1 mirror of a real Linear issue. Never invent a Linear/NAPSE identifier to fill this directory.
-- Chavess missions/tasks/runs in its SQLite database and generated `.chavess/tasks/` files are operational projections for the engineering queue. They should reference the canonical `.napse/missions/` document and may be regenerated.
-- A completed task leaves the active Chavess queue after its acceptance evidence is captured in the canonical record/PR. Keep the decision and evidence, not a stale active queue item.
-- Never commit `.chavess/` or store a requirement, architecture decision, product capability, agent identity or persistent memory exclusively in it.
+- GitHub Issues own actionable work items, acceptance criteria, owners, dependencies and status.
+- GitHub Project #1 is the operational view across Napse repositories; it does not create a second work item.
+- `.napse/missions/*.md` stores durable mission definitions, requirements, boundaries, dependencies, acceptance criteria and handoffs.
+- `.napse/progress.md` and `.napse/context/sources.yaml` store the current operational checkpoint and synchronization metadata.
+- Chavess SQLite records, generated task files and runtime queues are disposable execution projections. They must reference the corresponding GitHub Issue and may be rebuilt.
+- Never invent a task ID, create a parallel local backlog, or store the only copy of a requirement, decision or acceptance record in Chavess.
 
-This separation is intentional: removing Chavess must not remove the NAF sprint specification or the evidence needed to understand what was delivered.
+The active queue is a projection of GitHub Issues, not an independent source of task truth. Removing Chavess must not remove mission intent, issue references or acceptance evidence.
 
 ## Task and history retention
 
