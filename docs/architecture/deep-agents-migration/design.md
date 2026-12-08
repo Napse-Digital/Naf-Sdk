@@ -74,6 +74,13 @@ The concrete shape must be validated against existing API/worker contracts befor
 **Dependencies:** Connector registry, MCP and policy.
 **Implements:** Requirements 7, 8 and 16.
 
+### NAF Skills versus Deep Agents skills
+**Purpose:** Preserve the semantic boundary between NAF capability contracts and harness-loaded procedural instructions.
+**Location:** NAF skill definitions under `packages/core/src/naf_sdk/skills/` (verify exact current path during cleanup); reviewed instruction bundles may be exposed through the Deep Agents backend.
+**Interface:** NAF Skills remain typed capabilities/tools resolved by NAF Tool Resolver. Deep Agents skills are optional, reviewed instruction documents loaded from trusted paths; they do not grant permissions or replace NAF skill execution contracts.
+**Constraint:** Never translate an NAF capability into a prompt-only skill when it performs an auditable action or requires policy enforcement.
+**Implements:** Requirements 17.1 and 17.2.
+
 ### Component: NAF Memory Adapter
 **Purpose:** Gives the harness access to NAF durable memory without creating a competing store.
 **Location:** Existing `packages/core/src/naf_sdk/memory/` plus adapter.
