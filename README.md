@@ -129,7 +129,7 @@ Electron.
 
 ## GitHub workflow
 
-Use uma branch por tarefa vinculada a uma GitHub Issue. Abra Pull Request para `main` e integre somente após revisão e CI aprovados. `main` é o trunk protegido; tarefas não devem ser commitadas diretamente nele.
+Use uma branch por tarefa vinculada a uma GitHub Issue. Abra Pull Request para `main` e integre somente após revisão e CI aprovados. `main` é o trunk; tarefas não devem ser commitadas diretamente nele.
 
 Configure os hooks do repositório uma vez por clone:
 
