@@ -104,6 +104,7 @@ These requirements define the migration of NAF from a custom/fragmented agent-ha
 #### Acceptance Criteria
 1. THE NAF Audit and Evaluation component SHALL persist normalized lifecycle, tool, approval, policy, error and outcome events in the NAF EventStore.
 2. WHEN external tracing is disabled, THE NAF Audit and Evaluation component SHALL remain operational without LangSmith or any hosted observability service.
+3. THE NAF Audit and Evaluation component SHALL preserve Langfuse as the configured platform observability standard; LangSmith SHALL NOT silently replace or become a mandatory hosted dependency.
 
 ### Requirement 12: Migration and rollback
 
@@ -154,3 +155,22 @@ These requirements define the migration of NAF from a custom/fragmented agent-ha
 #### Acceptance Criteria
 1. THE NAF Tool Resolver SHALL keep NAF Skills as typed, policy-governed executable capabilities; Deep Agents skill files SHALL NOT replace their execution contracts.
 2. WHEN Deep Agents skills are enabled, THE Deep Agents Adapter SHALL load only reviewed, trusted, tenant/agent-scoped instruction sources, and SHALL NOT treat instruction content as authorization.
+3. THE NAF SDK SHALL keep runtime skills in `packages/core`, Napse Core build-time skills in `packages/napse-core`, and Deep Agents instruction skills as separate concepts with separate ownership.
+
+
+### Requirement 18: Per-agent evaluation contract
+
+**User story:** As a platform owner, I want every agent change evaluated against a versioned contract and baseline, so that no agent is activated or released based only on a successful demo.
+
+#### Acceptance Criteria
+1. THE NAF Audit and Evaluation component SHALL require a manifest at `.napse/evals/agents/<agent-id>.yaml`, executable cases at `tests/evals/agents/<agent-id>/`, and a versioned baseline at `.napse/evals/baselines/<agent-id>/`.
+2. WHEN prompts, tools, policies, models, memory or workflows change, THE NAF Audit and Evaluation component SHALL invalidate and rerun affected eval suites.
+3. THE NAF Domain and Governance SHALL block activation/release unless the agent's required eval contract returns PASS for the evaluated commit/configuration.
+
+### Requirement 19: Provider and coding-runtime separation
+
+**User story:** As a NAF operator, I want model providers and coding runtimes represented separately, so that an execution CLI is not mistaken for an inference provider.
+
+#### Acceptance Criteria
+1. THE NAF Model Resolver SHALL resolve only model-provider settings (for example Ollama, OpenRouter, Anthropic and OpenAI) and SHALL NOT treat Codex or Claude Code as model providers.
+2. THE NAF Domain and Governance SHALL keep coding-runtime process configuration, permissions, worktree, credentials and egress policy separate from model-provider configuration.
