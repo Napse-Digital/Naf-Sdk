@@ -1,16 +1,20 @@
 import { app } from 'electron'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import type { ProviderInput, ProviderSummary, WorkspaceInfo } from '../../shared/contracts'
+import type { GitHubAuthProfile, ProviderInput, ProviderSummary, WorkspaceInfo } from '../../shared/contracts'
 import { encryptSecret, getSecret } from './vault'
 
 type StoredProvider = Omit<ProviderInput, 'apiKey'> & { apiKeyConfigured: boolean }
 interface AppSettings {
   activeWorkspace: WorkspaceInfo | null
   providers: StoredProvider[]
+  githubClientId?: string
+  githubAuthProfile?: GitHubAuthProfile
 }
 const defaults: AppSettings = {
   activeWorkspace: null,
+  githubClientId: undefined,
+  githubAuthProfile: undefined,
   providers: [
     { id: 'ollama-local', name: 'Ollama local', kind: 'ollama', baseUrl: 'http://127.0.0.1:11434', enabled: true, apiKeyConfigured: false },
     { id: 'lmstudio-local', name: 'LM Studio local', kind: 'lmstudio', baseUrl: 'http://127.0.0.1:1234', enabled: true, apiKeyConfigured: false },
@@ -59,4 +63,27 @@ export async function saveProvider(input: ProviderInput): Promise<ProviderSummar
 export async function providerSecret(id: string): Promise<string | undefined> { return getSecret(`provider:${id}`) }
 function isLoopback(value: string): boolean {
   try { const host = new URL(value).hostname; return ['localhost', '127.0.0.1', '::1'].includes(host) } catch { return false }
+}
+
+
+export async function getGitHubClientId(): Promise<string | undefined> {
+  return (await readSettings()).githubClientId
+}
+export async function setGitHubClientId(clientId: string): Promise<void> {
+  const settings = await readSettings()
+  settings.githubClientId = clientId
+  await writeSettings(settings)
+}
+export async function getGitHubAuthProfile(): Promise<GitHubAuthProfile | null> {
+  return (await readSettings()).githubAuthProfile ?? null
+}
+export async function setGitHubAuthProfile(profile: GitHubAuthProfile): Promise<void> {
+  const settings = await readSettings()
+  settings.githubAuthProfile = profile
+  await writeSettings(settings)
+}
+export async function clearGitHubAuthProfile(): Promise<void> {
+  const settings = await readSettings()
+  settings.githubAuthProfile = undefined
+  await writeSettings(settings)
 }
