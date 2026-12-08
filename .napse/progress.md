@@ -1,124 +1,76 @@
 # NAF SDK — Progress Snapshot
 
-Atualizado em 2026-12-03.
+**Atualizado:** 2026-12-08  
+**Branch canônica:** `main`  
+**HEAD remoto verificado:** `fe3ae8d26c13768bf4592abfe0fd3162bd6883ea`  
+**CI de referência:** `47707989703` — sucesso em lint/typecheck/unit, contrato REST↔MCP e integração Docker Compose.
 
-Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git, PRs e trackers externos quando acessíveis. Não usar este arquivo como diário acumulado.
+> O diário antigo de 2026-06-04 a 2026-12-03 foi preservado em `docs/archive/NAF-PROGRESS-SNAPSHOT-2026-12-03.md`. Este arquivo é o estado operacional vigente; não usar o snapshot arquivado para inferir a tarefa atual.
 
-## Estado atual
+## Estado atual verificado
 
-- Repositório canônico: `Napse-Digital/Naf-Sdk`.
-- Branch canônica: `main`.
-- HEAD remoto confirmado em `main`: `f3b6f4c253b399e5c5bcfe127b183d61d0a4d423` (PR #13 integrada; F4.3 Task 3.1 concluída).
-- Branch de implementação atual: `feat/f4.3-workflow-compiler` (F4.3 / Task 3.2).
-- O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
-- Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
-- `.napse/` é o contrato durável de missões, decisões, progresso e fontes do NAF.
-- `CORTEXos`, MemoryCortex, AgentCortex e FlowCortex são projetos externos a este repositório.
+- F4.1 — Skill Contract e Registry: 4/4 tasks integradas.
+- F4.2 — seis NAF Skills: 6/6 tasks integradas.
+- F4.3 — Workflow Compiler e Runner: Task 3.1 RetrievalConfig e Task 3.2 WorkflowCompiler integradas (PRs #13 e #14).
+- F4.3 — Tasks 3.3 (lifecycle de WorkflowRun/WorkflowStepRun) e 3.4 (DI/modo determinístico) ainda pendentes.
+- F4.4 — persistência e superfícies: planejada.
+- F4.5 — integração e validação: planejada.
+- PR #17 — task intake multi-repo: draft aberto; não é funcionalidade integrada.
+- PR #21 — Deep Agents: draft de pesquisa/planejamento; nenhuma adoção de runtime foi mergeada.
+- Auth/API keys, router LLM geral, MCP server real e tracing Langfuse ativo não foram comprovados no código atual.
 
-## Regras operacionais
+## Entregas integradas recentes
 
-- Plan mode antes de implementação.
-- Um escritor por task; usar locks em `.napse/locks/`.
-- Codex/Claude em worktrees separados somente após inspecionar `git worktree list`.
-- Não apagar arquivos locais não rastreados sem classificar antes; nunca executar `git clean -fd` de forma indiscriminada.
-- Cada agente atualiza a própria task no Notion/Linear quando as integrações estiverem disponíveis.
-- Notion/Linear externos não são substituídos por `.chavess/`; não inventar IDs nem afirmar sincronização sem read-back.
-- Missões/tarefas finalizadas saem da fila ativa do Chavess; decisões/evidências essenciais permanecem em `.napse/`, docs e Git.
-- Cache em `.napse/context/*`, `.napse/memory/*` e `.chavess/` deve ser regenerável, quando aplicável.
+- PR #13 (merge 2026-12-03): `RetrievalConfig` tipado, versionado e com IDs lógicos resolvidos por adapters injetados.
+- PR #14 (merge 2026-12-06): `WorkflowCompiler` pattern-driven, usando os seis builders LangGraph existentes, com validação de roles/steps e DI.
+- CI do merge PR #14: lint/typecheck/unit, contrato REST↔MCP e Docker Compose integration passaram no run `47707989703`.
+- F4.2: ContextSkill, MemorySkill, SearchSkill, PolicySkill, AuditSkill e ToolingSkill integradas.
+- Memória: Postgres, migrations/RLS, Redis, adapters Qdrant/Neo4j, context packs e busca híbrida existem; providers opcionais devem ser avaliados separadamente.
 
-## Entregas fechadas
+## Próximo trabalho técnico
 
-- Consolidação da plataforma local (PR #2) integrada em `main`.
-- F4.1 / Task 1.1 integrada em `main` via PR #3 (squash `b857c938acb69fcc5111b9de9fa9d59ef17d7c9e`); CI completo, contract REST↔MCP, Docker Compose e Chavess Harness passaram.
-- F4.1 / Task 1.2 integrada em `main` via PR #4 (squash `8ef9374bee40dfa8884b245105c01499a24cd5c6`); CI completo, contract REST↔MCP e Docker Compose passaram.
-- F4.1 / Task 1.3 integrada em `main` via PR #5 (squash `f8dc35df42defd528a6bd2ef19a7a2cb2416dad8`); CI completo, contract REST↔MCP e Docker Compose passaram.
-- F4.1 / Task 1.4 integrada em `main` via PR #6 (squash `ac7d7ca85f02ba075454279785d24c9404b19b60`); CI completo, contract REST↔MCP e Docker Compose passaram; F4.1 concluída.
-- F4.2 / Task 2.1 ContextSkill integrada em `main` via PR #7 (`e7c434b`); tenant/scope/trust, state allowlist e sanitização cobertos.
-- F4.2 / Task 2.2 MemorySkill integrada em `main` via PR #8 (`2575c128`); CI PR run `47107958669` e pós-merge `47108574155` passaram em todos os gates.
-- F4.2 / Task 2.3 SearchSkill integrada em `main` via PR #9 (`6a23260`); PR run `47111682320` e pós-merge `47112228887` passaram em todos os gates.
-- F4.2 / Task 2.4 PolicySkill integrada em `main` via PR #10 (`a098cf7`); PR run `47120948773` e pós-merge `47121563766` passaram em todos os gates.
-- F4.2 / Task 2.5 AuditSkill integrada em `main` via PR #11 (`66ccd1f`); run `47127349502` passou em Ruff, Pyright, unit, REST↔MCP, Docker Compose, API health e Postgres EventStore/RLS.
-- F4.2 / Task 2.6 ToolingSkill integrada em `main` via PR #12 (squash `652fb6f`); CI run `47174444068` passou em Ruff format/lint, Pyright, unit, REST↔MCP, Docker Compose, API health e Postgres EventStore/RLS. F4.2 concluída (6/6).
-- Chavess vendorizado em `tooling/chavess/` no commit de upstream registrado em `.napse/context/sources.yaml`; uso opcional e especializado em engenharia.
-- Desktop importado em `apps/desktop` como control plane Electron local.
-- Fronteira local-first: sem execução hospedada Napse e sem fallback silencioso local→cloud.
-- Compose da plataforma validado em pós-merge: serviços persistentes healthy, bootstrap MinIO concluído antes do Langfuse, healthcheck HTTP da NAF API e smoke externo de `/health`.
-- NAF CI, Chavess Harness CI e Desktop CI pós-merge passaram no ciclo da PR #2; SHAs e runs ficam em `.napse/context/sources.yaml`.
-- F2 NAF Memory: serviços Postgres/Qdrant/Redis/Neo4j, factories/adapters, context pack, RLS e surfaces de leitura materializados.
-- F3 NAF Memory: embeddings determinísticos/configuráveis, hybrid search relacional+vetorial+grafo, uso de Redis/Neo4j e testes de integração dos stores.
-- Seis builders LangGraph pattern-driven e contratos read-only de workflow já existem.
+1. F4.3 Task 3.3 — modelar transições e estado de WorkflowRun/WorkflowStepRun.
+2. F4.3 Task 3.4 — factories/DI determinísticos para skills, providers, retrievers, policy, audit, tools, clock e checkpointer.
+3. Em seguida, F4.4 e F4.5, mantendo contratos REST/MCP/CLI/worker derivados das mesmas definições.
+4. Auth, MCP real, router LLM, eval runner geral e tracing real permanecem gates separados; não os assumir como entregues por infraestrutura/documentação.
 
-## F4 — Agent Workflow & Skills Engine
+## Autoridade e sincronização
 
-### Rebaseline F4.0
+- GitHub `Napse-Digital` é a fonte de verdade de specs, código, políticas, decisões e estado.
+- GitHub Issues/Projects registram execução.
+- Linear não é utilizado. IDs `NAPSE-*` são históricos.
+- Notion é arquivo de origem; não fazer sync operacional externo.
+- `.napse/` mantém contexto e missões do NAF, sem competir com o GitHub.
 
-- [x] Conferido o HEAD remoto de `main`: `df0b144a7854a66de45ef21a932091366f6db4a9`.
-- [x] Confirmada a fronteira `.napse/` durável versus `.chavess/` operacional/descartável.
-- [x] Inspecionados contratos `WorkflowDefinition/Run/Step`, seis patterns, MemoryStore, hybrid_search, context_pack, policies, API read models e worker/CLI existentes.
-- [x] Decomposto o macro-sprint em cinco missões com menos de dez tasks cada.
-- [x] Registrada a decisão arquitetural F4 em `.napse/decisions/0003-f4-skills-workflow-boundaries.md`.
-- [ ] Inspecionar no PC: `git worktree list`, `git status --short --branch` e divergência da branch local antes de reutilizá-la.
-- [ ] Classificar/remover somente arquivos temporários comprovadamente descartáveis; não executar limpeza global sem inspeção.
-- [ ] Registrar as cinco missões e tasks no SQLite local do Chavess. A conexão remota não expõe o filesystem ou `.chavess/state.sqlite`; nenhum registro local foi falsamente declarado.
-- [ ] Sincronizar Notion/Linear. Páginas Notion canônicas retornaram `NOT_FOUND` e a ferramenta Linear não está disponível nesta sessão; não foram feitas escritas externas.
+## Estado local não verificado
 
-### Missões e sequência
+O GitHub remoto não expõe o estado de worktrees locais, alterações não commitadas ou bancos SQLite locais. Antes de reutilizar/remover worktrees, arquivos temporários ou `.chavess/`, executar preflight local e classificar cada item. Nenhuma limpeza local foi feita nesta auditoria.
 
-| Missão | Escopo | Tasks | Status |
-|---|---|---:|---|
-| [F4.1 Skill Contract e Registry](F4.1-skill-contract-and-registry.md) | Interfaces, schemas, registry, contexto e erros | 4 | COMPLETED |
-| [F4.2 Seis SDK Skills](F4.2-six-core-skills.md) | Context, Memory, Search, Policy, Audit, Tooling | 6 | COMPLETED |
-| [F4.3 Workflow Compiler e Runner](F4.3-workflow-compiler-runner.md) | RAG tipado, compilation, lifecycle, DI | 4 | IN_PROGRESS |
-| [F4.4 Persistência e Superfícies](F4.4-persistence-and-surfaces.md) | Postgres, API, consulta, MCP, CLI | 5 | PLANNED |
-| [F4.5 Integração e Validação](F4.5-integration-and-validation.md) | Worker, matriz 6×6, resiliência, frontend, gates | 5 | PLANNED |
+## Fronteiras
 
-**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) e F4.2 (6/6) estão concluídas e integradas em `main` via PRs #3–#12; F4.3 / Task 3.1 foi integrada pela PR #13 (`f3b6f4c`), com CI completo; Task 3.2 está ativa na branch `feat/f4.3-workflow-compiler`; F4.4–F4.5 permanecem planejadas.
+- NAF: framework genérico de agentes.
+- Napse Core: harness/processo build-time.
+- Chavess: toolkit opcional de engenharia de software.
+- Napse Digital Desktop: control plane humano; separado do NAF Runtime.
+- CortexOS: futuro; nenhuma extração é autorizada por esta atualização.
 
-- F4.3 / Task 3.1 — Retrieval/RAG tipado em `WorkflowDefinition` concluído e integrado pela PR #13 (squash `f3b6f4c253b399e5c5bcfe127b183d61d0a4d423`). CI `47177455488` passou em todos os gates, incluindo Docker Compose, API health e Postgres EventStore/RLS.
-- F4.3 / Task 3.2 — `WorkflowCompiler` implementado em `runtime/compiler.py`, reutilizando os seis builders existentes e adapters injetados; testes dos seis patterns e erros de validação adicionados. Validação CI pendente.
-
-### Próximo passo
-
-F4.3 / Task 3.2 — validar o compiler pattern-driven implementado na branch `feat/f4.3-workflow-compiler`; corrigir gates se necessário e só então integrar. Task 3.1 está integrada. O preflight local de worktrees/dirty tree permanece pendente; execução usa branch remota isolada e não altera worktrees locais.
-
-## Fronteiras de skills e memórias
-
-- SDK Skills runtime ficam em `packages/core/src/naf_sdk/skills/`.
-- `packages/napse-core` permanece build-time/harness integration; não é o local das seis SDK Skills.
-- `MemorySkill` usa NAF Memory existente e mantém memória curta/checkpoints separados de MemoryItems de longo prazo.
-- `SearchSkill` usa `hybrid_search()`, sem pipeline vetorial paralelo.
-- `PolicySkill` estende o caminho de policies existente; não cria segundo policy engine.
-- `AuditSkill` persiste Events localmente e integra LangSmith tracing apenas opt-in.
-- Chavess coordena trabalho de engenharia, não executa skills NAF em produção.
-
-## Fontes e estado externo
-
-- Fonte local canônica: `.napse/context/sources.yaml`.
-- Acessos Notion às páginas canônicas registradas no snapshot falharam com `NOT_FOUND` nesta sessão.
-- Nenhuma integração Linear foi disponibilizada; status de issues permanece não verificado.
-- O GitHub remoto foi usado para inspeção e preparação da documentação, não para inspecionar worktrees locais.
-
-## Next agent
+## Próxima missão
 
 ```yaml
 next_agent:
-  owner: "unassigned — executor selected explicitly by the user"
-  branch: "feat/f4.3-workflow-compiler"
-  worktree: "pending local preflight; choose an unused path after git worktree list"
-  mission: "F4.3-workflow-compiler-runner"
-  scope: "F4.1, F4.2 and F4.3 Task 3.1 are integrated in main. Implement only F4.3 Task 3.2: pattern-driven compiler reusing the six existing LangGraph builders, injected skill/adapter mapping for WorkflowStepKind, validation of unsupported combinations, and topology derived from WorkflowPattern. Do not implement parallel builders or editable persisted DAG edges."
+  owner: unassigned
+  branch: main
+  mission: F4.3 Task 3.3 — WorkflowRun and WorkflowStepRun lifecycle
+  scope: explicit and idempotent lifecycle transitions, timestamps, attempt, redacted output/error, checkpoint reference, timeout/cancel/policy-block mapping and safe recovery
   required_gates:
-    - "git worktree list"
-    - "git status --short --branch"
-    - "git log --left-right --oneline main...<local-branch>"
-    - "uv sync --all-packages"
-    - "uv run ruff check ."
-    - "uv run ruff format --check ."
-    - "uv run python -m pyright"
-    - "uv run python -m pytest -q"
-    - "coverage >= 80% for changed code"
+    - uv run ruff format --check .
+    - uv run ruff check .
+    - uv run pyright
+    - uv run pytest -q
+    - REST-MCP contract tests when contracts/surfaces change
+    - Docker Compose integration when persistence/runtime wiring changes
   blockers:
-    - "Do not reuse claude/frontend-coding-agent-console without local diff/worktree inspection."
-    - "Notion/Linear status sync requires working connector access; do not fabricate external success."
-    - "Chavess operational registration requires local .chavess/state.sqlite."
+    - inspect local git status and worktrees before implementation
+    - no Linear sync
+    - no external API spend or egress without explicit authorization
 ```
