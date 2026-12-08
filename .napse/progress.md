@@ -1,15 +1,15 @@
 # NAF SDK — Progress Snapshot
 
-Atualizado em 2026-12-03.
+Atualizado em 2026-12-08.
 
-Este arquivo é o snapshot operacional. O histórico detalhado permanece no Git, PRs e trackers externos quando acessíveis. Não usar este arquivo como diário acumulado.
+Este arquivo é o snapshot operacional. O estado canônico de trabalho, decisões e histórico permanece no GitHub: documentação, ADRs, Issues e Pull Requests. Não usar este arquivo como diário acumulado.
 
 ## Estado atual
 
 - Repositório canônico: `Napse-Digital/Naf-Sdk`.
 - Branch canônica: `main`.
 - HEAD remoto confirmado em `main`: `f3b6f4c253b399e5c5bcfe127b183d61d0a4d423` (PR #13 integrada; F4.3 Task 3.1 concluída).
-- Branch de implementação atual: `feat/f4.3-workflow-compiler` (F4.3 / Task 3.2).
+- Branch de implementação atual: `feat/deep-agents-runtime` (M0.15); a branch de limpeza foi incorporada por fast-forward.
 - O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
 - Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
 - `.napse/` é o contrato durável de missões, decisões, progresso e fontes do NAF.
@@ -100,10 +100,10 @@ F4.3 / Task 3.2 — validar o compiler pattern-driven implementado na branch `fe
 ```yaml
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
-  branch: "feat/f4.3-workflow-compiler"
+  branch: "feat/deep-agents-runtime"
   worktree: "pending local preflight; choose an unused path after git worktree list"
-  mission: "F4.3-workflow-compiler-runner"
-  scope: "F4.1, F4.2 and F4.3 Task 3.1 are integrated in main. Implement only F4.3 Task 3.2: pattern-driven compiler reusing the six existing LangGraph builders, injected skill/adapter mapping for WorkflowStepKind, validation of unsupported combinations, and topology derived from WorkflowPattern. Do not implement parallel builders or editable persisted DAG edges."
+  mission: "M0.15-deep-agents-adoption"
+  scope: "Use the consolidated feat/deep-agents-runtime branch. Establish the NAF runtime contract and characterization baseline, resolve the Deep Agents/LangChain/LangGraph dependency set and regenerate uv.lock, implement a secure local adapter with NAF-owned policy/memory/audit/checkpoints, then migrate one pilot agent and run its eval suite. Preserve the six deterministic LangGraph workflow builders and do not remove Chavess without capability equivalence."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
@@ -135,7 +135,7 @@ next_agent:
 - Current implementation status: planning and decision artifacts committed; no runtime code, dependency or Chavess source has been changed yet.
 - Local worktree preflight and full CI execution remain pending because this session has remote GitHub access only. PR validation is now enabled for pull requests to main; run the full CI before integration.
 
-### Next agent — Branch A
+### Next agent — Deep Agents runtime
 
 - Owner: assigned backend executor.
 - Branch: `refactor/deep-agents-cleanup`.
