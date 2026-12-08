@@ -233,7 +233,7 @@ deep_agents_adoption:
     cleanup_pull_request: 21
     coding_agent_source_alignment_pull_request: 22
     runtime_branch: "feat/deep-agents-runtime"
-    runtime_branch_base_commit: "a17345417a75c3cfe79da73d70bd84539f77e64b"
+    runtime_branch_base_commit: "a17345417a75c3fef79da73d70bd84539f77e64b"
     runtime_branch_dependency: "Cleanup and runtime branches are synchronized with main after PRs #21 and #22."
   specification:
     root: "docs/architecture/deep-agents-migration/"
