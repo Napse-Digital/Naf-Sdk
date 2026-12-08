@@ -1,13 +1,14 @@
+# Estado reconciliado em 2026-12-08: GitHub é a autoridade; Linear está desativado; Notion é arquivo histórico. O HEAD remoto main verificado nesta data é fe3ae8d26c13768bf4592abfe0fd3162bd6883ea.
 schema: napse-sources/v0
-last_read_at: "2026-12-03"
-last_write_at: "2026-12-03"
+last_read_at: "2026-12-08"
+last_write_at: "2026-12-08"
 
 git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
-  confirmed_main_head: "f3b6f4c253b399e5c5bcfe127b183d61d0a4d423"
-  active_branch: "feat/f4.3-workflow-compiler"
+  confirmed_main_head: "fe3ae8d26c13768bf4592abfe0fd3162bd6883ea"
+  active_branch: "main"
   baseline_commit_before_local_platform_merge: "50c24af5d5eb359111179e9dc016358bb42536e1"
   worktrees:
     - path: "C:/Users/Usuário/Desktop/naf sdk"
@@ -18,7 +19,7 @@ git:
   remote_blockers:
     - "`codex/backend-cli-mcp-ci-memory` ainda era branch default remota; precisa mudar default para `main` antes de excluir."
 
-notion:
+notion_archive:
   workspace_url: "https://app.notion.com/"
   canonical_pages:
     naf_sdk_hub:
@@ -65,7 +66,7 @@ notion:
       url: "https://app.notion.com/p/37968944b1d1815cb6dfd47aeb6a3473"
       note: "Relatório obrigatório de fechamento da missão; subpágina da missão Claude."
 
-linear:
+legacy_linear_archive:
   workspace: gabrielchaves
   team: Napse
   team_id: "150d62d7-5bae-4a77-b0b3-0a7e73d06844"
@@ -105,16 +106,19 @@ canonical_naming:
 
 operational_rules:
   source_of_truth_order:
-    - notion
-    - linear
-    - adrs
-    - code
-    - napse_local
+    - github_specs_and_policies
+    - github_adrs_and_decisions
+    - code_migrations_tests_and_ci
+    - github_issues_and_projects_for_execution
+    - napse_local_for_operational_continuity
+    - notion_archive_for_historical_context_only
   state_sync:
     per_agent_ownership: true
-    rule: "Cada agente atualiza sua própria task no Notion e no Linear quando as tools estiverem callable."
+    rule: "Cada agente atualiza documentação/Issues GitHub aplicáveis; não sincronizar para Notion ou Linear."
     status_sync_each_task: true
-    no_drift_rule: "Ao fim de cada tarefa, mover o status da issue no Linear (Backlog→In Progress→In Review→Done) e atualizar o Notion para refletir o que entrou em main. Linear/Notion não podem ficar atrás do código: issue com slice em main não fica em Backlog. Respeitar source_of_truth_order."
+    no_drift_rule: "O estado da tarefa deve refletir evidência de branch/commit/testes/CI; propostas não mergeadas permanecem draft; conflitos devem ser registrados e escalados, nunca sobrescritos silenciosamente."
+    linear_enabled: false
+    notion_writes_enabled: false
   cache_hygiene:
     generated_napse_cache_ignored: true
     active_memory_must_exclude_completed_missions: true
@@ -126,7 +130,6 @@ operational_rules:
   env_examples:
     ignored_by_git: true
     rule: "*.env.example"
-
 local_context:
   handoff_to_codex: ".napse/missions/handoffs/F3-codex-memory-deepening.md"
   handoff_to_claude_previous: ".napse/missions/handoffs/F2-claude-memory-system.md"
@@ -150,19 +153,19 @@ f4_sprint:
   phases:
     F4.1: {status: completed, tasks: 4, completed_tasks: 4}
     F4.2: {status: completed, tasks: 6, completed_tasks: 6}
-    F4.3: {status: in_progress, tasks: 4, completed_tasks: 1, active_task: "3.2"}
+    F4.3: {status: in_progress, tasks: 4, completed_tasks: 2, next_task: "3.3"}
     F4.4: {status: planned, tasks: 5}
     F4.5: {status: planned, tasks: 5}
   current_delivery:
     phase: F4.3
-    task: "3.2"
-    branch: "feat/f4.3-workflow-compiler"
-    status: in_validation
-    pull_request: pending
-    acceptance: pending_all_ci_gates
+    task: "3.3"
+    branch: "main"
+    status: ready_to_start
+    pull_request: null
+    acceptance: pending
   boundary:
     canonical_missions: ".napse/missions/"
-    canonical_task_mirror: ".napse/tasks/<real-linear-id>.md"
+    canonical_task_mirror: ".napse/tasks/<github-issue-or-mission-id>.md"
     operational_harness: ".chavess/ (ignored, disposable)"
     chavess_vendor: "tooling/chavess/ (pinned optional engineering harness)"
     sdk_skill_owner: "packages/core"
@@ -172,8 +175,8 @@ f4_sprint:
     local_worktree_inventory: pending_local_access
     untracked_file_cleanup: pending_local_access_and_classification
     chavess_sqlite_registration: pending_local_access
-    notion_sync: blocked_not_found
-    linear_sync: blocked_no_connector
+    external_notion_sync: disabled_archive_only
+    linear_sync: disabled_by_current_operating_policy
   technical_invariants:
     - "SkillRegistry is injected per runtime; no mutable global singleton."
     - "Pydantic frozen context must be deeply immutable for nested containers."
