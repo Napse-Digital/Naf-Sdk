@@ -6,7 +6,7 @@ git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
-  confirmed_main_head: "a17345417a75c3fef79da73d70bd84539f77e64b"
+  confirmed_main_head: "cdc1f2653e909239165666cf5b734074c0c1eaa3"
   active_branch: "feat/deep-agents-runtime"
   baseline_commit_before_local_platform_merge: "50c24af5d5eb359111179e9dc016358bb42536e1"
   worktrees:
@@ -143,6 +143,8 @@ local_platform_consolidation:
     source_repository: https://github.com/Napse-Digital/napse-digital-desktop
     source_commit: "589358edc82bd53215b51d5a0b3411083d0f20f1"
     role: local_electron_control_plane
+    canonical_path: "apps/desktop"
+    legacy_repository_status: "PRs #3/#5/#6 closed as superseded; source branches remain pending deletion"
   chavess:
     repository: https://github.com/gabriel-slchaves/chavess
     vendored_path: tooling/chavess/
@@ -193,7 +195,36 @@ local_platform_consolidation:
     - "Approval identifiers are preconditions, not yet backed by a persistent Approval Center/Policy Engine."
     - "OS/network isolation for arbitrary child-agent tools is not implemented; unattended writable execution is not ready."
     - "Runtime adapters are not yet exposed through local API, worker contract and Desktop IPC."
-    - "Desktop GitHub OAuth/PR operations, MCP runtime, full chat/mission/workflow UI and approval/review modules remain incomplete."
+    - "GitHub Device Flow and installed-repository listing are migrated; no live OAuth test was executed. GitHub Issues/Project/PR write operations remain incomplete."
+    - "Desktop NAF intake preview bridge is migrated; POST /v1/intake/preview is absent from current NAF main, so end-to-end intake remains pending."
+    - "MCP runtime, full chat/mission/workflow UI and approval/review modules remain incomplete."
+
+desktop_increment_migration:
+  updated_at: "2026-12-08"
+  target_repository: "Napse-Digital/Naf-Sdk"
+  target_path: "apps/desktop"
+  migration_pull_request: 25
+  merge_commit: "883d30b9aaed79c60b2919bf63c7fc92c74c0026"
+  source_repository: "Napse-Digital/napse-digital-desktop"
+  source_pull_requests:
+    - {number: 3, title: "SDLC multi-repository execution and quality model", state: closed_superseded}
+    - {number: 5, title: "GitHub Device Flow integration", state: closed_superseded}
+    - {number: 6, title: "NAF intake preview bridge", state: closed_superseded}
+  migrated_capabilities:
+    - "Multi-repository SDLC architecture, ADR-0006, quality baseline, QG0-QG5 and GitHub Issues/Project #1 operating model"
+    - "GitHub App Device Flow, refresh-token lifecycle, encrypted token storage, typed IPC and installed-repository listing"
+    - "NAF intake preview UI, typed contracts, loopback-only Main bridge and Zod request/response validation"
+  validation:
+    desktop_ci_run: 48184769087
+    desktop_ci: pass
+    naf_pull_request_ci_run: 48184769039
+    naf_pull_request_ci: pass
+    naf_post_merge_push_gate: "checkpoint refresh in this commit"
+  limitations:
+    - "No live GitHub OAuth session was executed."
+    - "NAF POST /v1/intake/preview is not implemented in current main."
+    - "No Issue, Project item, branch, PR or run write adapter was added to the intake preview."
+    - "Source branches in napse-digital-desktop remain present; deletion is pending a GitHub branch-delete operation."
 
 api_readiness_gate:
   updated_at: "2026-12-02"
@@ -218,7 +249,7 @@ deep_agents_adoption:
   last_updated: "2026-12-08"
   baseline:
     canonical_branch: "main"
-    commit: "fe3ae8d26c13768bf4592abfe0fd3162bd6883ea"
+    commit: "cdc1f2653e909239165666cf5b734074c0c1eaa3"
     remote_default_branch_warning: "codex/backend-cli-mcp-ci-memory is 91 commits behind main and diverged; do not use as migration base."
   decision:
     adr: "docs/adr/ADR-0009-deep-agents-runtime-adoption.md"
@@ -234,7 +265,7 @@ deep_agents_adoption:
     coding_agent_source_alignment_pull_request: 22
     runtime_branch: "feat/deep-agents-runtime"
     runtime_branch_base_commit: "a17345417a75c3fef79da73d70bd84539f77e64b"
-    runtime_branch_dependency: "Cleanup and runtime branches are synchronized with main after PRs #21 and #22."
+    runtime_branch_dependency: "feat/deep-agents-runtime has 0 unique commits and is 3 commits behind main as of 2026-12-08; refresh only after local worktree preflight."
   specification:
     root: "docs/architecture/deep-agents-migration/"
     mission: ".napse/missions/M0.15-deep-agents-adoption.md"

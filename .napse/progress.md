@@ -8,8 +8,8 @@ Este arquivo é o snapshot operacional. O estado canônico de trabalho, decisõe
 
 - Repositório canônico: `Napse-Digital/Naf-Sdk`.
 - Branch canônica: `main`.
-- HEAD remoto confirmado em `main`: `a17345417a75c3fef79da73d70bd84539f77e64b` (PRs #21 e #22 integradas).
-- Branch de implementação atual: `feat/deep-agents-runtime` (M0.15); branches de limpeza e runtime estão sincronizadas com `main`.
+- HEAD de referência confirmado em `main` antes deste checkpoint: `cdc1f2653e909239165666cf5b734074c0c1eaa3` (PR #25 integrada; este commit atualiza os checkpoints exigidos pelo gate pós-merge).
+- Branch de implementação atual: `feat/deep-agents-runtime` (M0.15); comparação remota em 2026-12-08 mostrou 0 commits exclusivos e 3 commits atrás de `main`. Sincronizar somente após preflight local.
 - O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
 - Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
 - `.napse/` é o contrato durável de missões, decisões, progresso e fontes do NAF.
@@ -78,6 +78,17 @@ Este arquivo é o snapshot operacional. O estado canônico de trabalho, decisõe
 ### Próximo passo
 
 F4.3 / Task 3.2 remains a separate workflow-compiler workstream. The active runtime adoption work is tracked in Issue #20 on `feat/deep-agents-runtime`.
+
+## Desktop consolidation — 2026-12-08
+
+- PR #25 foi mergeada em `Napse-Digital/Naf-Sdk`; commit de integração: `883d30b9aaed79c60b2919bf63c7fc92c74c0026`.
+- Incrementos migrados de `Napse-Digital/napse-digital-desktop`: PR #3 (SDLC/quality baseline), PR #5 (GitHub Device Flow) e PR #6 (NAF intake preview bridge).
+- PRs de origem #3, #5 e #6 foram fechadas como superseded; branches de origem ainda existem e precisam de exclusão separada.
+- Desktop CI run `48184769087` passou: pnpm install congelado, typecheck, testes unitários e build Electron.
+- NAF PR CI run `48184769039` passou: Ruff, Pyright, unit, REST↔MCP, Docker Compose, API health e Postgres EventStore/RLS.
+- GitHub Device Flow e listagem de repositórios por instalação estão migrados; não foi executada autenticação OAuth real.
+- Intake Desktop permanece preview-only. O endpoint NAF `POST /v1/intake/preview` não existe no `main` atual; integração ponta a ponta permanece pendente.
+- Este checkpoint atualiza em conjunto `.napse/progress.md` e `.napse/context/sources.yaml`, conforme exigido pelo gate de push do NAF.
 
 ## Fronteiras de skills e memórias
 
