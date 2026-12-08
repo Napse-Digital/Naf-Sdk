@@ -74,7 +74,5 @@ The repository's remote default branch is currently `codex/backend-cli-mcp-ci-me
 
 ## 7. Evidence limitations
 
-- Notion canonical PRD and technical specification were not retrievable in this session; the workspace search returned only the default Welcome page. No Notion state was changed.
-- No Linear connector is available in this session; Linear issue comments and project status were not verified or updated.
 - GitHub repository inspection is remote. Local worktrees, uncommitted changes and local Chavess SQLite state were not inspected.
 - Package metadata and official documentation are current at research time; compatibility must be confirmed by resolving the lockfile and running the repository CI.
