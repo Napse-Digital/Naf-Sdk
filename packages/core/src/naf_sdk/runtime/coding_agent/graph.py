@@ -165,7 +165,7 @@ def create_coding_agent_graph(  # noqa: PLR0915
                 "confidence": decision.confidence,
                 "reasons": decision.reasons,
                 "external_sync_owner": "assigned_agent",
-                "external_tools": ("notion_mcp", "linear_mcp"),
+                "external_tools": ("github_issues", "github_pull_requests"),
             },
         }
 
@@ -359,7 +359,7 @@ def create_coding_agent_graph(  # noqa: PLR0915
             "Validate scope and memory cache before edits.",
             "Implement backend/kernel changes inside Codex-owned paths.",
             "Run ruff, pyright, pytest and eval smoke.",
-            "Update the assigned Codex task in Notion and Linear.",
+            "Update the assigned GitHub Issue and link the resulting commit and Pull Request.",
         ]
         if state.get("targetAgent") == TargetAgent.SHARED.value:
             plan.append(
@@ -384,7 +384,7 @@ def create_coding_agent_graph(  # noqa: PLR0915
             "contracts_relevant": pack.get("relevant_files", ()),
             "endpoints_expected": [],
             "restrictions": [
-                "Claude updates only its assigned task in Notion and Linear.",
+                "Claude updates its assigned GitHub Issue and links the Pull Request.",
                 "Claude must not alter backend, worker, core, CLI or connector paths.",
             ],
             "allowed_files": ["apps/web/**", "packages/shared/**", ".napse/missions/handoffs/**"],
@@ -439,7 +439,7 @@ def create_coding_agent_graph(  # noqa: PLR0915
                 "relevant_files", ()
             ),
             "decisions": [
-                "Each assigned agent updates its own Notion/Linear task.",
+                "Agents update their assigned GitHub Issue and link the Pull Request.",
                 "Completed missions/tasks are removed from active memory retrieval.",
             ],
             "result": result,

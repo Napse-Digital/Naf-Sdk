@@ -32,8 +32,11 @@ def test_coding_agent_graph_routes_codex_and_writes_episode(tmp_path: Path):
 
     assert result["targetAgent"] == "codex"
     assert result["codexResult"]["status"] == "planned"
+    assert any("GitHub Issue" in step for step in result["codexResult"]["plan"])
     assert result["evalResult"]["passed"] is True
-    assert (tmp_path / ".napse/memory/episodes/mission-1.json").exists()
+    episode = tmp_path / ".napse/memory/episodes/mission-1.json"
+    assert episode.exists()
+    assert "GitHub Issue" in episode.read_text(encoding="utf-8")
 
 
 def test_coding_agent_graph_frontend_task_generates_claude_handoff(tmp_path: Path):
@@ -57,7 +60,9 @@ def test_coding_agent_graph_frontend_task_generates_claude_handoff(tmp_path: Pat
     )
 
     assert result["targetAgent"] == "claude"
-    assert (tmp_path / ".napse/missions/handoffs/mission-frontend-claude.yaml").exists()
+    handoff = tmp_path / ".napse/missions/handoffs/mission-frontend-claude.yaml"
+    assert handoff.exists()
+    assert "GitHub Issue" in handoff.read_text(encoding="utf-8")
 
 
 def test_coding_agent_graph_executes_codex_only_when_explicitly_enabled(
