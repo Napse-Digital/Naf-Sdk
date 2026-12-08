@@ -27,6 +27,7 @@
 | 10 | 10.2 | 10, 14 | Covered |
 | 11 | 11.1 | 2, 11, 14 | Covered |
 | 11 | 11.2 | 6, 11, 14 | Covered |
+| 11 | 11.3 | 2, 6, 11 | Covered |
 | 12 | 12.1 | 1, 3, 9, 13, 16 | Covered |
 | 12 | 12.2 | 7, 16 | Covered |
 | 13 | 13.1 | 6, 8 | Covered |
@@ -40,17 +41,23 @@
 | 16 | 16.2 | 5, 10, 14 | Covered |
 | 17 | 17.1 | 2, 10 | Covered |
 | 17 | 17.2 | 2, 10 | Covered |
+| 17 | 17.3 | 2, 10 | Covered |
+| 18 | 18.1 | 6, 14, 16 | Covered |
+| 18 | 18.2 | 6, 14 | Covered |
+| 18 | 18.3 | 6, 14, 16 | Covered |
+| 19 | 19.1 | 2, 10 | Covered |
+| 19 | 19.2 | 2, 5, 10, 14 | Covered |
 
 ## 2. Coverage analysis
 
-- **Total requirements:** 17
-- **Total acceptance criteria:** 36
-- **Criteria mapped to tasks:** 36
+- **Total requirements:** 19
+- **Total acceptance criteria:** 43
+- **Criteria mapped to tasks:** 43
 - **Coverage:** 100%
 - **Missing criteria:** None
 - **Invalid requirement references:** None
 
-The matrix is manually cross-checked against `requirements.md` and `tasks.md`. The traceability parser was executed against the committed requirements/tasks documents in-session: 17 requirements, 36 acceptance criteria, 36 covered, zero missing and zero invalid references. The external skill's Python validator is not directly executable in this remote GitHub-only session; the repository CI must validate implementation artifacts after they are materialized locally.
+The matrix is manually cross-checked against `requirements.md` and `tasks.md`. The traceability parser was executed against the committed requirements/tasks documents in-session: 19 requirements, 43 acceptance criteria, 43 covered, zero missing and zero invalid references. The external skill's Python validator is not directly executable in this remote GitHub-only session; the repository CI must validate implementation artifacts after they are materialized locally.
 
 ## 3. Research evidence validation
 
