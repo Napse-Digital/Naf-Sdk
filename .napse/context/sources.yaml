@@ -91,18 +91,21 @@ legacy_linear_archive:
 
 canonical_naming:
   inside_naf_sdk:
-    agent: "Napse Core Coordinator"
-    runtime_role: "Coding Coordinator"
+    agent: "Coordinator"
+    runtime_role: "NAF build-time coordinator / coding-agent workflow"
+    runtime: "NAF Runtime"
     memory: "NAF Memory"
     graph: "Graphify"
-    package_core_runtime_skills: "SDK skills"
-    build_time_skills: "Napse Core skills"
+    package_core_skills: "NAF Skills: Context, Memory, Search, Policy, Audit, Tooling"
+    build_time_skills: "Core Skills (Napse Core)"
   outside_repo:
-    product_kernel: "CORTEXos"
-    product_engines:
-      - "MemoryCortex"
+    product_kernel: "CortexOS (future; not implemented in NAF)"
+    product_engines_future_only:
       - "AgentCortex"
+      - "MemoryCortex"
       - "FlowCortex"
+      - "ContextCortex"
+      - "InsightCortex"
 
 operational_rules:
   source_of_truth_order:
