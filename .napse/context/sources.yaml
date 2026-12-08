@@ -6,8 +6,8 @@ git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
-  confirmed_main_head: "f3b6f4c253b399e5c5bcfe127b183d61d0a4d423"
-  active_branch: "feat/f4.3-workflow-compiler"
+  confirmed_main_head: "a17345417a75c3fef79da73d70bd84539f77e64b"
+  active_branch: "feat/deep-agents-runtime"
   baseline_commit_before_local_platform_merge: "50c24af5d5eb359111179e9dc016358bb42536e1"
   worktrees:
     - path: "C:/Users/Usuário/Desktop/naf sdk"
@@ -231,9 +231,10 @@ deep_agents_adoption:
     runtime_issue: 20
     cleanup_branch: "refactor/deep-agents-cleanup"
     cleanup_pull_request: 21
+    coding_agent_source_alignment_pull_request: 22
     runtime_branch: "feat/deep-agents-runtime"
-    runtime_branch_base_commit: "6f9c87cd6608a1a391864b871dc2ac103ee705d0"
-    runtime_branch_dependency: "Cleanup branch fast-forwarded; both refs identical at 6f9c87cd6608a1a391864b871dc2ac103ee705d0."
+    runtime_branch_base_commit: "a17345417a75c3fef79da73d70bd84539f77e64b"
+    runtime_branch_dependency: "Cleanup and runtime branches are synchronized with main after PRs #21 and #22."
   specification:
     root: "docs/architecture/deep-agents-migration/"
     mission: ".napse/missions/M0.15-deep-agents-adoption.md"
@@ -253,5 +254,6 @@ deep_agents_adoption:
       - "https://github.com/langchain-ai/deepagents/blob/main/libs/ARCHITECTURE.md"
       - "https://github.com/langchain-ai/deepagents/releases"
   blockers:
-    - "Local worktree/dirty-state preflight not performed."
-    - "Deep Agents runtime implementation and compatible uv.lock update remain pending."
+    - "Local worktree/dirty-state preflight still requires a local shell."
+    - "Deep Agents dependency integration, compatible uv.lock update, runtime adapter and sandbox remain pending."
+    - "The CLI still invokes the existing LangGraph coding-agent graph directly; no persistent start/resume/interrupt/cancel runtime lifecycle is wired through API or Worker."

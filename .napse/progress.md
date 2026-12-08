@@ -8,8 +8,8 @@ Este arquivo é o snapshot operacional. O estado canônico de trabalho, decisõe
 
 - Repositório canônico: `Napse-Digital/Naf-Sdk`.
 - Branch canônica: `main`.
-- HEAD remoto confirmado em `main`: `f3b6f4c253b399e5c5bcfe127b183d61d0a4d423` (PR #13 integrada; F4.3 Task 3.1 concluída).
-- Branch de implementação atual: `feat/deep-agents-runtime` (M0.15); a branch de limpeza foi incorporada por fast-forward.
+- HEAD remoto confirmado em `main`: `a17345417a75c3fef79da73d70bd84539f77e64b` (PRs #21 e #22 integradas).
+- Branch de implementação atual: `feat/deep-agents-runtime` (M0.15); branches de limpeza e runtime estão sincronizadas com `main`.
 - O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
 - Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
 - `.napse/` é o contrato durável de missões, decisões, progresso e fontes do NAF.
@@ -77,7 +77,7 @@ Este arquivo é o snapshot operacional. O estado canônico de trabalho, decisõe
 
 ### Próximo passo
 
-F4.3 / Task 3.2 — validar o compiler pattern-driven implementado na branch `feat/f4.3-workflow-compiler`; corrigir gates se necessário e só então integrar. Task 3.1 está integrada. O preflight local de worktrees/dirty tree permanece pendente; execução usa branch remota isolada e não altera worktrees locais.
+F4.3 / Task 3.2 remains a separate workflow-compiler workstream. The active runtime adoption work is tracked in Issue #20 on `feat/deep-agents-runtime`.
 
 ## Fronteiras de skills e memórias
 
@@ -132,13 +132,13 @@ next_agent:
 - Branch A: `refactor/deep-agents-cleanup` — planning artifacts, baseline inventory and runtime-boundary work.
 - Branch B: `feat/deep-agents-runtime` — created from Branch A planning commit `0f535436c8efe923c219ef724d841bdd56b5730a`; merge/rebase the completed Branch A into it before implementation.
 - Traceability check: 19 requirements, 43 acceptance criteria, 43 mapped to 16 implementation tasks; no missing or invalid references.
-- Current implementation status: planning and decision artifacts committed; no runtime code, dependency or Chavess source has been changed yet.
-- Local worktree preflight and full CI execution remain pending because this session has remote GitHub access only. PR validation is now enabled for pull requests to main; run the full CI before integration.
+- Current implementation status: repository source rules and coding-agent GitHub task routing are integrated; the Deep Agents dependency, adapter, compatible `uv.lock` and sandbox are not implemented.
+- Local worktree preflight still requires a local shell. Full PR CI passed for PRs #21 and #22; the post-merge push gate is being revalidated after this checkpoint refresh.
 
 ### Next agent — Deep Agents runtime
 
 - Owner: assigned backend executor.
-- Branch: `refactor/deep-agents-cleanup`.
-- Mission: complete local preflight, characterize current runtime, define minimal NAF Runtime Contract, add tests and capability inventory.
+- Branch: `feat/deep-agents-runtime`.
+- Mission: characterize current execution lifecycle, resolve and lock the Deep Agents dependency set, implement a secure NAF adapter and sandbox, and migrate one pilot agent.
 - Gates: worktree/status preflight; uv sync; Ruff; Pyright; pytest; changed-code coverage; full CI.
 - Blockers: no local filesystem/worktree access in this session; do not remove Chavess without equivalence evidence; do not enable host shell or silent cloud fallback.
