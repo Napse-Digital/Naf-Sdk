@@ -10,8 +10,8 @@
 2. **`.napse/context/product.md`** — síntese de produto.
 3. **`.napse/context/architecture.md`** — síntese de arquitetura.
 4. **`docs/engineering/chavess.md`** — contrato da ferramenta opcional de engenharia.
-5. **Notion** — `NAF SDK — PRD`, `NAF SDK — Especificação Técnica`, `Arquitetura Técnica`.
-6. **Linear** — time `Napse`, projeto `Fundação — Decisões de arquitetura`.
+5. **[ADRs](docs/adr/)** — decisões arquiteturais aceitas.
+6. **GitHub Issues e Pull Requests** — backlog, implementação e validação.
 
 ## Estrutura
 
@@ -127,23 +127,15 @@ NAF podem utilizar. Napse Digital é a superfície local de comando, supervisão
 governança. A API, CLI e MCP do NAF continuam utilizáveis independentemente do
 Electron.
 
-## Napse trunk-only workflow
+## GitHub workflow
 
-This repository follows the mandatory direct-to-trunk policy. Work and commits go directly to `main`; do not create task branches or open PRs for routine work.
+Use uma branch por tarefa vinculada a uma GitHub Issue. Abra Pull Request para `main` e integre somente após revisão e CI aprovados. `main` é o trunk protegido; tarefas não devem ser commitadas diretamente nele.
 
-Install the repository hooks once per clone:
+Configure os hooks do repositório uma vez por clone:
 
 ```bash
 chmod +x .githooks/pre-commit .githooks/pre-push
 git config core.hooksPath .githooks
 ```
 
-The `chmod` step is required because GitHub file-content commits do not preserve executable mode.
-
-- `pre-commit`: enforces `main`, verifies the lockfile, installs the locked workspace, then runs Ruff format/lint, Pyright, and unit tests.
-- `pre-push`: enforces `main`, verifies the lockfile, installs the locked workspace, checks the assisted-production checkpoint, and runs REST↔MCP contract tests.
-- GitHub Actions: runs on every push to `main` and performs the complete pipeline: static checks, unit tests with coverage, REST↔MCP contracts, isolated Docker Compose integration, API health, and EventStore/RLS integration.
-
-Docker integration is intentionally CI-owned. The pre-push hook no longer starts or tears down a developer's Compose stack or removes local volumes.
-
-Before starting, sync `main`; after a successful local gate, commit with Conventional Commits and push fast-forward only. Never force-push trunk. If a pushed commit breaks CI, stop unrelated work and fix or revert immediately.
+O CI executa verificações estáticas, testes unitários, contratos REST↔MCP, integração Docker Compose, healthcheck da API e testes de EventStore/RLS em pushes para `main` e Pull Requests direcionados a `main`.
