@@ -63,8 +63,8 @@ The concrete shape must be validated against existing API/worker contracts befor
 **Purpose:** Resolves provider/model settings, credentials and egress policy.
 **Location:** New or existing provider module under `packages/core/src/naf_sdk/`.
 **Interface:** Resolves an approved LangChain chat model from NAF ModelSettings and tenant configuration. Provider objects stay inside runtime adapters.
-**Dependencies:** Explicit provider integrations (local Ollama/LM Studio and approved external providers).
-**Constraint:** Do not add a silent fallback or embed secrets in AgentSpec.
+**Dependencies:** Explicit provider integrations (Ollama, OpenRouter, Anthropic, OpenAI and other approved providers).
+**Constraint:** Keep Model Provider Registry separate from Coding Agent Runtime Registry. Codex and Claude Code are local coding runtimes, not model providers. Do not add silent fallback or embed secrets in AgentSpec.
 **Implements:** Requirements 10, 13 and 16.
 
 ### Component: NAF Tool Resolver
@@ -78,8 +78,8 @@ The concrete shape must be validated against existing API/worker contracts befor
 **Purpose:** Preserve the semantic boundary between NAF capability contracts and harness-loaded procedural instructions.
 **Location:** NAF skill definitions under `packages/core/src/naf_sdk/skills/` (verify exact current path during cleanup); reviewed instruction bundles may be exposed through the Deep Agents backend.
 **Interface:** NAF Skills remain typed capabilities/tools resolved by NAF Tool Resolver. Deep Agents skills are optional, reviewed instruction documents loaded from trusted paths; they do not grant permissions or replace NAF skill execution contracts.
-**Constraint:** Never translate an NAF capability into a prompt-only skill when it performs an auditable action or requires policy enforcement.
-**Implements:** Requirements 17.1 and 17.2.
+**Constraint:** Never translate an NAF capability into a prompt-only skill when it performs an auditable action or requires policy enforcement. Napse Core build-time skills (`packages/napse-core`) remain distinct from NAF SDK runtime skills (`packages/core`) and Deep Agents instruction files.
+**Implements:** Requirements 17.1, 17.2 and 17.3.
 
 ### Component: NAF Memory Adapter
 **Purpose:** Gives the harness access to NAF durable memory without creating a competing store.
@@ -107,8 +107,9 @@ The concrete shape must be validated against existing API/worker contracts befor
 **Purpose:** Records normalized events and independently evaluates results and business outcomes.
 **Location:** Existing `packages/core/src/naf_sdk/observability/events.py`, `observability/trace.py`, eval contracts and tests.
 **Interface:** Normalized runtime event mapping, EventStore append, eval manifest and outcome metrics.
-**Dependencies:** Postgres EventStore; optional LangSmith.
-**Implements:** Requirements 11, 12, 14 and 15.
+**Dependencies:** Postgres EventStore; Langfuse as the configured platform observability service; optional LangSmith adapter only when explicitly enabled.
+**Constraint:** Do not substitute LangSmith for the Langfuse platform decision in the master prompt. Audit persistence must remain available when either tracing provider is unavailable.
+**Implements:** Requirements 11, 12, 14, 15 and 18.
 
 ## 3. Execution lifecycle
 
