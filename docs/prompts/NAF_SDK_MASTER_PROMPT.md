@@ -109,7 +109,31 @@ A ADR-0009 autoriza Deep Agents como harness padrão para o trabalho agentic de 
 
 Após três falhas no mesmo gate, interromper retentativas e investigar causa raiz.
 
-## 9. Qualidade e conclusão
+## 9. Coreografia obrigatória do Napse Core
+
+A execução de engenharia deve seguir as skills build-time disponíveis no repositório. Os identificadores abaixo são o vocabulário de coreografia; verifique sua definição e disponibilidade antes de invocá-los, sem simular uma execução inexistente:
+
+- Início: /context-pack e /memory-retrieve.
+- Revisão e encerramento: /review-gate, /checkpoint, /session-summarize, /handoff e /memory-write.
+- Backlog e rastreabilidade: /state-sync e /trace-task.
+- Avaliação: /eval-suite.
+
+Toda sessão deve atualizar .napse/progress.md e .napse/context/sources.yaml. Nenhuma skill ou comando pode conceder autorização que não exista na policy.
+
+O handoff para o próximo agente deve ser explícito e conter pelo menos este contrato:
+
+```yaml
+handoff_to_peer:
+  peer: "<Codex|Claude Code|humano>"
+  delivered: "<entrega comprovada nesta sessão>"
+  peer_next_mission: "<próxima missão concreta>"
+  contract_notes:
+    - "<contrato, limitação ou integração relevante>"
+  blockers:
+    - "<bloqueio conhecido ou none>"
+```
+
+## 10. Qualidade e conclusão
 
 Executar os gates relevantes definidos pelo repositório e pela tarefa. O baseline inclui:
 
