@@ -21,7 +21,7 @@ Fim de sessão cruza Codex/Claude: registrar a entrega para o par e handoff do p
 - **Após 3 falhas no mesmo gate, escalar.** Não fique em loop.
 - **Eval obrigatório por agente.** Sem manifesto, casos, baseline e PASS, não ativar/liberar agente.
 - **Fim de sessão exige checkpoint** em `.napse/progress.md` e `.napse/context/sources.yaml`.
-- Cada agente atualiza a GitHub Issue atribuída e mantém o checkpoint versionado alinhado ao estado real.ndo as tools estiverem callable; não centralizar state-sync externo em outro agente.
+- Cada agente atualiza a GitHub Issue atribuída e mantém o checkpoint versionado alinhado ao estado real.
 - **Fim de sessão descreve o próximo agente** com owner, branch, missão, escopo, áreas, gates e bloqueios.
 - **Fim de sessão cruza Codex/Claude**: escreva o que entregou para o par e gere a próxima missão dele; espere o output do par trazer a sua próxima missão.
 - **Done exige merge em `main` e push de `main`**; se falhar, registrar bloqueio e próximo agente.
