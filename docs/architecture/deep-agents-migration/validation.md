@@ -50,7 +50,7 @@
 - **Missing criteria:** None
 - **Invalid requirement references:** None
 
-The matrix is manually cross-checked against `requirements.md` and `tasks.md`. The external skill's validator is not directly executable in this remote GitHub-only session; the repository CI must validate the implementation artifacts after they are materialized locally.
+The matrix is manually cross-checked against `requirements.md` and `tasks.md`. The traceability parser was executed against the committed requirements/tasks documents in-session: 17 requirements, 36 acceptance criteria, 36 covered, zero missing and zero invalid references. The external skill's Python validator is not directly executable in this remote GitHub-only session; the repository CI must validate implementation artifacts after they are materialized locally.
 
 ## 3. Research evidence validation
 
