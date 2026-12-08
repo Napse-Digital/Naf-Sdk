@@ -1,47 +1,63 @@
 # Git e GitHub
 
-## Git como fonte canônica
+## Autoridade por domínio
 
-A decisão do fundador define Git como fonte de verdade do Todo e dos registros organizacionais versionáveis. Tasks são Markdown com frontmatter YAML em `.napse/tasks/`. Projetos, missões, decisões, policies, workflows e agentes terão schemas/paths próprios.
+- Git é a fonte canônica de código, testes, documentação, ADRs, políticas e artefatos versionáveis.
+- GitHub Issues são os work items canônicos; GitHub Project #1 é o quadro operacional único que reúne os repositórios Napse-Digital.
+- O Project organiza prioridades, status, owners e relações. A Issue preserva objetivo, contexto, critérios de aceite, risco, estratégia de entrega e evidências.
+- O Desktop conecta vários repositórios ao mesmo Project #1. Não criar um segundo board nem um repositório central para tarefas.
+- `.napse/tasks/` e o Todo Markdown já existente são legado de leitura durante a migração; não criar novas tarefas ali.
+- SQLite/cache local mantém projeções e estado operacional (runs, locks, eventos, checkpoints e outbox), sem substituir Issue, Project ou Git.
 
-O working tree é a versão local ativa; commits registram versões duráveis. O app não commita/pusha automaticamente no padrão. A UI deve distinguir dirty, staged, committed, ahead, behind, conflict e remote unavailable.
+## Intake e multi-repositório
 
-## Workspace organizacional e code repos
+Cada pedido passa por intake preview antes de criar Issues. O preview classifica os repositórios, divide o trabalho em Issues por repositório, liga dependências por mission ID, define critérios de aceite, risco, qualidade, perfil de branch/PR e aprovações. A gravação de Issues e itens do Project ocorre após confirmação/grant.
 
-Não obrigar código-fonte e registros organizacionais a viverem no mesmo repo. O Organizational Repository contém o diretório `.napse/`; code repositories são conectados separadamente e vinculados por refs.
+## Estratégia de branch e PR
+
+Não existe política universal de trunk-only ou de PR obrigatório. Cada projeto escolhe um perfil:
+- `rapid`: branches curtas; PR opcional para mudanças pequenas e low-risk quando permitido; push direto/auto-merge depende de grant, QGs verdes e regras GitHub.
+- `standard`: branch curta por Issue; PR para mudanças de código que requerem revisão.
+- `strict`: branch + PR obrigatórios, revisão humana e suites adicionais.
+
+O intake define `none`, `draft`, `required` ou `multi_repo` para cada tarefa. O diff real é reavaliado antes de publicar PR. A tarefa pode elevar rigor do perfil, não reduzir controles de segurança/produção.
+
+## Branches e commits
+
+Padrões sugeridos: `feat/<issue>-<slug>`, `fix/<issue>-<slug>`, `refactor/<issue>-<slug>`, `hotfix/<issue>-<slug>`, `docs/<issue>-<slug>`.
+
+Todos os commits usam Conventional Commits: `<type>(<scope>)!: <summary>`. Tipos: `feat`, `fix`, `refactor`, `perf`, `test`, `docs`, `build`, `ci`, `chore`, `revert`. Um commit por unidade lógica coerente. Títulos de PR usam a mesma convenção. PR body referencia Issue(s), risco, testes, evidências, impacto, rollback e approvals.
 
 ## Concorrência
 
-- Um writer por worktree.
-- Um agent run por task pode criar branch/worktree isolada.
-- Writes usam compare/hash e troca atômica do arquivo.
-- Conflito é apresentado, não resolvido silenciosamente.
-- Merge é uma operação diferente de review e de aprovação.
+- Um run escritor por Issue/worktree, com lock/lease.
+- Várias worktrees podem operar em paralelo, inclusive no mesmo repo, desde que não editem simultaneamente o mesmo working tree nem paths compartilhados.
+- Dependências multi-repo são explícitas; merge não acontece apenas porque o agente terminou.
+- Rebase/merge conflict com risco semântico requer intervenção; não resolver silenciosamente por LLM.
 
-## GitHub
+## Quality gates
 
-Preferir GitHub App para permissões finas por repositório. Para desktop, usar Device Flow: mostrar user code/verification URI, abrir browser e fazer polling no intervalo informado; tratar `authorization_pending`, `slow_down`, `expired_token` e `access_denied`. Usar `offline_access` se a App registration habilitar tokens expiráveis; guardar access/refresh tokens no vault e tratar refresh/revogação. O GitHub documenta Device Flow para aplicações desktop; ele usa Client ID e evita client secret no token exchange. Authorization Code + PKCE S256/loopback pode ser alternativa. Nunca distribuir a private key da GitHub App. Pedir permissões mínimas e selecionar repositórios explicitamente.
+- QG0 intake antes de criar Issue.
+- QG1 pre-commit: diff staged, formatação/lint rápido, schema e secret scan.
+- QG1b commit-msg: Conventional Commits.
+- QG2 CI: testes, tipos, build, contratos e checks de segurança aplicáveis.
+- QG3 review: análise independente, evidências e SHA fixado.
+- QG4 merge: checks atuais, aprovação/grant e regras do repo.
+- QG5 pós-merge/deploy: smoke/health e rollback.
 
-### Read capabilities
-
-Profile, repos, branches, commits, Issues, PRs, file patches, review comments/threads, checks e workflow status.
-
-### Write capabilities
-
-Create branch, create/update Issue, add comments, request review, submit review e merge. Cada uma exige grant/action scope. Merge e force operations são restritos por padrão.
+Hook local não substitui CI; CI repete os gates críticos. Os quality profiles são configurados por repositório.
 
 ## Review workflow
 
-1. Buscar PR e registrar base/head SHA.
-2. Baixar patch e checks.
-3. Associar task/mission e critérios.
+1. Buscar Issue, PR e registrar base/head SHA.
+2. Baixar patch, checks e comentários relevantes.
+3. Associar Issue, missão, perfil, critérios e risk assessment.
 4. Preparar ContextPack autorizado.
-5. Analisar com evaluator/agent selecionado.
-6. Exibir findings separados de review humana.
-7. Se head SHA mudar, invalidar análise anterior.
-8. Gerar tasks a partir dos findings após confirmação.
-9. Aprovar/merge somente sob policy.
+5. Executar análise independente e mostrar findings separados da aprovação humana.
+6. Se head SHA mudar, invalidar análise/checks derivados do SHA antigo.
+7. Corrigir/reexecutar somente dentro dos grants.
+8. Aprovar/mergear sob policy e branch rules.
 
 ## Limites
 
-API rate limits, permissões do app, branch protection e disponibilidade de GitHub são refletidos na UI. Uma conexão GitHub não substitui o Git local nem autoriza operações fora de escopo.
+API rate limits, permissões do App, branch protection e indisponibilidade são refletidos na UI. Nenhum grant genérico autoriza operações fora do escopo. O fluxo deve aceitar diferenças de proteção/configuração entre repositórios.
