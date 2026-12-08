@@ -12,7 +12,7 @@ This specification governs the approved adoption of the Deep Agents Python SDK a
 
 ## Execution branches
 - Cleanup and runtime boundary: `refactor/deep-agents-cleanup` — GitHub issue #19.
-- Deep Agents integration: `feat/deep-agents-runtime` — GitHub issue #20; dependent on cleanup merge.
+- Deep Agents integration: `feat/deep-agents-runtime` — GitHub issue #20; created early from the cleanup planning commit `0f535436c8efe923c219ef724d841bdd56b5730a`. Merge/rebase the completed cleanup branch into it before implementation.
 
 ## Baseline
 - Repository: `Napse-Digital/Naf-Sdk`
