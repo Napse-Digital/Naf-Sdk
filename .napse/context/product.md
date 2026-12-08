@@ -1,114 +1,60 @@
-# Contexto de Produto — NAF SDK
+# Contexto de Produto — NAF
 
-> Síntese destilada das fontes de verdade (Notion + Linear). Atualizar via `/state-sync`.
+**Revisado em:** 2026-12-08  
+**Fonte de verdade:** GitHub `Napse-Digital/Naf-Sdk` e documentação normativa versionada.
 
 ## 1. O que é
 
-**NAF SDK** (Napse Agent Framework) é o framework fundacional de criação e orquestração de agentes da Napse. **Infra interna agora**, com contratos *public-ready* para virar produto (Cortex) depois.
+NAF (Napse Agent Framework) é a fundação técnica genérica da Napse para contratos de agentes/workflows, memória governada, skills, adapters e execução. Seu desenvolvimento começa pelo uso interno e pela composição de capacidades reutilizáveis. A existência do framework não significa que todos os tipos de agente, API, integrações ou produtos estejam prontos.
 
-Tudo que tem IA na Napse roda sobre o NAF SDK:
-- Agentes internos da Napse (dogfooding).
-- Napse Agents (autônomos, produto + interno).
-- CortexOS e verticais (pós-MVP).
+## 2. Para que existe
 
-## 2. Escopo do MVP
+- Reutilizar contratos e mecanismos de agentes entre operações e produtos.
+- Preservar memória, proveniência, contexto e evidências de execução.
+- Permitir execução determinística e, quando justificado, execução com modelos.
+- Controlar ferramentas, permissões, autonomia, custos e aprovações.
+- Promover capacidades reutilizáveis somente depois de repetição e evidência.
 
-Construir o **núcleo do NAF SDK**. CortexOS + verticais ficam fora deste repositório.
+## 3. Fronteiras
 
-### Requisitos funcionais
-- CRUD de Agents.
-- Sessions + Messages.
-- Workflows + Steps.
-- Skills (registro).
-- Memória nos quatro stores (Postgres + Redis + Qdrant + Neo4j).
-- ToolCalls via MCP.
-- Events (auditoria/telemetria).
-- Endpoints `/v1/*` + `/health` + `/ready`.
+- NAF é o framework; NOF é a metodologia operacional.
+- Napse Core é o processo/harness de construção em build time.
+- Chavess é um toolkit opcional especializado em engenharia de software.
+- Napse Digital Desktop é o control plane humano local.
+- CortexOS é uma visão futura, fora do escopo implementado neste repositório.
 
-### Requisitos não-funcionais
-- Multi-tenant com RLS no Postgres quando aplicável à distribuição do SDK.
-- Runtime determinístico (LangGraph).
-- LLM providers trocáveis.
-- Observabilidade.
-- Contratos versionados.
+Regra: **NOF especifica · Coordinator decide · NAF Runtime executa.**
 
-## 3. Fases de build
+## 4. Estado implementado em 2026-12-08
 
-| Fase | Entrega |
-|---|---|
-| F0 — Bootstrap | FastAPI + LangGraph + local health/readiness |
-| F1 — Tenancy & Auth | Workspace/tenant, roles e permissões |
-| F2 — Núcleo de agentes | Agent/Session/Message e runtime mínimo |
-| F3 — Memória | MemoryItem e adapters |
-| F4 — Skills & Workflows | SDK skills, Workflow/Step e runner |
-| F5 — Conversation & Tools | Tooling via MCP |
-| F6 — Observabilidade & Governança | Eventos, métricas e policy |
-| F7 — Endpoints & Contratos | Contratos públicos completos |
-| F8 — Dogfooding | Operar a própria Napse sobre o SDK |
+- F4.1 contratos/registry: integrado.
+- F4.2 Context, Memory, Search, Policy, Audit e Tooling Skills: integradas.
+- F4.3 RetrievalConfig (Task 3.1): integrado pela PR #13.
+- F4.3 WorkflowCompiler pattern-driven (Task 3.2): integrado pela PR #14.
+- F4.3 Tasks 3.3 e 3.4 ainda pendentes; F4.4 e F4.5 planejadas.
+- Memória Postgres e migrations/RLS, Redis, Qdrant/Neo4j adapters e hybrid retrieval estão no código.
+- API FastAPI é parcial; auth completa e API geral de escrita não estão implementadas.
+- MCP possui descritores/paridade REST, mas binding real ao SDK/transportes está pendente.
+- Não há router LLM geral/OpenRouter comprovadamente implementado no core.
+- Langfuse está no Compose, mas não foi comprovada ingestão de traces do NAF.
+- Evals existem parcialmente; runner geral que bloqueie todas as ativações ainda não foi comprovado.
 
-CortexOS/verticais só após F8.
+Consulte `docs/architecture/NAF-TECHNICAL-SPEC-RECONCILED-2026-12-08.md` para o status por camada.
 
-## 4. Identidade, construção e ciclo de vida dos agentes
+## 5. Modelo de execução
 
-O NAF SDK é a autoridade para identidade, definição, construção, configuração,
-capacidades, runtime, governança e memória persistente dos agentes. Nenhuma
-identidade ou capacidade de agente depende de Chavess, de um diretório local de
-harness ou de um banco operacional temporário. Use skills Napse Core quando
-materializadas; não invente skills.
+O Napse Digital é local-first/local-only para execução interna. Chamadas externas podem ser iniciadas a partir do ambiente local apenas quando configuradas e autorizadas. Não existe fallback silencioso de modelo local para cloud.
 
-## 5. Princípio do dogfooding
+Codex e Claude Code são coding runtimes; Ollama e provedores externos são model providers. Chavess não é requisito para NAF nem runtime geral.
 
-A operação interna (NOF, operacionalizado pelo Napse Core) roda sobre o NAF SDK.
-Validar o conceito antes de construir; organizar a casa antes de vender.
+## 6. Regra econômica e de dados
 
-## 6. Tools, CLI, frontend e visibilidade do usuário
+- Determinístico/local primeiro.
+- R$0 de infraestrutura e nenhum gasto/API por default.
+- Qualquer uso externo pago exige aprovação explícita, limite de custo, política de egress e segredo fora do Git.
+- Dado de cliente/PII/PHI não entra em providers sem finalidade, base autorizadora, contrato e controles.
+- RLS é defesa no storage e não substitui autenticação/autorização da aplicação.
 
-- O núcleo implementa contratos e mecânica genérica de Tool/Connector via MCP.
-- WhatsApp/Evolution e outros canais são adapters substituíveis posteriores.
-- **Napse Digital Desktop** é o control plane visual primário para comando,
-  supervisão, progresso, estado, pendências, auditoria e aprovações.
-- **Napse Digital Web** é uma interface alternativa, servida localmente, que
-  compartilha contratos e comportamento com o Desktop.
-- **NAF CLI** é uma superfície técnica independente para desenvolvimento,
-  diagnóstico, automação e CI.
+## 7. Fonte de execução
 
-## 7. Continuidade entre sessões
-
-Toda sessão de trabalho deve preservar o estado durável em `.napse/`, incluindo
-progresso, fontes, decisões e aprendizados. Contexto temporário de ferramentas
-de engenharia pode ser reconstruído ou descartado sem perda do estado canônico.
-
-## 8. Relação com Chavess
-
-O NAF SDK é o framework geral responsável por identidade, construção, composição,
-execução, avaliação e governança de agentes para diferentes domínios.
-
-Chavess é uma ferramenta opcional e especializada de engenharia de software.
-Agentes de engenharia podem utilizá-la para organizar projetos, missões, tarefas,
-execuções, quality gates e avaliações de código. Ela não cria nem define agentes,
-não é requisito para desenvolver ou executar o NAF, não substitui o runtime geral
-e não é o control plane do Napse Digital. Se Chavess for removido, o NAF e seus
-agentes continuam íntegros e operacionais.
-
-## 9. Modelo de execução do Napse Digital
-
-Napse Digital é exclusivamente local. Desktop, Web local, NAF API, workers,
-orquestração, agentes, coding runtimes, persistência, memória operacional,
-logs e histórico são executados na máquina do usuário. Não existe modo de
-execução hospedado/remoto do Napse Digital.
-
-O produto pode estabelecer conexões externas iniciadas localmente quando
-configuradas e autorizadas pelo usuário: GitHub, OpenRouter, APIs Anthropic
-(Claude), OpenAI e outros providers compatíveis. Ollama utiliza sua API local.
-
-Codex e Claude Code são runtimes locais de coding agents, não model providers.
-A arquitetura mantém Model Provider Registry e Coding Agent Runtime Registry
-separados. Chamadas externas de inferência podem transmitir prompts, contexto e
-artefatos ao fornecedor escolhido; o egress deve ser explícito, visível e
-revogável. Não há fallback silencioso do local para cloud.
-
-## 10. Relação Desktop/Web/NAF
-
-Desktop e Web são duas interfaces do mesmo control plane local. Elas não
-implementam orquestração paralela: consomem os contratos da API local e os
-serviços do NAF. O NAF permanece utilizável sem Electron e sem abrir a UI.
+GitHub `Napse-Digital` é a fonte de verdade das especificações e do estado de implementação. GitHub Issues/Projects são o registro de tarefas. Linear está desativado. Notion antigo é arquivo histórico e não deve sobrepor o GitHub.
