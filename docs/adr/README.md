@@ -34,3 +34,5 @@ ADRs em ordem cronológica. Quando uma ADR for superada por outra, link bidireci
 - ADR-0006 — Coding agent LangGraph local-first.
 - ADR-0007 — NAF Memory com quatro stores e fallback local.
 - ADR-0008 — Ownership Codex/Claude e nomenclatura kernel.
+
+- ADR-0009 — Deep Agents como harness padrão de agentes NAF; LangGraph permanece runtime e motor de workflows determinísticos.

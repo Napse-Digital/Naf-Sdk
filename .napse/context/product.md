@@ -1,6 +1,6 @@
 # Contexto de Produto — NAF SDK
 
-> Síntese destilada das fontes de verdade (Notion + Linear). Atualizar via `/state-sync`.
+> Síntese do contexto de produto mantida em sincronia com as especificações e decisões versionadas no GitHub.
 
 ## 1. O que é
 

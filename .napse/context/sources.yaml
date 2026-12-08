@@ -1,6 +1,6 @@
 schema: napse-sources/v0
-last_read_at: "2026-12-03"
-last_write_at: "2026-12-03"
+last_read_at: "2026-12-08"
+last_write_at: "2026-12-08"
 
 git:
   origin:
@@ -17,76 +17,6 @@ git:
   local_preflight_status: "not_verified_in_remote_session; inspect git worktree list and git status locally before cleanup or branch reuse"
   remote_blockers:
     - "`codex/backend-cli-mcp-ci-memory` ainda era branch default remota; precisa mudar default para `main` antes de excluir."
-
-notion:
-  workspace_url: "https://app.notion.com/"
-  canonical_pages:
-    naf_sdk_hub:
-      id: "37368944-b1d1-801c-8a73-d0a8606add6a"
-      title: "NAF SDK"
-      url: "https://app.notion.com/p/37368944b1d1801c8a73d0a8606add6a"
-    naf_sdk_prd:
-      id: "37568944-b1d1-813d-9a9e-da43ce181a3a"
-      title: "NAF SDK — PRD"
-      url: "https://app.notion.com/p/37568944b1d1813d9a9eda43ce181a3a"
-    naf_sdk_tech_spec:
-      id: "37568944-b1d1-8150-8b25-f774ccf7918a"
-      title: "NAF SDK — Especificação Técnica"
-      url: "https://app.notion.com/p/37568944b1d181508b25f774ccf7918a"
-      last_update_summary: "Missão Claude de memória, contratos/serviços e avaliação de ordem registrados."
-    arquitetura_tecnica:
-      id: "37368944-b1d1-814b-a2b0-c939a8da4ec0"
-      title: "Arquitetura Técnica"
-      url: "https://app.notion.com/p/37368944b1d1814ba2b0c939a8da4ec0"
-    arquitetura_empresa:
-      id: "37168944-b1d1-80c8-93b5-fa4a2c505f29"
-      title: "Arquitetura da Empresa"
-      url: "https://app.notion.com/p/37168944b1d180c893b5fa4a2c505f29"
-      note: "Pode conter nomenclatura histórica; decisões atuais devem prevalecer."
-    nof:
-      id: "37168944-b1d1-8050-9b4d-e241c5dff382"
-      title: "NOF (Napse Operation Framework)"
-      url: "https://app.notion.com/p/37168944b1d180509b4de241c5dff382"
-      note: "Página estava vazia no início; F8 continua bloqueada até materialização."
-    napse_core:
-      id: "37168944-b1d1-80d9-9d82-df6cfd8bfb5e"
-      title: "Napse Core"
-      url: "https://app.notion.com/p/37168944b1d180d99d82df6cfd8bfb5e"
-      last_update_summary: "Skill check de memória/contexto registrado; skills ainda não implementadas em packages/napse-core."
-  pages_created:
-    claude_memory_system_mission:
-      id: "37968944-b1d1-81e4-94ba-d72ef3e51f04"
-      title: "Missão Claude — NAF Memory production wiring"
-      url: "https://app.notion.com/p/37968944b1d181e494bad72ef3e51f04"
-      last_update_summary: "Status de entrega da fatia 1–4 (commit 4124be8) anexado."
-    ai_production_best_practices_report:
-      id: "37968944-b1d1-815c-b6df-d47aeb6a3473"
-      title: "Boas práticas para agentes de IA em produção — NAF SDK stack"
-      url: "https://app.notion.com/p/37968944b1d1815cb6dfd47aeb6a3473"
-      note: "Relatório obrigatório de fechamento da missão; subpágina da missão Claude."
-
-linear:
-  workspace: gabrielchaves
-  team: Napse
-  team_id: "150d62d7-5bae-4a77-b0b3-0a7e73d06844"
-  naf_sdk_mvp_project_id: "e09cbd82-6a6f-488c-8232-77edc7c68467"
-  current_assessment:
-    summary: "Board reconciliado em 2026-06-09 para refletir main (c5437bd)."
-    reconciled_2026_06_09:
-      - "NAPSE-26/27/29/32/35 movidas Backlog→In Progress (slices em main)."
-      - "NAPSE-9 (bootstrap NAF SDK) mal-alocada no projeto CortexOS Kernel: recomendado mover para NAF SDK — MVP + Done; pendente de decisão do dono (move + Done bloqueado por guardrail automático)."
-      - "NAPSE-30/31/33/28 seguem Backlog (sem slice real em main)."
-      - "NAPSE-14/15 e demais do CortexOS Kernel intocadas (produto fora deste repo)."
-    status_gap:
-      - "NAPSE-9 aguarda confirmação do dono para mover de projeto + Done."
-  comments:
-    NAPSE-26: "7fffed02-7955-47d9-b82f-5556bbd8ccee"
-    NAPSE-30: "5be53dcb-9b22-43ab-8a5e-a4ad54c16992"
-    NAPSE-26_recorte_f2: "06bdc415-b225-47fd-a23b-14a9490f6eb2"
-    NAPSE-26_entrega_f2: "30a15ad6-d6d0-4827-b932-47972ea26ad5"
-    NAPSE-27_entrega_f2: "27c7c209-ba07-48b4-802c-5010196c28af"
-    NAPSE-26_f3: "271c8a9e-b6db-49a2-b97a-cb325bdb271d"
-    NAPSE-32_f3: "c0da7bfd-ad41-43ac-9dcb-148f3bc46353"
 
 canonical_naming:
   inside_naf_sdk:
@@ -105,16 +35,10 @@ canonical_naming:
 
 operational_rules:
   source_of_truth_order:
-    - notion
-    - linear
-    - adrs
-    - code
-    - napse_local
-  state_sync:
-    per_agent_ownership: true
-    rule: "Cada agente atualiza sua própria task no Notion e no Linear quando as tools estiverem callable."
-    status_sync_each_task: true
-    no_drift_rule: "Ao fim de cada tarefa, mover o status da issue no Linear (Backlog→In Progress→In Review→Done) e atualizar o Notion para refletir o que entrou em main. Linear/Notion não podem ficar atrás do código: issue com slice em main não fica em Backlog. Respeitar source_of_truth_order."
+    - github
+    - code_and_tests
+    - adrs_and_versioned_specs
+    - napse_context
   cache_hygiene:
     generated_napse_cache_ignored: true
     active_memory_must_exclude_completed_missions: true
@@ -162,7 +86,7 @@ f4_sprint:
     acceptance: pending_all_ci_gates
   boundary:
     canonical_missions: ".napse/missions/"
-    canonical_task_mirror: ".napse/tasks/<real-linear-id>.md"
+    canonical_task_reference: "GitHub Issue and Pull Request"
     operational_harness: ".chavess/ (ignored, disposable)"
     chavess_vendor: "tooling/chavess/ (pinned optional engineering harness)"
     sdk_skill_owner: "packages/core"
@@ -172,8 +96,6 @@ f4_sprint:
     local_worktree_inventory: pending_local_access
     untracked_file_cleanup: pending_local_access_and_classification
     chavess_sqlite_registration: pending_local_access
-    notion_sync: blocked_not_found
-    linear_sync: blocked_no_connector
   technical_invariants:
     - "SkillRegistry is injected per runtime; no mutable global singleton."
     - "Pydantic frozen context must be deeply immutable for nested containers."
@@ -182,9 +104,6 @@ f4_sprint:
     - "LangSmith tracing is opt-in; local Event/audit persistence remains authoritative."
     - "Workflow topology remains pattern-driven using the six existing builders."
     - "REST, MCP, CLI and Worker remain thin adapters over packages/core."
-  external_sync:
-    notion: "not_completed; canonical page fetches returned NOT_FOUND"
-    linear: "not_completed; no Linear connector/tool available"
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
   branch: "feat/f4.3-workflow-definition-rag"
@@ -203,7 +122,6 @@ next_agent:
     - "coverage >= 80% for changed code"
   blockers:
     - "Do not reuse claude/frontend-coding-agent-console without local diff/worktree inspection."
-    - "Notion/Linear status sync requires working connector access; do not fabricate external success."
     - "Chavess operational registration requires local .chavess/state.sqlite."
 
 agent_completion:
@@ -294,3 +212,46 @@ api_readiness_gate:
     pr_naf_ci: 46995248526
     push_naf_ci: 46995238572
     main_naf_ci: 46995758994
+
+
+deep_agents_adoption:
+  last_updated: "2026-12-08"
+  baseline:
+    canonical_branch: "main"
+    commit: "fe3ae8d26c13768bf4592abfe0fd3162bd6883ea"
+    remote_default_branch_warning: "codex/backend-cli-mcp-ci-memory is 91 commits behind main and diverged; do not use as migration base."
+  decision:
+    adr: "docs/adr/ADR-0009-deep-agents-runtime-adoption.md"
+    status: "accepted; implementation pending"
+    harness: "Deep Agents Python SDK"
+    graph_runtime: "LangGraph retained"
+    business_authority: "Napse / NAF"
+  tracking:
+    cleanup_issue: 19
+    runtime_issue: 20
+    cleanup_branch: "refactor/deep-agents-cleanup"
+    cleanup_pull_request: 21
+    runtime_branch: "feat/deep-agents-runtime"
+    runtime_branch_base_commit: "6f9c87cd6608a1a391864b871dc2ac103ee705d0"
+    runtime_branch_dependency: "Cleanup branch fast-forwarded; both refs identical at 6f9c87cd6608a1a391864b871dc2ac103ee705d0."
+  specification:
+    root: "docs/architecture/deep-agents-migration/"
+    mission: ".napse/missions/M0.15-deep-agents-adoption.md"
+    traceability: "19 requirements; 43 acceptance criteria; 100% mapped to 16 tasks."
+  research:
+    deepagents_version: "0.7.46"
+    maturity: "Beta"
+    required_floors:
+      langchain: ">=1.5.2,<2.0.0"
+      langchain_core: ">=1.9.2,<2.0.0"
+      langgraph: ">=1.2.25,<2.0.0"
+      langsmith: ">=0.16.9"
+    official_sources:
+      - "https://github.com/langchain-ai/deepagents/blob/main/libs/deepagents/pyproject.toml"
+      - "https://docs.langchain.com/oss/python/deepagents/overview"
+      - "https://reference.langchain.com/python/deepagents/graph/create_deep_agent"
+      - "https://github.com/langchain-ai/deepagents/blob/main/libs/ARCHITECTURE.md"
+      - "https://github.com/langchain-ai/deepagents/releases"
+  blockers:
+    - "Local worktree/dirty-state preflight not performed."
+    - "Deep Agents runtime implementation and compatible uv.lock update remain pending."
