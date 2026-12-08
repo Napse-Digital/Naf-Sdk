@@ -106,7 +106,7 @@ Tools e conectores:
 - WhatsApp/Evolution e outros canais são adapters concretos substituíveis, planejados agora e configurados posteriormente.
 - CLI e frontend são control planes sobre os mesmos contratos canônicos de `apps/api`/`apps/mcp`; nunca carregam orquestração paralela.
 
-## 4. Stack travada (, )
+## 4. Stack travada
 
 - **FastAPI** — API/endpoints.
 - **LangGraph** (Server self-hosted) — runtime determinístico.
