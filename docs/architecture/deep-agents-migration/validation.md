@@ -38,12 +38,14 @@
 | 15 | 15.2 | 7, 15 | Covered |
 | 16 | 16.1 | 5, 10, 14 | Covered |
 | 16 | 16.2 | 5, 10, 14 | Covered |
+| 17 | 17.1 | 2, 10 | Covered |
+| 17 | 17.2 | 2, 10 | Covered |
 
 ## 2. Coverage analysis
 
-- **Total requirements:** 16
-- **Total acceptance criteria:** 34
-- **Criteria mapped to tasks:** 34
+- **Total requirements:** 17
+- **Total acceptance criteria:** 36
+- **Criteria mapped to tasks:** 36
 - **Coverage:** 100%
 - **Missing criteria:** None
 - **Invalid requirement references:** None
