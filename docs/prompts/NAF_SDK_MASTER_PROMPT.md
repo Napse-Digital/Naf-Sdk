@@ -1,3 +1,5 @@
+> **ARQUIVO HISTÓRICO — NÃO USAR COMO INSTRUÇÃO VIGENTE.** Em 2026-12-08, a hierarquia de fontes, a política de state-sync e a nomenclatura deste prompt foram substituídas por `docs/prompts/NAF_SDK_MASTER_PROMPT_2026-12-08.md`. As referências antigas a Notion/Linear e o roadmap anterior foram preservados apenas para rastreabilidade.
+
 # NAF SDK — Master Prompt
 
 > **Fonte canônica única** para Claude Code e Codex.
