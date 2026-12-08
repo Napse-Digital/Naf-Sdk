@@ -134,10 +134,10 @@ next_agent:
 - GitHub Issues: #19 (cleanup/runtime boundary), #20 (Deep Agents runtime integration). Notion/Linear sync was not completed; no external sync is claimed.
 - Baseline: `main` at `fe3ae8d26c13768bf4592abfe0fd3162bd6883ea`. The remote default branch `codex/backend-cli-mcp-ci-memory` is 91 commits behind and diverged; migration branches are based explicitly on `main`.
 - Branch A: `refactor/deep-agents-cleanup` — planning artifacts, baseline inventory and runtime-boundary work.
-- Branch B: `feat/deep-agents-runtime` — dependent on Branch A merge.
-- Traceability check: 16 requirements, 34 acceptance criteria, 34 mapped to 16 implementation tasks; no missing or invalid references.
+- Branch B: `feat/deep-agents-runtime` — created from Branch A planning commit `0f535436c8efe923c219ef724d841bdd56b5730a`; merge/rebase the completed Branch A into it before implementation.
+- Traceability check: 17 requirements, 36 acceptance criteria, 36 mapped to 16 implementation tasks; no missing or invalid references.
 - Current implementation status: planning and decision artifacts committed; no runtime code, dependency or Chavess source has been changed yet.
-- Local worktree preflight and full CI execution remain pending because this session has remote GitHub access only.
+- Local worktree preflight and full CI execution remain pending because this session has remote GitHub access only. Draft PR #21 has no CI run: the existing workflow triggers only on push to main or manual dispatch and has no pull_request trigger.
 
 ### Next agent — Branch A
 
