@@ -312,12 +312,14 @@ deep_agents_adoption:
     cleanup_issue: 19
     runtime_issue: 20
     cleanup_branch: "refactor/deep-agents-cleanup"
+    cleanup_draft_pr: 21
     runtime_branch: "feat/deep-agents-runtime"
+    runtime_branch_base_commit: "0f535436c8efe923c219ef724d841bdd56b5730a"
     runtime_branch_dependency: "Create from cleanup branch; merge cleanup into it before implementation if cleanup has advanced."
   specification:
     root: "docs/architecture/deep-agents-migration/"
     mission: ".napse/missions/M0.15-deep-agents-adoption.md"
-    traceability: "16 requirements; 34 acceptance criteria; 100% mapped to 16 tasks."
+    traceability: "17 requirements; 36 acceptance criteria; 100% mapped to 16 tasks."
   research:
     deepagents_version: "0.7.46"
     maturity: "Beta"
@@ -337,3 +339,4 @@ deep_agents_adoption:
     - "Linear connector unavailable; GitHub Issues used for tracking only."
     - "Local worktree/dirty-state preflight not performed."
     - "No runtime implementation or dependency update committed."
+    - "Existing CI is trunk-only (push main / workflow_dispatch); no pull_request run was triggered for PR #21."
