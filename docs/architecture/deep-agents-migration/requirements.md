@@ -145,3 +145,12 @@ These requirements define the migration of NAF from a custom/fragmented agent-ha
 #### Acceptance Criteria
 1. THE NAF Domain and Governance SHALL record the provider, destination class, tenant, purpose and approval context for external egress.
 2. WHEN external egress is denied or unavailable, THE execution SHALL fail closed without switching providers or sending data elsewhere.
+
+
+### Requirement 17: Skill semantics and capability ownership
+
+**User story:** As a NAF capability owner, I want NAF executable skills to remain distinct from Deep Agents' instruction-loading feature, so that prompt instructions cannot silently become permissions or replace auditable capabilities.
+
+#### Acceptance Criteria
+1. THE NAF Tool Resolver SHALL keep NAF Skills as typed, policy-governed executable capabilities; Deep Agents skill files SHALL NOT replace their execution contracts.
+2. WHEN Deep Agents skills are enabled, THE Deep Agents Adapter SHALL load only reviewed, trusted, tenant/agent-scoped instruction sources, and SHALL NOT treat instruction content as authorization.
