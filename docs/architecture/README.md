@@ -1,11 +1,18 @@
-# docs/architecture
+# Arquitetura do NAF SDK
 
-Documentos de arquitetura **derivados** das fontes canônicas.
+Esta pasta contém as especificações arquiteturais vigentes do NAF. Elas descrevem contratos e decisões; o estado implementado deve ser comprovado no código, migrations, testes e CI.
 
-A página viva está no Notion (`Arquitetura Técnica`). Aqui mora a destilação **deste repositório** — diagramas, sequências, deployment views.
+## Documentos de entrada
 
-Síntese rápida sempre disponível em `.napse/context/architecture.md`.
+- [NAF Technical Specification](NAF-TECHNICAL-SPEC.md) — fronteiras, componentes, estado de implementação e próximos incrementos.
+- [Local-First Platform Architecture](local-first-platform.md) — execução local, egress externo, rede, persistência e segredos.
+- [Deep Agents Migration](deep-agents-migration/README.md) — decisão aceita, arquitetura, requisitos, design, tarefas e validação da adoção.
+- [ADR-0009 — Deep Agents Runtime Adoption](../adr/ADR-0009-deep-agents-runtime-adoption.md) — decisão arquitetural e limites da migração.
 
-## Migração do harness de agentes
+## Regras de leitura
 
-- [Deep Agents migration specification](deep-agents-migration/README.md) — pesquisa verificada, blueprint, requisitos, design, tarefas e validação da adoção de Deep Agents.
+- Código e testes determinam o comportamento efetivamente implementado.
+- ADRs aceitas determinam decisões arquiteturais.
+- Especificações definem o comportamento pretendido e critérios de aceite.
+- Um componente só muda para implementado quando existe evidência de integração e validação.
+- Alterações arquiteturais devem atualizar o documento canônico afetado, não criar uma segunda especificação concorrente.
