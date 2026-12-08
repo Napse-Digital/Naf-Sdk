@@ -66,10 +66,10 @@ The matrix is manually cross-checked against `requirements.md` and `tasks.md`. T
 - Architecture layering: verified from the official Deep Agents architecture documentation.
 - NAF baseline: inspected from the canonical `main` branch at `fe3ae8d26c13768bf4592abfe0fd3162bd6883ea`.
 - External factual claims in `research.md` are linked to numbered sources.
-- No claim is made that CI, local tests, Notion sync or Linear sync have passed.
+- Local tests and full CI have not yet been executed.
 
 ## 4. Final validation
 
-**SPECIFICATION TRACEABILITY: PASS (100%) — GOVERNANCE SYNC: BLOCKED**
+**SPECIFICATION TRACEABILITY: PASS (100%) — IMPLEMENTATION GATES: PENDING**
 
-The requirements-to-task specification passes traceability. Implementation is not yet authorized by the repository's full source hierarchy: the canonical Notion PRD/technical specification pages are not discoverable and the Linear connector is not connected. GitHub Issues #19/#20 are provisional only. After those sources are available or the user explicitly authorizes a GitHub-only exception, Branch A must establish the contract and baseline; Branch B may implement Deep Agents only after Branch A is merged.
+The requirements-to-task specification passes traceability (19 requirements; 43 acceptance criteria). The remaining implementation gates are the NAF runtime contract and characterization baseline, compatible dependency resolution with an updated `uv.lock`, sandboxed tool execution, and full CI/evaluation evidence. The cleanup branch must be incorporated into the runtime branch before that work proceeds.
