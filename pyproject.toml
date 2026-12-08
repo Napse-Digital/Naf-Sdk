@@ -9,6 +9,7 @@ authors = [{ name = "Napse Digital" }]
 dependencies = []
 
 [tool.uv]
+required-version = ">=0.13.12"
 package = false
 
 [tool.uv.workspace]
