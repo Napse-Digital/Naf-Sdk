@@ -70,14 +70,15 @@ Este arquivo é o snapshot operacional. O estado canônico de trabalho, decisõe
 | [F4.4 Persistência e Superfícies](F4.4-persistence-and-surfaces.md) | Postgres, API, consulta, MCP, CLI | 5 | PLANNED |
 | [F4.5 Integração e Validação](F4.5-integration-and-validation.md) | Worker, matriz 6×6, resiliência, frontend, gates | 5 | PLANNED |
 
-**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) e F4.2 (6/6) estão concluídas e integradas em `main` via PRs #3–#12; F4.3 / Task 3.1 foi integrada pela PR #13 (`f3b6f4c`), com CI completo; Task 3.2 está ativa na branch `feat/f4.3-workflow-compiler`; F4.4–F4.5 permanecem planejadas.
+**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) e F4.2 (6/6) estão concluídas e integradas em `main` via PRs #3–#12; F4.3 / Task 3.1 foi integrada pela PR #13 (`f3b6f4c`); Task 3.2 foi integrada pela PR #14; Task 3.3 está implementada na branch `feat/f4.3-task-3.3-run-lifecycle`, PR #26 aberta para revisão. F4.4–F4.5 permanecem planejadas.
 
 - F4.3 / Task 3.1 — Retrieval/RAG tipado em `WorkflowDefinition` concluído e integrado pela PR #13 (squash `f3b6f4c253b399e5c5bcfe127b183d61d0a4d423`). CI `47177455488` passou em todos os gates, incluindo Docker Compose, API health e Postgres EventStore/RLS.
-- F4.3 / Task 3.2 — `WorkflowCompiler` implementado em `runtime/compiler.py`, reutilizando os seis builders existentes e adapters injetados; testes dos seis patterns e erros de validação adicionados. Validação CI pendente.
+- F4.3 / Task 3.2 — `WorkflowCompiler` implementado em `runtime/compiler.py`, reutilizando os seis builders existentes e adapters injetados; PR #14 integrada em `main` em 2026-12-06, CI `48185779023` passou.
+- F4.3 / Task 3.3 — `WorkflowStepRun` e lifecycle determinístico implementados na PR #26; CI `50399780449` passou (263 unit tests, 85.82% total coverage, 99% no módulo lifecycle). PR #26 está aberta e pronta para revisão, sem merge; recovery após restart e idempotência de side effects continuam no escopo de F4.4/F4.5.
 
 ### Próximo passo
 
-F4.3 / Task 3.2 remains a separate workflow-compiler workstream. The active runtime adoption work is tracked in Issue #20 on `feat/deep-agents-runtime`.
+F4.3 / Task 3.3 remains open for review/merge; after integration, Task 3.4 (deterministic DI) is next. The Deep Agents runtime adoption remains a separate workstream tracked in Issue #20 on `feat/deep-agents-runtime`.
 
 ## Desktop consolidation — 2026-12-08
 

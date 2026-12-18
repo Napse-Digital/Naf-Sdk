@@ -36,6 +36,7 @@ from naf_sdk.contracts.models import (
     WorkflowRunStatus,
     WorkflowStep,
     WorkflowStepKind,
+    WorkflowStepRun,
 )
 
 __all__ = [
@@ -74,4 +75,5 @@ __all__ = [
     "WorkflowRunStatus",
     "WorkflowStep",
     "WorkflowStepKind",
+    "WorkflowStepRun",
 ]
