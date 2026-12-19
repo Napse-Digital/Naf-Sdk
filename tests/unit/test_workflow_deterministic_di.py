@@ -12,6 +12,8 @@ from naf_sdk.contracts import EventType, WorkflowPattern, WorkflowRunStatus
 from naf_sdk.memory.search import resolve_retrieval_bindings
 from naf_sdk.runtime import WorkflowCompilationError
 from naf_sdk.skills import (
+    AuditSkillInput,
+    PolicySkillInput,
     Skill,
     SkillErrorCode,
     SkillExecutionContext,
@@ -22,10 +24,8 @@ from naf_sdk.skills import (
     SkillPolicyViolationError,
     SkillRegistry,
     SkillResult,
+    ToolingSkillInput,
 )
-from naf_sdk.skills.audit_skill import AuditSkillInput
-from naf_sdk.skills.policy_skill import PolicySkillInput
-from naf_sdk.skills.tooling_skill import ToolingSkillInput
 from tests.factories.workflow_runtime import DeterministicWorkflowFactory, FrozenClock
 
 pytestmark = pytest.mark.unit
