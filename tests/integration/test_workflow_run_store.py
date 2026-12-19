@@ -38,7 +38,12 @@ def _ensure_rls_role(dsn: str) -> None:
         )
         conn.execute("GRANT USAGE ON SCHEMA public TO naf_workflow_rls_test")
         conn.execute("GRANT SELECT, INSERT, UPDATE ON naf_workflow_runs TO naf_workflow_rls_test")
-        conn.execute("GRANT SELECT, INSERT, UPDATE ON naf_workflow_step_runs TO naf_workflow_rls_test")
+        conn.execute(
+            """
+            GRANT SELECT, INSERT, UPDATE
+            ON naf_workflow_step_runs TO naf_workflow_rls_test
+            """
+        )
 
 
 def test_postgres_workflow_run_step_roundtrip_and_tenant_rls(services_up: bool) -> None:
