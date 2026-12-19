@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from collections.abc import Iterator
+from collections.abc import Iterator, Mapping
 from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import Any, cast
@@ -13,6 +13,7 @@ from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
 from psycopg import Connection, sql
 from psycopg.rows import DictRow, dict_row
+from pydantic import BaseModel
 
 from naf_sdk.runtime.persistence import PostgresWorkflowRunStore
 
@@ -36,10 +37,59 @@ def workflow_checkpoint_config(workflow_run_id: str) -> RunnableConfig:
     )
 
 
-def _safe_serializer() -> JsonPlusSerializer:
-    """Use LangGraph's built-in safe MessagePack allowlist; never enable pickle fallback."""
+_SENSITIVE_CHECKPOINT_KEY_PARTS = (
+    "password",
+    "secret",
+    "token",
+    "authorization",
+    "cookie",
+    "credential",
+    "api_key",
+    "private_key",
+)
 
-    return JsonPlusSerializer(allowed_msgpack_modules=None, pickle_fallback=False)
+
+def _validate_checkpoint_payload(value: object, *, seen: set[int] | None = None) -> None:
+    """Reject sensitive field names before checkpoint data reaches PostgreSQL."""
+
+    visited = seen if seen is not None else set()
+    if value is None or isinstance(value, (str, bytes, bytearray, int, float, bool)):
+        return
+
+    identity = id(value)
+    if identity in visited:
+        return
+    visited.add(identity)
+
+    if isinstance(value, BaseModel):
+        _validate_checkpoint_payload(value.model_dump(mode="python"), seen=visited)
+    elif isinstance(value, Mapping):
+        for key, nested in value.items():
+            if not isinstance(key, str):
+                raise ValueError("Checkpoint payload keys must be strings.")
+            if any(part in key.casefold() for part in _SENSITIVE_CHECKPOINT_KEY_PARTS):
+                raise ValueError("Checkpoint payload contains a sensitive field name.")
+            _validate_checkpoint_payload(nested, seen=visited)
+    elif isinstance(value, (list, tuple, set, frozenset)):
+        for nested in value:
+            _validate_checkpoint_payload(nested, seen=visited)
+
+
+class SafeWorkflowCheckpointSerializer(JsonPlusSerializer):
+    """LangGraph JSONPlus serializer with NAF sensitive-key protection."""
+
+    def __init__(self) -> None:
+        super().__init__(allowed_msgpack_modules=None, pickle_fallback=False)
+
+    def dumps_typed(self, obj: Any) -> tuple[str, bytes]:
+        _validate_checkpoint_payload(obj)
+        return super().dumps_typed(obj)
+
+
+def _safe_serializer() -> SafeWorkflowCheckpointSerializer:
+    """Use safe MessagePack deserialization and reject sensitive checkpoint keys."""
+
+    return SafeWorkflowCheckpointSerializer()
 
 
 def _checkpoint_connection(dsn: str) -> Connection[DictRow]:
