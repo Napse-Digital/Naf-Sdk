@@ -1,14 +1,14 @@
 schema: napse-sources/v0
-last_read_at: "2026-12-18"
-last_write_at: "2026-12-18"
+last_read_at: "2026-12-19"
+last_write_at: "2026-12-19"
 
 git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
-  confirmed_main_head: "785a9fffffeddd4b194133f7fe89ad1e03905aa5"
+  confirmed_main_head: "a9a2d18bdef1b56f6e11a9ddf5542c5762691130"
   active_branch: "not_verified_locally"
-  remote_execution_branch: "feat/f4.3-task-3.4-deterministic-di"
+  remote_execution_branch: "feat/f4.4-task-4.1-postgres-persistence"
   baseline_commit_before_local_platform_merge: "50c24af5d5eb359111179e9dc016358bb42536e1"
   worktrees:
     - path: "C:/Users/Usuário/Desktop/naf sdk"
@@ -77,21 +77,20 @@ f4_sprint:
   phases:
     F4.1: {status: completed, tasks: 4, completed_tasks: 4}
     F4.2: {status: completed, tasks: 6, completed_tasks: 6}
-    F4.3: {status: in_progress, tasks: 4, completed_tasks: 3, active_task: "3.4"}
-    F4.4: {status: planned, tasks: 5}
+    F4.3: {status: completed, tasks: 4, completed_tasks: 4}
+    F4.4: {status: in_progress, tasks: 5, completed_tasks: 0, active_task: "4.1"}
     F4.5: {status: planned, tasks: 5}
   current_delivery:
-    phase: F4.3
-    task: "3.4"
-    branch: "feat/f4.3-task-3.4-deterministic-di"
-    status: implemented_remote_ci_green_pending_review_merge
-    pull_request: 30
-    final_ci_run: 50424109108
-    unit_tests: 289
-    total_coverage: "85.90%"
-    rest_mcp_contract: pass
-    docker_compose_api_health_postgres_rls: pass
-    acceptance: implemented_and_remote_ci_green
+    phase: F4.4
+    task: "4.1"
+    branch: "feat/f4.4-task-4.1-postgres-persistence"
+    issue: 31
+    base_main: "a9a2d18bdef1b56f6e11a9ddf5542c5762691130"
+    status: planning_and_baseline_inspected_code_not_started
+    main_post_merge_ci_run: 50427389312
+    main_post_merge_ci: pass
+    code_changes: 0
+    acceptance: not_started
   boundary:
     canonical_missions: ".napse/missions/"
     canonical_task_reference: "GitHub Issue and Pull Request"
@@ -114,10 +113,11 @@ f4_sprint:
     - "REST, MCP, CLI and Worker remain thin adapters over packages/core."
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
-  branch: "feat/f4.3-task-3.4-deterministic-di"
-  worktree: "remote branch only; local worktree not verified due unavailable local checkout"
-  mission: "F4.3-workflow-compiler-runner"
-  scope: "F4.3 Task 3.4 is implemented in PR #30 and all remote CI jobs passed in run 50424109108 (289 unit tests, 85.90% total coverage, REST↔MCP contract, isolated Docker Compose, API health, PostgreSQL EventStore/RLS). PR remains open and ready for review; not merged. Local checkout/local tests unavailable. In-memory checkpoint state restoration is proven only within the same process; durable restart recovery and external side-effect idempotency remain in F4.4/F4.5. Next phase after merge is F4.4 persistence/API/MCP/CLI."
+  branch: "feat/f4.4-task-4.1-postgres-persistence"
+  worktree: "remote branch created from canonical main; local worktree/dirty state not verified"
+  mission: "F4.4-persistence-and-surfaces / Task 4.1"
+  issue: 31
+  scope: "Implement tenant-bound PostgreSQL persistence for WorkflowRun/WorkflowStepRun and durable LangGraph checkpoints. Keep workflow business ledger separate from saver-owned checkpoint schema. Verify exact Postgres saver dependency against uv.lock, run migration/role-restricted RLS/restart recovery tests, and formalize redaction, retention and event transaction semantics. No code or acceptance criteria are complete yet; local checkout and local test execution are unavailable in this session."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
@@ -328,3 +328,5 @@ repository_governance:
     - {number: 16, scope: "validated multi-repository SDLC intake preview and approval-gated commit; PR #17 remains draft"}
     - {number: 19, scope: "NAF runtime boundary and characterization baseline for Deep Agents adoption"}
     - {number: 20, scope: "Deep Agents runtime adapter and secure local execution; depends on #19"}
+    - {number: 27, scope: "Conservative repository branch cleanup automation"}
+    - {number: 31, scope: "F4.4 Task 4.1 — tenant-aware WorkflowRun/WorkflowStepRun and durable LangGraph checkpoint persistence"}
