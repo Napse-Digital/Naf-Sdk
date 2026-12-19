@@ -94,12 +94,7 @@ def postgres_workflow_checkpoint(
     if run is None:
         raise ValueError("Workflow run is not available to this tenant.")
 
-    with psycopg.connect(
-        dsn,
-        autocommit=True,
-        prepare_threshold=0,
-        row_factory=dict_row,
-    ) as connection:
+    with _checkpoint_connection(dsn) as connection:
         if role is not None:
             connection.execute(sql.SQL("SET ROLE {}").format(sql.Identifier(role)))
         connection.execute(
