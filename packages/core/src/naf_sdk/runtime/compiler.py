@@ -6,7 +6,9 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass
 from typing import Protocol, cast
 
+from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph.state import CompiledStateGraph
+from langgraph.types import RetryPolicy
 
 from naf_sdk.contracts import WorkflowDefinition, WorkflowPattern, WorkflowStep, WorkflowStepKind
 from naf_sdk.runtime.patterns import (
@@ -63,10 +65,18 @@ class WorkflowCompiler:
 
     _PASSIVE_KINDS = frozenset({WorkflowStepKind.INPUT, WorkflowStepKind.OUTPUT})
 
-    def __init__(self, adapters: WorkflowStepAdapterResolver) -> None:
+    def __init__(
+        self,
+        adapters: WorkflowStepAdapterResolver,
+        *,
+        checkpointer: BaseCheckpointSaver | None = None,
+        retry_policy: RetryPolicy | None = None,
+    ) -> None:
         if adapters is None:
             raise TypeError("WorkflowCompiler requires an explicit step adapter resolver.")
         self._adapters = adapters
+        self._checkpointer = checkpointer
+        self._retry_policy = retry_policy
 
     def compile(self, definition: WorkflowDefinition) -> CompiledWorkflow:
         """Validate step roles and delegate graph construction to an existing builder."""
@@ -127,7 +137,12 @@ class WorkflowCompiler:
                     step_id=step.id,
                 )
             routes[route] = cast(Callable[[str], str], self._resolve(definition, step))
-        return create_classify_and_act_graph(classifier_fn, routes)
+        return create_classify_and_act_graph(
+            classifier_fn,
+            routes,
+            checkpointer=self._checkpointer,
+            retry_policy=self._retry_policy,
+        )
 
     def _compile_fanout_and_synthesize(self, definition: WorkflowDefinition) -> CompiledStateGraph:
         worker = self._one(
@@ -140,6 +155,8 @@ class WorkflowCompiler:
         return create_fanout_and_synthesize_graph(
             cast(Callable[[str], str], self._resolve(definition, worker)),
             cast(Callable[[Sequence[str]], str], self._resolve(definition, synthesizer)),
+            checkpointer=self._checkpointer,
+            retry_policy=self._retry_policy,
         )
 
     def _compile_adversarial_verification(
@@ -159,6 +176,8 @@ class WorkflowCompiler:
                 step.id: cast(Callable[[str], tuple[bool, str]], self._resolve(definition, step))
                 for step in verifiers
             },
+            checkpointer=self._checkpointer,
+            retry_policy=self._retry_policy,
         )
 
     def _compile_generate_and_filter(self, definition: WorkflowDefinition) -> CompiledStateGraph:
@@ -175,6 +194,8 @@ class WorkflowCompiler:
                 for step in generators
             },
             cast(Callable[[GeneratedIdea], bool], self._resolve(definition, rubric)),
+            checkpointer=self._checkpointer,
+            retry_policy=self._retry_policy,
         )
 
     def _compile_tournament(self, definition: WorkflowDefinition) -> CompiledStateGraph:
@@ -191,6 +212,8 @@ class WorkflowCompiler:
                 for step in attempts
             },
             cast(Callable[[str], float], self._resolve(definition, scorer)),
+            checkpointer=self._checkpointer,
+            retry_policy=self._retry_policy,
         )
 
     def _compile_loop_until_done(self, definition: WorkflowDefinition) -> CompiledStateGraph:
@@ -200,6 +223,8 @@ class WorkflowCompiler:
         return create_loop_until_done_graph(
             cast(Callable[[str, int], str], self._resolve(definition, worker)),
             cast(Callable[[str], bool], self._resolve(definition, completion)),
+            checkpointer=self._checkpointer,
+            retry_policy=self._retry_policy,
         )
 
     def _one(
