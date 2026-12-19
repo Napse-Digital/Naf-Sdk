@@ -11,11 +11,13 @@ from typing import TypedDict
 
 import psycopg
 import pytest
+from alembic import command
+from alembic.config import Config
 from langgraph.graph import END, START, StateGraph
 from psycopg.errors import InsufficientPrivilege
 from naf_sdk.contracts import WorkflowRun, WorkflowRunStatus
-from naf_sdk.runtime.persistence import PostgresWorkflowRunStore
 from naf_sdk.runtime.checkpoint import postgres_workflow_checkpoint
+from naf_sdk.runtime.persistence import PostgresWorkflowRunStore
 
 pytestmark = pytest.mark.integration
 DSN = os.environ.get("NAF_DATABASE_URL", "postgresql://naf:naf@localhost:5432/naf")
@@ -24,6 +26,41 @@ RLS_ROLE = "naf_workflow_rls_test"
 
 class CounterState(TypedDict):
     count: int
+
+
+def _migrate_database() -> None:
+    config = Config("infra/migrations/alembic.ini")
+    url = DSN.replace("postgresql://", "postgresql+psycopg://", 1)
+    config.set_main_option("sqlalchemy.url", url.replace("%", "%%"))
+    command.upgrade(config, "head")
+
+
+def _ensure_rls_role(dsn: str) -> None:
+    with psycopg.connect(dsn, autocommit=True) as conn:
+        conn.execute(
+            """
+            DO $$ BEGIN
+              IF NOT EXISTS (SELECT FROM pg_roles WHERE rolname = 'naf_workflow_rls_test') THEN
+                CREATE ROLE naf_workflow_rls_test NOSUPERUSER NOBYPASSRLS;
+              END IF;
+            END $$;
+            """
+        )
+        conn.execute("GRANT USAGE ON SCHEMA public TO naf_workflow_rls_test")
+        conn.execute(
+            "GRANT SELECT, INSERT, UPDATE ON naf_workflow_runs TO naf_workflow_rls_test"
+        )
+        conn.execute(
+            "GRANT SELECT, INSERT, UPDATE ON naf_workflow_step_runs TO naf_workflow_rls_test"
+        )
+        conn.execute("GRANT SELECT ON naf_workflow_runs TO naf_workflow_rls_test")
+        conn.execute(
+            """
+            GRANT SELECT, INSERT, UPDATE, DELETE
+            ON checkpoints, checkpoint_blobs, checkpoint_writes
+            TO naf_workflow_rls_test
+            """
+        )
 
 
 def _counter_graph(checkpointer):
@@ -40,7 +77,9 @@ def _counter_graph(checkpointer):
 def test_postgres_checkpointer_restores_state_in_a_new_process_and_enforces_tenant_rls(
     services_up: bool,
 ) -> None:
-    at = datetime(2026, 12, 19, 2, 0, tzinfo=UTC)
+    _migrate_database()
+    _ensure_rls_role(DSN)
+
     tenant_a = f"checkpoint-a-{uuid.uuid4().hex[:8]}"
     tenant_b = f"checkpoint-b-{uuid.uuid4().hex[:8]}"
     run_id = f"run-{uuid.uuid4().hex}"
@@ -48,10 +87,9 @@ def test_postgres_checkpointer_restores_state_in_a_new_process_and_enforces_tena
         id=run_id,
         workflow_id="workflow-checkpoint-integration",
         status=WorkflowRunStatus.RUNNING,
-        started_at=at,
+        started_at=datetime(2026, 12, 19, 2, 0, tzinfo=UTC),
     )
     store_a = PostgresWorkflowRunStore(DSN, tenant_id=tenant_a, role=RLS_ROLE)
-    store_b = PostgresWorkflowRunStore(DSN, tenant_id=tenant_b, role=RLS_ROLE)
     store_a.save_run(run)
 
     try:
@@ -65,6 +103,8 @@ def test_postgres_checkpointer_restores_state_in_a_new_process_and_enforces_tena
             result = graph.invoke({"count": 0}, config=session.config)
             assert result == {"count": 1}
 
+        # A distinct interpreter, connection and graph instance must recover
+        # the state using only the durable run identity and checkpoint tables.
         script = """
 import os
 from typing import TypedDict
@@ -109,28 +149,35 @@ with postgres_workflow_checkpoint(
             env=env,
         )
 
-        with postgres_workflow_checkpoint(
-            DSN,
-            tenant_id=tenant_b,
-            workflow_run_id=run_id,
-            role=RLS_ROLE,
-        ):
-            raise AssertionError("A tenant must not open another tenant's workflow run.")
-    except ValueError as exc:
-        assert "not available" in str(exc) or "not found" in str(exc)
+        # A different tenant cannot see this thread and cannot write rows for it.
+        with psycopg.connect(DSN, autocommit=True) as conn:
+            conn.execute("SET ROLE naf_workflow_rls_test")
+            conn.execute("SELECT set_config('app.tenant_id', %s, false)", (tenant_b,))
+            visible = conn.execute(
+                "SELECT count(*) FROM checkpoints WHERE thread_id = %s",
+                (run_id,),
+            ).fetchone()
+            assert visible is not None
+            assert visible[0] == 0
+            with pytest.raises(InsufficientPrivilege):
+                conn.execute(
+                    """
+                    INSERT INTO checkpoints
+                      (thread_id, checkpoint_ns, checkpoint_id, type, checkpoint, metadata)
+                    VALUES (%s, '', 'cross-tenant-attempt', 'json', '{}'::jsonb, '{}'::jsonb)
+                    """,
+                    (run_id,),
+                )
+            with pytest.raises(InsufficientPrivilege):
+                conn.execute("SELECT v FROM checkpoint_migrations")
     finally:
         with psycopg.connect(DSN, autocommit=True) as conn:
+            for table in ("checkpoint_writes", "checkpoint_blobs", "checkpoints"):
+                conn.execute(
+                    f"DELETE FROM {table} WHERE thread_id = %s",
+                    (run_id,),
+                )
             conn.execute(
                 "DELETE FROM naf_workflow_runs WHERE tenant_id = %s AND id = %s",
                 (tenant_a, run_id),
             )
-
-    with psycopg.connect(DSN, autocommit=True) as conn:
-        conn.execute("SET ROLE naf_workflow_rls_test")
-        conn.execute("SELECT set_config('app.tenant_id', %s, false)", (tenant_b,))
-        assert conn.execute(
-            "SELECT count(*) FROM checkpoints WHERE thread_id = %s",
-            (run_id,),
-        ).fetchone()[0] == 0
-        with pytest.raises(InsufficientPrivilege):
-            conn.execute("SELECT v FROM checkpoint_migrations")
