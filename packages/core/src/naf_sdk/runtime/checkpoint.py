@@ -11,8 +11,8 @@ import psycopg
 from langchain_core.runnables import RunnableConfig
 from langgraph.checkpoint.postgres import PostgresSaver
 from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
-from psycopg import sql
-from psycopg.rows import dict_row
+from psycopg import Connection, sql
+from psycopg.rows import DictRow, dict_row
 
 from naf_sdk.runtime.persistence import PostgresWorkflowRunStore
 
@@ -42,6 +42,20 @@ def _safe_serializer() -> JsonPlusSerializer:
     return JsonPlusSerializer(allowed_msgpack_modules=None, pickle_fallback=False)
 
 
+def _checkpoint_connection(dsn: str) -> Connection[DictRow]:
+    """Open a Psycopg connection with the row type expected by PostgresSaver."""
+
+    return cast(
+        Connection[DictRow],
+        psycopg.connect(
+            dsn,
+            autocommit=True,
+            prepare_threshold=0,
+            row_factory=dict_row,
+        ),
+    )
+
+
 def setup_postgres_checkpoint_schema(dsn: str) -> None:
     """Create or upgrade saver-owned tables using a privileged migration connection.
 
@@ -52,12 +66,7 @@ def setup_postgres_checkpoint_schema(dsn: str) -> None:
 
     if not dsn.strip():
         raise ValueError("A PostgreSQL DSN is required for checkpoint setup.")
-    with psycopg.connect(
-        dsn,
-        autocommit=True,
-        prepare_threshold=0,
-        row_factory=dict_row,
-    ) as connection:
+    with _checkpoint_connection(dsn) as connection:
         PostgresSaver(connection, serde=_safe_serializer()).setup()
 
 
