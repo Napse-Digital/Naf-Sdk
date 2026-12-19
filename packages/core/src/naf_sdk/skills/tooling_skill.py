@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import asyncio
 import re
-import time
 from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, Literal, Protocol, cast
@@ -19,6 +18,7 @@ from pydantic import (
     model_validator,
 )
 
+from naf_sdk.clock import Clock, SystemClock
 from naf_sdk.contracts import AgentScope, ToolConnector
 from naf_sdk.skills.context import SkillExecutionContext
 from naf_sdk.skills.contracts import (
@@ -309,6 +309,7 @@ class ToolingSkill(Skill[ToolingSkillInput, ToolingSkillOutput]):
         registry: ToolRegistry,
         *,
         policy_skill: PolicySkill | None = None,
+        clock: Clock | None = None,
     ) -> None:
         if registry is None:
             raise TypeError("ToolingSkill requires an injected ToolRegistry.")
@@ -325,6 +326,7 @@ class ToolingSkill(Skill[ToolingSkillInput, ToolingSkillOutput]):
         )
         self._registry = registry
         self._policy_skill = policy_skill
+        self._clock = clock or SystemClock()
 
     async def execute(
         self,
@@ -347,7 +349,7 @@ class ToolingSkill(Skill[ToolingSkillInput, ToolingSkillOutput]):
                 ),
             )
         await self._authorize(context, payload, spec)
-        started = time.perf_counter()
+        started = self._clock.monotonic()
         async with asyncio.timeout(spec.timeout_seconds):
             result = await registered.adapter.invoke(
                 context,
@@ -360,7 +362,7 @@ class ToolingSkill(Skill[ToolingSkillInput, ToolingSkillOutput]):
                 issues=(SkillValidationIssue(location=(), code="object_required"),),
             )
         validated_result = spec.validate_output(result)
-        duration_ms = (time.perf_counter() - started) * 1000
+        duration_ms = (self._clock.monotonic() - started) * 1000
         return ToolingSkillOutput(
             tool_id=spec.id,
             connector_id=spec.connector_id,
