@@ -14,7 +14,6 @@ from typing import Literal, NoReturn, Protocol
 from pydantic import Field, model_validator
 
 from naf_sdk.clock import Clock, SystemClock
-
 from naf_sdk.contracts import (
     AgentScope,
     MemoryItem,
