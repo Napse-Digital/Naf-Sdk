@@ -1,0 +1,41 @@
+name: Repository Branch Cleanup
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Preview candidates without deleting branch refs"
+        required: false
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  issues: read
+  pull-requests: read
+
+concurrency:
+  group: repository-branch-cleanup
+  cancel-in-progress: false
+
+jobs:
+  cleanup:
+    name: Plan and remove obsolete branch refs
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout the canonical branch
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Run fail-closed branch cleanup
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_EVENT_NAME: ${{ github.event_name }}
+          GITHUB_EVENT_PATH: ${{ github.event_path }}
+        run: python3 tools/ci/branch_cleanup.py

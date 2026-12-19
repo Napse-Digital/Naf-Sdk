@@ -75,6 +75,7 @@ reportMissingTypeStubs = false
 [tool.pytest.ini_options]
 minversion = "8.0"
 testpaths = ["tests"]
+pythonpath = ["."]
 asyncio_mode = "auto"
 addopts = [
   "-ra",
