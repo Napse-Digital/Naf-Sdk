@@ -69,6 +69,9 @@ jobs:
       - name: ruff format check
         run: uv run ruff format --check .
 
+      - name: temporary isort diff for deterministic DI tests
+        run: uv run ruff check --select I --fix --diff tests/unit/test_workflow_deterministic_di.py || true
+
       - name: ruff lint
         run: uv run ruff check .
 
