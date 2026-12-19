@@ -14,7 +14,7 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from langgraph.graph import END, START, StateGraph
-from naf_sdk.errors import InsufficientPrivilege
+from psycopg.errors import InsufficientPrivilege
 from naf_sdk.contracts import WorkflowRun, WorkflowRunStatus
 from naf_sdk.runtime.checkpoint import postgres_workflow_checkpoint
 from naf_sdk.runtime.persistence import PostgresWorkflowRunStore
