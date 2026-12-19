@@ -13,8 +13,12 @@ class Clock(Protocol):
     def now(self) -> datetime:
         """Return timezone-aware UTC wall time."""
 
+        ...
+
     def monotonic(self) -> float:
         """Return a monotonic counter suitable for elapsed-duration measurements."""
+
+        ...
 
 
 class SystemClock:
