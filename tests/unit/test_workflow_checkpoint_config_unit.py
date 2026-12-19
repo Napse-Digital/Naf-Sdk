@@ -1,7 +1,6 @@
 """Pure workflow checkpoint config contract tests."""
 
 import pytest
-
 from naf_sdk.runtime.checkpoint import workflow_checkpoint_config
 
 pytestmark = pytest.mark.unit
