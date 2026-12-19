@@ -21,10 +21,9 @@ from naf_sdk.skills import (
     SkillMetadata,
     SkillOutput,
     SkillPolicyViolationError,
-    SkillResult,
-    SkillError,
-    SkillErrorCode,
     SkillRegistry,
+    SkillResult,
+    ToolingSkillInput,
 )
 from tests.factories.workflow_runtime import DeterministicWorkflowFactory, FrozenClock
 
