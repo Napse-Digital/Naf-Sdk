@@ -91,20 +91,18 @@ def test_postgres_workflow_run_step_roundtrip_and_tenant_rls(services_up: bool) 
                 "SELECT set_config('app.tenant_id', %s, false)",
                 (tenant_b,),
             )
-            assert (
-                conn.execute(
-                    "SELECT count(*) FROM naf_workflow_runs WHERE id = %s",
-                    (run_id,),
-                ).fetchone()[0]
-                == 0
-            )
-            assert (
-                conn.execute(
-                    "SELECT count(*) FROM naf_workflow_step_runs WHERE id = %s",
-                    (step_run_id,),
-                ).fetchone()[0]
-                == 0
-            )
+            run_row = conn.execute(
+                "SELECT count(*) FROM naf_workflow_runs WHERE id = %s",
+                (run_id,),
+            ).fetchone()
+            step_row = conn.execute(
+                "SELECT count(*) FROM naf_workflow_step_runs WHERE id = %s",
+                (step_run_id,),
+            ).fetchone()
+            assert run_row is not None
+            assert step_row is not None
+            assert run_row[0] == 0
+            assert step_row[0] == 0
     finally:
         with psycopg.connect(DSN, autocommit=True) as conn:
             conn.execute(
