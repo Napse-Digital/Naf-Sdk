@@ -8,9 +8,7 @@ pytestmark = pytest.mark.unit
 
 
 def test_checkpoint_config_uses_server_generated_workflow_run_id() -> None:
-    assert workflow_checkpoint_config("run-123") == {
-        "configurable": {"thread_id": "run-123"}
-    }
+    assert workflow_checkpoint_config("run-123") == {"configurable": {"thread_id": "run-123"}}
 
 
 @pytest.mark.parametrize("run_id", ["", "  ", "\n"])
