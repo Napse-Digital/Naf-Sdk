@@ -103,29 +103,50 @@ class PostgresEventStore:
         return connection
 
     def append(self, event: Event) -> Event:
+        """Append an event in its own transaction."""
+
+        with self._connect() as connection:
+            self.append_in_transaction(event, connection)
+        return event
+
+    def append_in_transaction(
+        self,
+        event: Event,
+        connection: psycopg.Connection[Any],
+    ) -> Event:
+        """Append using a caller-owned tenant transaction.
+
+        The caller owns commit/rollback. The connection must have the matching
+        `app.tenant_id` configured by the authenticated runtime/store boundary.
+        """
+
         if event.tenant_id != self.tenant_id:
             raise ValueError("Event tenant does not match the store tenant.")
-        with self._connect() as connection:
-            connection.execute(
-                _query(
-                    f"""
-                    INSERT INTO {self.table_name}
-                      (id, tenant_id, event_type, subject_id, message, payload,
-                       correlation_id, created_at)
-                    VALUES (%s, %s, %s, %s, %s, %s::json, %s, %s)
-                    """
-                ),
-                (
-                    event.id,
-                    event.tenant_id,
-                    event.event_type.value,
-                    event.subject_id,
-                    event.message,
-                    json.dumps(event.payload, ensure_ascii=False, allow_nan=False),
-                    event.correlation_id,
-                    event.created_at,
-                ),
-            )
+        tenant_row = connection.execute(
+            _query("SELECT current_setting('app.tenant_id', true)")
+        ).fetchone()
+        if tenant_row is None or tenant_row[0] != self.tenant_id:
+            raise ValueError("Event transaction tenant does not match the event store.")
+        connection.execute(
+            _query(
+                f"""
+                INSERT INTO {self.table_name}
+                  (id, tenant_id, event_type, subject_id, message, payload,
+                   correlation_id, created_at)
+                VALUES (%s, %s, %s, %s, %s, %s::json, %s, %s)
+                """
+            ),
+            (
+                event.id,
+                event.tenant_id,
+                event.event_type.value,
+                event.subject_id,
+                event.message,
+                json.dumps(event.payload, ensure_ascii=False, allow_nan=False),
+                event.correlation_id,
+                event.created_at,
+            ),
+        )
         return event
 
     def list(

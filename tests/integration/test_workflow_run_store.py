@@ -10,7 +10,8 @@ import psycopg
 import pytest
 from alembic import command
 from alembic.config import Config
-from naf_sdk.contracts import WorkflowRun, WorkflowRunStatus, WorkflowStepRun
+from naf_sdk.contracts import Event, EventType, WorkflowRun, WorkflowRunStatus, WorkflowStepRun
+from naf_sdk.observability.events import PostgresEventStore
 from naf_sdk.runtime.persistence import PostgresWorkflowRunStore
 
 pytestmark = pytest.mark.integration
@@ -38,7 +39,21 @@ def _ensure_rls_role(dsn: str) -> None:
         )
         conn.execute("GRANT USAGE ON SCHEMA public TO naf_workflow_rls_test")
         conn.execute("GRANT SELECT, INSERT, UPDATE ON naf_workflow_runs TO naf_workflow_rls_test")
-        conn.execute("GRANT SELECT, INSERT, UPDATE ON naf_workflow_step_runs TO naf_workflow_rls_test")
+        conn.execute(
+            """
+            GRANT SELECT, INSERT, UPDATE
+            ON naf_workflow_step_runs TO naf_workflow_rls_test
+            """
+        )
+        conn.execute("GRANT SELECT ON naf_workflow_runs TO naf_workflow_rls_test")
+        conn.execute("GRANT SELECT, INSERT ON naf_events TO naf_workflow_rls_test")
+        conn.execute(
+            """
+            GRANT SELECT, INSERT, UPDATE, DELETE
+            ON checkpoints, checkpoint_blobs, checkpoint_writes
+            TO naf_workflow_rls_test
+            """
+        )
 
 
 def test_postgres_workflow_run_step_roundtrip_and_tenant_rls(services_up: bool) -> None:
@@ -86,23 +101,102 @@ def test_postgres_workflow_run_step_roundtrip_and_tenant_rls(services_up: bool) 
                 "SELECT set_config('app.tenant_id', %s, false)",
                 (tenant_b,),
             )
-            assert (
-                conn.execute(
-                    "SELECT count(*) FROM naf_workflow_runs WHERE id = %s",
-                    (run_id,),
-                ).fetchone()[0]
-                == 0
-            )
-            assert (
-                conn.execute(
-                    "SELECT count(*) FROM naf_workflow_step_runs WHERE id = %s",
-                    (step_run_id,),
-                ).fetchone()[0]
-                == 0
-            )
+            run_row = conn.execute(
+                "SELECT count(*) FROM naf_workflow_runs WHERE id = %s",
+                (run_id,),
+            ).fetchone()
+            step_row = conn.execute(
+                "SELECT count(*) FROM naf_workflow_step_runs WHERE id = %s",
+                (step_run_id,),
+            ).fetchone()
+            assert run_row is not None
+            assert step_row is not None
+            assert run_row[0] == 0
+            assert step_row[0] == 0
     finally:
         with psycopg.connect(DSN, autocommit=True) as conn:
             conn.execute(
                 "DELETE FROM naf_workflow_runs WHERE tenant_id = %s AND id = %s",
                 (tenant_a, run_id),
             )
+
+
+def test_workflow_ledger_and_event_share_one_postgres_transaction(services_up: bool) -> None:
+    _migrate_database()
+    _ensure_rls_role(DSN)
+    tenant_id = f"workflow-atomic-{uuid.uuid4().hex[:8]}"
+    store = PostgresWorkflowRunStore(DSN, tenant_id=tenant_id, role=RLS_ROLE)
+    event_store = PostgresEventStore(DSN, tenant_id=tenant_id, role=RLS_ROLE)
+    at = datetime(2026, 12, 19, 2, 30, tzinfo=UTC)
+
+    rollback_run = WorkflowRun(
+        id=f"run-rollback-{uuid.uuid4().hex}",
+        workflow_id="workflow-atomic-test",
+        status=WorkflowRunStatus.RUNNING,
+        started_at=at,
+    )
+    rollback_step = WorkflowStepRun(
+        id=f"step-rollback-{uuid.uuid4().hex}",
+        workflow_run_id=rollback_run.id,
+        step_id="step-atomic",
+        status=WorkflowRunStatus.RUNNING,
+        started_at=at,
+    )
+    rollback_event = Event(
+        id=f"evt-rollback-{uuid.uuid4().hex}",
+        tenant_id=tenant_id,
+        event_type=EventType.WORKFLOW,
+        subject_id=rollback_run.id,
+        message="transaction rollback probe",
+    )
+
+    with pytest.raises(RuntimeError, match="force rollback"):
+        with store.transaction() as connection:
+            store.save_run(rollback_run, connection=connection)
+            store.save_step_run(rollback_step, connection=connection)
+            event_store.append_in_transaction(rollback_event, connection)
+            raise RuntimeError("force rollback")
+
+    assert store.get_run(rollback_run.id) is None
+    assert store.get_step_run(rollback_step.id) is None
+    assert event_store.list(tenant_id, subject_id=rollback_run.id) == ()
+
+    committed_run = WorkflowRun(
+        id=f"run-commit-{uuid.uuid4().hex}",
+        workflow_id="workflow-atomic-test",
+        status=WorkflowRunStatus.RUNNING,
+        started_at=at,
+    )
+    committed_step = WorkflowStepRun(
+        id=f"step-commit-{uuid.uuid4().hex}",
+        workflow_run_id=committed_run.id,
+        step_id="step-atomic",
+        status=WorkflowRunStatus.RUNNING,
+        started_at=at,
+    )
+    committed_event = Event(
+        id=f"evt-commit-{uuid.uuid4().hex}",
+        tenant_id=tenant_id,
+        event_type=EventType.WORKFLOW,
+        subject_id=committed_run.id,
+        message="transaction commit probe",
+    )
+
+    with store.transaction() as connection:
+        store.save_run(committed_run, connection=connection)
+        store.save_step_run(committed_step, connection=connection)
+        event_store.append_in_transaction(committed_event, connection)
+
+    assert store.get_run(committed_run.id) == committed_run
+    assert store.get_step_run(committed_step.id) == committed_step
+    assert event_store.list(tenant_id, subject_id=committed_run.id) == (committed_event,)
+
+    with psycopg.connect(DSN, autocommit=True) as conn:
+        conn.execute(
+            "DELETE FROM naf_workflow_runs WHERE tenant_id = %s AND id = %s",
+            (tenant_id, committed_run.id),
+        )
+        conn.execute(
+            "DELETE FROM naf_events WHERE tenant_id = %s AND id = %s",
+            (tenant_id, committed_event.id),
+        )
