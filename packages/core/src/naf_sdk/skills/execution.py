@@ -6,7 +6,7 @@ import asyncio
 import json
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from naf_sdk.clock import Clock, SystemClock
 from enum import StrEnum
 from typing import Any, Protocol
 
@@ -230,10 +230,11 @@ class SkillPolicyHooks(Protocol):
 class SkillInvoker:
     """Single-skill boundary enforcing validation and injected policy hooks."""
 
-    def __init__(self, policy_hooks: SkillPolicyHooks) -> None:
+    def __init__(self, policy_hooks: SkillPolicyHooks, *, clock: Clock | None = None) -> None:
         if policy_hooks is None:
             raise TypeError("SkillInvoker requires an explicit policy_hooks implementation.")
         self._policy_hooks = policy_hooks
+        self._clock = clock or SystemClock()
 
     async def invoke[InputModelT: SkillInput, OutputModelT: SkillOutput](
         self,
@@ -246,7 +247,7 @@ class SkillInvoker:
             if context.deadline_at is None:
                 output = await self._run(skill, context, payload)
             else:
-                remaining = (context.deadline_at - datetime.now(UTC)).total_seconds()
+                remaining = (context.deadline_at - self._clock.now()).total_seconds()
                 if remaining <= 0:
                     raise TimeoutError
                 async with asyncio.timeout(remaining):
