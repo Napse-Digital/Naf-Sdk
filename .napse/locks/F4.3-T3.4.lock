@@ -5,7 +5,10 @@ owner: user-approved ChatGPT execution
 branch: feat/f4.3-task-3.4-deterministic-di
 base: 785a9fffffeddd4b194133f7fe89ad1e03905aa5
 isolation: remote branch; no local checkout/worktree touched
-status: active
+status: review_pending
+pull_request: 30
+final_ci_run: 50424109108
+ci_result: all_jobs_passed
 scope: deterministic DI test factories, explicit clocks, LangGraph retry/checkpointer injection, six pattern E2E matrix
 test_first: required
 created_at: 2026-12-19
