@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Iterator
 from contextlib import contextmanager
 from dataclasses import dataclass
-from typing import cast
+from typing import Any, cast
 
 import psycopg
 from langchain_core.runnables import RunnableConfig
@@ -45,15 +45,15 @@ def _safe_serializer() -> JsonPlusSerializer:
 def _checkpoint_connection(dsn: str) -> Connection[DictRow]:
     """Open a Psycopg connection with the row type expected by PostgresSaver."""
 
-    return cast(
-        Connection[DictRow],
-        psycopg.connect(
-            dsn,
-            autocommit=True,
-            prepare_threshold=0,
-            row_factory=dict_row,
-        ),
+    connection = psycopg.connect(
+        dsn,
+        autocommit=True,
+        prepare_threshold=0,
     )
+    # Psycopg's overload currently types row_factory as TupleRow even though
+    # dict_row is a supported Connection setting; cast only at this adapter edge.
+    connection.row_factory = cast(Any, dict_row)
+    return cast(Connection[DictRow], connection)
 
 
 def setup_postgres_checkpoint_schema(dsn: str) -> None:
