@@ -336,6 +336,7 @@ def test_retrieval_bindings_resolve_only_to_deterministic_in_memory_adapters() -
 def test_skill_registries_remain_runtime_scoped_in_deterministic_factory_context() -> None:
     first = SkillRegistry()
     second = SkillRegistry()
+
     class RegistrySkill(_RecordingSkill):
         def __init__(self) -> None:
             super().__init__()
