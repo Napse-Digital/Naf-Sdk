@@ -20,9 +20,7 @@ from naf_sdk.contracts import (
     WorkflowStepKind,
 )
 from naf_sdk.memory.embeddings import DeterministicEmbeddingProvider
-from naf_sdk.memory.search import (
-    SemanticMemorySearch,
-)
+from naf_sdk.memory.search import SemanticMemorySearch
 from naf_sdk.memory.services import GraphMemoryAdapter, InMemoryGraphMemoryAdapter
 from naf_sdk.memory.store import MemorySearchFilters, MemorySearchOptions
 from naf_sdk.observability.events import InMemoryEventStore
