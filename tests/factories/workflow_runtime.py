@@ -13,6 +13,7 @@ from naf_sdk.contracts import (
     EventType,
     RetrievalConfig,
     RetrievalStrategy,
+    MemoryItem,
     ToolConnector,
     ToolConnectorStatus,
     WorkflowDefinition,
@@ -27,7 +28,7 @@ from naf_sdk.memory.search import (
     resolve_retrieval_bindings,
 )
 from naf_sdk.memory.services import GraphMemoryAdapter, InMemoryGraphMemoryAdapter
-from naf_sdk.memory.store import MemoryItem, MemorySearchFilters, MemorySearchOptions
+from naf_sdk.memory.store import MemorySearchFilters, MemorySearchOptions
 from naf_sdk.observability.events import InMemoryEventStore
 from naf_sdk.observability.trace import NoopTraceProvider
 from naf_sdk.runtime import CompiledWorkflow, WorkflowCompiler
@@ -416,7 +417,7 @@ class DeterministicWorkflowFactory:
             vector_source_ids=("vector-local",),
             embedding_model_id="embedding-local",
             graph={"enabled": True, "source_id": "graph-local", "max_depth": 1},
-            rerank={"enabled": True, "reranker_id": "reranker-local", "candidate_limit": 4},
+            rerank={"reranker_id": "reranker-local", "candidate_limit": 4},
         )
 
     def make_policy_skill(self) -> PolicySkill:
