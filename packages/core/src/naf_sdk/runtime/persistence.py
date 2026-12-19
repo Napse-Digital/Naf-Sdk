@@ -3,10 +3,12 @@
 from __future__ import annotations
 
 import json
+from collections.abc import Iterator
+from contextlib import contextmanager
 from typing import Any, Protocol
 
 import psycopg
-from psycopg import sql
+from psycopg import Connection, sql
 
 from naf_sdk.contracts import WorkflowRun, WorkflowStepRun
 
@@ -86,35 +88,115 @@ class InMemoryWorkflowRunStore:
         self._step_runs: dict[str, WorkflowStepRun] = {}
         self._attempt_ids: dict[tuple[str, str, int], str] = {}
 
-    def save_run(self, run: WorkflowRun) -> WorkflowRun:
-        self._runs[run.id] = run
-        return run
+    def save_run(
+        self,
+        run: WorkflowRun,
+        *,
+        connection: Connection[Any] | None = None,
+    ) -> WorkflowRun:
+        """Insert/update a run, optionally inside a caller-owned transaction."""
+
+        if connection is None:
+            with self.transaction() as transaction:
+                return self.save_run(run, connection=transaction)
+
+        statement = """
+            INSERT INTO naf_workflow_runs
+              (id, tenant_id, workflow_id, status, current_step_id,
+               started_at, finished_at, output, error)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s::json, %s::json)
+            ON CONFLICT (id) DO UPDATE SET
+              workflow_id = EXCLUDED.workflow_id,
+              status = EXCLUDED.status,
+              current_step_id = EXCLUDED.current_step_id,
+              started_at = EXCLUDED.started_at,
+              finished_at = EXCLUDED.finished_at,
+              output = EXCLUDED.output,
+              error = EXCLUDED.error,
+              updated_at = now()
+            WHERE naf_workflow_runs.tenant_id = EXCLUDED.tenant_id
+            RETURNING id, workflow_id, status, current_step_id,
+                      started_at, finished_at, output, error
+        """
+        row = connection.execute(
+            statement,
+            (
+                run.id,
+                self.tenant_id,
+                run.workflow_id,
+                run.status.value,
+                run.current_step_id,
+                run.started_at,
+                run.finished_at,
+                _json_payload(run.output),
+                _json_payload(run.error),
+            ),
+        ).fetchone()
+        if row is None:
+            raise ValueError("Workflow run identity is not available to this tenant.")
+        return _run_from_row(row)
 
     def get_run(self, run_id: str) -> WorkflowRun | None:
         return self._runs.get(run_id)
 
-    def save_step_run(self, step_run: WorkflowStepRun) -> WorkflowStepRun:
-        if step_run.workflow_run_id not in self._runs:
-            raise ValueError("A parent workflow run must exist before saving a step run.")
+    def save_step_run(
+        self,
+        step_run: WorkflowStepRun,
+        *,
+        connection: Connection[Any] | None = None,
+    ) -> WorkflowStepRun:
+        """Insert/update a step attempt, optionally in a caller-owned transaction."""
 
-        identity = (step_run.workflow_run_id, step_run.step_id, step_run.attempt)
-        previous = self._step_runs.get(step_run.id)
-        if previous is not None:
-            previous_identity = (
-                previous.workflow_run_id,
-                previous.step_id,
-                previous.attempt,
-            )
-            if previous_identity != identity:
-                raise ValueError("A step-run identity cannot change after it is created.")
+        if connection is None:
+            with self.transaction() as transaction:
+                return self.save_step_run(step_run, connection=transaction)
 
-        existing_id = self._attempt_ids.get(identity)
-        if existing_id is not None and existing_id != step_run.id:
-            raise ValueError("A step attempt with this workflow, step, and attempt already exists.")
-
-        self._step_runs[step_run.id] = step_run
-        self._attempt_ids[identity] = step_run.id
-        return step_run
+        statement = """
+            INSERT INTO naf_workflow_step_runs
+              (id, tenant_id, workflow_run_id, step_id, status, attempt,
+               started_at, finished_at, output, error, checkpoint_ref)
+            VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s::json, %s::json, %s)
+            ON CONFLICT (id) DO UPDATE SET
+              status = EXCLUDED.status,
+              started_at = EXCLUDED.started_at,
+              finished_at = EXCLUDED.finished_at,
+              output = EXCLUDED.output,
+              error = EXCLUDED.error,
+              checkpoint_ref = EXCLUDED.checkpoint_ref,
+              updated_at = now()
+            WHERE naf_workflow_step_runs.tenant_id = EXCLUDED.tenant_id
+              AND naf_workflow_step_runs.workflow_run_id = EXCLUDED.workflow_run_id
+              AND naf_workflow_step_runs.step_id = EXCLUDED.step_id
+              AND naf_workflow_step_runs.attempt = EXCLUDED.attempt
+            RETURNING id, workflow_run_id, step_id, status, attempt,
+                      started_at, finished_at, output, error, checkpoint_ref
+        """
+        try:
+            row = connection.execute(
+                statement,
+                (
+                    step_run.id,
+                    self.tenant_id,
+                    step_run.workflow_run_id,
+                    step_run.step_id,
+                    step_run.status.value,
+                    step_run.attempt,
+                    step_run.started_at,
+                    step_run.finished_at,
+                    _json_payload(step_run.output),
+                    _json_payload(step_run.error),
+                    step_run.checkpoint_ref,
+                ),
+            ).fetchone()
+        except psycopg.errors.ForeignKeyViolation as exc:
+            raise ValueError("A parent workflow run must exist before saving a step run.") from exc
+        except psycopg.errors.UniqueViolation as exc:
+            raise ValueError(
+                "A step attempt with this workflow, step, and attempt already exists."
+            ) from exc
+        if row is None:
+            raise ValueError("Step-run identity is not available to this tenant.")
+        return _step_run_from_row(row)
 
     def get_step_run(self, step_run_id: str) -> WorkflowStepRun | None:
         return self._step_runs.get(step_run_id)
@@ -160,6 +242,13 @@ class PostgresWorkflowRunStore:
             (self.tenant_id,),
         )
         return connection
+
+    @contextmanager
+    def transaction(self) -> Iterator[Connection[Any]]:
+        """Open one tenant-bound transaction for atomic ledger and event writes."""
+
+        with self._connect() as connection:
+            yield connection
 
     def save_run(self, run: WorkflowRun) -> WorkflowRun:
         statement = """
