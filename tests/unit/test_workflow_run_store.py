@@ -13,27 +13,29 @@ FINISHED_AT = datetime(2026, 12, 19, 1, 5, tzinfo=UTC)
 
 
 def make_run(**changes: object) -> WorkflowRun:
-    return WorkflowRun(
-        id="run-1",
-        workflow_id="workflow-1",
-        started_at=STARTED_AT,
-        **changes,
-    )
+    fields: dict[str, object] = {
+        "id": "run-1",
+        "workflow_id": "workflow-1",
+        "started_at": STARTED_AT,
+    }
+    fields.update(changes)
+    return WorkflowRun.model_validate(fields)
 
 
 def make_step_run(**changes: object) -> WorkflowStepRun:
-    return WorkflowStepRun(
-        id="step-run-1",
-        workflow_run_id="run-1",
-        step_id="step-1",
-        status=WorkflowRunStatus.SUCCEEDED,
-        attempt=1,
-        started_at=STARTED_AT,
-        finished_at=FINISHED_AT,
-        output={"result": "ok"},
-        checkpoint_ref="run-1",
-        **changes,
-    )
+    fields: dict[str, object] = {
+        "id": "step-run-1",
+        "workflow_run_id": "run-1",
+        "step_id": "step-1",
+        "status": WorkflowRunStatus.SUCCEEDED,
+        "attempt": 1,
+        "started_at": STARTED_AT,
+        "finished_at": FINISHED_AT,
+        "output": {"result": "ok"},
+        "checkpoint_ref": "run-1",
+    }
+    fields.update(changes)
+    return WorkflowStepRun.model_validate(fields)
 
 
 def test_in_memory_store_round_trips_run_and_step_attempts() -> None:
