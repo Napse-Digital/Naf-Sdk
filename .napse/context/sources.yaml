@@ -8,7 +8,7 @@ git:
   canonical_branch: main
   confirmed_main_head: "021f5e4539a03cf410ba24cea3f3ee672b0e10af"
   active_branch: "not_verified_locally"
-  remote_execution_branch: "chore/repository-branch-cleanup"
+  remote_execution_branch: "feat/f4.3-task-3.4-deterministic-di"
   baseline_commit_before_local_platform_merge: "50c24af5d5eb359111179e9dc016358bb42536e1"
   worktrees:
     - path: "C:/Users/Usuário/Desktop/naf sdk"
@@ -83,10 +83,15 @@ f4_sprint:
   current_delivery:
     phase: F4.3
     task: "3.4"
-    branch: "pending_local_preflight"
-    status: planned
-    pull_request: null
-    acceptance: pending_test_first_deterministic_DI
+    branch: "feat/f4.3-task-3.4-deterministic-di"
+    status: implemented_remote_ci_green_pending_review_merge
+    pull_request: 30
+    final_ci_run: 50424109108
+    unit_tests: 289
+    total_coverage: "85.90%"
+    rest_mcp_contract: pass
+    docker_compose_api_health_postgres_rls: pass
+    acceptance: implemented_and_remote_ci_green
   boundary:
     canonical_missions: ".napse/missions/"
     canonical_task_reference: "GitHub Issue and Pull Request"
@@ -109,10 +114,10 @@ f4_sprint:
     - "REST, MCP, CLI and Worker remain thin adapters over packages/core."
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
-  branch: "feat/f4.3-task-3.3-run-lifecycle"
+  branch: "feat/f4.3-task-3.4-deterministic-di"
   worktree: "remote branch only; local worktree not verified due unavailable local checkout"
   mission: "F4.3-workflow-compiler-runner"
-  scope: "Task 3.3 is implemented in PR #26; final remote CI run 50399780449 passed all jobs (263 unit tests, 85.82% total coverage, lifecycle module 99%). Await review/merge. Local checkout and local tests were unavailable. Preserve the explicit boundary: persisted checkpoint recovery and side-effect idempotency belong to F4.4/F4.5. Next planned task is F4.3 Task 3.4 deterministic DI."
+  scope: "F4.3 Task 3.4 is implemented in PR #30 and all remote CI jobs passed in run 50424109108 (289 unit tests, 85.90% total coverage, REST↔MCP contract, isolated Docker Compose, API health, PostgreSQL EventStore/RLS). PR remains open and ready for review; not merged. Local checkout/local tests unavailable. In-memory checkpoint state restoration is proven only within the same process; durable restart recovery and external side-effect idempotency remain in F4.4/F4.5. Next phase after merge is F4.4 persistence/API/MCP/CLI."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
