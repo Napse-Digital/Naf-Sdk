@@ -14,10 +14,10 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from langgraph.graph import END, START, StateGraph
-from psycopg.errors import InsufficientPrivilege
 from naf_sdk.contracts import WorkflowRun, WorkflowRunStatus
 from naf_sdk.runtime.checkpoint import postgres_workflow_checkpoint
 from naf_sdk.runtime.persistence import PostgresWorkflowRunStore
+from psycopg.errors import InsufficientPrivilege
 
 pytestmark = pytest.mark.integration
 DSN = os.environ.get("NAF_DATABASE_URL", "postgresql://naf:naf@localhost:5432/naf")
