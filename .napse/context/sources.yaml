@@ -6,7 +6,7 @@ git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
-  confirmed_main_head: "021f5e4539a03cf410ba24cea3f3ee672b0e10af"
+  confirmed_main_head: "785a9fffffeddd4b194133f7fe89ad1e03905aa5"
   active_branch: "not_verified_locally"
   remote_execution_branch: "feat/f4.3-task-3.4-deterministic-di"
   baseline_commit_before_local_platform_merge: "50c24af5d5eb359111179e9dc016358bb42536e1"

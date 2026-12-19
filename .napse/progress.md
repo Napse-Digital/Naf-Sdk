@@ -8,7 +8,7 @@ Este arquivo é o snapshot operacional. O estado canônico de trabalho, decisõe
 
 - Repositório canônico: `Napse-Digital/Naf-Sdk`.
 - Branch canônica: `main`.
-- HEAD confirmado em `main`: `021f5e4539a03cf410ba24cea3f3ee672b0e10af` (PR #26 lifecycle integrada em 2026-12-19 UTC / 2026-12-18 São Paulo).
+- HEAD confirmado em `main`: `785a9fffffeddd4b194133f7fe89ad1e03905aa5` (PR #26 lifecycle integrada em 2026-12-19 UTC / 2026-12-18 São Paulo).
 - Branch remota ativa desta sessão: `chore/repository-branch-cleanup` (PR #28); inventário local/worktrees segue não verificado por falta de checkout local. `feat/deep-agents-runtime` permanece separada e referenciada pelo Issue #20.
 - O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
 - Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
