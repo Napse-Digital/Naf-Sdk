@@ -6,9 +6,10 @@ import operator
 from collections.abc import Callable, Mapping, Sequence
 from typing import Annotated, Literal, TypedDict
 
+from langgraph.checkpoint.base import BaseCheckpointSaver
 from langgraph.graph import END, START, StateGraph
 from langgraph.graph.state import CompiledStateGraph
-from langgraph.types import Send
+from langgraph.types import RetryPolicy, Send
 
 Trace = Annotated[list[str], operator.add]
 
@@ -23,6 +24,9 @@ class ClassifyAndActState(TypedDict):
 def create_classify_and_act_graph(
     classifier: Callable[[str], str],
     handlers: Mapping[str, Callable[[str], str]],
+    *,
+    checkpointer: BaseCheckpointSaver | None = None,
+    retry_policy: RetryPolicy | None = None,
 ) -> CompiledStateGraph:
     """Route a task to exactly one handler based on classifier output."""
 
@@ -39,7 +43,7 @@ def create_classify_and_act_graph(
         return state["route"]
 
     builder = StateGraph(ClassifyAndActState)
-    builder.add_node("classify", classify)
+    builder.add_node("classify", classify, retry_policy=retry_policy)
     builder.add_edge(START, "classify")
     builder.add_conditional_edges("classify", route, list(handlers.keys()))
 
@@ -55,10 +59,10 @@ def create_classify_and_act_graph(
                 "trace": [f"act:{selected}"],
             }
 
-        builder.add_node(name, action)
+        builder.add_node(name, action, retry_policy=retry_policy)
         builder.add_edge(name, END)
 
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)
 
 
 class FanoutAndSynthesizeState(TypedDict):
@@ -75,6 +79,9 @@ class FanoutWorkerState(TypedDict):
 def create_fanout_and_synthesize_graph(
     worker: Callable[[str], str],
     synthesizer: Callable[[Sequence[str]], str],
+    *,
+    checkpointer: BaseCheckpointSaver | None = None,
+    retry_policy: RetryPolicy | None = None,
 ) -> CompiledStateGraph:
     """Fan out work over items, accumulate results and synthesize one summary."""
 
@@ -96,12 +103,12 @@ def create_fanout_and_synthesize_graph(
         }
 
     builder = StateGraph(FanoutAndSynthesizeState)
-    builder.add_node("worker", run_worker)
-    builder.add_node("synthesize", synthesize)
+    builder.add_node("worker", run_worker, retry_policy=retry_policy)
+    builder.add_node("synthesize", synthesize, retry_policy=retry_policy)
     builder.add_conditional_edges(START, dispatch, ["worker", "synthesize"])
     builder.add_edge("worker", "synthesize")
     builder.add_edge("synthesize", END)
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)
 
 
 class VerifierResult(TypedDict):
@@ -127,6 +134,9 @@ class VerifierState(TypedDict):
 def create_adversarial_verification_graph(
     worker: Callable[[str], str],
     verifiers: Mapping[str, Callable[[str], tuple[bool, str]]],
+    *,
+    checkpointer: BaseCheckpointSaver | None = None,
+    retry_policy: RetryPolicy | None = None,
 ) -> CompiledStateGraph:
     """Generate one draft and verify it with independent adversarial checks."""
 
@@ -158,14 +168,14 @@ def create_adversarial_verification_graph(
         }
 
     builder = StateGraph(AdversarialVerificationState)
-    builder.add_node("worker", create_draft)
-    builder.add_node("verifier", verify)
-    builder.add_node("decide", decide)
+    builder.add_node("worker", create_draft, retry_policy=retry_policy)
+    builder.add_node("verifier", verify, retry_policy=retry_policy)
+    builder.add_node("decide", decide, retry_policy=retry_policy)
     builder.add_edge(START, "worker")
     builder.add_conditional_edges("worker", dispatch_verifiers, ["verifier"])
     builder.add_edge("verifier", "decide")
     builder.add_edge("decide", END)
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)
 
 
 class GeneratedIdea(TypedDict):
@@ -189,6 +199,9 @@ class GeneratorState(TypedDict):
 def create_generate_and_filter_graph(
     generators: Mapping[str, Callable[[str], str]],
     rubric: Callable[[GeneratedIdea], bool],
+    *,
+    checkpointer: BaseCheckpointSaver | None = None,
+    retry_policy: RetryPolicy | None = None,
 ) -> CompiledStateGraph:
     """Generate candidate ideas in parallel and keep only rubric-approved items."""
 
@@ -214,12 +227,12 @@ def create_generate_and_filter_graph(
         }
 
     builder = StateGraph(GenerateAndFilterState)
-    builder.add_node("generator", generate)
-    builder.add_node("filter", filter_ideas)
+    builder.add_node("generator", generate, retry_policy=retry_policy)
+    builder.add_node("filter", filter_ideas, retry_policy=retry_policy)
     builder.add_conditional_edges(START, dispatch_generators, ["generator"])
     builder.add_edge("generator", "filter")
     builder.add_edge("filter", END)
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)
 
 
 class TournamentAttempt(TypedDict):
@@ -249,6 +262,9 @@ class AttemptState(TypedDict):
 def create_tournament_graph(
     attempts: Mapping[str, Callable[[str], str]],
     scorer: Callable[[str], float],
+    *,
+    checkpointer: BaseCheckpointSaver | None = None,
+    retry_policy: RetryPolicy | None = None,
 ) -> CompiledStateGraph:
     """Generate attempts and select a winner through pairwise tournament rounds."""
 
@@ -288,12 +304,12 @@ def create_tournament_graph(
         return {"winner": contenders[0], "rounds": rounds, "trace": ["judge"]}
 
     builder = StateGraph(TournamentState)
-    builder.add_node("attempt", create_attempt)
-    builder.add_node("judge", judge)
+    builder.add_node("attempt", create_attempt, retry_policy=retry_policy)
+    builder.add_node("judge", judge, retry_policy=retry_policy)
     builder.add_conditional_edges(START, dispatch_attempts, ["attempt"])
     builder.add_edge("attempt", "judge")
     builder.add_edge("judge", END)
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)
 
 
 class LoopUntilDoneState(TypedDict):
@@ -307,6 +323,9 @@ class LoopUntilDoneState(TypedDict):
 def create_loop_until_done_graph(
     step: Callable[[str, int], str],
     is_done: Callable[[str], bool],
+    *,
+    checkpointer: BaseCheckpointSaver | None = None,
+    retry_policy: RetryPolicy | None = None,
 ) -> CompiledStateGraph:
     """Run a step until done or until max_iterations is reached."""
 
@@ -326,7 +345,7 @@ def create_loop_until_done_graph(
         return "step"
 
     builder = StateGraph(LoopUntilDoneState)
-    builder.add_node("step", run_step)
+    builder.add_node("step", run_step, retry_policy=retry_policy)
     builder.add_edge(START, "step")
     builder.add_conditional_edges("step", should_continue, {"step": "step", "__end__": END})
-    return builder.compile()
+    return builder.compile(checkpointer=checkpointer)

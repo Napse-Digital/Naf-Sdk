@@ -7,12 +7,13 @@ import math
 import posixpath
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from datetime import UTC, datetime
+from datetime import datetime
 from types import MappingProxyType
 from typing import Literal, NoReturn, Protocol
 
 from pydantic import Field, model_validator
 
+from naf_sdk.clock import Clock, SystemClock
 from naf_sdk.contracts import (
     AgentScope,
     MemoryItem,
@@ -168,6 +169,7 @@ class PolicySkill(Skill[PolicySkillInput, PolicySkillOutput]):
         *,
         injection_detector: PromptInjectionDetector | None = None,
         freshness_policy: FreshnessPolicy | None = None,
+        clock: Clock | None = None,
     ) -> None:
         if configuration_provider is None:
             raise TypeError("PolicySkill requires an explicit policy configuration provider.")
@@ -185,6 +187,7 @@ class PolicySkill(Skill[PolicySkillInput, PolicySkillOutput]):
         self._configuration_provider = configuration_provider
         self._injection_detector = injection_detector or PromptInjectionDetector()
         self._freshness_policy = freshness_policy or DEFAULT_FRESHNESS_POLICY
+        self._clock = clock or SystemClock()
 
     async def execute(
         self,
@@ -203,7 +206,7 @@ class PolicySkill(Skill[PolicySkillInput, PolicySkillOutput]):
             policy_version=configuration.version,
             rules_applied=tuple(rules),
             warnings=tuple(warnings),
-            evaluated_at=datetime.now(UTC),
+            evaluated_at=self._clock.now(),
         )
 
     @staticmethod
