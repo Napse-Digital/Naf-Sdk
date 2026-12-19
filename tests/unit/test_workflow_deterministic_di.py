@@ -8,6 +8,7 @@ from datetime import UTC, datetime, timedelta
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import RetryPolicy
+from tests.factories.workflow_runtime import DeterministicWorkflowFactory, FrozenClock
 from naf_sdk.contracts import EventType, WorkflowPattern, WorkflowRunStatus
 from naf_sdk.memory.search import resolve_retrieval_bindings
 from naf_sdk.runtime import WorkflowCompilationError
@@ -26,7 +27,6 @@ from naf_sdk.skills import (
     SkillResult,
     ToolingSkillInput,
 )
-from tests.factories.workflow_runtime import DeterministicWorkflowFactory, FrozenClock
 
 pytestmark = pytest.mark.unit
 
@@ -298,8 +298,6 @@ def test_audit_skill_uses_injected_clock_and_deterministic_event_identity() -> N
 
 
 def test_tooling_skill_uses_injected_monotonic_clock_and_local_adapter() -> None:
-    import asyncio
-
     factory = DeterministicWorkflowFactory(clock=FrozenClock(T0))
     skill, adapter = factory.make_tooling_skill()
     context = SkillExecutionContext(
