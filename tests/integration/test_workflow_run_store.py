@@ -38,10 +38,12 @@ def _ensure_rls_role(dsn: str) -> None:
         )
         conn.execute("GRANT USAGE ON SCHEMA public TO naf_workflow_rls_test")
         conn.execute(
-            "GRANT SELECT, INSERT, UPDATE ON naf_workflow_runs TO naf_workflow_rls_test"
+            "GRANT SELECT, INSERT, UPDATE ON naf_workflow_runs TO "
+            "naf_workflow_rls_test"
         )
         conn.execute(
-            "GRANT SELECT, INSERT, UPDATE ON naf_workflow_step_runs TO naf_workflow_rls_test"
+            "GRANT SELECT, INSERT, UPDATE ON naf_workflow_step_runs TO "
+            "naf_workflow_rls_test"
         )
 
 
