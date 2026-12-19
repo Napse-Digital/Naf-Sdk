@@ -344,9 +344,11 @@ class DeterministicWorkflowFactory:
                 _step("policy", WorkflowStepKind.VALIDATION),
                 _step("quality", WorkflowStepKind.VALIDATION),
             )
+
             def verify_policy(draft: str) -> tuple[bool, str]:
                 self.audit.record("policy_check", draft)
                 return self.policy.verify_draft(draft)
+
             adapters = {
                 "draft": self.model.generate,
                 "policy": verify_policy,
