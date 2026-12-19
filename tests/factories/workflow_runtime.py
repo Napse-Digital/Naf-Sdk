@@ -7,10 +7,13 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
+from naf_sdk.clock import Clock
 from naf_sdk.contracts import (
     AgentScope,
+    GraphExpansionConfig,
     MemoryItem,
     RetrievalConfig,
+    RetrievalRerankConfig,
     RetrievalStrategy,
     ToolConnector,
     ToolConnectorStatus,
@@ -287,7 +290,7 @@ class DeterministicWorkflowFactory:
         *,
         checkpointer: Any = None,
         retry_policy: Any = None,
-        clock: FrozenClock | None = None,
+        clock: Clock | None = None,
     ) -> None:
         self.clock = clock or FrozenClock()
         self.checkpointer = checkpointer
@@ -409,8 +412,8 @@ class DeterministicWorkflowFactory:
             strategy=RetrievalStrategy.HYBRID_GRAPH,
             vector_source_ids=("vector-local",),
             embedding_model_id="embedding-local",
-            graph={"enabled": True, "source_id": "graph-local", "max_depth": 1},
-            rerank={"reranker_id": "reranker-local", "candidate_limit": 4},
+            graph=GraphExpansionConfig(enabled=True, source_id="graph-local", max_depth=1),
+            rerank=RetrievalRerankConfig(reranker_id="reranker-local", candidate_limit=4),
         )
 
     def make_policy_skill(self) -> PolicySkill:
