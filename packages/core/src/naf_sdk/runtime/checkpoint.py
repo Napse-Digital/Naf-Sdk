@@ -1,0 +1,104 @@
+"""Tenant-bound durable LangGraph checkpoint sessions backed by PostgreSQL."""
+
+from __future__ import annotations
+
+from collections.abc import Iterator
+from contextlib import contextmanager
+from dataclasses import dataclass
+from typing import cast
+
+import psycopg
+from langchain_core.runnables import RunnableConfig
+from langgraph.checkpoint.postgres import PostgresSaver
+from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+from psycopg import sql
+from psycopg.rows import dict_row
+
+from naf_sdk.runtime.persistence import PostgresWorkflowRunStore
+
+
+@dataclass(frozen=True, slots=True)
+class WorkflowCheckpointSession:
+    """Checkpointer and server-derived thread config for one persisted workflow run."""
+
+    saver: PostgresSaver
+    config: RunnableConfig
+
+
+def workflow_checkpoint_config(workflow_run_id: str) -> RunnableConfig:
+    """Build checkpoint config from the server-generated WorkflowRun identity."""
+
+    if not workflow_run_id.strip():
+        raise ValueError("workflow_run_id must be non-empty.")
+    return cast(
+        RunnableConfig,
+        {"configurable": {"thread_id": workflow_run_id}},
+    )
+
+
+def _safe_serializer() -> JsonPlusSerializer:
+    """Use LangGraph's built-in safe MessagePack allowlist; never enable pickle fallback."""
+
+    return JsonPlusSerializer(allowed_msgpack_modules=None, pickle_fallback=False)
+
+
+def setup_postgres_checkpoint_schema(dsn: str) -> None:
+    """Create or upgrade saver-owned tables using a privileged migration connection.
+
+    Call only from the NAF Alembic migration/administrative bootstrap path.
+    The runtime tenant role must not be granted DDL or access to
+    checkpoint_migrations.
+    """
+
+    if not dsn.strip():
+        raise ValueError("A PostgreSQL DSN is required for checkpoint setup.")
+    with psycopg.connect(
+        dsn,
+        autocommit=True,
+        prepare_threshold=0,
+        row_factory=dict_row,
+    ) as connection:
+        PostgresSaver(connection, serde=_safe_serializer()).setup()
+
+
+@contextmanager
+def postgres_workflow_checkpoint(
+    dsn: str,
+    *,
+    tenant_id: str,
+    workflow_run_id: str,
+    role: str | None = None,
+) -> Iterator[WorkflowCheckpointSession]:
+    """Open a tenant-isolated checkpointer for an already persisted workflow run.
+
+    The thread ID is never accepted from an arbitrary graph/client config. It is
+    derived from a WorkflowRun visible in the authenticated tenant's ledger.
+    """
+
+    if not workflow_run_id.strip():
+        raise ValueError("workflow_run_id must be non-empty.")
+    run = PostgresWorkflowRunStore(
+        dsn,
+        tenant_id=tenant_id,
+        role=role,
+    ).get_run(workflow_run_id)
+    if run is None:
+        raise ValueError("Workflow run is not available to this tenant.")
+
+    with psycopg.connect(
+        dsn,
+        autocommit=True,
+        prepare_threshold=0,
+        row_factory=dict_row,
+    ) as connection:
+        if role is not None:
+            connection.execute(sql.SQL("SET ROLE {}").format(sql.Identifier(role)))
+        connection.execute(
+            "SELECT set_config('app.tenant_id', %s, false)",
+            (tenant_id,),
+        )
+        saver = PostgresSaver(connection, serde=_safe_serializer())
+        yield WorkflowCheckpointSession(
+            saver=saver,
+            config=workflow_checkpoint_config(run.id),
+        )
