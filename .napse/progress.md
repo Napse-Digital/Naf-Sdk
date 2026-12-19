@@ -1,6 +1,6 @@
 # NAF SDK — Progress Snapshot
 
-Atualizado em 2026-12-08.
+Atualizado em 2026-12-18.
 
 Este arquivo é o snapshot operacional. O estado canônico de trabalho, decisões e histórico permanece no GitHub: documentação, ADRs, Issues e Pull Requests. Não usar este arquivo como diário acumulado.
 
@@ -8,8 +8,8 @@ Este arquivo é o snapshot operacional. O estado canônico de trabalho, decisõe
 
 - Repositório canônico: `Napse-Digital/Naf-Sdk`.
 - Branch canônica: `main`.
-- HEAD de referência confirmado em `main` antes deste checkpoint: `cdc1f2653e909239165666cf5b734074c0c1eaa3` (PR #25 integrada; este commit atualiza os checkpoints exigidos pelo gate pós-merge).
-- Branch de implementação atual: `feat/deep-agents-runtime` (M0.15); comparação remota em 2026-12-08 mostrou 0 commits exclusivos e 3 commits atrás de `main`. Sincronizar somente após preflight local.
+- HEAD confirmado em `main`: `021f5e4539a03cf410ba24cea3f3ee672b0e10af` (PR #26 lifecycle integrada em 2026-12-19 UTC / 2026-12-18 São Paulo).
+- Branch remota ativa desta sessão: `chore/repository-branch-cleanup` (PR #28); inventário local/worktrees segue não verificado por falta de checkout local. `feat/deep-agents-runtime` permanece separada e referenciada pelo Issue #20.
 - O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
 - Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
 - `.napse/` é o contrato durável de missões, decisões, progresso e fontes do NAF.
@@ -74,11 +74,13 @@ Este arquivo é o snapshot operacional. O estado canônico de trabalho, decisõe
 
 - F4.3 / Task 3.1 — Retrieval/RAG tipado em `WorkflowDefinition` concluído e integrado pela PR #13 (squash `f3b6f4c253b399e5c5bcfe127b183d61d0a4d423`). CI `47177455488` passou em todos os gates, incluindo Docker Compose, API health e Postgres EventStore/RLS.
 - F4.3 / Task 3.2 — `WorkflowCompiler` implementado em `runtime/compiler.py`, reutilizando os seis builders existentes e adapters injetados; PR #14 integrada em `main` em 2026-12-06, CI `48185779023` passou.
-- F4.3 / Task 3.3 — `WorkflowStepRun` e lifecycle determinístico implementados na PR #26; CI `50399780449` passou (263 unit tests, 85.82% total coverage, 99% no módulo lifecycle). PR #26 está aberta e pronta para revisão, sem merge; recovery após restart e idempotência de side effects continuam no escopo de F4.4/F4.5.
+- F4.3 / Task 3.3 — `WorkflowStepRun` e lifecycle determinístico integrados pela PR #26 (merge `021f5e4539a03cf410ba24cea3f3ee672b0e10af`). PR CI `50416521272` e push pós-merge `50417238222` passaram; recovery após restart e idempotência de side effects continuam no escopo de F4.4/F4.5.
+- Repository cleanup — issue #27 / PR #28 implementa cleanup conservador de branches, com planner test-first, bloqueios para PRs/issues abertas, default/canonical/protected branches e validação do SHA antes de excluir. CI `50419399691` passou: 274 testes, 85.82% coverage, contrato REST↔MCP e Docker Compose/API/Postgres RLS. Workflow dispara em push para `main`; ainda não apagou branches até ser mergeada.
+- GitHub Actions Project #1 — run `50417390292` falhou ao resolver ProjectV2 #1. A workflow `add-to-project.yml` só existe na branch default antiga e o Project token/URL precisa de correção de acesso/configuração; nenhuma credencial foi exposta.
 
 ### Próximo passo
 
-F4.3 / Task 3.3 remains open for review/merge; after integration, Task 3.4 (deterministic DI) is next. The Deep Agents runtime adoption remains a separate workstream tracked in Issue #20 on `feat/deep-agents-runtime`.
+F4.3 / Task 3.4 (deterministic DI) is next, before F4.4 persistence/API/MCP/CLI and F4.5 worker/resilience/integration. Deep Agents adoption remains a separate workstream tracked by Issues #19/#20.
 
 ## Desktop consolidation — 2026-12-08
 
@@ -112,10 +114,10 @@ F4.3 / Task 3.3 remains open for review/merge; after integration, Task 3.4 (dete
 ```yaml
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
-  branch: "feat/deep-agents-runtime"
-  worktree: "pending local preflight; choose an unused path after git worktree list"
-  mission: "M0.15-deep-agents-adoption"
-  scope: "Use the consolidated feat/deep-agents-runtime branch. Establish the NAF runtime contract and characterization baseline, resolve the Deep Agents/LangChain/LangGraph dependency set and regenerate uv.lock, implement a secure local adapter with NAF-owned policy/memory/audit/checkpoints, then migrate one pilot agent and run its eval suite. Preserve the six deterministic LangGraph workflow builders and do not remove Chavess without capability equivalence."
+  branch: "to be created after local preflight"
+  worktree: "remote implementation only until local git worktree list/status can be inspected"
+  mission: "F4.3-workflow-compiler-runner"
+  scope: "Implement F4.3 Task 3.4 deterministic dependency injection test-first: injected factories for skills, model, retriever/vector/graph, policy, audit, tool connectors, clock and checkpointer; prove execution without LLM credentials or external egress and cover retry, timeout, policy block, adapter failure, checkpoint recovery and one deterministic E2E per existing pattern. Then proceed in dependency order through F4.4 persistence/API/MCP/CLI and F4.5 worker, idempotency, integration and frontend contract wiring. Keep Deep Agents adoption (#19/#20) as a separate workstream; preserve the six LangGraph patterns and do not remove Chavess without capability equivalence."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
@@ -154,3 +156,15 @@ next_agent:
 - Mission: characterize current execution lifecycle, resolve and lock the Deep Agents dependency set, implement a secure NAF adapter and sandbox, and migrate one pilot agent.
 - Gates: worktree/status preflight; uv sync; Ruff; Pyright; pytest; changed-code coverage; full CI.
 - Blockers: no local filesystem/worktree access in this session; do not remove Chavess without equivalence evidence; do not enable host shell or silent cloud fallback.
+
+
+## Repository governance and cleanup — 2026-12-18
+
+- PR #26 merged to `main` (merge commit `021f5e4539a03cf410ba24cea3f3ee672b0e10af`).
+- GitHub reports repository default branch `codex/backend-cli-mcp-ci-memory`; `main` remains NAF's canonical development branch. The setting has not been changed in-chat.
+- GitHub's built-in `delete_branch_on_merge` setting is currently false; automatic deletion was not enabled despite the expected UI setting.
+- Issue #27 / PR #28 adds a separate conservative branch-cleanup Action. It only deletes exact merged PR refs or unreferenced refs with zero commits ahead of `main`; it preserves default/canonical/protected refs and any open PR/issue references, and rechecks SHA before deletion.
+- PR #28 CI run `50419399691` passed all jobs (274 tests, 85.82% coverage, REST↔MCP, isolated Docker Compose, API smoke, Postgres RLS). Actual deletion still waits for PR merge and its resulting main push.
+- Existing Project automation failed in run `50417390292`: `actions/add-to-project@v2` could not resolve org ProjectV2 #1. The YAML exists only on the stale default branch; token/project access still needs correction.
+- Desktop repository/branch control remains a specified but incomplete product capability; current Git service only exposes repository root/status/init, while branch/worktree and GitHub Issues/PR write operations remain unimplemented.
+- The four pre-existing open issues are #15 Gallery mapping, #16 validated SDLC intake preview/commit boundary, #19 NAF runtime boundary, and #20 Deep Agents harness adoption. They are not cleanup defects and remain open for their documented scopes.

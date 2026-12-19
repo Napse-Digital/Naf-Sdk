@@ -6,9 +6,9 @@ git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
-  confirmed_main_head: "11eeaff5cc71890e2402a0f141112e62b2d0add2"
+  confirmed_main_head: "021f5e4539a03cf410ba24cea3f3ee672b0e10af"
   active_branch: "not_verified_locally"
-  remote_execution_branch: "feat/f4.3-task-3.3-run-lifecycle"
+  remote_execution_branch: "chore/repository-branch-cleanup"
   baseline_commit_before_local_platform_merge: "50c24af5d5eb359111179e9dc016358bb42536e1"
   worktrees:
     - path: "C:/Users/Usuário/Desktop/naf sdk"
@@ -17,7 +17,9 @@ git:
       branch: "claude/frontend-coding-agent-console"
   local_preflight_status: "not_verified_in_remote_session; inspect git worktree list and git status locally before cleanup or branch reuse"
   remote_blockers:
-    - "`codex/backend-cli-mcp-ci-memory` ainda era branch default remota; precisa mudar default para `main` antes de excluir."
+    - "`codex/backend-cli-mcp-ci-memory` permanece como default branch remota; mudar default para `main` exige alteração explícita nas configurações do repositório."
+    - "delete_branch_on_merge permanece false; a rotina de cleanup da PR #28 passa a prover limpeza em push para main sem alterar essa configuração."
+    - "A workflow Add issues and pull requests to Napse Project falhou no run 50417390292 ao resolver ProjectV2 #1; confirmar project URL/ID e acesso do segredo ADD_TO_PROJECT_TOKEN."
 
 canonical_naming:
   inside_naf_sdk:
@@ -75,16 +77,16 @@ f4_sprint:
   phases:
     F4.1: {status: completed, tasks: 4, completed_tasks: 4}
     F4.2: {status: completed, tasks: 6, completed_tasks: 6}
-    F4.3: {status: in_progress, tasks: 4, completed_tasks: 2, active_task: "3.3"}
+    F4.3: {status: in_progress, tasks: 4, completed_tasks: 3, active_task: "3.4"}
     F4.4: {status: planned, tasks: 5}
     F4.5: {status: planned, tasks: 5}
   current_delivery:
     phase: F4.3
-    task: "3.3"
-    branch: "feat/f4.3-task-3.3-run-lifecycle"
-    status: in_validation
-    pull_request: 26
-    acceptance: green_ci_50399780449_all_jobs_passed_85_82_total_99_lifecycle
+    task: "3.4"
+    branch: "pending_local_preflight"
+    status: planned
+    pull_request: null
+    acceptance: pending_test_first_deterministic_DI
   boundary:
     canonical_missions: ".napse/missions/"
     canonical_task_reference: "GitHub Issue and Pull Request"
@@ -250,8 +252,8 @@ deep_agents_adoption:
   last_updated: "2026-12-08"
   baseline:
     canonical_branch: "main"
-    commit: "cdc1f2653e909239165666cf5b734074c0c1eaa3"
-    remote_default_branch_warning: "codex/backend-cli-mcp-ci-memory is 91 commits behind main and diverged; do not use as migration base."
+    commit: "021f5e4539a03cf410ba24cea3f3ee672b0e10af"
+    remote_default_branch_warning: "codex/backend-cli-mcp-ci-memory remains the configured default and is stale/divergent; do not use it as a migration base."
   decision:
     adr: "docs/adr/ADR-0009-deep-agents-runtime-adoption.md"
     status: "accepted; implementation pending"
@@ -266,7 +268,7 @@ deep_agents_adoption:
     coding_agent_source_alignment_pull_request: 22
     runtime_branch: "feat/deep-agents-runtime"
     runtime_branch_base_commit: "a17345417a75c3fef79da73d70bd84539f77e64b"
-    runtime_branch_dependency: "feat/deep-agents-runtime has 0 unique commits and is 3 commits behind main as of 2026-12-08; refresh only after local worktree preflight."
+    runtime_branch_dependency: "feat/deep-agents-runtime remains referenced by Issue #20; inspect its current comparison and local worktree before modifying or deleting."
   specification:
     root: "docs/architecture/deep-agents-migration/"
     mission: ".napse/missions/M0.15-deep-agents-adoption.md"
@@ -289,3 +291,35 @@ deep_agents_adoption:
     - "Local worktree/dirty-state preflight still requires a local shell."
     - "Deep Agents dependency integration, compatible uv.lock update, runtime adapter and sandbox remain pending."
     - "The CLI still invokes the existing LangGraph coding-agent graph directly; no persistent start/resume/interrupt/cancel runtime lifecycle is wired through API or Worker."
+
+
+repository_governance:
+  audited_at: "2026-12-18"
+  canonical_branch: "main"
+  configured_default_branch: "codex/backend-cli-mcp-ci-memory"
+  delete_branch_on_merge: false
+  branch_cleanup:
+    issue: 27
+    pull_request: 28
+    branch: "chore/repository-branch-cleanup"
+    policy: "delete exact merged-PR refs or unreferenced branches with ahead_by=0; exclude main, configured default, protected refs, open PR heads and issue references; re-read SHA before delete"
+    validation_run: 50419399691
+    ci: "all jobs passed; 274 unit tests; 85.82% coverage; REST-MCP contract and Docker Compose/API/Postgres integration passed"
+    destructive_execution: "pending PR #28 merge and resulting push to main"
+  project_automation:
+    workflow: ".github/workflows/add-to-project.yml"
+    location: "configured default branch only; absent from canonical main at audit"
+    failing_run: 50417390292
+    error: "Could not resolve to a ProjectV2 with the number 1."
+    secret: "ADD_TO_PROJECT_TOKEN (value and permissions not inspectable)"
+    status: "needs ProjectV2 URL/ID and secret access verification"
+  desktop_repository_control:
+    specs:
+      - "apps/desktop/docs/screens/10-repositories.md"
+      - "apps/desktop/docs/screens/11-branches-worktrees.md"
+    current_implementation: "workspace selection, git root/status and init only; remote branch/worktree operations and GitHub Issues/PR writes are not implemented"
+  open_issues:
+    - {number: 15, scope: "Prompt & Skills Gallery contract mapping; research/spec only"}
+    - {number: 16, scope: "validated multi-repository SDLC intake preview and approval-gated commit; PR #17 remains draft"}
+    - {number: 19, scope: "NAF runtime boundary and characterization baseline for Deep Agents adoption"}
+    - {number: 20, scope: "Deep Agents runtime adapter and secure local execution; depends on #19"}
