@@ -2,14 +2,15 @@
 
 from __future__ import annotations
 
+import asyncio
 from datetime import UTC, datetime, timedelta
-from typing import Any
 
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
 from langgraph.types import RetryPolicy
 from naf_sdk.contracts import EventType, WorkflowPattern, WorkflowRunStatus
 from naf_sdk.memory.search import resolve_retrieval_bindings
+from naf_sdk.runtime import WorkflowCompilationError
 from naf_sdk.skills import (
     AuditSkillInput,
     PolicySkillInput,
@@ -155,7 +156,7 @@ def test_non_retryable_adapter_failure_is_not_retried() -> None:
 
 def test_missing_adapter_fails_before_graph_execution() -> None:
     factory = DeterministicWorkflowFactory(clock=FrozenClock(T0))
-    with pytest.raises(Exception, match="adapter"):
+    with pytest.raises(WorkflowCompilationError, match="adapter"):
         factory.compile_case(
             WorkflowPattern.LOOP_UNTIL_DONE,
             adapter_overrides={"worker": None},  # type: ignore[dict-item]
@@ -223,15 +224,15 @@ def test_skill_invoker_uses_injected_clock_for_deadline_without_sleep() -> None:
     assert skill.calls == 0
 
 
-def _run_skill_invoker(invoker: SkillInvoker, skill: _RecordingSkill, context: SkillExecutionContext):
-    import asyncio
-
+def _run_skill_invoker(
+    invoker: SkillInvoker,
+    skill: _RecordingSkill,
+    context: SkillExecutionContext,
+) -> SkillResult[_Output]:
     return asyncio.run(invoker.invoke(skill, context, {"value": "deterministic"}))
 
 
 def test_policy_skill_uses_injected_clock_and_fails_closed_on_external_egress() -> None:
-    import asyncio
-
     factory = DeterministicWorkflowFactory(clock=FrozenClock(T0))
     policy = factory.make_policy_skill()
     allowed = asyncio.run(
@@ -336,9 +337,6 @@ def test_retrieval_bindings_resolve_only_to_deterministic_in_memory_adapters() -
 def test_skill_registries_remain_runtime_scoped_in_deterministic_factory_context() -> None:
     first = SkillRegistry()
     second = SkillRegistry()
-    skill = _RecordingSkill()
-    skill.metadata  # Explicitly materialize the test skill identity before registration.
-
     class RegistrySkill(_RecordingSkill):
         def __init__(self) -> None:
             super().__init__()
