@@ -37,14 +37,8 @@ def _ensure_rls_role(dsn: str) -> None:
             """
         )
         conn.execute("GRANT USAGE ON SCHEMA public TO naf_workflow_rls_test")
-        conn.execute(
-            "GRANT SELECT, INSERT, UPDATE ON naf_workflow_runs TO "
-            "naf_workflow_rls_test"
-        )
-        conn.execute(
-            "GRANT SELECT, INSERT, UPDATE ON naf_workflow_step_runs TO "
-            "naf_workflow_rls_test"
-        )
+        conn.execute("GRANT SELECT, INSERT, UPDATE ON naf_workflow_runs TO naf_workflow_rls_test")
+        conn.execute("GRANT SELECT, INSERT, UPDATE ON naf_workflow_step_runs TO naf_workflow_rls_test")
 
 
 def test_postgres_workflow_run_step_roundtrip_and_tenant_rls(services_up: bool) -> None:
@@ -92,14 +86,20 @@ def test_postgres_workflow_run_step_roundtrip_and_tenant_rls(services_up: bool) 
                 "SELECT set_config('app.tenant_id', %s, false)",
                 (tenant_b,),
             )
-            assert conn.execute(
-                "SELECT count(*) FROM naf_workflow_runs WHERE id = %s",
-                (run_id,),
-            ).fetchone()[0] == 0
-            assert conn.execute(
-                "SELECT count(*) FROM naf_workflow_step_runs WHERE id = %s",
-                (step_run_id,),
-            ).fetchone()[0] == 0
+            assert (
+                conn.execute(
+                    "SELECT count(*) FROM naf_workflow_runs WHERE id = %s",
+                    (run_id,),
+                ).fetchone()[0]
+                == 0
+            )
+            assert (
+                conn.execute(
+                    "SELECT count(*) FROM naf_workflow_step_runs WHERE id = %s",
+                    (step_run_id,),
+                ).fetchone()[0]
+                == 0
+            )
     finally:
         with psycopg.connect(DSN, autocommit=True) as conn:
             conn.execute(
