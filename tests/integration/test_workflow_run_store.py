@@ -44,6 +44,14 @@ def _ensure_rls_role(dsn: str) -> None:
             ON naf_workflow_step_runs TO naf_workflow_rls_test
             """
         )
+        conn.execute("GRANT SELECT ON naf_workflow_runs TO naf_workflow_rls_test")
+        conn.execute(
+            """
+            GRANT SELECT, INSERT, UPDATE, DELETE
+            ON checkpoints, checkpoint_blobs, checkpoint_writes
+            TO naf_workflow_rls_test
+            """
+        )
 
 
 def test_postgres_workflow_run_step_roundtrip_and_tenant_rls(services_up: bool) -> None:
