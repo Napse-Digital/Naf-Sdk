@@ -1,13 +1,14 @@
 schema: napse-sources/v0
-last_read_at: "2026-12-08"
-last_write_at: "2026-12-08"
+last_read_at: "2026-12-18"
+last_write_at: "2026-12-18"
 
 git:
   origin:
     url: "https://github.com/Napse-Digital/Naf-Sdk.git"
   canonical_branch: main
-  confirmed_main_head: "cdc1f2653e909239165666cf5b734074c0c1eaa3"
-  active_branch: "feat/deep-agents-runtime"
+  confirmed_main_head: "11eeaff5cc71890e2402a0f141112e62b2d0add2"
+  active_branch: "not_verified_locally"
+  remote_execution_branch: "feat/f4.3-task-3.3-run-lifecycle"
   baseline_commit_before_local_platform_merge: "50c24af5d5eb359111179e9dc016358bb42536e1"
   worktrees:
     - path: "C:/Users/Usuário/Desktop/naf sdk"
@@ -74,16 +75,16 @@ f4_sprint:
   phases:
     F4.1: {status: completed, tasks: 4, completed_tasks: 4}
     F4.2: {status: completed, tasks: 6, completed_tasks: 6}
-    F4.3: {status: in_progress, tasks: 4, completed_tasks: 1, active_task: "3.2"}
+    F4.3: {status: in_progress, tasks: 4, completed_tasks: 2, active_task: "3.3"}
     F4.4: {status: planned, tasks: 5}
     F4.5: {status: planned, tasks: 5}
   current_delivery:
     phase: F4.3
-    task: "3.2"
-    branch: "feat/f4.3-workflow-compiler"
+    task: "3.3"
+    branch: "feat/f4.3-task-3.3-run-lifecycle"
     status: in_validation
-    pull_request: pending
-    acceptance: pending_all_ci_gates
+    pull_request: 26
+    acceptance: green_ci_50399780449_all_jobs_passed_85_82_total_99_lifecycle
   boundary:
     canonical_missions: ".napse/missions/"
     canonical_task_reference: "GitHub Issue and Pull Request"
@@ -106,10 +107,10 @@ f4_sprint:
     - "REST, MCP, CLI and Worker remain thin adapters over packages/core."
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
-  branch: "feat/f4.3-workflow-definition-rag"
-  worktree: "pending local preflight; choose an unused path after git worktree list"
+  branch: "feat/f4.3-task-3.3-run-lifecycle"
+  worktree: "remote branch only; local worktree not verified due unavailable local checkout"
   mission: "F4.3-workflow-compiler-runner"
-  scope: "F4.1 (4/4), F4.2 (6/6) and F4.3 Task 3.1 are integrated in main. Implement F4.3 Task 3.2 only: compile WorkflowDefinition pattern-driven by reusing the six existing LangGraph builders, map WorkflowStepKind to injected skills/adapters, reject unsupported combinations, and derive topology from WorkflowPattern. Do not implement parallel builders or persist editable DAG edges."
+  scope: "Task 3.3 is implemented in PR #26; final remote CI run 50399780449 passed all jobs (263 unit tests, 85.82% total coverage, lifecycle module 99%). Await review/merge. Local checkout and local tests were unavailable. Preserve the explicit boundary: persisted checkpoint recovery and side-effect idempotency belong to F4.4/F4.5. Next planned task is F4.3 Task 3.4 deterministic DI."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"

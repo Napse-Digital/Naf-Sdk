@@ -7,6 +7,12 @@ from naf_sdk.runtime.compiler import (
     WorkflowStepAdapterResolver,
 )
 from naf_sdk.runtime.graph import EchoState, create_echo_graph
+from naf_sdk.runtime.lifecycle import (
+    WorkflowLifecycleError,
+    transition_step_run,
+    transition_step_run_from_result,
+    transition_workflow_run,
+)
 from naf_sdk.runtime.patterns import (
     AdversarialVerificationState,
     ClassifyAndActState,
@@ -33,6 +39,7 @@ __all__ = [
     "TournamentState",
     "WorkflowCompilationError",
     "WorkflowCompiler",
+    "WorkflowLifecycleError",
     "WorkflowStepAdapterResolver",
     "create_adversarial_verification_graph",
     "create_classify_and_act_graph",
@@ -41,4 +48,7 @@ __all__ = [
     "create_generate_and_filter_graph",
     "create_loop_until_done_graph",
     "create_tournament_graph",
+    "transition_step_run",
+    "transition_step_run_from_result",
+    "transition_workflow_run",
 ]

@@ -316,7 +316,40 @@ class WorkflowDefinition(ContractModel):
     retrieval: RetrievalConfig | None = None
 
 
+def _validate_safe_run_payload(value: dict[str, object] | None) -> dict[str, object] | None:
+    """Reject sensitive field names; callers must redact values before persistence."""
+
+    sensitive_parts = (
+        "password",
+        "secret",
+        "token",
+        "authorization",
+        "cookie",
+        "credential",
+        "api_key",
+        "private_key",
+    )
+
+    def inspect(item: object) -> None:
+        if isinstance(item, dict):
+            for key, nested in item.items():
+                if not isinstance(key, str):
+                    raise ValueError("Run payload keys must be strings.")
+                if any(part in key.casefold() for part in sensitive_parts):
+                    raise ValueError("Run payload contains a sensitive field name.")
+                inspect(nested)
+        elif isinstance(item, (list, tuple)):
+            for nested in item:
+                inspect(nested)
+
+    if value is not None:
+        inspect(value)
+    return value
+
+
 class WorkflowRun(ContractModel):
+    """Public workflow execution state; error payloads must already be redacted."""
+
     id: str
     workflow_id: str
     status: WorkflowRunStatus = WorkflowRunStatus.PENDING
@@ -324,6 +357,48 @@ class WorkflowRun(ContractModel):
     started_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
     finished_at: datetime | None = None
     output: dict[str, object] = Field(default_factory=dict)
+    error: dict[str, object] | None = None
+
+    @field_validator("started_at", "finished_at")
+    @classmethod
+    def validate_run_timestamps(cls, value: datetime | None) -> datetime | None:
+        if value is not None and (value.tzinfo is None or value.utcoffset() is None):
+            raise ValueError("Run timestamps must be timezone-aware.")
+        return value
+
+    @field_validator("output", "error")
+    @classmethod
+    def validate_safe_run_payload(cls, value: dict[str, object] | None) -> dict[str, object] | None:
+        return _validate_safe_run_payload(value)
+
+
+class WorkflowStepRun(ContractModel):
+    """Per-step execution attempt with redacted result envelopes and checkpoint identity."""
+
+    id: str
+    workflow_run_id: str
+    step_id: str
+    status: WorkflowRunStatus = WorkflowRunStatus.PENDING
+    attempt: int = Field(default=1, ge=1)
+    started_at: datetime | None = None
+    finished_at: datetime | None = None
+    output: dict[str, object] | None = None
+    error: dict[str, object] | None = None
+    checkpoint_ref: str | None = Field(default=None, min_length=1)
+
+    @field_validator("started_at", "finished_at")
+    @classmethod
+    def validate_run_timestamps(cls, value: datetime | None) -> datetime | None:
+        if value is not None and (value.tzinfo is None or value.utcoffset() is None):
+            raise ValueError("Run timestamps must be timezone-aware.")
+        return value
+
+    @field_validator("output", "error")
+    @classmethod
+    def validate_safe_step_payload(
+        cls, value: dict[str, object] | None
+    ) -> dict[str, object] | None:
+        return _validate_safe_run_payload(value)
 
 
 # AgendaEvent é a projeção canônica para calendários, sem implementar scheduler.
