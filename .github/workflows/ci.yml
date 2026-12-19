@@ -18,6 +18,8 @@ concurrency:
 jobs:
   lint-typecheck-test:
     name: lint + typecheck + unit
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -59,6 +61,28 @@ jobs:
           name: naf-resolved-uv-lock
           path: uv.lock
           if-no-files-found: error
+
+      - name: persist resolved lock to the owned task branch (temporary)
+        if: >-
+          github.event_name == 'pull_request' &&
+          github.actor == 'gabriel-slchaves' &&
+          github.event.pull_request.head.repo.full_name == github.repository &&
+          github.event.pull_request.head.ref == 'feat/f4.4-task-4.1-postgres-ledger'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        run: |
+          cp uv.lock /tmp/naf-resolved-uv.lock
+          git fetch origin "$HEAD_REF"
+          git checkout -B "$HEAD_REF" "origin/$HEAD_REF"
+          cp /tmp/naf-resolved-uv.lock uv.lock
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add uv.lock
+          if ! git diff --cached --quiet; then
+            git commit -m "build(naf): lock PostgreSQL checkpoint saver dependencies"
+            git push "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/${HEAD_REF}"
+          fi
 
       - name: skill choreography gate
         env:
