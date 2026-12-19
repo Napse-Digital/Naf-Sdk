@@ -12,9 +12,8 @@ from naf_sdk.contracts import EventType, WorkflowPattern, WorkflowRunStatus
 from naf_sdk.memory.search import resolve_retrieval_bindings
 from naf_sdk.runtime import WorkflowCompilationError
 from naf_sdk.skills import (
-    AuditSkillInput,
-    PolicySkillInput,
     Skill,
+    SkillErrorCode,
     SkillExecutionContext,
     SkillInput,
     SkillInvoker,
@@ -23,13 +22,19 @@ from naf_sdk.skills import (
     SkillPolicyViolationError,
     SkillRegistry,
     SkillResult,
-    ToolingSkillInput,
 )
+from naf_sdk.skills.audit_skill import AuditSkillInput
+from naf_sdk.skills.policy_skill import PolicySkillInput
+from naf_sdk.skills.tooling_skill import ToolingSkillInput
 from tests.factories.workflow_runtime import DeterministicWorkflowFactory, FrozenClock
 
 pytestmark = pytest.mark.unit
 
 T0 = datetime(2026, 12, 19, 12, 0, tzinfo=UTC)
+EXPECTED_VERIFIER_COUNT = 2
+EXPECTED_LOOP_ITERATIONS = 2
+EXPECTED_RETRY_ATTEMPTS = 2
+EXPECTED_TOOL_DURATION_MS = 250.0
 
 
 @pytest.mark.parametrize(
@@ -77,7 +82,7 @@ def test_each_canonical_pattern_runs_with_explicit_local_dependencies_and_checkp
         assert set(result["summary"].split("|")) == {"retrieved:a", "retrieved:b"}
     elif pattern is WorkflowPattern.ADVERSARIAL_VERIFICATION:
         assert result["passed"] is True
-        assert len(result["verdicts"]) == 2
+        assert len(result["verdicts"]) == EXPECTED_VERIFIER_COUNT
         assert factory.audit.records == [("policy_check", "generated:answer")]
     elif pattern is WorkflowPattern.GENERATE_AND_FILTER:
         assert [idea["value"] for idea in result["kept"]] == ["keep:alpha"]
@@ -87,7 +92,7 @@ def test_each_canonical_pattern_runs_with_explicit_local_dependencies_and_checkp
         assert result["winner"]["value"] == "longer"
     else:
         assert result["value"] == "seed:1:2"
-        assert result["iterations"] == 2
+        assert result["iterations"] == EXPECTED_LOOP_ITERATIONS
         assert result["done"] is True
 
 
@@ -120,7 +125,7 @@ def test_workflow_compiler_passes_injected_retry_policy_to_nodes() -> None:
 
     result = case.compiled.graph.invoke(case.input)
 
-    assert attempts == 2
+    assert attempts == EXPECTED_RETRY_ATTEMPTS
     assert result["value"] == "seed:1"
     assert result["iterations"] == 1
 
@@ -266,8 +271,6 @@ def test_policy_skill_uses_injected_clock_and_fails_closed_on_external_egress() 
 
 
 def test_audit_skill_uses_injected_clock_and_deterministic_event_identity() -> None:
-    import asyncio
-
     factory = DeterministicWorkflowFactory(clock=FrozenClock(T0))
     skill, store = factory.make_audit_skill()
     context = SkillExecutionContext(
@@ -317,7 +320,7 @@ def test_tooling_skill_uses_injected_monotonic_clock_and_local_adapter() -> None
     )
 
     assert result.result == {"result": "hello"}
-    assert result.duration_ms == 250.0
+    assert result.duration_ms == EXPECTED_TOOL_DURATION_MS
     assert adapter.calls == [{"text": "hello"}]
 
 
