@@ -6,10 +6,10 @@ import asyncio
 import json
 from collections.abc import Mapping
 from dataclasses import dataclass, field
-from naf_sdk.clock import Clock, SystemClock
 from enum import StrEnum
 from typing import Any, Protocol
 
+from naf_sdk.clock import Clock, SystemClock
 from naf_sdk.contracts.models import WorkflowRunStatus
 from naf_sdk.skills.context import SkillExecutionContext, _freeze_json_value, _thaw_json_value
 from naf_sdk.skills.contracts import (
