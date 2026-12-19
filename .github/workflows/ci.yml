@@ -67,10 +67,10 @@ jobs:
           CI_CHANGED_FILES="$changed_files" uv run python tools/ci/check_skill_choreography.py
 
       - name: ruff format check
-        run: uv run ruff format --diff tests/unit/test_workflow_checkpoint_config_unit.py tests/integration/test_postgres_workflow_checkpoint.py || true
+        run: uv run ruff format --check .
 
       - name: ruff lint
-        run: uv run ruff check --fix --diff tests/integration/test_postgres_workflow_checkpoint.py tests/unit/test_workflow_checkpoint_config_unit.py || true
+        run: uv run ruff check .
 
       - name: pyright
         run: uv run pyright
