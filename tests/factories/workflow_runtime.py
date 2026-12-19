@@ -215,7 +215,7 @@ class _ConnectorCatalog:
 
 
 class _LocalToolAdapter:
-    def __init__(self, clock: FrozenClock) -> None:
+    def __init__(self, clock: Clock) -> None:
         self.clock = clock
         self.calls: list[dict[str, object]] = []
 
