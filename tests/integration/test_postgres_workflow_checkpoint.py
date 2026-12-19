@@ -14,7 +14,7 @@ import pytest
 from alembic import command
 from alembic.config import Config
 from langgraph.graph import END, START, StateGraph
-from psycopg.errors import InsufficientPrivilege
+from naf_sdk.errors import InsufficientPrivilege
 from naf_sdk.contracts import WorkflowRun, WorkflowRunStatus
 from naf_sdk.runtime.checkpoint import postgres_workflow_checkpoint
 from naf_sdk.runtime.persistence import PostgresWorkflowRunStore
@@ -47,9 +47,7 @@ def _ensure_rls_role(dsn: str) -> None:
             """
         )
         conn.execute("GRANT USAGE ON SCHEMA public TO naf_workflow_rls_test")
-        conn.execute(
-            "GRANT SELECT, INSERT, UPDATE ON naf_workflow_runs TO naf_workflow_rls_test"
-        )
+        conn.execute("GRANT SELECT, INSERT, UPDATE ON naf_workflow_runs TO naf_workflow_rls_test")
         conn.execute(
             "GRANT SELECT, INSERT, UPDATE ON naf_workflow_step_runs TO naf_workflow_rls_test"
         )
