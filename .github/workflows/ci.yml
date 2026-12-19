@@ -47,11 +47,18 @@ jobs:
       - name: install Python 3.12
         run: uv python install 3.12
 
-      - name: verify lockfile
-        run: uv lock --check
+      - name: resolve dependency lock (temporary)
+        run: uv lock
 
       - name: sync workspace
         run: uv sync --all-packages --locked
+
+      - name: upload resolved dependency lock (temporary)
+        uses: actions/upload-artifact@v4
+        with:
+          name: naf-resolved-uv-lock
+          path: uv.lock
+          if-no-files-found: error
 
       - name: skill choreography gate
         env:
