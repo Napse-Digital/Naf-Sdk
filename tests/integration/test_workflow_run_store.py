@@ -192,5 +192,11 @@ def test_workflow_ledger_and_event_share_one_postgres_transaction(services_up: b
     assert event_store.list(tenant_id, subject_id=committed_run.id) == (committed_event,)
 
     with psycopg.connect(DSN, autocommit=True) as conn:
-        conn.execute("DELETE FROM naf_workflow_runs WHERE tenant_id = %s AND id = %s", (tenant_id, committed_run.id))
-        conn.execute("DELETE FROM naf_events WHERE tenant_id = %s AND id = %s", (tenant_id, committed_event.id))
+        conn.execute(
+            "DELETE FROM naf_workflow_runs WHERE tenant_id = %s AND id = %s",
+            (tenant_id, committed_run.id),
+        )
+        conn.execute(
+            "DELETE FROM naf_events WHERE tenant_id = %s AND id = %s",
+            (tenant_id, committed_event.id),
+        )
