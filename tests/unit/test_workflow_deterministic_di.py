@@ -7,6 +7,7 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 from langgraph.checkpoint.memory import InMemorySaver
+from langchain_core.runnables import RunnableConfig
 from langgraph.types import RetryPolicy
 from naf_sdk.contracts import EventType, WorkflowPattern, WorkflowRunStatus
 from naf_sdk.memory.search import resolve_retrieval_bindings
@@ -56,7 +57,7 @@ def test_each_canonical_pattern_runs_with_explicit_local_dependencies_and_checkp
     saver = InMemorySaver()
     factory = DeterministicWorkflowFactory(checkpointer=saver, clock=FrozenClock(T0))
     case = factory.compile_case(pattern)
-    config = {"configurable": {"thread_id": thread_id}}
+    config: RunnableConfig = {"configurable": {"thread_id": thread_id}}
 
     result = case.compiled.graph.invoke(case.input, config=config)
 
