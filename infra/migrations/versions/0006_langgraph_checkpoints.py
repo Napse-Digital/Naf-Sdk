@@ -8,9 +8,8 @@ Create Date: 2026-12-19
 from collections.abc import Sequence
 
 from alembic import op
-from sqlalchemy.engine import URL
-
 from naf_sdk.runtime.checkpoint import setup_postgres_checkpoint_schema
+from sqlalchemy.engine import URL
 
 revision: str = "0006"
 down_revision: str | None = "0005"
