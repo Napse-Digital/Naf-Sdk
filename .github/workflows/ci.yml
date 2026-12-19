@@ -66,6 +66,9 @@ jobs:
           fi
           CI_CHANGED_FILES="$changed_files" uv run python tools/ci/check_skill_choreography.py
 
+      - name: temporary deterministic DI format diff
+        run: uv run ruff format --diff tests/factories/workflow_runtime.py tests/unit/test_workflow_deterministic_di.py || true
+
       - name: ruff format check
         run: uv run ruff format --check .
 
