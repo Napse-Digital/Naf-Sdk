@@ -412,7 +412,7 @@ class DeterministicWorkflowFactory:
             vector_source_ids=("vector-local",),
             embedding_model_id="embedding-local",
             graph=GraphExpansionConfig(enabled=True, source_id="graph-local", max_depth=1),
-            rerank=RetrievalRerankConfig(reranker_id="reranker-local", candidate_limit=4),
+            rerank=RetrievalRerankConfig(reranker_id="reranker-local", candidate_limit=10),
         )
 
     def make_policy_skill(self) -> PolicySkill:
