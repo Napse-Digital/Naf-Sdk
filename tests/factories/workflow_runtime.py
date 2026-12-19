@@ -7,7 +7,6 @@ from dataclasses import dataclass
 from datetime import UTC, datetime, timedelta
 from typing import Any
 
-from naf_sdk.clock import Clock
 from naf_sdk.contracts import (
     AgentScope,
     GraphExpansionConfig,
@@ -215,7 +214,7 @@ class _ConnectorCatalog:
 
 
 class _LocalToolAdapter:
-    def __init__(self, clock: Clock) -> None:
+    def __init__(self, clock: FrozenClock) -> None:
         self.clock = clock
         self.calls: list[dict[str, object]] = []
 
@@ -290,7 +289,7 @@ class DeterministicWorkflowFactory:
         *,
         checkpointer: Any = None,
         retry_policy: Any = None,
-        clock: Clock | None = None,
+        clock: FrozenClock | None = None,
     ) -> None:
         self.clock = clock or FrozenClock()
         self.checkpointer = checkpointer
