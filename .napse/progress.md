@@ -1,6 +1,6 @@
 # NAF SDK — Progress Snapshot
 
-Atualizado em 2026-12-18.
+Atualizado em 2026-12-18 (São Paulo; 2026-12-19 UTC).
 
 Este arquivo é o snapshot operacional. O estado canônico de trabalho, decisões e histórico permanece no GitHub: documentação, ADRs, Issues e Pull Requests. Não usar este arquivo como diário acumulado.
 
@@ -8,8 +8,8 @@ Este arquivo é o snapshot operacional. O estado canônico de trabalho, decisõe
 
 - Repositório canônico: `Napse-Digital/Naf-Sdk`.
 - Branch canônica: `main`.
-- HEAD confirmado em `main`: `785a9fffffeddd4b194133f7fe89ad1e03905aa5` (PR #26 lifecycle integrada em 2026-12-19 UTC / 2026-12-18 São Paulo).
-- Branch remota ativa desta sessão: `chore/repository-branch-cleanup` (PR #28); inventário local/worktrees segue não verificado por falta de checkout local. `feat/deep-agents-runtime` permanece separada e referenciada pelo Issue #20.
+- HEAD confirmado em `main`: `a9a2d18bdef1b56f6e11a9ddf5542c5762691130` (PR #30 / F4.3 Task 3.4 integrada; CI pós-merge `50427389312` passou).
+- Branch remota ativa desta sessão: `feat/f4.4-task-4.1-postgres-persistence` (Issue #31), criada sobre o HEAD canônico confirmado. O inventário local/worktrees segue não verificado porque esta sessão não dispõe de checkout local. `feat/deep-agents-runtime` permanece separada e referenciada pelo Issue #20.
 - O estado de worktrees, alterações não commitadas e arquivos locais não rastreados não pode ser inferido pelo GitHub remoto; verificar localmente antes de abrir uma nova lane.
 - Chavess: vendor pinado em `tooling/chavess/`; `.chavess/` é estado operacional local, ignorado e descartável.
 - `.napse/` é o contrato durável de missões, decisões, progresso e fontes do NAF.
@@ -66,22 +66,22 @@ Este arquivo é o snapshot operacional. O estado canônico de trabalho, decisõe
 |---|---|---:|---|
 | [F4.1 Skill Contract e Registry](F4.1-skill-contract-and-registry.md) | Interfaces, schemas, registry, contexto e erros | 4 | COMPLETED |
 | [F4.2 Seis SDK Skills](F4.2-six-core-skills.md) | Context, Memory, Search, Policy, Audit, Tooling | 6 | COMPLETED |
-| [F4.3 Workflow Compiler e Runner](F4.3-workflow-compiler-runner.md) | RAG tipado, compilation, lifecycle, DI | 4 | IN_PROGRESS |
-| [F4.4 Persistência e Superfícies](F4.4-persistence-and-surfaces.md) | Postgres, API, consulta, MCP, CLI | 5 | PLANNED |
+| [F4.3 Workflow Compiler e Runner](F4.3-workflow-compiler-runner.md) | RAG tipado, compilation, lifecycle, DI | 4 | COMPLETED |
+| [F4.4 Persistência e Superfícies](F4.4-persistence-and-surfaces.md) | Postgres, API, consulta, MCP, CLI | 5 | IN_PROGRESS |
 | [F4.5 Integração e Validação](F4.5-integration-and-validation.md) | Worker, matriz 6×6, resiliência, frontend, gates | 5 | PLANNED |
 
-**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4) e F4.2 (6/6) estão concluídas e integradas em `main` via PRs #3–#12; F4.3 / Tasks 3.1–3.3 estão integradas em `main` pelas PRs #13, #14 e #26. Task 3.4 está implementada na branch `feat/f4.3-task-3.4-deterministic-di`, PR #30 aberta para revisão/merge; CI remoto completo passou (289 testes, 85,90% de cobertura). F4.4–F4.5 permanecem planejadas.
+**Total planejado:** 24 tasks técnicas em 5 missões. F4.1 (4/4), F4.2 (6/6) e F4.3 (4/4) estão concluídas e integradas em `main` via PRs #3–#14, #26 e #30. F4.4 (5 tasks) está ativa; Task 4.1 está planejada e rastreada na Issue #31. F4.5 permanece planejada.
 
 - F4.3 / Task 3.1 — Retrieval/RAG tipado em `WorkflowDefinition` concluído e integrado pela PR #13 (squash `f3b6f4c253b399e5c5bcfe127b183d61d0a4d423`). CI `47177455488` passou em todos os gates, incluindo Docker Compose, API health e Postgres EventStore/RLS.
 - F4.3 / Task 3.2 — `WorkflowCompiler` implementado em `runtime/compiler.py`, reutilizando os seis builders existentes e adapters injetados; PR #14 integrada em `main` em 2026-12-06, CI `48185779023` passou.
 - F4.3 / Task 3.3 — `WorkflowStepRun` e lifecycle determinístico integrados pela PR #26 (merge `021f5e4539a03cf410ba24cea3f3ee672b0e10af`). PR CI `50416521272` e push pós-merge `50417238222` passaram; recovery após restart e idempotência de side effects continuam no escopo de F4.4/F4.5.
-- F4.3 / Task 3.4 — DI determinística implementada na PR #30: `Clock`/`SystemClock`, injeção de clock em SkillInvoker/Policy/Audit/Tooling, retry e checkpointer nos seis builders LangGraph, factories de fakes sem egress e E2E dos seis padrões. CI `50424109108` passou em todos os gates: Ruff, Pyright, 289 unit tests (9 deselected), cobertura 85,90%, REST↔MCP e Docker Compose com API health + PostgreSQL EventStore/RLS. PR está aberta e pronta para revisão, ainda não mergeada. Checkpoint recovery é em memória/no mesmo processo; durabilidade pós-restart e idempotência de side effects seguem em F4.4/F4.5.
+- F4.3 / Task 3.4 — DI determinística integrada pela PR #30 em `main` no merge commit `a9a2d18bdef1b56f6e11a9ddf5542c5762691130`. CI da PR `50424947559` passou em Ruff, Pyright, 289 unit tests (9 deselected), cobertura 85,90%, REST↔MCP e Docker Compose/Postgres RLS; CI pós-merge `50427389312` também passou nos três jobs. Checkpoint recovery foi provado apenas com `InMemorySaver` no mesmo processo; recuperação durável e idempotência de side effects seguem em F4.4/F4.5.
 - Repository cleanup — issue #27 / PR #28 implementa cleanup conservador de branches, com planner test-first, bloqueios para PRs/issues abertas, default/canonical/protected branches e validação do SHA antes de excluir. CI `50419399691` passou: 274 testes, 85.82% coverage, contrato REST↔MCP e Docker Compose/API/Postgres RLS. Workflow dispara em push para `main`; ainda não apagou branches até ser mergeada.
 - GitHub Actions Project #1 — run `50417390292` falhou ao resolver ProjectV2 #1. A workflow `add-to-project.yml` só existe na branch default antiga e o Project token/URL precisa de correção de acesso/configuração; nenhuma credencial foi exposta.
 
 ### Próximo passo
 
-PR #30 (F4.3 Task 3.4) aguarda revisão/merge após CI integralmente verde. Após integração, a próxima fase é F4.4 persistência/API/MCP/CLI; F4.5 worker/resiliência/integração vem depois. Deep Agents adoption permanece separada nas Issues #19/#20.
+F4.4 / Task 4.1 — persistência relacional tenant-aware de WorkflowRun/WorkflowStepRun e checkpoints LangGraph no PostgreSQL existente — está aberta na [Issue #31](https://github.com/Napse-Digital/Naf-Sdk/issues/31), branch `feat/f4.4-task-4.1-postgres-persistence`. Baseline e plano foram documentados; implementação e critérios de aceite ainda não começaram. F4.5 segue depois das superfícies API/MCP/CLI. Deep Agents adoption permanece separada nas Issues #19/#20.
 
 ## Desktop consolidation — 2026-12-08
 
@@ -115,10 +115,11 @@ PR #30 (F4.3 Task 3.4) aguarda revisão/merge após CI integralmente verde. Apó
 ```yaml
 next_agent:
   owner: "unassigned — executor selected explicitly by the user"
-  branch: "to be created after local preflight"
-  worktree: "remote implementation only until local git worktree list/status can be inspected"
-  mission: "F4.3-workflow-compiler-runner"
-  scope: "Implement F4.3 Task 3.4 deterministic dependency injection test-first: injected factories for skills, model, retriever/vector/graph, policy, audit, tool connectors, clock and checkpointer; prove execution without LLM credentials or external egress and cover retry, timeout, policy block, adapter failure, checkpoint recovery and one deterministic E2E per existing pattern. Then proceed in dependency order through F4.4 persistence/API/MCP/CLI and F4.5 worker, idempotency, integration and frontend contract wiring. Keep Deep Agents adoption (#19/#20) as a separate workstream; preserve the six LangGraph patterns and do not remove Chavess without capability equivalence."
+  branch: "feat/f4.4-task-4.1-postgres-persistence"
+  worktree: "remote branch created from canonical main a9a2d18bdef1b56f6e11a9ddf5542c5762691130; local worktree/dirty state not verified"
+  mission: "F4.4-persistence-and-surfaces / Task 4.1"
+  issue: 31
+  scope: "Implement tenant-bound PostgreSQL persistence for WorkflowRun/WorkflowStepRun and durable LangGraph checkpoints. Preserve separation between workflow business ledger and saver-owned checkpoint schema; validate dependency compatibility with uv.lock, migrations, role-restricted RLS, redaction/retention, transaction/event consistency and restart recovery. No code or acceptance criteria are yet marked complete. Do not start API/MCP/CLI tasks until Task 4.1 is accepted."
   required_gates:
     - "git worktree list"
     - "git status --short --branch"
