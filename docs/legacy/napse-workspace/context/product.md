@@ -1,4 +1,6 @@
-# Contexto de Produto — NAF SDK
+# Contexto de Produto — NAF SDK (cache histórico)
+
+> LEGADO: síntese derivada da arquitetura antiga de NAF SDK. Não é Product Specification atual nem substitui decisões em Napse, NAF atual ou ALDC.
 
 > Síntese destilada das fontes de verdade (Notion + Linear). Atualizar via `/state-sync`.
 

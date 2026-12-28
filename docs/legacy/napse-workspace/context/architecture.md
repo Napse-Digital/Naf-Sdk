@@ -1,4 +1,6 @@
-# Contexto de Arquitetura — NAF SDK
+# Contexto de Arquitetura — NAF SDK (cache histórico)
+
+> LEGADO: síntese derivada da arquitetura antiga de NAF SDK. Não é arquitetura vigente da Napse nem baseline para o NAF atual.
 
 > Síntese destilada das fontes Notion + decisões Linear NAPSE-5–8/NAPSE-20. Atualizar via `/state-sync`.
 
