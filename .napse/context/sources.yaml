@@ -3,7 +3,7 @@ snapshot:
   generated_on: "2026-12-28"
   repository: "Napse-Digital/Naf-Sdk"
   branch: "codex/backend-cli-mcp-ci-memory"
-  commit: "57c8a4547d4479628b6c4e2c436dc775b7473eda"
+  commit: "4b2faf2462f859918a0bb46082109526c61fc7d4"
 sources:
   - id: legacy-repository
     authority: "identificação e finalidade histórica deste repositório"
@@ -12,13 +12,13 @@ sources:
     ref: "codex/backend-cli-mcp-ci-memory"
     verified_on: "2026-12-28"
   - id: legacy-archive
-    authority: "proveniência das decisões, missões, contexto, tarefas, policies e evals históricos"
+    authority: "proveniência de artefatos históricos do workspace antigo"
     path: "docs/legacy/napse-workspace/README.md"
     uri: "https://github.com/Napse-Digital/Naf-Sdk/blob/codex/backend-cli-mcp-ci-memory/docs/legacy/napse-workspace/README.md"
     ref: "codex/backend-cli-mcp-ci-memory"
     verified_on: "2026-12-28"
   - id: archived-master-prompt
-    authority: "instruções históricas do antigo NAF SDK; somente referência histórica"
+    authority: "instruções históricas do antigo NAF SDK; somente referência"
     path: "docs/prompts/NAF_SDK_MASTER_PROMPT.md"
     uri: "https://github.com/Napse-Digital/Naf-Sdk/blob/codex/backend-cli-mcp-ci-memory/docs/prompts/NAF_SDK_MASTER_PROMPT.md"
     ref: "codex/backend-cli-mcp-ci-memory"
