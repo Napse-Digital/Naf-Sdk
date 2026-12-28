@@ -5,27 +5,39 @@ snapshot:
   branch: "codex/backend-cli-mcp-ci-memory"
   commit: "57c8a4547d4479628b6c4e2c436dc775b7473eda"
 sources:
-  - id: repository-index
-    authority: "índice do repositório legado"
+  - id: legacy-repository
+    authority: "identificação e finalidade histórica deste repositório"
     path: "README.md"
     uri: "https://github.com/Napse-Digital/Naf-Sdk/blob/codex/backend-cli-mcp-ci-memory/README.md"
     ref: "codex/backend-cli-mcp-ci-memory"
     verified_on: "2026-12-28"
-  - id: legacy-master-prompt
-    authority: "guia histórico do antigo NAF SDK"
+  - id: legacy-archive
+    authority: "proveniência das decisões, missões, contexto, tarefas, policies e evals históricos"
+    path: "docs/legacy/napse-workspace/README.md"
+    uri: "https://github.com/Napse-Digital/Naf-Sdk/blob/codex/backend-cli-mcp-ci-memory/docs/legacy/napse-workspace/README.md"
+    ref: "codex/backend-cli-mcp-ci-memory"
+    verified_on: "2026-12-28"
+  - id: archived-master-prompt
+    authority: "instruções históricas do antigo NAF SDK; somente referência histórica"
     path: "docs/prompts/NAF_SDK_MASTER_PROMPT.md"
     uri: "https://github.com/Napse-Digital/Naf-Sdk/blob/codex/backend-cli-mcp-ci-memory/docs/prompts/NAF_SDK_MASTER_PROMPT.md"
     ref: "codex/backend-cli-mcp-ci-memory"
     verified_on: "2026-12-28"
-  - id: archived-operational-tree
-    authority: "arquivo histórico de decisões, missões, policies e evals"
-    path: "docs/legacy/napse-workspace/"
-    uri: "https://github.com/Napse-Digital/Naf-Sdk/tree/codex/backend-cli-mcp-ci-memory/docs/legacy/napse-workspace"
-    ref: "codex/backend-cli-mcp-ci-memory"
-    verified_on: "2026-12-28"
   - id: current-naf
-    authority: "fundação técnica atual de agentes da Napse"
+    authority: "fundação técnica vigente de agentes da Napse"
     path: "README.md"
     uri: "https://github.com/Napse-Digital/napse-agent-framework/blob/main/README.md"
+    ref: "main"
+    verified_on: "2026-12-28"
+  - id: organization-authority
+    authority: "fronteiras corporativas e de produto entre Napse, NAF e ALDC"
+    path: "docs/solution-engineering-architecture/ecosystem-authority-boundaries.md"
+    uri: "https://github.com/Napse-Digital/napse/blob/main/docs/solution-engineering-architecture/ecosystem-authority-boundaries.md"
+    ref: "main"
+    verified_on: "2026-12-28"
+  - id: aldc-lifecycle
+    authority: "lifecycle canônico de engenharia"
+    path: "docs/interfaces/contracts.md"
+    uri: "https://github.com/Napse-Digital/ALDC/blob/main/docs/interfaces/contracts.md"
     ref: "main"
     verified_on: "2026-12-28"
