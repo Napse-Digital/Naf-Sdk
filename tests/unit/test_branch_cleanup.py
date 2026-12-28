@@ -194,3 +194,24 @@ def test_ignore_merged_pull_requests_from_forks_or_noncanonical_base():
     )
 
     assert result == []
+
+
+def test_preserve_branch_used_as_base_by_an_open_pull_request():
+    result = plan_branch_deletions(
+        branches=[branch("feat/base", "abc")],
+        pull_requests=[merged_pr("feat/base", "abc")],
+        open_pull_requests=[
+            {
+                "head": {"ref": "feat/stacked"},
+                "base": {"ref": "feat/base"},
+                "title": "Stacked work",
+                "body": "",
+            }
+        ],
+        open_issues=[],
+        comparisons={},
+        default_branch="codex/stale",
+        canonical_branch="main",
+        repository=REPOSITORY,
+    )
+    assert result == []

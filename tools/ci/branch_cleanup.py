@@ -34,10 +34,14 @@ def _is_referenced(
     open_pull_requests: Sequence[JsonObject],
     open_issues: Sequence[JsonObject],
 ) -> bool:
+    """Preserve refs used by active PR heads, bases, or issue context."""
     for pull_request in open_pull_requests:
         head = _object(pull_request.get("head"))
-        if head.get("ref") == branch or _mentions_branch(
-            branch, pull_request.get("title"), pull_request.get("body")
+        base = _object(pull_request.get("base"))
+        if (
+            head.get("ref") == branch
+            or base.get("ref") == branch
+            or _mentions_branch(branch, pull_request.get("title"), pull_request.get("body"))
         ):
             return True
 
