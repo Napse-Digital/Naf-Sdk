@@ -3,7 +3,7 @@
 **Snapshot verificado:** 2026-12-28  
 **Repositório:** Napse-Digital/Naf-Sdk  
 **Branch padrão:** codex/backend-cli-mcp-ci-memory  
-**Commit-base observado:** 4b2faf2462f859918a0bb46082109526c61fc7d4
+**Commit-base observado:** 1ee068273e4f696f571895e0dad5f0b69109a735
 
 ## Propósito e status
 
@@ -19,6 +19,12 @@ Este repositório é um predecessor histórico do framework de agentes da Napse.
 ## Limite de reutilização
 
 Antes de reutilizar qualquer código, contrato ou ideia, comparar com a implementação, os schemas e os testes do NAF atual e com os contratos/lifecycle do ALDC. Não copiar a arquitetura antiga inteira para os repositórios atuais.
+
+## Limpeza de branches
+
+- O workflow conservador `.github/workflows/branch-cleanup.yml` e o planner `tools/ci/branch_cleanup.py` foram integrados pela PR #28 e executaram com sucesso em `main`. A regra é fail-closed: só remove refs comprovadamente mergeadas em `main` ou totalmente contidas, sem PR/Issue aberta; preserva branch padrão, branch canônica, protegidas e commits únicos.
+- O workflow monitora `main`, mas a branch padrão configurada no GitHub continua `codex/backend-cli-mcp-ci-memory`. A PR #34 de normalização do cache foi integrada nessa branch padrão, não em `main`, então não acionou o workflow. A branch da PR permanece no remoto.
+- A flag nativa `delete_branch_on_merge` está desabilitada neste repositório; o mecanismo existente é o workflow local. Não criar automação duplicada nem alterar a branch padrão sem decisão explícita.
 
 ## Regra de continuidade
 
