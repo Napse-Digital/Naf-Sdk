@@ -1,16 +1,15 @@
-# NAF SDK
+# NAF SDK — repositório legado
 
-**Napse Agent Framework — fundação de criação e orquestração de agentes da Napse.**
+**Predecessor histórico do framework de agentes da Napse. Não é a fundação técnica vigente.**
 
-> Infra interna agora, com contratos *public-ready* para virar o produto **Cortex** depois. Tudo que tem IA na Napse roda sobre o NAF SDK.
+> O NAF atual está em [Napse-Digital/napse-agent-framework](https://github.com/Napse-Digital/napse-agent-framework). O lifecycle de engenharia está em [ALDC](https://github.com/Napse-Digital/ALDC). Este repositório é mantido como referência histórica e não define decisões atuais de runtime, produto ou governança.
 
 ## Ler antes de tudo
 
-1. **`docs/prompts/NAF_SDK_MASTER_PROMPT.md`** — fonte canônica de instruções para Claude Code e Codex.
-2. **`.napse/context/product.md`** — síntese de produto.
-3. **`.napse/context/architecture.md`** — síntese de arquitetura.
-4. **Notion** — `NAF SDK — PRD`, `NAF SDK — Especificação Técnica`, `Arquitetura Técnica`.
-5. **Linear** — time `Napse`, projeto `Fundação — Decisões de arquitetura`.
+1. **`.napse/context/project-state.md`** — status histórico deste repositório.
+2. **`.napse/context/sources.yaml`** — fontes atuais e autoridades vigentes.
+3. **`docs/legacy/napse-workspace/README.md`** — arquivo de proveniência do workspace antigo.
+4. **`docs/prompts/NAF_SDK_MASTER_PROMPT.md`** — prompt histórico, não instrução canônica para o NAF atual.
 
 ## Estrutura
 
@@ -56,7 +55,7 @@ docs/{adr, architecture, prompts, runbooks}
 ./scripts/bootstrap/naf-sdk-init.sh
 ```
 
-## Fases (build cut)
+## Fases históricas (build cut)
 
 ```
 F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
@@ -80,10 +79,4 @@ A antiga árvore operacional .napse (decisões, políticas, missões, evals e co
 
 ## Status
 
-🚧 **Missão 0 — Bootstrap em andamento.** Ver `.napse/progress.md`.
-
-O NAF SDK é o framework geral para criar e orquestrar agentes em diferentes domínios.
-Chavess é uma toolkit especializada de engenharia de software que um coding agent
-construído com NAF pode utilizar; não é o runtime geral do NAF nem seu control plane.
-O Napse Digital Desktop é o control plane visual do usuário. O NAF expõe capacidades
-reutilizáveis de agentes, workflows, memória e ferramentas por API, SDK e MCP.
+Este repositório é histórico e não está no caminho de desenvolvimento do NAF atual. A fase de bootstrap e os nomes/arquiteturas descritos acima registram o projeto predecessor; não representam estado de implementação vigente. Consulte o NAF atual e o ALDC antes de qualquer reutilização. Ver `.napse/progress.md` para o último handoff deste arquivo histórico.
