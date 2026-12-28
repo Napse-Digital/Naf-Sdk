@@ -1,7 +1,6 @@
 """Pure workflow checkpoint config contract tests."""
 
 from pydantic import BaseModel
-
 import pytest
 
 from naf_sdk.runtime.checkpoint import _safe_serializer, workflow_checkpoint_config
