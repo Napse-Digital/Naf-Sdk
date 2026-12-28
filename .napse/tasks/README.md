@@ -1,20 +1,9 @@
-# .napse/tasks/
+# Notas locais de implementação
 
-Arquivos de task **locais**, espelhando 1:1 issues do Linear. Cada task vira `<LINEAR-ID>.md` aqui.
+Este diretório contém somente notas temporárias necessárias à continuidade de uma tarefa neste repositório.
 
-Cada task liga:
-
-- Linear issue.
-- Missão local (`.napse/missions/`).
-- Branch git e worktree.
-- Commits.
-- Gates aplicados e artefatos gerados.
-
-**Regra de lock**: um único escritor por task. Antes de editar, o agente cria `.napse/locks/<TASK-ID>.lock` com PID + timestamp. Bloqueia se outro lock estiver ativo.
-
-**Regra de encerramento**: toda task e toda sessão terminam com cache checkpoint.
-Atualizar no mínimo `.napse/progress.md` e `.napse/context/sources.yaml`; quando
-houver decisão ou aprendizado durável, atualizar também memória e contextos.
-
-**Regra de agente**: nenhuma task pode ativar ou liberar um agente sem manifesto,
-casos, baseline e resultado PASS próprios registrados em `.napse/evals/`.
+- Não espelhar Issues do Linear, Changes, WorkUnits ou outros trackers.
+- Cada nota aponta para a referência canônica quando existir.
+- IDs locais não criam aprovação, autorização ou status de lifecycle.
+- Decisões e aprendizados duráveis pertencem à documentação normativa, não ao cache.
+- Remover ou arquivar notas obsoletas após preservar qualquer conteúdo necessário.
