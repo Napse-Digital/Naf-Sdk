@@ -3,7 +3,7 @@ snapshot:
   generated_on: "2026-12-28"
   repository: "Napse-Digital/Naf-Sdk"
   branch: "codex/backend-cli-mcp-ci-memory"
-  commit: "4b2faf2462f859918a0bb46082109526c61fc7d4"
+  commit: "1ee068273e4f696f571895e0dad5f0b69109a735"
 sources:
   - id: legacy-repository
     authority: "identificação e finalidade histórica deste repositório"
