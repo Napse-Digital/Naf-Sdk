@@ -1,48 +1,18 @@
-# AGENTS.md
+# AGENTS.md — repositório histórico
 
-> Entrada fina para Codex.
-> **A fonte canônica única é `docs/prompts/NAF_SDK_MASTER_PROMPT.md`.**
+Este repositório é o predecessor do NAF atual. Não é baseline de arquitetura, produto, runtime, identidade, autonomia ou lifecycle da Napse.
 
-## Limite do cache .napse
+## Autoridades atuais
 
-- .napse/ é somente cache reconstruível para agentes de implementação: contexto derivado, progresso, notas de tarefa e memória de desenvolvimento.
-- Decisões, policies, missões e definições/evals de produto não são registros do cache. A árvore histórica foi preservada em docs/legacy/napse-workspace/.
-- O NAF SDK é um predecessor legado; não reutilize sua arquitetura como baseline do NAF atual sem reconciliação explícita.
-- Siga o [padrão de cache .napse da Napse](https://github.com/Napse-Digital/napse/blob/main/docs/solution-engineering-architecture/implementation-continuity-cache.md).
+- **NAF atual:** https://github.com/Napse-Digital/napse-agent-framework
+- **Lifecycle de engenharia:** https://github.com/Napse-Digital/ALDC
+- **Fronteiras organizacionais e de produto:** https://github.com/Napse-Digital/napse/blob/main/docs/solution-engineering-architecture/ecosystem-authority-boundaries.md
 
-## Antes de qualquer ação
+## Instruções para manutenção deste repositório
 
-1. Leia `docs/prompts/NAF_SDK_MASTER_PROMPT.md` na íntegra.
-2. Leia `.napse/context/product.md` e `.napse/context/architecture.md`.
-3. Cheque `.napse/progress.md` para o estado atual.
-4. Cheque Linear (time Napse) e Notion (`NAF SDK — PRD`, `NAF SDK — Especificação Técnica`) para fontes vivas.
-
-## Regra zero
-
-- **Plan Mode antes de código.** Sem plano aprovado, não editar arquivos.
-- **Um único escritor por task** — cria `.napse/locks/<TASK-ID>.lock` antes de editar.
-- **Worktree isolado por agente.** Codex e Claude Code não podem compartilhar o mesmo checkout/HEAD/índice enquanto trabalham em paralelo; use `git worktree` ou clone separado.
-- **Higiene de cache validada.** O agente principal só limpa cache após provar inutilidade: listar candidatos, classificar como derivável/descartável, confirmar que não está stageado nem serve continuidade, e só então remover. Nunca limpar `.napse/`, lockfiles, `.venv`, `node_modules` ou artefatos necessários.
-- **Após 3 falhas no mesmo gate, escalar.** Não fique em loop.
-- **Eval obrigatório por agente.** Sem manifesto, casos, baseline e PASS, não ativar/liberar agente.
-- **Fim de sessão exige checkpoint** em `.napse/progress.md` e `.napse/context/sources.yaml`.
-- **Cada agente atualiza sua própria task no Notion e no Linear** quando as tools estiverem callable; não centralizar state-sync externo em outro agente.
-- **Fim de sessão descreve o próximo agente** com owner, branch, missão, escopo, áreas, gates e bloqueios.
-- **Fim de sessão cruza Codex/Claude**: escreva o que entregou para o par e gere a próxima missão dele; espere o output do par trazer a sua próxima missão.
-- **Done exige merge em `main` e push de `main`**; se falhar, registrar bloqueio e próximo agente.
-
-## Stack & fronteiras
-
-- Python 3.12 + uv. Monorepo: `packages/{core, cli, connectors, shared, napse-core}`, `apps/{api, mcp, worker, web}`, `agents/knowledge-management`.
-- Regra de ouro: **NOF especifica · AgentCortex decide · Runtime executa.**
-- `apps/mcp` deriva contratos de `apps/api`. Nunca inventar paralelos.
-
-## Não confundir
-
-- `Napse Core skills` (`/grill-me`, `/tdd`…) → metodologia build-time, em `packages/napse-core`.
-- `SDK skills` (MemorySkill, ContextSkill…) → unidades runtime do NAF SDK, em `packages/core`.
-- `Cortex engines` (MemoryCortex, AgentCortex…) → product-facing do CortexOS, **fora deste repositório**.
-
-## Fim
-
-Para tudo mais, **ver o master prompt**.
+1. Leia .napse/context/project-state.md e .napse/context/sources.yaml.
+2. Trate docs/legacy/napse-workspace/ e docs/prompts/NAF_SDK_MASTER_PROMPT.md como material histórico.
+3. Não reutilize ou promova arquiteturas, políticas, missões, evals, tarefas ou memória antigas sem revisão contra NAF e ALDC atuais.
+4. .napse/ é apenas cache reconstruível: estado, fontes, notas locais e handoff. Não espelhe Issues, Changes, WorkUnits, memory, policies ou registros de produto.
+5. Não introduza funcionalidades do Desktop nem reabra o antigo roadmap por inferência. Este repositório só recebe manutenção histórica ou recuperação de ativo quando explicitamente solicitada.
+6. Não declare comportamento, teste, aprovação ou release sem evidência observada.
