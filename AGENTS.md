@@ -3,6 +3,13 @@
 > Entrada fina para Codex.
 > **A fonte canônica única é `docs/prompts/NAF_SDK_MASTER_PROMPT.md`.**
 
+## Limite do cache .napse
+
+- .napse/ é somente cache reconstruível para agentes de implementação: contexto derivado, progresso, notas de tarefa e memória de desenvolvimento.
+- Decisões, policies, missões e definições/evals de produto não são registros do cache. A árvore histórica foi preservada em docs/legacy/napse-workspace/.
+- O NAF SDK é um predecessor legado; não reutilize sua arquitetura como baseline do NAF atual sem reconciliação explícita.
+- Siga o [padrão de cache .napse da Napse](https://github.com/Napse-Digital/napse/blob/main/docs/solution-engineering-architecture/implementation-continuity-cache.md).
+
 ## Antes de qualquer ação
 
 1. Leia `docs/prompts/NAF_SDK_MASTER_PROMPT.md` na íntegra.

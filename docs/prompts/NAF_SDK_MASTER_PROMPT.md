@@ -2,7 +2,8 @@
 
 > **Fonte canônica única** para Claude Code e Codex.
 > `AGENTS.md` e `CLAUDE.md` apontam para este arquivo.
-> Versão: v0.4 (F0 — regra de encerramento multiagente — 2026-06-06).
+> Versão: v0.4 (F0 — regra de encerramento multiagente — 2026-06-06).  
+> **Aviso:** guia histórico do NAF SDK legado. Não define o NAF atual nem a arquitetura transversal vigente da Napse. Os diretórios de decisões, policies, missões e evals abaixo são um arquivo histórico em docs/legacy/napse-workspace/.
 
 ---
 
@@ -183,7 +184,7 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 
 ### Qualidade
 - `/eval-suite` contínuo desde F2.
-- Todo agente recebe um contrato em `.napse/evals/agents/<agent-id>.yaml`, casos em `tests/evals/agents/<agent-id>/` e baseline versionado antes da ativação.
+- Todo agente recebe um contrato em `docs/legacy/napse-workspace/evals/agents/<agent-id>.yaml`, casos em `tests/evals/agents/<agent-id>/` e baseline versionado antes da ativação.
 - Mudança de prompt, tools, policies, modelo, memória ou workflow exige reexecução dos evals afetados.
 - `/execution-trace` em F4+.
 - `/token-audit` pós-F6.
@@ -199,9 +200,9 @@ F0 → F1 → F2 → { F3 · F4 · F5 } → F6 → F7 → F8
 - Antes de qualquer operação git que altere HEAD ou índice, ambos verificam se estão em worktree/clone isolado. É proibido compartilhar a mesma working tree entre agentes ativos: troca de branch, reset, stage, commit, merge ou push em uma working tree compartilhada pode apagar arquivos do outro agente ou mover o checkpoint para a branch errada.
 - O agente principal/coordenador executa auditoria de cache de forma recorrente, especialmente antes de passar missão para o par. A limpeza não é automática: ela depende do método de validação de inutilidade acima. Quando houver dúvida se o dado é cache ou continuidade, preservar e registrar para debate.
 - **Contextos separados** para os papéis:
-  - **Planner** — propõe plano (lê fontes, escreve `.napse/missions/` e `.napse/tasks/`).
+  - **Planner** — propõe plano (lê fontes, escreve `docs/legacy/napse-workspace/missions/` e `.napse/tasks/`).
   - **Generator** — implementa código sob o plano aprovado.
-  - **Evaluator** — roda evals, compara com baselines em `.napse/evals/`. Não corrige código.
+  - **Evaluator** — roda evals, compara com baselines em `docs/legacy/napse-workspace/evals/`. Não corrige código.
   - **Fixer** — atua quando Evaluator falha. Pode pedir replanejamento se a falha for de design.
 - Após **3 falhas no mesmo gate**, bloquear e escalar.
 - Cada task amarra: Linear issue + missão local + branch + commits + gates + artefatos.

@@ -34,7 +34,7 @@ agents/
 tests/{unit, integration, contract, e2e, evals}
 infra/{compose, docker, migrations, ci}
 docs/{adr, architecture, prompts, runbooks}
-.napse/                # contrato portátil — cache operacional entre sessões
+.napse/                # cache de continuidade da implementação
 ```
 
 ## Pré-requisitos
@@ -48,12 +48,12 @@ docs/{adr, architecture, prompts, runbooks}
 
 ```powershell
 # Windows
-./.napse/init.ps1
+./scripts/bootstrap/naf-sdk-init.ps1
 ```
 
 ```bash
 # Unix
-./.napse/init.sh
+./scripts/bootstrap/naf-sdk-init.sh
 ```
 
 ## Fases (build cut)
@@ -73,6 +73,10 @@ Ver detalhes em `docs/prompts/NAF_SDK_MASTER_PROMPT.md` §6.
 | **NAF SDK** | Este projeto: runtime + operacional + SDK skills | Produto |
 | **SDK skills** | MemorySkill, ContextSkill, ToolingSkill… | Cortex engines |
 | **CortexOS** | Núcleo do IAaaS, **fora deste repo** | NAF SDK |
+
+## Arquivos legados preservados
+
+A antiga árvore operacional .napse (decisões, políticas, missões, evals e configuração) foi preservada em [docs/legacy/napse-workspace](docs/legacy/napse-workspace). Ela documenta a arquitetura histórica do SDK e não representa a arquitetura atual da Napse. O .napse atual é apenas cache de implementação.
 
 ## Status
 
